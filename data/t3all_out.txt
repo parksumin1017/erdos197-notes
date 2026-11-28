@@ -1,0 +1,8 @@
+r=0: PROVED for u>=18 (A>=288); below threshold SAT exceptions/unchecked: [] (147.5s)
+r=1: PROVED for u>=18 (A>=289); below threshold SAT exceptions/unchecked: [] (148.3s)
+r=2: PROVED for u>=18 (A>=290); below threshold SAT exceptions/unchecked: [] (137.4s)
+r=3: PROVED for u>=18 (A>=291); below threshold SAT exceptions/unchecked: [] (146.3s)
+r=4: PROVED for u>=18 (A>=292); below threshold SAT exceptions/unchecked: [] (166.3s)
+r=5: PROVED for u>=18 (A>=293); below threshold SAT exceptions/unchecked: [] (238.4s)
+r=6: PROVED for u>=18 (A>=294); below threshold SAT exceptions/unchecked: [] (238.0s)
+r=7: PROVED for u>=18 (A>=295); below threshold SAT exceptions/unchecked: [] (393.6s)

@@ -19,7 +19,7 @@ def v2c(b, K):
     while b % 2 == 0: b //= 2; v += 1
     return v if v < K else None
 
-def prove2(cfg, pts, K, max_iter=20000, want_u0=True):
+def prove2(cfg, pts, K, max_iter=20000, want_u0=True, quarter=True):
     pts = sorted(set(p for p in pts if cfg.where(p) is not None))
     n = len(pts); idx = {p: i for i, p in enumerate(pts)}; S = set(pts)
     V = {}
@@ -72,6 +72,24 @@ def prove2(cfg, pts, K, max_iter=20000, want_u0=True):
             if w < c:  # [c < w] = [c < 2c-w] = o_h(c) by midpoint symmetry; same literal
                 pass
             cl.append([-a1, b1]); cl.append([a1, -b1]); st['F'] += 1
+    # QUARTER macro (Lopez et al., Lean; corollary of Sharma 2009): in interval I, if q is in the early parity
+    # (o_1(q)) and in the early quarter (o_2(q)), then q precedes every z of the late parity, provided q and z are
+    # at least 4 away from both ends of I.
+    st['Q'] = 0
+    if quarter:
+        for q in pts:
+            j = W[q]; lo, hi = cfg.I[j]
+            if not ((lo[0], lo[1] + 4) <= q <= (hi[0], hi[1] - 4)): continue
+            b1 = B(j, 0, q); b2 = B(j, 1, q)
+            if b1 is None or b2 is None: continue
+            for z in pts:
+                if z == q or W[z] != j: continue
+                if z[0] % 2: continue
+                if (z[1] - q[1]) % 2 == 0 or (q[0] % 2): continue   # need opposite parity, determined
+                if not ((lo[0], lo[1] + 4) <= z <= (hi[0], hi[1] - 4)): continue
+                need((lo[0], lo[1] + 4), q); need(q, (hi[0], hi[1] - 4))
+                need((lo[0], lo[1] + 4), z); need(z, (hi[0], hi[1] - 4))
+                cl.append([-b1, -b2, lt(q, z)]); st['Q'] += 1
     s = Cadical153(bootstrap_with=cl)
     for i in range(n):
         for j in range(i + 1, n): nv(('o', i, j))

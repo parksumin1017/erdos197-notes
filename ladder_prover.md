@@ -84,3 +84,49 @@ of an enumeration. The other three class-0 arcs and the bounded-s region are not
   seeding).
 * The prover's output should be turned into a checkable certificate (named points, instantiated lemmas,
   DRUP proof), and eventually into Lean.
+
+## Update (afternoon): Quarter macro, tower theorems for depths 4–7, rigorous kills
+
+**Quarter macro.** Added the Quarter Lemma (Lopez et al., Lean; corollary of Sharma 2009). If q is in the early
+parity and in the early quarter, then q precedes every element of the late parity, provided both are at least
+4 from the ends of the interval. Sharma's Gap Lemma was already implied by zigzag + flood. Validation is
+unchanged: Theorem I is proved for all residues; for [M, 2M+5] the prover fails exactly on r = 2.
+Seeds are now closed under the anchor maps x → 2x, 2x − 1 and their inverses.
+
+**Tower theorems** (T(A, ℓ, d) = ⋃_{k<d} [2ᵏ(A−1)+1, 2ᵏ(A+ℓ)], anchors 0, 1; prover over all residues of
+A mod 128, with ℓ = p·u + ⌈p·r/128⌉ + 3 for A = 128u + r; the statement holds for every A at least the
+largest validity threshold, and for every larger ℓ by monotonicity):
+
+| depth d | proved for | A ≥ | sharp-ratio version, A ≡ 0 mod 2^{2d−1} |
+|---|---|---|---|
+| 3 | ℓ ≥ A/4 + 3 | 8 (all A; small A by SAT) | — |
+| 4 | ℓ ≥ 17A/128 + 4 | 361 | ratio 17/128 ≈ 0.133 |
+| 5 | ℓ ≥ 9A/128 + 4 | 626 | ratio 33/512 ≈ 0.0645 |
+| 6 | ℓ ≥ 5A/128 + 4 | 2510 | ratio 65/2048 ≈ 0.0317 |
+| 7 | ℓ ≥ 3A/128 + 4 | 946 | ratio 129/8192 ≈ 0.0157 |
+
+The sharp-ratio column follows one formula, ℓ/A = (2^d + 1)/2^{2d−1} = 2^{1−d}(1 + 2^{−d}), and the prover
+proves it for d = 4, 5, 6, 7 within seconds. Concretely, the measured thresholds are ≈ 0.12–0.125 at d = 4
+(A = 512: ℓ/A = 0.107 is SAT, 0.137 is UNSAT) and ≈ A/16 at d = 5. A soundness check at a clearly
+sub-threshold ratio (d = 4, ℓ/A = 1/16) behaves correctly: the prover fails and the concrete instance is SAT.
+
+**Conjecture T∞.** For every d, T(A, ℓ, d) is infeasible whenever ℓ ≥ 2^{1−d}(1 + 2^{−d})A + O(1) and A
+is large. For d ≤ 7 this is proved here (on the classes A ≡ 0 mod 2^{2d−1}, or with ratio p/128 on all A).
+
+**Rigorous kills of eight-arc colourings (via towers, modulo prover soundness).** Let K be a log-periodic class.
+Suppose a phase interval J of width ≥ log₂(ρ_d)/L satisfies J + kα ⊆ K for k < d, with α = 1/L and ρ_d the
+proved level ratio (plus a 1% margin). Fix any anchors f < g in K. For every large u whose window phase lies
+in J, the chart window contains T(A, ℓ, d). There are infinitely many such u, so K is not permutable.
+A direct grid check (20000 phases, boundary margin 10⁻⁴, d ≤ 6), on random eight-arc colourings:
+* period in (1/2, 1), where Lopez et al.'s tools kill nothing: 9/150 colourings have a class killed, and
+  4/150 lose **both** classes, so these colourings are eliminated entirely;
+* period in (1, 2): 29/150 have a class killed; 10/150 lose both.
+The named colouring θ is not killed this way (best margin 0.32). Its class 0 still needs the far-band gadget,
+which the prover cannot reach (see the cross-interval discussion below).
+
+**Cross-interval rigidity (negative result).** In the θ band configuration, sampled solutions suggested
+"an early element of one interval precedes every late element of another". A direct SAT search refutes this:
+22 of 37 tested pairs are counterexamples at N = 40. For AP-linked pairs (a + c = 2b, three different
+intervals) the rule holds; 0 counterexamples among 80 directions at N = 24 and 40. But it is not local: three
+blocks of radius ≤ 20 around a, b, c admit counterexamples, with or without "a late". So it is a global
+property of the configuration, and no local macro captures it. This is why θ class 0 remains open.
