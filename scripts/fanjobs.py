@@ -1,0 +1,57 @@
+"""Resumable job runner for parametric ODD-KILL coverage.
+state file: {"pending": [[cell, residues, depth], ...], "done": [[cell, residues_proved, maxS], ...],
+             "unresolved": [[cell, residues], ...]}
+usage: python3 fanjobs.py init STATE WORKERS     (creates STATE.0 .. STATE.{W-1})
+       python3 fanjobs.py run STATE.k SECONDS MAXDEPTH"""
+import sys, json, time
+from fractions import Fraction as Fr
+from fanadapt import attempt, split, inside_cor, RES_ALL
+
+def grid():
+    cells = []
+    qs = []
+    a = 0.001
+    while a < 0.47:
+        qs.append((a, min(a + 0.06, 0.47))); a += 0.055
+    for (a, b) in qs:
+        cells.append([a, b, 0.0, 0.011, True])
+        c = 0.01
+        while c < 0.47 - a:
+            d = min(c + 0.05, 0.47 - a)
+            if d - c > 0.005: cells.append([a, b, c, d, False])
+            c += 0.045
+    return [c for c in cells if not inside_cor(*c[:4])]
+
+def load(p): return json.load(open(p))
+def save(p, s): json.dump(s, open(p, 'w'))
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'init':
+        W = int(sys.argv[3]); cells = grid()
+        for k in range(W):
+            save(f'{sys.argv[2]}.{k}', {'pending': [[c, RES_ALL, 0] for c in cells[k::W]], 'done': [], 'unresolved': []})
+        print('cells', len(cells))
+    else:
+        p = sys.argv[2]; budget = float(sys.argv[3]); maxdepth = int(sys.argv[4]); t_end = time.time() + budget
+        st = load(p)
+        while st['pending'] and time.time() < t_end:
+            cell, res, depth = st['pending'].pop(0)
+            res = [tuple(r) for r in res]
+            if inside_cor(*cell[:4]): save(p, st); continue
+            t0 = time.time()
+            probe = res[::max(1, len(res)//4)][:4]
+            pf, _ = attempt(tuple(cell), probe) if len(res) > 8 else ([], 0)
+            if len(res) > 8 and len(pf) >= 3:
+                fails, S = list(res), 0          # fast fail: split without running the rest
+            else:
+                fails, S = attempt(tuple(cell), res)
+            proved = [r for r in res if r not in fails]
+            st['done'].append([cell, proved, str(S)])
+            if fails:
+                if depth < maxdepth:
+                    for sc in split(tuple(cell)): st['pending'].append([list(sc), fails, depth + 1])
+                else:
+                    st['unresolved'].append([cell, fails])
+            save(p, st)
+            print(f'd{depth} q[{cell[0]:.3f},{cell[1]:.3f}] g[{cell[2]:.3f},{cell[3]:.3f}]{"F" if cell[4] else ""} {len(proved)}/{len(res)} ({time.time()-t0:.0f}s)', flush=True)
+        print('pending', len(st['pending']), 'unresolved', len(st['unresolved']), flush=True)

@@ -80,3 +80,20 @@ windows.
 * Constant q (q/N → 0) is not covered here; Kasel's Theorem AFF⁺ handles fixed pairs.
 * GAP-RES also includes items beyond ODD-KILL: even-gap classification, ThW1′-ROBUST/-TOL, DICH-F2/CASC,
   SPLIT, LLOP, ASM′. Those are untouched.
+
+## Update: systematic coverage run (resumable, adaptive)
+
+`fanjobs.py`: a resumable job queue. The domain x = q/N ∈ [0.001, 0.47], y = g/N ∈ [0, 0.47 − x] minus
+Kasel's COR is covered by cells of width ≈ 0.06 × 0.05 with 0.005 overlap. Each cell is run for all 256 residue
+triples (M, q mod 8, odd g mod 8). Failing residues are retried on 4 sub-cells, up to depth 3, with a fast-fail
+probe. `fancover.py` checks coverage on a 0.01 grid, per residue; `fanmap.py` draws the map (`fan_map.txt`).
+
+**Status when paused:** about 82% of the (point, residue) pairs outside COR are covered by proved cells.
+Uncovered regions:
+* Thin strips along cell boundaries, where every neighbouring cell is proved. Examples: the vertical strip
+  x ≈ 0.10–0.16, y ≈ 0.16–0.28; the row y ≈ 0.27–0.28; the column x ≈ 0.25–0.28, y ≈ 0.16–0.20; the small
+  patch x ≈ 0.26, y ≈ 0.01–0.04. These look like artifacts of the point-dropping filter and should fall to
+  refinement, which is still queued: about 126 sub-cells pending.
+* The free-g band (y ≈ 0) for x ≈ 0.34–0.44. Sub-cells are pending.
+* The top-left corner: small q, g/N > 0.42, i.e. the high wing next to the E1 edge. It fails repeatedly and may
+  need different seeds.
