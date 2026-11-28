@@ -5,6 +5,7 @@ usage: python3 fanjobs.py init STATE WORKERS     (creates STATE.0 .. STATE.{W-1}
        python3 fanjobs.py run STATE.k SECONDS MAXDEPTH"""
 import sys, json, time
 from fractions import Fraction as Fr
+import fanadapt
 from fanadapt import attempt, split, inside_cor, RES_ALL
 
 def grid():
@@ -32,6 +33,7 @@ if __name__ == '__main__':
             save(f'{sys.argv[2]}.{k}', {'pending': [[c, RES_ALL, 0] for c in cells[k::W]], 'done': [], 'unresolved': []})
         print('cells', len(cells))
     else:
+        if 'even' in sys.argv[2]: fanadapt.EVEN_N['on'] = True
         p = sys.argv[2]; budget = float(sys.argv[3]); maxdepth = int(sys.argv[4]); t_end = time.time() + budget
         st = load(p)
         while st['pending'] and time.time() < t_end:

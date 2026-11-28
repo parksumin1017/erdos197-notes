@@ -97,3 +97,26 @@ Uncovered regions:
 * The free-g band (y ≈ 0) for x ≈ 0.34–0.44. Sub-cells are pending.
 * The top-left corner: small q, g/N > 0.42, i.e. the high wing next to the E1 edge. It fails repeatedly and may
   need different seeds.
+
+## From ODD-KILL to the lattice law H-LAT (alive ⇒ 8 | g), via Kasel's Lemma PURE
+
+Lemma PURE (Kasel, notes/77 §3.1, [PROVED]): if q ≡ p ≡ ε (mod 2), the class-ε subsystem of ThFG(q, p; N) is
+isomorphic to ThFG(q̂, p̂; N̂) with q̂ = (q − ε)/2, p̂ = (p − ε)/2, N̂ = ⌊N/2⌋ (ε = 0) or (N + 1)/2 (ε = 1). A
+subsystem's inconsistency kills the whole theory, so:
+
+* g ≡ 2 (mod 4): one halving gives an odd gap ĝ = g/2 on a window of length N̂, of either parity;
+* g ≡ 4 (mod 8): two halvings give an odd gap on a window of length ≈ N/4.
+
+Halving preserves the ratios: q̂/N̂ = q/N + O(1/N) and ĝ/N̂ = g/N + O(1/N). Therefore **ODD-KILL on a cone C
+(x = q/N, y = g/N), for windows of BOTH parities, implies that every pair in (a slightly shrunken) C with
+g ≢ 0 (mod 8) is dead, i.e. H-LAT on C** (for large N; the O(1/N) drift is absorbed by the cell overlaps).
+
+The original ODD-KILL runs covered odd N only (N = 2M + 15 runs over all odd residues mod 16). A parallel
+job set `fanstate_even.*` now runs the same grid for even N (N = 16u + 2r_M). Direct prover attempts on even
+residues g ≡ 2, 4, 6 (mod 8) succeed only sporadically, so the halving route is the effective one.
+
+**Status (21:50):** ODD-KILL coverage for odd windows is about 90% of the open (point, residue) pairs. The
+remaining holes are thin strips along cell boundaries, the free-g band for q/N ≈ 0.34–0.44, and the high-wing
+corner. Even windows are about 48% covered and still running. A clause-level model check of v3 found
+0 violated clauses out of 16,183–16,213, on genuine alive instances (M, q, g) = (48, 32, 16) and (64, 48, 16),
+with both ordinary and free-ray cones; zigzag consistency held in the genuine orders.

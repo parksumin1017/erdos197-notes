@@ -2,7 +2,10 @@
 Domain: q/N in [qlo, qhi], g/N in [0, 0.47 - q/N]; skip cells inside Kasel's COR (7q + 10g <= 2N).
 A cell = (a, b, c, d, free) with q/N in [a,b], g/N in [c,d]; free=True means g starts at 0 (free rays).
 Each cell is run for a list of residue triples (rM, rq, rg); failures are retried on the 4 sub-cells."""
-import sys, time, json
+import sys, time, json, signal
+class _TO(Exception): pass
+def _h(sig, frm): raise _TO()
+signal.signal(signal.SIGALRM, _h)
 from fanprove3 import run
 
 RES_ALL = [(rM, rq, rg) for rM in range(8) for rq in range(8) for rg in (1, 3, 5, 7)]
@@ -17,14 +20,18 @@ def split(cell):
     return [(a, m1 + EPS, c, m2 + EPS, free), (m1 - EPS, b, c, m2 + EPS, free),
             (a, m1 + EPS, m2 - EPS, d, False), (m1 - EPS, b, m2 - EPS, d, False)]
 
+EVEN_N = {'on': False}
 def attempt(cell, residues):
     a, b, c, d, free = cell
     fails = []; maxS = 0
     for (rM, rq, rg) in residues:
         try:
-            ok, S, n, st, t = run(rM, rq, rg, max(a, 0.001), b, c, d, freeg=free, scale=1000 if a < 0.05 else 200)
+            signal.alarm(8)
+            ok, S, n, st, t = run(rM, rq, rg, max(a, 0.001), b, c, d, freeg=free, scale=1000 if a < 0.05 else 200, evenN=EVEN_N['on'])
         except Exception as e:
             ok = False
+        finally:
+            signal.alarm(0)
         if ok: maxS = max(maxS, S)
         else: fails.append((rM, rq, rg))
     return fails, maxS

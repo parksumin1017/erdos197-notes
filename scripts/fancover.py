@@ -7,8 +7,9 @@ import json, sys, collections
 from fanadapt import RES_ALL
 h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.004
 done = []
+PREFIX = sys.argv[2] if len(sys.argv) > 2 else 'fanstate'
 for k in (0, 1):
-    s = json.load(open(f'/home/claude/ca/e197/fanstate.{k}'))
+    s = json.load(open(f'/home/claude/ca/e197/{PREFIX}.{k}'))
     done += s['done']
 cells_by_res = collections.defaultdict(list)
 # earlier fully proved cones (256/256, same prover): f3a/f3b and grid runs
@@ -17,7 +18,8 @@ EXTRA = [[0.27,0.35,0.01,0.10,False],[0.34,0.43,0.01,0.10,False],
          [0.16,0.25,0.0,0.011,True],[0.16,0.25,0.01,0.06,False],[0.16,0.25,0.09,0.14,False],[0.16,0.25,0.19,0.30,False],
          [0.24,0.33,0.09,0.14,False],[0.16,0.25,0.05,0.10,False],[0.16,0.25,0.13,0.20,False],[0.24,0.33,0.05,0.10,False],
          [0.0,0.09,0.29,0.40,False]]
-for c in EXTRA:
+if PREFIX == 'fanstate':
+  for c in EXTRA:
     for r in RES_ALL: cells_by_res[r].append(c)
 for cell, proved, S in done:
     for r in proved: cells_by_res[tuple(r)].append(cell)
