@@ -26,6 +26,7 @@ This work builds directly on two existing projects, and all of the heavy machine
 | [`case2_frontier.md`](case2_frontier.md) §3–5 | SAT evidence that general fixed-anchor gadgets kill both classes of the eight-arc log-periodic colourings, including class 0 of Lopez et al.'s colouring θ. Includes controls on provably permutable sets. | computational evidence, not proof |
 | [`case2_frontier.md`](case2_frontier.md) §7 | Doubling towers: an empirical threshold law, ℓ/A ≈ 2^{1−d}. | empirical |
 | [`case2_frontier.md`](case2_frontier.md) §8 | Five UNSAT instances certified by DRUP proofs. The proofs are checked by the included RUP checker. | certified (finite instances) |
+| [`ladder_prover.md`](ladder_prover.md) | Ladder-abstraction prover: automatic parametric proofs (for all large u), using Kasel's zigzag/flood lemmas as macros. Results: Proposition W ([M,2M+5] infeasible for M ≢ 2 mod 8 except 8, 16, 24), Theorem T3 (depth-3 doubling towers infeasible for ℓ ≥ A/4 + 3), the large-s top-of-thin-arc regime of θ class 0. | proofs via prover, self-reviewed |
 | [`docs/report_ko.md`](docs/report_ko.md) | Summary report in Korean. | — |
 | [`scripts/`](scripts) | SAT encoders and the lazy-transitivity solver (`lazy.py`), an independent encoder (`indep_check.py`), the proof checker (`rup_check.py`, `certify.py`), and the experiment scripts. Requires `python-sat`; `scipy` and `mpmath` are needed for some scripts. | — |
 
