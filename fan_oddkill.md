@@ -120,3 +120,10 @@ remaining holes are thin strips along cell boundaries, the free-g band for q/N �
 corner. Even windows are about 48% covered and still running. A clause-level model check of v3 found
 0 violated clauses out of 16,183–16,213, on genuine alive instances (M, q, g) = (48, 32, 16) and (64, 48, 16),
 with both ordinary and free-ray cones; zigzag consistency held in the genuine orders.
+
+**Status (2026-11-29, ~00:30), counting a grid point only if ALL 256 residue classes are proved there:**
+ODD-KILL for odd N holds on 89.7% of the open region (outside COR, q + g ≤ 0.47N); for even N on 84.5%;
+**both, hence H-LAT by Lemma PURE, on 82.5%**. The map is in `hlat_map.txt`. Remaining holes: a vertical strip
+x ≈ 0.12–0.16 (y ≈ 0.11–0.28), a row y ≈ 0.26–0.28 (x ≈ 0.06–0.16), the high-wing corner
+(x ≲ 0.06, y ≳ 0.42), and scattered single-parity patches. The even-N queue was still draining.
+(The model environment restarted once; the resumable state survived.)
