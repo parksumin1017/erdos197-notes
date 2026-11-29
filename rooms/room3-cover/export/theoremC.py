@@ -17,6 +17,7 @@ Bases
   'const:C'    ε_t = C
   'none'       no holes
   'fixed:W'    one hole arc of width W at fixed start 0.3 (control: orbits survive off the arc)
+  'fixedat:S:W' one hole arc of width W at fixed start S in every block (non-rotating; R28 tests)
 
 Output: dict value -> 'A' / 'B' for all 1 <= v <= 2^{t_hi+1}; blocks below t_lo are still generated (needed so the
 RNG stream and the hole phases match), but you may write out only [2^{t_lo}+1, 2^{t_hi+1}].
@@ -40,7 +41,14 @@ def eps_of(rule, t):
         return float(val)
     if kind == 'fixed':
         return float(val)
+    if kind == 'fixedat':                       # 'fixedat:START:WIDTH' — non-rotating hole at a given start
+        return float(val.split(':')[1])
     raise ValueError(rule)
+
+def fixed_start(rule):
+    if rule.startswith('fixedat:'):
+        return float(rule.split(':')[1])
+    return 0.3
 
 def colour(base='det34', eps='kappa/t:6', seed=1, t_hi=16, hole_from=6, phiA0=0.0, phiB0=0.5):
     """returns (col: dict v -> 'A'/'B' for 1 <= v <= 2^(t_hi+1), holes: dict t -> (owner, start, width, removed, kept))"""
@@ -62,7 +70,7 @@ def colour(base='det34', eps='kappa/t:6', seed=1, t_hi=16, hole_from=6, phiA0=0.
             raise ValueError(base)
         if eps != 'none' and t >= hole_from:
             e = eps_of(eps, t)
-            a = 0.3 if eps.startswith('fixed') else phi[owner]
+            a = fixed_start(eps) if eps.startswith('fixed') else phi[owner]
             before = len(S)
             S = {v for v in S if ((lam(v) - a) % 1.0) >= e}
             holes[t] = (owner, a, e, before - len(S), len(S))
@@ -91,7 +99,7 @@ def team_of(v, base='det34', eps='kappa/t:6', hole_from=6, phiA0=0.0, phiB0=0.5,
     phi, arcs, nxt = _cache[key]
     while nxt <= t:
         own = 'A' if nxt % 2 else 'B'; e = eps_of(eps, nxt)
-        a = 0.3 if eps.startswith('fixed') else phi[own]
+        a = fixed_start(eps) if eps.startswith('fixed') else phi[own]
         arcs[nxt] = (a, e)
         if not eps.startswith('fixed'):
             phi[own] = (phi[own] + e / 2) % 1.0

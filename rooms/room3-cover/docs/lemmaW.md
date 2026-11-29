@@ -1,6 +1,7 @@
 # Lemma W and the reduction R23 — self-contained write-up (room 3, Round 12)
 
-Status in one line: **Lemma W is open (strong finite evidence, no proof). The reduction "Lemma W₀ ⇒ the
+Status in one line: **Round 14: the hole-free W₀ on windows (N, 2N+8] is Lopez et al.'s Lean-verified Theorem I (§11), so hole-free
+Lemma W₀ is PROVED; Lemma W with a hole is still open (strong finite evidence).** Earlier status: **Lemma W is open (strong finite evidence, no proof). The reduction "Lemma W₀ ⇒ the
 det34-based Theorem C colourings are not 3-AP-permutable" (R23) is proved here in full. Round 13: W₀ is the
 double-fan instance ThFG(N−1, N; T−N) (§8), and with hole-avoiding windows the rotating-hole family reduces to
 room 1's ODD-KILL theorem R1 (R26, §9).** This file is meant to be
@@ -283,3 +284,42 @@ ThFG.
 **Wanted from room 1's prover:** UNSAT for L ≥ L₀, uniformly on this compact parameter set, for both families and
 all residues. With that, the same proof as R26 kills every det34-based colouring with one arc of width ≤ 1/10 at
 arbitrary position.
+
+## 11. Round 14: W₀ on (N, 2N+8] is Lopez et al.'s Theorem I; R28 (unconditional)
+
+**Theorem I** (Lopez et al., github.com/Alex-lop/erdos-197-interval-gadget, commit abd9764, Lean 4, no `sorry`).
+For every M ≥ 8, no 3-AP-free order of [M, 2M+6] satisfies the eight anchor constraints 2(M+j) − a ≺ M+j
+(j ≤ 3, a ≤ 1).
+
+**Identification with W₀.** With N = M − 1, these eight constraints are exactly what Π′ = {0, 1}, placed first,
+forces on (N, 2N+8] (§8: 3-APs meeting {0, 1} give only SEED). Hence **W₀(N, T) is UNSAT for all N ≥ 7 and
+T ≥ 2N + 8**. Our exact SAT data cover 2 ≤ N ≤ 128.
+
+**Threshold.** T_min − 2N ∈ {5, 6, 7, 8}. The window (N, 2N+7] is satisfiable exactly at N = 7, 15, 23 and at the
+listed N ≡ 1 (mod 8): 9, 17, 25, 33, 41, 49, 57, 73, …, 121. This matches Lopez et al. §6 (feasible M for
+[M, 2M+5]) and room 1's Proposition W. **The constant 8 cannot be lowered to 7.**
+
+**Chart corollary (Q7).** Let T be permutable, a, a + d ∈ T. Then only finitely many M ≥ 8 have
+{a + di : M ≤ i ≤ 2M + 6} ⊆ T.
+* Proof: the window eventually comes after a and a + d. The anchor rule then gives the eight constraints in the chart
+  i ↦ a + di, contradicting Theorem I.
+* Value form: T owns every x ≡ a (mod d) in [X₀, X₁] with X₁ ≥ 2X₀ − a + 6d and (X₀ − a)/d ≥ 8, for infinitely many
+  such intervals.
+
+**R28.**
+* *Setting.* The minority of O_t is {x ≡ t, t+3 (mod 7)} minus one log-arc H_t = [φ, φ + ε) (mod 1), of any width
+  and any position.
+* *Theorem.* If for infinitely many X-minority t the arc avoids [0, δ_t) or (1 − δ_{t+1}, 1), where
+  δ_t = log₂(1 + 56·2^{−t}), then team X is not permutable.
+* *Proof.* Class r ∈ {t, t+3} is in X on O_{t−1} ∪ O_t ∪ O_{t+1} except for the hole (§9(c)). If H_t misses the bottom
+  δ_t of O_t, the run (2^{t−1}, 2^{t+φ}) contains a chart window a + 7·[M, 2M+6]. If it misses the top δ_{t+1}, the
+  run [2^{t+φ+ε}, 2^{t+2}] does. Apply the chart corollary with a fixed pair a, a + 7 ∈ X, a ≡ r (mod 7); such a pair
+  exists in every class, so no phase restriction remains.
+* *Consequences.*
+  * Every non-wrapping hole of width ε ≤ 1 − δ_t − δ_{t+1} qualifies, so any fixed ε < 1 works for large t.
+  * Every rotating (Theorem C) hole qualifies, so R26 now holds with no dependence on room 1.
+  * Both teams are covered.
+* *Not covered.* Holes that wrap around λ = 0 in all but finitely many blocks. Then each class run has ratio at most
+  2, and [M, 2M+6] needs 2 + 6/M. These need a gadget that tolerates a missing chunk (the holey ThFG of §10).
+* *Checks* (`code/e52_R28_instances.py`): fixed φ ≡ 0.45 (ε = 0.1 and 0.5) and φ = 0.02 (ε = 0.9), t = 8–12,
+  30 windows, all UNSAT. Wrap-around φ ≡ 0.95 and 0.97: mostly no window, as predicted.

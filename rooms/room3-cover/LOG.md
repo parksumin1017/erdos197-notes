@@ -24,3 +24,8 @@
 - 한 일: 1번 방 room1-gapres(44f241f) STATUS R1·code/fan.py 읽기 전용 확인; W₀ ≡ ThFG(N−1,N;T−N) 를 정확 SAT 2개 + sat_fan 으로 248건 대조(불일치 0)하고 정확 경계(T=2N+7) 재현; R25 정정; 구멍 회피 창으로 회전 구멍 족을 R1 에 환원(NOTES §18.2, docs §9), 실제 색칠 19건 정확 SAT UNSAT; 임의 위치 구멍용 ThFG_H 명세(STATUS §7); export/theoremC.py 에 초기 위상 인자 추가.
 - 바뀐 등급: R25 를 엔진 기준 진술로 정정(정확 경계는 FINITE-UNSAT); 신규 R26 (PROVED-HUMAN, 1번 방 R1 에 조건부), R27 W₀ = ThFG (PROVED-HUMAN + 기계 대조). W₀ 손 구조 증명은 보류.
 - 남은 일: R26 의 L₀ 명시(1번 방 칸 확인), ThFG_H 결과 대기, (보류) 일반 기반.
+
+## 2026-11-30 07:00 KST — Round 14: W₀ = Lopez Theorem I (창 2N+8), PM 의 W₀*(2N+7) 반증, R28 무조건
+- 한 일: 정확 SAT 경계 N = 2..128 전수(e50) — T_min − 2N ∈ {5..8}, (N,2N+7] SAT 인 N 목록이 Lopez §6·1번 방 Prop W 와 일치; 정확 MUS(e51) N 에 선형; Lopez et al. 저장소(abd9764, Lean) 읽기 전용 확인 — W₀(N, 2N+8) = Theorem I; 문헌(Sharma 2009 홀짝 끝 정리, Kasel 사다리 보조정리); R28(차트 q=7 + 클래스 run) 증명과 고정 위상 색칠 정확 SAT(e52); Q7 일반형(R30, main/chart_lemma.md Lemma 1′ 과 동일).
+- 바뀐 등급: 신규 R28 (PROVED-HUMAN, 외부 Lean 정리 의존), R29 (PROVED 외부 Lean + 경계 자료), R30 (기존 결과 인용); R21 구멍 없는 경우 PROVED; R26 은 R28 로 무조건화. 철회: PM 의 W₀*(2N+7).
+- 남은 일: λ=0 을 감싸는 구멍, R28 형식화 준비, (보류) 일반 기반.

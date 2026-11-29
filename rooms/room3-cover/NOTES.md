@@ -1285,3 +1285,86 @@ blocks lose one arc of width ≤ 1/10 at ARBITRARY position, choosing the window
 (always possible: any window of log-span log₂c inside the three-octave run that covers the hole's octave part)
 gives non-permutability of both teams (same proof as R26).  Our finite evidence for the holey case: e45/e47
 (engine) and e48 (exact, holey W₀ = holey ThFG).
+
+## 19. Round 14 (2026-11-30): W₀ on (N, 2N+O(1)] is Lopez et al.'s Theorem I (Lean); R28 unconditional
+
+### 19.1 Exact thresholds up to N = 128 (e50, eager exact SAT, hole-free)
+T_min(N) − 2N ∈ {5, 6, 7, 8} for every N = 2 … 128 (all 127 values; data/e50_thresholds.jsonl).  Excess 8 (i.e. (N, 2N+7] is SATISFIABLE) exactly at
+N = 7, 9, 15, 17, 23, 25, 33, 41, 49, 57, 73, 81, 89, 97, 105, 113, 121 — i.e. N ≡ 1 (mod 8) except N = 65, plus
+N = 7, 15, 23.  Agrees with PM's values at N = 36, 40, 48, 56, 64, 80, 96.
+**So the PM's W₀* ("(N, 2N+7] is UNSAT for N ≥ N₁") is FALSE**: it fails at infinitely many tested N ≡ 1 (mod 8)
+(conjecturally for infinitely many N).  The correct statement is with 2N + 8, and it is already a theorem:
+* With M = N + 1, W₀(N, T) on the window [M, 2M+6] (T = 2N + 8) is exactly **Theorem I of Lopez et al.**
+  (github.com/Alex-lop/erdos-197-interval-gadget, commit abd9764, Lean 4, Challenge.lean `Erdos197Interval.gadget`,
+  0 `sorry` in Solution.lean and Basic.lean): for M ≥ 8, no AP-free order of [M, 2M+6] satisfies the eight anchor
+  constraints 2(M+j) − a ≺ M+j (j ≤ 3, a ≤ 1).  These are precisely the SEED relations that Π′ = {0,1} placed first
+  forces inside [M, 2M+6] (x = M..M+3, 2x − z ≤ 2M+6) — 3-APs meeting {0,1} give nothing else (§18.1).
+* Our "excess 8" list = their list of M with [M, 2M+5] feasible: {8,10,16,18,24,26,34,42,50,58,74,82,90} for
+  M ≤ 90 and {98,106,114,122} for 91 ≤ M ≤ 129 (their docs/proof.md §6, three encoders) — identical (N = M − 1).  Room 1 has
+  this as Proposition W (prover: [M, 2M+5] infeasible for M ≢ 2 (mod 8), except 8, 16, 24).
+* Hence W₀(N, T) is UNSAT for all N ≥ 7 and T ≥ 2N + 8 (Theorem I, Lean), and also for 2 ≤ N ≤ 6 (our exact data).
+
+### 19.2 MUS of the exact problem (e51)
+Deletion-MUS over groups (fan units, 3-APs; eager transitivity as background) at T = T_min(N):
+N = 16, 24, 32, 40, 48, 56, 64 → MUS sizes 65, 70, 90, 106, 130, 148, 184 groups (4–7 seed relations, the rest
+3-APs), using 23, 28, 34, 46, 47, 59, 66 of the L = 23 … 69 window values.  Size ≈ 2.7 L: LINEAR in N, and the
+cores use almost the whole window.  So there is no bounded certificate; the PM's stop criterion applies — but
+the induction structure is known: Lopez et al.'s human proof (docs/proof.md) uses Kasel's ladder lemmas on the whole
+interval — zigzag (orientation of g-ladders alternates; "leading parity" for g = 1) and flood (an odd multiple of
+h inherits the orientation of h) — then Rules A/B and two mechanisms (Lemma I: two adjacent centres near 3M/2
+forced to lead together; Lemma II: one centre plus one extra 3-AP), in 16 cases (M mod 8 × leading parity).  That
+is exactly the "whole-interval, residue-ladder" structure our linear cores display.
+Literature item (c): Sharma (Electron. J. Combin. 16 (2009) R63): in any 3-AP-free permutation of [n], at each end
+at least ⌊n/2⌋ − 6 entries have the same parity — the global form of the leading-parity phenomenon; Kasel's ladder
+lemmas (arXiv 2609.02939 Lemmas 23–26) and Lopez's Quarter Lemma (a corollary of Sharma) are the local forms.  A
+forcing statement "bottom before top" in this sense is Rule A/B; Theorem I is the anchored consequence.
+So W₀'s hand proof exists (Lopez et al., Lean-checked); we do not redo it.
+
+### 19.3 R28 (unconditional): det34 colourings with any non-wrapping hole are not permutable
+Chart lemma (main/chart_lemma.md Lemma 1′ = Lopez Corollary I rescaled).  If T is permutable and a, a + q ∈ T,
+then only finitely many M ≥ 8 have {a + q·i : M ≤ i ≤ 2M + 6} ⊆ T.  (Proof: for large M the window comes after a,
+a+q; the anchor rule on (a + qe, a + q(M+j), a + q(2M+2j−e)) gives the eight constraints in the chart i ↦ a + qi;
+contradiction with Theorem I.)
+Apply with q = 7 inside the det34 class run.  For an X-minority block O_t and r ∈ {t, t+3} (mod 7), class r is in X on
+O_{t−1} ∪ O_t ∪ O_{t+1} except X's own hole in O_t (§18.2(c)).  Let H_t = [φ, φ+ε) (mod 1).
+* Bottom run: (2^{t−1}, 2^{t+φ}) in class r (if the hole does not wrap past λ = 1, or more generally if
+  [0, φ) is hole-free).  Window condition with anchor a ≡ r: need an integer M ≥ 8 with a + 7M > 2^{t−1} and
+  a + 7(2M+6) < 2^{t+φ}; sufficient: 2^{t+φ} ≥ 2^t + 56 − a, i.e. φ ≥ δ_t := log₂(1 + 56·2^{−t}) ≈ 81·2^{−t}.
+* Top run: [2^{t+φ+ε}, 2^{t+2}] (if φ + ε ≤ 1): sufficient 2^{t+2} ≥ 2·2^{t+φ+ε} + 56 − a, i.e.
+  φ + ε ≤ 1 − δ_{t+1}.
+* So: a window exists unless the hole contains both [0, δ_t) and (1 − δ_{t+1}, 1) of O_t's log-circle, i.e. unless
+  it WRAPS around λ = 0 (or has width ≥ 1 − δ_t − δ_{t+1}).  Maximal width for a non-wrapping arc:
+  ε ≤ 1 − δ_t − δ_{t+1} = 1 − O(2^{−t}) — any fixed ε < 1.
+* Anchors: any fixed pair a, a + 7 ∈ X with a ≡ r (mod 7).  Such pairs exist for every class (e.g. inside an
+  X-majority block where class r is X) — so the τ ≡ 11 (mod 14) restriction of §4/§9 disappears: A's classes 4, 0
+  use pairs like (67, 74) and (70, 77) (e52).
+* R28.  In a det34-based alternating colouring (minority of O_t = {x ≡ t, t+3 (mod 7)} minus one log-arc H_t, any
+  width, any position, t ≥ 6), if for infinitely many X-minority t the arc H_t avoids [0, δ_t) or (1 − δ_{t+1}, 1),
+  then X is not permutable.  In particular: every non-wrapping hole of width ≤ 1 − 2·82·2^{−t} (e.g. fixed φ ≡ 0.45
+  with any ε ≤ 0.55; fixed φ = 0.02 with ε = 0.9), and every rotating (Theorem C) hole (it is non-wrapping whenever
+  φ_t ≤ 1 − ε_t, infinitely often), for BOTH teams.  Dependencies: Lopez et al. Theorem I (Lean-verified), the chart
+  lemma (one paragraph above), the class-run lemma §18.2(c), Q2's finiteness.  No room-1 dependency, no density,
+  no Σε, no regularity.  R26 becomes unconditional (and stronger).
+* Not covered: holes that WRAP around λ = 0 in all but finitely many X-minority blocks (e.g. fixed φ ≡ 0.95,
+  ε = 0.1): then the class runs are O_{t−1} (ratio exactly 2), the middle of O_t, and O_{t+1} (ratio 2), each
+  just short of [M, 2M+6] (ratio 2 + 6/M).  e52 confirms: no window at t = 8–12 except where a large fixed anchor
+  (a = 70) still squeezes one in at small t (a/7M not yet negligible; impossible as t → ∞).  These need a gadget
+  tolerating a missing chunk — the holey ThFG of §18.3, now needed ONLY for wrap-around holes.
+* Finite confirmation (e52): fixed φ ≡ 0.45 with ε = 0.1 and 0.5, fixed φ = 0.02 with ε = 0.9, t = 8–12, both teams,
+  both classes: 30 windows, every chart value in X, every induced Theorem I instance UNSAT by room 1's sat_fan;
+  wrap-around φ ≡ 0.95 (ε = 0.1) and 0.97 (ε = 0.05): no window in 7 of 10 (resp. 6 of 10) cases, as predicted.
+
+### 19.4 Q7 — the general kill (for room 4's lattice colourings)
+**Corollary (chart form of Theorem I).**  Let T ⊆ ℕ be permutable, d ≥ 1, and a, a + d ∈ T.  Then there is M₀ such
+that for no M ≥ M₀ is the progression segment {a + d·i : M ≤ i ≤ 2M + 6} contained in T.
+In value terms: T dies if, for infinitely many M, T contains every element ≡ a (mod d) of the value interval
+[a + dM, a + d(2M+6)] — an interval of value ratio (a + 2dM + 6d)/(a + dM) = 2 + (6d − a)/(a + dM) = 2 + O(1/M) —
+together with two fixed elements a, a + d of the same class.  Equivalently: for a class section
+S = {x ≡ a (mod d) : X₀ ≤ x ≤ X₁} ⊆ T with X₀ ≡ a (mod d) it suffices that X₁ ≥ 2X₀ − a + 6d and
+M := (X₀ − a)/d ≥ 8 (then the segment is exactly a + d·[M, 2M+6]).
+Proof: Q2 (a, a+d precede every large value in an ω-order), the anchor rule on (a + de, a + d(M+j), a + d(2M+2j−e)),
+e ∈ {0,1}, j ≤ 3 (tops ≤ a + d(2M+6)), and Theorem I in the chart i ↦ a + di.  (This is main/chart_lemma.md
+Lemma 1′; the q = 1 case is Lopez's Corollary I.)  Wording for room 4: "a residue class mod d owned entirely on a
+value interval [X₀, X₁] (X₀ ≡ a) with X₁ ≥ 2X₀ − a + 6d, infinitely often, plus two fixed early elements of that class at
+distance d" ⇒ dead.  The two anchors must be FIXED (independent of M); "2 + O(1/N)" cannot be weakened to "≥ 2"
+(Proposition W / Lopez §6: [M, 2M+5] is feasible for infinitely many tested M).
