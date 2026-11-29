@@ -1,0 +1,13 @@
+{"exp": "e41", "row": 0, "team": "A", "window": [9, 11], "eps": "kappa/t:6", "n_core": 65, "n_steps": 220, "membership_ok": true, "bad_steps": [], "two_way_pair": true}
+{"exp": "e41", "row": 1, "team": "A", "window": [9, 11], "eps": "none", "n_core": 43, "n_steps": 169, "membership_ok": true, "bad_steps": [], "two_way_pair": true}
+{"exp": "e41", "row": 2, "team": "A", "window": [9, 11], "eps": "none", "n_core": 40, "n_steps": 118, "membership_ok": true, "bad_steps": [], "two_way_pair": true}
+{"exp": "e41", "row": 3, "team": "A", "window": [10, 12], "eps": "none", "n_core": 96, "n_steps": 311, "membership_ok": true, "bad_steps": [], "two_way_pair": true}
+{"exp": "e41", "row": 4, "team": "A", "window": [11, 13], "eps": "none", "n_core": 113, "n_steps": 310, "membership_ok": true, "bad_steps": [], "two_way_pair": true}
+{"exp": "e41", "row": 5, "team": "A", "window": [12, 14], "eps": "none", "n_core": 112, "n_steps": 310, "membership_ok": true, "bad_steps": [], "two_way_pair": true}
+{"exp": "e41", "row": 6, "team": "A", "window": [9, 11], "eps": "const:0.1", "n_core": 33, "n_steps": 81, "membership_ok": true, "bad_steps": [], "two_way_pair": true, "cpsat": "INFEASIBLE", "cpsat_n_ap": 86}
+{"exp": "e41", "row": 7, "team": "A", "window": [11, 13], "eps": "const:0.1", "n_core": 77, "n_steps": 186, "membership_ok": true, "bad_steps": [], "two_way_pair": true, "cpsat": "INFEASIBLE", "cpsat_n_ap": 376}
+{"exp": "e41", "row": 8, "team": "B", "window": [12, 14], "eps": "const:0.1", "n_core": 252, "n_steps": 660, "membership_ok": true, "bad_steps": [], "two_way_pair": true}
+{"exp": "e41", "row": 9, "team": "B", "window": [9, 11], "eps": "const:0.1", "n_core": 62, "n_steps": 199, "membership_ok": true, "bad_steps": [], "two_way_pair": true, "cpsat": "INFEASIBLE", "cpsat_n_ap": 256}
+{"exp": "e41", "row": 10, "team": "A", "window": [9, 11], "eps": "const:0.1", "n_core": 98, "n_steps": 289, "membership_ok": true, "bad_steps": [], "two_way_pair": true, "cpsat": "INFEASIBLE", "cpsat_n_ap": 581}
+{"exp": "e41", "row": 11, "team": "B", "window": [9, 11], "eps": "const:0.1", "n_core": 58, "n_steps": 180, "membership_ok": true, "bad_steps": [], "two_way_pair": true, "cpsat": "INFEASIBLE", "cpsat_n_ap": 270}
+{"exp": "e41", "row": 12, "team": "B", "window": [12, 14], "eps": "const:0.1", "n_core": 68, "n_steps": 131, "membership_ok": true, "bad_steps": [], "two_way_pair": true, "cpsat": "INFEASIBLE", "cpsat_n_ap": 175}

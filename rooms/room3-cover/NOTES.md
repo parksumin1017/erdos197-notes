@@ -1029,3 +1029,29 @@ ledger-free.
 `export/theoremC.py` (standalone; identical to e22/e25/e26/e28 colourings, checked to 2^16 for det34 and rand345)
 and `team_of(v, ...)` for arbitrarily large v (det34; float λ with a 60-bit mantissa).  Properties and per-block
 tables in `export/README.md` and `export/samples/`.
+
+### 16.7 Purity audit: R18 uses no ledger, no single use, no WMD (PM memo after room 4's 0ccdba8)
+Room 4 (read-only, room4-cex 0ccdba8, STATUS R24–R29, §8): TC-L5 forces a double-duty value at every large minority
+seam of the Theorem C family (ε ≤ 1/10, constant-size certificate), but double duty is a PRICE in Kasel (NG4), not
+a contradiction; in their model the contradiction-making ingredient is single use, and WMD alone (= bridge
+closure) is 30/30 SAT — consistent with Prop P.  So the only ledger-free route against the Theorem C family is an
+R18-type pure order contradiction.  Audit that R18 is one:
+* Rules used by both engines (e26 fast/forced, e28 fast + exact): exactly three, all valid in every 3-AP-free
+  linear order in which the finite set Π precedes the window values —
+  (seed) z ∈ Π, x and y = 2x − z in X ⇒ y ≺ x  [(z, x, y) is a 3-AP, z first, so y cannot come last];
+  (AP)   in-team 3-AP (e, m, e′): e ≺ m ⇒ e′ ≺ m; m ≺ e ⇒ m ≺ e′  [the middle is first or last];
+  (TR)   transitivity.
+  Nothing else: no statement of the form "every value of the lower block precedes y" (room 4's single use / all-disp),
+  no displacement/advance bookkeeping, no counting, no existential WMD.  The only positional premise is "Π first",
+  which is not an axiom but the case split of Q2 (true for every window above the finite set of predecessors of Π).
+* Independent checker (e41, `code/e41_audit.py`): every step of all 13 stored derivations (rows 0–12 of
+  data/e28_core.jsonl, incl. all 7 ε = 1/10 cores) re-verified against those three rules only, with membership
+  recomputed from export/theoremC: 0 bad steps, every derivation ends in a two-way pair.
+* Exact cross-check without the propagation engine: CP-SAT position model on core ∪ Π_used with only (a) distinct
+  positions, (b) Π_used before the core, (c) no monotone 3-AP among in-team triples — INFEASIBLE for all six ε = 1/10
+  cores of ≤ 100 values (A (9,11] 33 and 98 values; A (11,13] 77; B (9,11] 62 and 58; B (12,14] 68).  Control (e42):
+  the same model without (b) is FEASIBLE for all six.  So "Π first" is the only ingredient beyond 3-AP-freeness.
+* Compatibility with room 4: R28 (orders of fixed Theorem C windows exist, double duty Θ(M)) and R27 (WMD only:
+  SAT) do not conflict with R18: their models place no Π elements and WMD is existential (one bridge per minority
+  value), whereas R18 places Π first and uses every bridge from every z ∈ Π together with the AP-middle rule; their
+  windows are at heights ≤ 16M ≤ 512, ours from 2^9 up.  Our certificates neither forbid nor use double duty.

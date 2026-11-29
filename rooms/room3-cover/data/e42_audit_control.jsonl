@@ -1,0 +1,6 @@
+{"exp": "e42", "row": 6, "team": "A", "window": [9, 11], "without_Pi_first": "OPTIMAL"}
+{"exp": "e42", "row": 7, "team": "A", "window": [11, 13], "without_Pi_first": "OPTIMAL"}
+{"exp": "e42", "row": 9, "team": "B", "window": [9, 11], "without_Pi_first": "OPTIMAL"}
+{"exp": "e42", "row": 10, "team": "A", "window": [9, 11], "without_Pi_first": "OPTIMAL"}
+{"exp": "e42", "row": 11, "team": "B", "window": [9, 11], "without_Pi_first": "OPTIMAL"}
+{"exp": "e42", "row": 12, "team": "B", "window": [12, 14], "without_Pi_first": "OPTIMAL"}
