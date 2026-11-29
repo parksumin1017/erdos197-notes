@@ -1,0 +1,12 @@
+{"N": 32, "Z": 12, "rho": 0.25, "l": 0, "l2": 0, "verdict": "SAT", "secs": 0.6}
+{"N": 32, "Z": 12, "rho": 0.25, "l": 6, "l2": 10, "verdict": "SAT", "secs": 0.7}
+{"N": 32, "Z": 12, "rho": 0.25, "l": 12, "l2": 20, "verdict": "SAT", "secs": 0.8}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 0, "l2": 0, "verdict": "SAT", "secs": 6.9}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 8, "l2": 14, "verdict": "SAT", "secs": 19.4}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 15, "l2": 27, "verdict": "UNSAT", "secs": 56.3}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 15, "l2": 0, "verdict": "SAT", "secs": 86.2}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 0, "l2": 27, "verdict": "SAT", "secs": 7.4}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 12, "l2": 21, "verdict": "SAT", "secs": 81.2}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 15, "l2": 21, "verdict": "SAT", "secs": 303.0}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 12, "l2": 27, "verdict": "UNSAT", "secs": 312.6}
+{"N": 48, "Z": 16, "rho": 0.25, "l": 16, "l2": 28, "verdict": "UNSAT", "secs": 5.4}

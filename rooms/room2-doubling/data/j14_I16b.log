@@ -1,0 +1,1 @@
+{"wb": [3, 4], "ph0": 0.05, "fsel": null, "tag": "I16", "N": 16, "L": 5, "rho": 0.12, "Z": 4, "d": null, "win": [0.55, 0.5], "teams": "X", "hsplit": false, "orders": true, "forests": 0, "verdict": "SAT", "build": 0.2, "secs": 128.4, "lazy": 1253533, "ncls": 145762, "audit": true, "why": ""}

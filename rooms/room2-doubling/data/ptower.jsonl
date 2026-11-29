@@ -1,0 +1,13 @@
+{"A": 24, "l": 7, "d": 3, "gap": 0, "n": 56, "verdict": "UNSAT", "secs": 0.1}
+{"A": 24, "l": 7, "d": 3, "gap": 3, "n": 56, "verdict": "SAT", "secs": 0.0, "audit": true, "nrem": 20, "rem_per_level": [3, 6, 11]}
+{"A": 24, "l": 12, "d": 3, "gap": 3, "n": 91, "verdict": "SAT", "secs": 0.3, "audit": true, "nrem": 31, "rem_per_level": [5, 9, 17]}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "n": 169, "verdict": "SAT", "secs": 1.5, "audit": true, "nrem": 45, "rem_per_level": [9, 13, 25]}
+{"A": 16, "l": 16, "d": 3, "gap": 3, "n": 113, "verdict": "SAT", "secs": 0.3, "audit": true, "nrem": 28, "rem_per_level": [5, 9, 16]}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 24, "n": 169, "verdict": "UNSAT", "secs": 45.6}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 12, "n": 169, "verdict": "UNSAT", "secs": 45.3}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 6, "n": 169, "verdict": "UNSAT", "secs": 8.0}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 3, "n": 169, "verdict": "UNSAT", "secs": 1.6}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 1, "n": 169, "verdict": "UNSAT", "secs": 0.9}
+{"A": 24, "l": 7, "d": 3, "gap": 3, "maxrem": 4, "n": 56, "verdict": "SAT", "secs": 0.1, "audit": true, "nrem": 2, "rem_per_level": [2, 0, 0]}
+{"A": 24, "l": 7, "d": 3, "gap": 3, "maxrem": 2, "n": 56, "verdict": "SAT", "secs": 0.0, "audit": true, "nrem": 2, "rem_per_level": [2, 0, 0]}
+{"A": 24, "l": 7, "d": 3, "gap": 3, "maxrem": 1, "n": 56, "verdict": "SAT", "secs": 0.1, "audit": true, "nrem": 1, "rem_per_level": [0, 0, 1]}

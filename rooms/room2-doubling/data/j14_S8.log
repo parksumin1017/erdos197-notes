@@ -1,0 +1,1 @@
+{"ph0": 0.05, "fsel": null, "tag": "S8", "N": 8, "L": 5, "rho": 0.12, "Z": 4, "d": null, "win": [0.58, 0.5], "teams": "YX", "hsplit": false, "orders": true, "forests": 0, "verdict": "UNSAT", "build": 0.1, "secs": 430.7, "lazy": 230959, "ncls": 69953}

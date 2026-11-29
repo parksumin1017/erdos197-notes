@@ -1,0 +1,40 @@
+{"A": 32, "rho": 0.3, "l": 0, "rel": 0.0, "verdict": "SAT", "secs": 0.2}
+{"A": 32, "rho": 0.3, "l": 4, "rel": 0.125, "verdict": "SAT", "secs": 0.4}
+{"A": 32, "rho": 0.3, "l": 8, "rel": 0.25, "verdict": "UNSAT", "secs": 0.0}
+{"A": 32, "rho": 0.3, "l": 12, "rel": 0.375, "verdict": "UNSAT", "secs": 0.0}
+{"A": 32, "rho": 0.3, "l": 16, "rel": 0.5, "verdict": "UNSAT", "secs": 0.0}
+{"A": 32, "rho": 0.3, "l": 24, "rel": 0.75, "verdict": "UNSAT", "secs": 0.0}
+{"A": 32, "rho": 0.3, "l": 32, "rel": 1.0, "verdict": "UNSAT", "secs": 0.0}
+{"A": 32, "rho": 0.25, "order": true, "l": 0, "rel": 0.0, "verdict": "SAT", "secs": 0.2}
+{"A": 32, "rho": 0.25, "order": true, "l": 2, "rel": 0.062, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 4, "rel": 0.125, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 6, "rel": 0.188, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 8, "rel": 0.25, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 10, "rel": 0.312, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 12, "rel": 0.375, "verdict": "SAT", "secs": 0.1}
+{"A": 64, "rho": 0.25, "order": true, "l": 0, "rel": 0.0, "verdict": "SAT", "secs": 4.3}
+{"A": 64, "rho": 0.25, "order": true, "l": 4, "rel": 0.062, "verdict": "SAT", "secs": 3.3}
+{"A": 64, "rho": 0.25, "order": true, "l": 8, "rel": 0.125, "verdict": "SAT", "secs": 3.6}
+{"A": 64, "rho": 0.25, "order": true, "l": 12, "rel": 0.188, "verdict": "SAT", "secs": 1.1}
+{"A": 64, "rho": 0.25, "order": true, "l": 16, "rel": 0.25, "verdict": "SAT", "secs": 4.8}
+{"A": 64, "rho": 0.25, "order": true, "l": 20, "rel": 0.312, "verdict": "SAT", "secs": 1.0}
+{"A": 32, "rho": 0.25, "order": true, "l": 0, "l2": 20, "rel": 0.0, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 6, "l2": 10, "rel": 0.188, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 6, "l2": 20, "rel": 0.188, "verdict": "SAT", "secs": 0.0}
+{"A": 32, "rho": 0.25, "order": true, "l": 12, "l2": 10, "rel": 0.375, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 12, "l2": 16, "rel": 0.375, "verdict": "SAT", "secs": 0.1}
+{"A": 32, "rho": 0.25, "order": true, "l": 12, "l2": 20, "rel": 0.375, "verdict": "SAT", "secs": 0.1}
+{"A": 64, "rho": 0.25, "order": true, "l": 0, "l2": 36, "rel": 0.0, "verdict": "SAT", "secs": 1.7}
+{"A": 64, "rho": 0.25, "order": true, "l": 10, "l2": 18, "rel": 0.156, "verdict": "SAT", "secs": 8.2}
+{"A": 64, "rho": 0.25, "order": true, "l": 10, "l2": 36, "rel": 0.156, "verdict": "SAT", "secs": 3.6}
+{"A": 64, "rho": 0.25, "order": true, "l": 20, "l2": 18, "rel": 0.312, "verdict": "SAT", "secs": 0.7}
+{"A": 64, "rho": 0.25, "order": true, "l": 20, "l2": 28, "rel": 0.312, "verdict": "SAT", "secs": 0.6}
+{"A": 64, "rho": 0.25, "order": true, "l": 20, "l2": 36, "rel": 0.312, "verdict": "SAT", "secs": 1.7}
+{"A": 64, "rho": 0.3, "order": true, "l": 0, "l2": 0, "rel": 0.0, "verdict": "SAT", "secs": 6.1}
+{"A": 64, "rho": 0.3, "order": true, "l": 0, "l2": 12, "rel": 0.0, "verdict": "SAT", "secs": 4.6}
+{"A": 64, "rho": 0.3, "order": true, "l": 6, "l2": 0, "rel": 0.094, "verdict": "SAT", "secs": 4.7}
+{"A": 64, "rho": 0.3, "order": true, "l": 6, "l2": 12, "rel": 0.094, "verdict": "SAT", "secs": 8.2}
+{"A": 64, "rho": 0.3, "order": true, "l": 9, "l2": 16, "rel": 0.141, "verdict": "UNSAT", "secs": 0.0}
+{"A": 64, "rho": 0.31, "order": true, "l": 0, "l2": 0, "rel": 0.0, "verdict": "SAT", "secs": 12.0}
+{"A": 64, "rho": 0.31, "order": true, "l": 4, "l2": 8, "rel": 0.062, "verdict": "SAT", "secs": 11.1}
+{"A": 64, "rho": 0.31, "order": true, "l": 7, "l2": 13, "rel": 0.109, "verdict": "UNSAT", "secs": 0.0}

@@ -1,0 +1,11 @@
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 34, "n": 169, "verdict": "UNSAT", "secs": 103.5}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 39, "n": 169, "verdict": "SAT", "secs": 6.4, "audit": true, "nrem": 37, "rem_per_level": [4, 11, 23]}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 36, "n": 169, "verdict": "SAT", "secs": 13.6, "audit": true, "nrem": 36, "rem_per_level": [5, 11, 21]}
+{"A": 24, "l": 24, "d": 3, "gap": 3, "maxrem": 35, "n": 169, "verdict": "UNSAT", "secs": 155.2}
+THRESH 24 24 3 max tolerated punctures = 35 of n = 169
+{"A": 16, "l": 16, "d": 3, "gap": 3, "maxrem": 14, "n": 113, "verdict": "UNSAT", "secs": 7.2}
+{"A": 16, "l": 16, "d": 3, "gap": 3, "maxrem": 21, "n": 113, "verdict": "UNSAT", "secs": 9.0}
+{"A": 16, "l": 16, "d": 3, "gap": 3, "maxrem": 24, "n": 113, "verdict": "SAT", "secs": 2.2, "audit": true, "nrem": 24, "rem_per_level": [3, 7, 15]}
+{"A": 16, "l": 16, "d": 3, "gap": 3, "maxrem": 22, "n": 113, "verdict": "UNSAT", "secs": 10.1}
+{"A": 16, "l": 16, "d": 3, "gap": 3, "maxrem": 23, "n": 113, "verdict": "UNSAT", "secs": 10.2}
+THRESH 16 16 3 max tolerated punctures = 23 of n = 113

@@ -1,0 +1,7 @@
+{"M": 16, "PA": [1, 2], "PB": [], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "SAT", "secs": 1.1, "ncls": 958882, "audit": true, "info": {"invA": 359, "invB": 0, "sizes": [[8, 16, 32]]}}
+{"M": 16, "PA": [], "PB": [6, 7], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 6.0, "ncls": 958892}
+{"M": 16, "PA": [], "PB": [6, 8], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "SAT", "secs": 1.4, "ncls": 958894, "audit": true, "info": {"invA": 332, "invB": 0, "sizes": [[8, 16, 32]]}}
+{"M": 16, "PA": [], "PB": [7], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "SAT", "secs": 0.9, "ncls": 946022, "audit": true, "info": {"invA": 266, "invB": 0, "sizes": [[8, 16, 32]]}}
+{"M": 16, "PA": [], "PB": [2, 3], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 2.1, "ncls": 958884}
+{"M": 16, "PA": [], "PB": [13, 16], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "SAT", "secs": 0.8, "ncls": 958910, "audit": true, "info": {"invA": 302, "invB": 0, "sizes": [[8, 16, 32]]}}
+{"M": 16, "PA": [], "PB": [4, 12], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "SAT", "secs": 4.1, "ncls": 958898, "audit": true, "info": {"invA": 366, "invB": 0, "sizes": [[8, 16, 32]]}}

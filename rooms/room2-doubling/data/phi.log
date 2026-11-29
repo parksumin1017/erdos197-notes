@@ -1,0 +1,5 @@
+{"k": 0, "pat": "m", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}
+{"k": 1, "pat": "M", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}
+{"k": 2, "pat": "m", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}
+{"k": 3, "pat": "M", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}
+{"N": 8, "L": 4, "rho": 0.3, "Z": 4, "S": 8, "phi": [{"k": 0, "pat": "m", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}, {"k": 1, "pat": "M", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}, {"k": 2, "pat": "m", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}, {"k": 3, "pat": "M", "sampled": 8, "phi_min": 1.0, "phi_maj": 1.0}], "secs": 3364.0}

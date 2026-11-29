@@ -1,0 +1,1 @@
+{"wb": [3, 4], "ph0": 0.05, "fsel": null, "tag": "I16", "N": 16, "L": 5, "rho": 0.12, "Z": 4, "d": null, "win": [0.58, 0.5], "teams": "X", "hsplit": false, "orders": true, "forests": 0, "verdict": "UNSAT", "build": 0.2, "secs": 158.0, "lazy": 1097141, "ncls": 145774}

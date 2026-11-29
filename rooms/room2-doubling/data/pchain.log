@@ -1,0 +1,2 @@
+{"A": 0, "l": 0, "d": 1, "gap": 0, "maxrem": null, "n": 255, "verdict": "UNSAT", "secs": 4.9, "set": "theta355_X450"}
+{"A": 0, "l": 0, "d": 1, "gap": 3, "maxrem": null, "n": 255, "verdict": "SAT", "secs": 55.8, "audit": true, "nrem": 61, "set": "theta355_X450"}

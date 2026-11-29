@@ -1,0 +1,1 @@
+{"tag": "A_noF_YX", "N": 8, "L": 5, "rho": 0.25, "Z": 4, "d": null, "win": null, "teams": "YX", "hsplit": false, "forests": 0, "verdict": "SAT", "build": 0.1, "secs": 1799.5, "lazy": 822783, "ncls": 73483, "audit": true, "why": "", "survivors": {"Y1": 4, "Y2": 2, "X1": 4, "X2": 22}}

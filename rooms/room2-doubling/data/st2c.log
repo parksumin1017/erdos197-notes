@@ -1,0 +1,4 @@
+{"tag": "ctrl_demand", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": false, "verdict": "SAT", "secs": 138.5, "prefY": [2, 3, 7, 11], "dis": {"Y0": 24, "Y1": 47, "X0": 8, "X1": 17}, "inv": {"Y0": 724, "Y1": 2629, "X0": 94, "X1": 400}}
+{"tag": "ctrl_nodd", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": true, "verdict": "UNSAT", "secs": 12.3}
+{"tag": "ctrl_zero_X0", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"X0": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 111.3}
+{"tag": "ctrl_zero_Y0", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.0}

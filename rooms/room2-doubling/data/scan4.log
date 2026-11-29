@@ -1,0 +1,2 @@
+{"M": 16, "Z": 0, "PA": [], "PB": [1, 2], "bounds": [3, 6, 12], "vA": null, "vB": 1, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 17.6, "ncls": 963998}
+{"M": 16, "Z": 0, "PA": [], "PB": [1, 2], "bounds": [3, 6, 12], "vA": null, "vB": 2, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 75.4, "ncls": 969110}

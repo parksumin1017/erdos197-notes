@@ -1,0 +1,1 @@
+{"verdict": "TIMEOUT", "rounds": 1859, "gadgets": 1858, "N": 16, "K": 5, "rho": 0.2, "d": 4, "Z": 8, "gen": false, "win": [0.15, 0.075], "teams": "Y", "hsplit": true, "images": 0, "secs": 904.0}

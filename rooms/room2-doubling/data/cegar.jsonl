@@ -1,0 +1,14 @@
+{"verdict": "UNSAT", "rounds": 1, "gadgets": 0, "gadget_sizes": [], "N": 8, "K": 5, "rho": 0.25, "d": 3, "Z": 4, "secs": 0.1}
+{"verdict": "UNSAT", "rounds": 1, "gadgets": 0, "gadget_sizes": [], "N": 16, "K": 5, "rho": 0.25, "d": 3, "Z": 8, "secs": 0.4}
+{"verdict": "UNSAT", "rounds": 1, "gadgets": 0, "gadget_sizes": [], "N": 16, "K": 5, "rho": 0.2, "d": 3, "Z": 8, "secs": 0.4}
+{"verdict": "TIMEOUT", "rounds": 39, "gadgets": 251, "N": 16, "K": 5, "rho": 0.2, "d": 3, "Z": 8, "secs": 1913.0}
+{"verdict": "TIMEOUT", "rounds": 5001, "gadgets": 10000, "N": 16, "K": 5, "rho": 0.2, "d": 3, "Z": 8, "secs": 65.5}
+{"verdict": "TIMEOUT", "rounds": 17129, "gadgets": 34256, "N": 16, "K": 5, "rho": 0.2, "d": 3, "Z": 8, "secs": 3400.6}
+{"verdict": "TIMEOUT", "rounds": 3205, "gadgets": 6408, "N": 16, "K": 5, "rho": 0.2, "d": 3, "Z": 8, "secs": 601.2}
+{"verdict": "TIMEOUT", "rounds": 6044, "gadgets": 12086, "N": 16, "K": 5, "rho": 0.2, "d": 3, "Z": 8, "gen": true, "images": 82927, "secs": 1200.7}
+{"verdict": "TIMEOUT", "rounds": 11230, "gadgets": 22458, "N": 16, "K": 6, "rho": 0.2, "d": 4, "Z": 8, "gen": false, "images": 0, "secs": 2401.8}
+{"verdict": "TIMEOUT", "rounds": 3121, "gadgets": 6227, "N": 16, "K": 5, "rho": 0.2, "d": 4, "Z": 8, "gen": false, "win": null, "teams": "YX", "images": 0, "secs": 900.6}
+{"verdict": "TIMEOUT", "rounds": 2527, "gadgets": 5052, "N": 16, "K": 5, "rho": 0.2, "d": 4, "Z": 8, "gen": false, "win": [0.15, 0.075], "teams": "YX", "hsplit": true, "images": 0, "secs": 900.7}
+{"verdict": "TIMEOUT", "rounds": 2275, "gadgets": 4548, "N": 32, "K": 5, "rho": 0.2, "d": 3, "Z": 16, "gen": false, "win": null, "teams": "YX", "images": 0, "secs": 2403.5}
+{"verdict": "TIMEOUT", "rounds": 1859, "gadgets": 1858, "N": 16, "K": 5, "rho": 0.2, "d": 4, "Z": 8, "gen": false, "win": [0.15, 0.075], "teams": "Y", "hsplit": true, "images": 0, "secs": 904.0}
+{"verdict": "TIMEOUT", "rounds": 1505, "gadgets": 2985, "N": 8, "K": 5, "rho": 0.25, "d": 4, "Z": 4, "gen": false, "win": null, "teams": "YX", "hsplit": false, "images": 0, "secs": 900.7}

@@ -1,0 +1,1 @@
+{"N": 32, "K": 7, "rho": 0.28, "d": 5, "Z": 16, "runcap": null, "AMAX": 256, "MMIN": 3, "REL": 16, "QS": [1, 2, 3, 4, 5, 6, 9, 12], "forests": 2, "bans": 2293818, "verdict": "SAT", "secs": 990.1, "ncls": 5216277}

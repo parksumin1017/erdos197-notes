@@ -1,0 +1,1 @@
+{"ph0": 0.0, "fsel": null, "tag": "C_noF_Y", "N": 8, "L": 5, "rho": 0.25, "Z": 4, "d": null, "win": null, "teams": "Y", "hsplit": false, "orders": true, "forests": 0, "verdict": "SAT", "build": 0.1, "secs": 36.3, "lazy": 358332, "ncls": 41015, "audit": true, "why": "", "survivors": {"Y1": 1, "Y2": 4, "X1": 4, "X2": 34}}

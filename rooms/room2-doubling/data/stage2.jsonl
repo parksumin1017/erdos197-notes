@@ -1,0 +1,26 @@
+{"tag": "base_nodemand", "N": 16, "pat": "MmM", "kmin": [4, 8, 16], "PY": [1, 2, 5, 6, 9, 10], "PX": [3, 4, 7, 8, 11, 12], "cap": {}, "demand": false, "nodd": false, "verdict": "UNSAT", "secs": 9.7}
+{"tag": "base_demand", "N": 16, "pat": "MmM", "kmin": [4, 8, 16], "PY": [1, 2, 5, 6, 9, 10], "PX": [3, 4, 7, 8, 11, 12], "cap": {}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 10.3}
+{"tag": "base_nodemand", "N": 16, "pat": "mMm", "kmin": [4, 8, 16], "PY": [1, 2, 5, 6, 9, 10], "PX": [3, 4, 7, 8, 11, 12], "cap": {}, "demand": false, "nodd": false, "verdict": "UNSAT", "secs": 3.1}
+{"tag": "base_demand", "N": 16, "pat": "mMm", "kmin": [4, 8, 16], "PY": [1, 2, 5, 6, 9, 10], "PX": [3, 4, 7, 8, 11, 12], "cap": {}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 3.0}
+{"tag": "demand_only", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": false, "verdict": "SAT", "secs": 316.9, "prefY": [2, 3, 6, 8, 10, 12], "dis": {"Y0": 8, "Y1": 47, "X0": 22, "X1": 17}, "inv": {"Y0": 285, "Y1": 879, "X0": 227, "X1": 888}}
+{"tag": "rate1_YY", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"X0": 0, "X1": 0, "Y0": 1, "Y1": 1}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.5}
+{"tag": "rate1_XX", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0, "Y1": 0, "X0": 1, "X1": 1}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.1}
+{"tag": "rate1_YX", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 1, "X0": 0, "Y1": 0, "X1": 1}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 10.9}
+{"tag": "rate1_XY", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0, "X0": 1, "Y1": 1, "X1": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.7}
+{"tag": "demand_only", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": false, "verdict": "SAT", "secs": 123.4, "prefY": [4, 5, 6, 8, 10, 12], "dis": {"Y0": 20, "Y1": 16, "X0": 8, "X1": 48}, "inv": {"Y0": 206, "Y1": 899, "X0": 293, "X1": 957}}
+{"tag": "rate1_YY", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"X0": 0, "X1": 0, "Y0": 1, "Y1": 1}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.2}
+{"tag": "rate1_XX", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0, "Y1": 0, "X0": 1, "X1": 1}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 12.0}
+{"tag": "rate1_YX", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 1, "X0": 0, "Y1": 0, "X1": 1}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.3}
+{"tag": "rate1_XY", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0, "X0": 1, "Y1": 1, "X1": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.6}
+{"tag": "nodd", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": true, "verdict": "UNSAT", "secs": 47.3}
+{"tag": "zero_Y0", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 19.3}
+{"tag": "zero_Y1", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y1": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 137.4}
+{"tag": "zero_X0", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"X0": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 20.1}
+{"tag": "zero_X1", "Z": 12, "N": 32, "pat": "mMm", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"X1": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 136.6}
+{"tag": "nodd", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": true, "verdict": "UNSAT", "secs": 58.7}
+{"tag": "zero_Y0", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 20.2}
+{"tag": "zero_Y1", "Z": 12, "N": 32, "pat": "MmM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y1": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 142.3}
+{"tag": "ctrl_demand", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": false, "verdict": "SAT", "secs": 138.5, "prefY": [2, 3, 7, 11], "dis": {"Y0": 24, "Y1": 47, "X0": 8, "X1": 17}, "inv": {"Y0": 724, "Y1": 2629, "X0": 94, "X1": 400}}
+{"tag": "ctrl_nodd", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {}, "demand": true, "nodd": true, "verdict": "UNSAT", "secs": 12.3}
+{"tag": "ctrl_zero_X0", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"X0": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 111.3}
+{"tag": "ctrl_zero_Y0", "Z": 12, "N": 32, "pat": "MMM", "kmin": [8, 16, 32], "PY": [], "PX": [], "cap": {"Y0": 0}, "demand": true, "nodd": false, "verdict": "UNSAT", "secs": 11.0}

@@ -1,0 +1,5 @@
+{"M": 24, "Z": 0, "PA": [], "PB": [1, 2], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 23.0, "ncls": 3209914}
+{"M": 24, "Z": 0, "PA": [], "PB": [3, 8], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 212.0, "ncls": 3209922}
+{"M": 24, "Z": 0, "PA": [], "PB": [7, 8], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 144.2, "ncls": 3209926}
+{"M": 24, "Z": 0, "PA": [], "PB": [2, 5], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 104.1, "ncls": 3209918}
+{"M": 24, "Z": 0, "PA": [], "PB": [5, 12], "bounds": [3, 6, 12], "vA": null, "vB": 0, "majB": true, "bal": false, "verdict": "UNSAT", "secs": 327.2, "ncls": 3209928}

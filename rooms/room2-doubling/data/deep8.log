@@ -1,0 +1,4 @@
+{"N": 8, "L": 3, "rho": 0.3, "Z": 4, "start": "m", "verdict": "SAT", "secs": 0.1, "lazy_clauses": 10820, "audit": true, "prefY": [2, 3]}
+{"N": 8, "L": 4, "rho": 0.3, "Z": 4, "start": "m", "verdict": "SAT", "secs": 463.0, "lazy_clauses": 195220, "audit": true, "prefY": [1, 4]}
+{"N": 8, "L": 4, "rho": 0.25, "Z": 4, "start": "m", "verdict": "SAT", "secs": 11.5, "lazy_clauses": 125864, "audit": true, "prefY": [2, 3]}
+{"N": 8, "L": 5, "rho": 0.25, "Z": 4, "start": "m", "verdict": "SAT", "secs": 1506.6, "lazy_clauses": 822783, "audit": true, "prefY": [1, 4]}
