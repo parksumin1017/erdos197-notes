@@ -1,0 +1,3 @@
+{"exp": "e27", "base": "det34", "mode": "sweep", "team": "A", "window": [9, 11], "Pmax": 64, "n": 961, "aps": 213286, "seeds": 1005, "status": "INFEASIBLE"}
+{"exp": "e27", "base": "det34", "mode": "sweep", "team": "B", "window": [9, 11], "Pmax": 64, "n": 575, "aps": 67166, "seeds": 2130, "status": "UNKNOWN"}
+{"exp": "e27", "base": "det34", "mode": "none", "team": "A", "window": [9, 11], "Pmax": 64, "n": 878, "aps": 125268, "seeds": 2862, "status": "INFEASIBLE"}

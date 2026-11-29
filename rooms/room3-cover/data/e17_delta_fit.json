@@ -1,0 +1,62 @@
+{
+ "delta1": {
+  "free": {
+   "dinf": 0.6667,
+   "c": 0.833,
+   "alpha": 1.0,
+   "rms": 3.5458053367070516e-09
+  },
+  "fixed_two_thirds": {
+   "dinf": 0.6667,
+   "c": 0.833,
+   "alpha": 1.0,
+   "rms": 3.2295347463940194e-09
+  },
+  "loo_dinf_range": [
+   0.6667,
+   0.6667
+  ],
+  "last_increments_per_doubling": null
+ },
+ "delta0_all": {
+  "free": {
+   "dinf": 0.6815,
+   "c": 0.938,
+   "alpha": 0.79,
+   "rms": 0.010603513438562301
+  },
+  "fixed_two_thirds": {
+   "dinf": 0.6667,
+   "c": 1.303,
+   "alpha": 0.967,
+   "rms": 0.010662460911372705
+  },
+  "loo_dinf_range": [
+   0.6402,
+   0.7315
+  ],
+  "last_increments_per_doubling": null
+ },
+ "delta0_phase0": {
+  "free": null,
+  "fixed_two_thirds": {
+   "dinf": 0.6667,
+   "c": 1.333,
+   "alpha": 1.0,
+   "rms": 1.0419969299999767e-12
+  },
+  "last_increments_per_doubling": null
+ },
+ "increments_per_doubling": {
+  "delta0": {
+   "12->24": 0.0556,
+   "16->32": 0.0729,
+   "24->48": 0.0278
+  },
+  "delta1": {
+   "12->24": 0.0347,
+   "16->32": 0.026,
+   "24->48": 0.0174
+  }
+ }
+}

@@ -1,0 +1,3 @@
+{"exp": "e7", "M0": 12, "rho": 0.34, "seed": 117, "hsplit": true, "tried": 17, "D": [28.0, 58.0], "status": ["OPTIMAL", "OPTIMAL"], "hall": 0.9767441860465116}
+{"exp": "e7", "M0": 12, "rho": 0.34, "seed": 133, "hsplit": true, "tried": 33, "D": [28.0, 57.0], "status": ["OPTIMAL", "OPTIMAL"], "hall": 0.9882352941176471}
+{"exp": "e7", "M0": 12, "rho": 0.34, "seed": 176, "hsplit": true, "tried": 76, "D": [27.0, 58.0], "status": ["OPTIMAL", "OPTIMAL"], "hall": 0.9882352941176471}

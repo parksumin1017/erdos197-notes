@@ -1,0 +1,876 @@
+# gapafford_lp — GAP-AFFORD′ (residue GAP-AFFORD‴-SPLIT) via LP relaxation & duality
+
+Room: LP relaxation / LP duality.  Work dir: ~/gapafford_lp only.  No push.
+Sources read (clones in src/, read-only): Wkasel/erdos197 paper2/main.tex §supply
+(Hyp. AFFORD′), notes/47 (seam inversions, anchor covering), notes/62 (AFFORD′ isolation,
+NG4, L-PREFIX), notes/79 (L-DOUBLE-DUTY, single-use ledger), notes/80-pincer §3
+(AFFORD-DEMAND, 3× surplus), notes/83 (SPLIT residue axes), notes/97 (currency mismatch).
+NOTE: the exact MmM/mMm encoding of the earlier SAT rooms (~/gapafford) was NOT read
+(other session's files are off-limits); MmM/mMm is re-defined below from the text of the task.
+
+## 1. Model (my formalization — state explicitly when comparing to other rooms)
+
+* Blocks B_j = (M0·2^j, M0·2^{j+1}], j = 0..K−1.  Anchor j = window B_j ∪ B_{j+1} ∪ B_{j+2}
+  (anchor value N = M0·2^j), seams s_j, s_{j+1}.  "M" in the task (16/24/32) = M0.
+* Coloring class (alternating ownership): team A is the block MINORITY in odd j, team B in
+  even j, so along any window one team reads M m M and the other m M m.  The minority of
+  every block is a gap-≥3 set (pairwise differences ≥ 3), density ρ ≤ 1/3.
+  Shapes: `rand` (uniform random gap-≥3 set of size ρ|B|), `altw` (gaps iid in {3,4,5}),
+  `lat3` (a residue class mod 3).
+* Per team T, LP order variables x[u,w] ∈ [0,1] (u<w) = Pr(u precedes w).
+  - AP-freeness (exact linearization): for every in-team 3-AP a<b<c, b must be extremal
+    ⇔ x[a,b] + x[b,c] = 1.
+  - Transitivity relaxation: 3-dicycle inequalities 0 ≤ x[u,v]+x[v,w]−x[u,w] ≤ 1 (lazy).
+  The IP (CP-SAT) uses booleans + full transitivity = exact.
+* Inversions: Inv_T(j) = Σ over same-team (u∈B_i, w∈B_{i+1}, i∈{j,j+1}) of (1 − x[u,w]).
+* Value ledger (single-use colored values; P3: a displaced value = LOW member u of an
+  inverted seam pair):  d[u,j] ∈ [0,1] "u spent on anchor j", d[u,j] ≤ Σ_w inv(u,w) over
+  window-j pairs, Σ_j d[u,j] ≤ 1.
+  - DEMAND D_j := min #displaced values in window j over all AP-free orders (IP exact;
+    LP gives a lower bound).
+  - FUND: maximize λ s.t. one order + one single-use assignment gives every anchor j at
+    least λ·D_j values.  λ < 1 (even in the LP) ⇒ contradiction (no valid order of this
+    coloring can pay every anchor its forced demand with distinct values).
+    λ ≥ 1 ⇒ the finite ledger is fundable (passes).
+
+## 2. A priori structural remarks
+
+* R1 (trivial LP point).  Without seam budgets, x ≡ 1/2 satisfies every AP equality and
+  every triangle inequality.  So the bare LP of "both teams AP-free-orderable" is feasible
+  for EVERY coloring; any LP contradiction must come from the window/ledger rows.
+* R2 (forced H-mass under MmM) [corrected — first draft over-counted].  Let T be M m M on
+  (B0,B1,B2), |B0| = M, majority density ≥ 2/3, the other team's share of any interval
+  ≤ 1/3 + O(1/len) (gap-≥3).  For y ∈ T∩B1 the H-tops z = 2y−u land in B2 only for
+  u < 2y−4M, so only y > 5M/2 count, with min(M, 2y−5M) admissible u.  Each such y is the
+  middle of ≳ (2/3−1/3)·min(M, 2y−5M) mono H-triples, so μ_T ≳ (1/3)·ρ·(M²/4 + M²) = 5ρM²/12
+  = Θ(ρM²): the MmM team can never be H-silent (cf. the (X,Y,X) row of notes/80-pincer §3.2).
+  Check (rand, ρ=.3, s1): μ_A = 48 / 102 / 172 at M0 = 16/24/32 vs 5ρM²/12 = 32 / 72 / 128.
+  Each mono H-triple forces one unit of LP payment (edge injectivity, notes/47 §3): LP price ≥ μ.
+* R3 (NG4 for LPs).  Any finite LP built from window rows is a relaxation of a finite
+  instance; the integer "overpay" orders remain feasible, so a finite LP can only certify
+  DEMAND (lower bounds).  The only way a finite LP can contradict the ledger is FUND λ<1,
+  i.e. single-use competition between overlapping anchors.
+
+## 3. Results (filled as runs land; raw rows in data/*.jsonl)
+
+### e1 — single-anchor price  min_order max_T Inv_T(0)  (K = 3), M0 = 16
+| M0 | shape | ρ | seed | μ (A=MmM,B) | μ_max | LP | IP (CP-SAT opt) | LP/μ | IP/LP |
+|---|---|---|---|---|---|---|---|---|---|
+| 16 | rand | 0.20 | 1 | A48 B8 | 48 | 74.5 | 117 | 1.55 | 1.57 |
+| 16 | rand | 0.20 | 2 | A37 B9 | 37 | 65.7 | 129 | 1.78 | 1.96 |
+| 16 | rand | 0.30 | 1 | A48 B22 | 48 | 91.7 | 186 | 1.91 | 2.03 |
+| 16 | rand | 0.30 | 2 | A47 B26 | 47 | 95.1 | 200 | 2.02 | 2.10 |
+| 16 | altw | – | 1 | A51 B19 | 51 | 94.2 | 192 | 1.85 | 2.04 |
+| 16 | altw | – | 2 | A43 B18 | 43 | 81.5 | 134 | 1.89 | 1.65 |
+| 16 | lat3 | 1/3 | – | A76 B0 | 76 | 113.7 | 176 | 1.50 | 1.55 |
+Reading: LP ≈ 1.5–2.0 μ (triangles recover part of the transitivity tax notes/97 measured),
+IP ≈ 1.55–2.1 LP.  The price is always carried by the MmM team (B is H-silent only for lat3).
+Dual anatomy (e3, rand .3 s1): λ_A = 1, λ_B = 0; support = all 48 H-rows (pattern 012) +
+99 AP rows of pattern 122 (y∈B1, b,c∈B2) + ~250 triangle rows — a demand certificate.
+
+### e2 — single-use ledger (K = 4, anchors 0,1 one octave apart)
+M0=8 rand ρ=.3 s1: D = (14, 32) [IP], LP D = (8.8, 17.2); FUND λ_LP = 1.217, λ_IP = 1.214.
+
+Density sweep, M0 = 8, K = 4, rand, IP demands (CP-SAT bound), FUND margin λ:
+| ρ | s1 | s2 | s3 |
+|---|---|---|---|
+| 0.10 | 2.40 / 2.40 | 2.67 / 2.67 | 1.87 / 1.86 |
+| 0.20 | 1.30 / 1.29 | 1.60 / 1.58 | 1.40 / 1.38 |
+| 0.25 | 1.19 / 1.18 | 1.27 / 1.25 | 1.14 / 1.13 |
+| 1/3 (max gap-3) | 1.018 / **1.000** | 1.077 / 1.062 | 1.037 / 1.026 |
+(entries λ_LP / λ_IP).  λ falls monotonically with minority density and touches 1 exactly
+at the gap-3 maximum: the full-demand single-use ledger is TIGHT at ρ = 1/3, M0 = 8.
+LP ≈ IP here (gap ≤ 2%): on the ledger rows the LP is essentially exact.
+
+## 4. Log
+
+### e4 — dual of the FUND LP (M0=8, rand, ρ=1/3, s1; D = (16, 39) exact IP)
+λ_LP = 1.01818 = 56/55.  Dual support = ONLY the single-use rows of the 16 values of B1
+(11 B + 5 A) + the two demand rows.  NO AP row and NO triangle row carries dual weight.
+Primal: every value of B0 (8) and B2 (32) is spent; B1 split 7.29/8.71 between anchors.
+So λ_LP = (|B0|+|B1|+|B2|)/(D0+D1) exactly — a pure Hall/counting ratio.  (IP: λ = 1.000,
+integrality loses one value.)
+
+**Lemma LP-BLIND (proved, elementary).**  In the ledger LP, the order block is irrelevant to
+the FUND optimum: the point x ≡ 1/2 on every same-team pair satisfies every AP equality
+(1/2+1/2 = 1) and every 3-dicycle inequality, and gives every value u with ≥ 2 window-j
+partners displacement capacity Σ_w(1−x_uw) ≥ 1.  Hence λ_LP = min over anchor sets J of
+|∪_{j∈J} Supply_j| / Σ_{j∈J} D_j  (Hall ratio of the bipartite value→anchor graph), i.e. the
+LP dual of the ledger is ALWAYS a counting certificate.  AP structure can enter only
+through the demands D_j, which the LP itself underestimates (LP demand ≈ 0.6 × IP demand).
+
+**Consequence (counting threshold).**  Write δ_j := D_j / (|B_j|+|B_{j+1}|) (forced displaced
+fraction of the window-low values).  Every-octave single-use full-demand ledger on a long
+chain: supply Σ_i|B_i| vs demand Σ_j 3δ|B_j| ⇒ infeasible iff (asymptotically) δ > 2/3.
+Two-octave (4-adic) chain: windows disjoint ⇒ always fundable while δ ≤ 1.  The literal
+AFFORD′ ledger (≥ 1 value per two octaves) has slack D_j ≫ 1 ⇒ passes trivially.
+Infeasibility of the FULL-demand ledger is NOT a contradiction for a valid pair: displaced
+sets of adjacent anchors overlap by construction (a seam-s_{j+1} inversion is displaced for
+both anchors), so it only says fresh-mint accounting must be sparse (→ L-DOUBLE-DUTY
+regime, i.e. more DEMAND, not a supply cap).
+
+### e5 — forced value-demand D_j (CP-SAT, all OPTIMAL) and the Hall ratio (= λ_LP by LP-BLIND)
+K = 4 (anchors 0,1 one octave apart).  δ_j = D_j/(|B_j|+|B_{j+1}|).  Hall_IP uses exact IP
+demands; Hall_LP uses the LP's own demands (fully relaxed ledger).  Demands are monotone
+lower bounds under extension (restriction of a valid order stays valid), so Hall_IP < 1 is
+robust to adding more blocks.
+| M0 | shape | ρ | seed | D_IP | δ | D_LP | Hall_IP | Hall_LP |
+|---|---|---|---|---|---|---|---|---|
+| 8 | rand | .20 | 1/2 | 15,28 / 12,23 | .63,.58 / .50,.48 | 6.9,13.2 / 7.1,12.7 | 1.302 / 1.600 | 2.80 / 2.84 |
+| 8 | rand | .25 | 1/2 | 14,33 / 16,28 | .58,.69 / .67,.58 | 8.2,15.8 / 7.8,15.3 | 1.192 / 1.273 | 2.34 / 2.42 |
+| 8 | rand | 1/3 | 1/2 | 16,39 / 16,36 | .67,.81 / .67,.75 | 8.3,17.1 / 7.6,16.0 | 1.018 / 1.077 | 2.21 / 2.37 |
+| 12 | rand | .20 | 1/2 | 19,51 / 20,45 | .53,.71 / .56,.63 | 11.4,23.1 / 11.6,22.1 | 1.200 / 1.292 | 2.43 / 2.49 |
+| 12 | rand | .25 | 1/2 | 26,54 / 24,51 | .72,.75 / .67,.71 | 13.4,24.2 / 13.4,25.1 | 1.050 / 1.120 | 2.23 / 2.18 |
+| 12 | rand | 1/3 | 1/2 | 27,58 / 27,58 | .75,.81 | 14.6,26.3 / 14.3,27.2 | **0.988 / 0.988** | 2.05 / 2.03 |
+| 12 | altw | ~.3 | 1 | 24,52 | .67,.72 | 13.0,24.4 | 1.105 | 2.24 |
+| 12 | lat3 | 1/3 | – | 20,43 | .56,.60 | 10.8,22.0 | 1.333 | 2.56 |
+| 16 | rand | .25 | 1 | 34,69 | .71,.72 | – | 1.087 | – |
+| 16 | rand | 1/3 | 1/2 | 39,76 / 39,77 | .81,.79 / .81,.80 | – | **0.974 / 0.966** | – |
+| 16 | lat3 | 1/3 | – | 27,59 | .56,.62 | – | 1.302 | – |
+Readings.
+1. Fully relaxed ledger (LP demand + LP supply): Hall_LP ≥ 2.03 everywhere — the pure LP
+   PASSES with ≥ 2× slack.  Cause: LP demand ≈ 0.50–0.55 × IP demand (LP gap on demand),
+   and LP supply is pure counting (LP-BLIND).
+2. With exact IP demands the every-octave FULL-demand single-use ledger crosses 1 near the
+   gap-3 maximum and the crossing moves DOWN with scale: ρ = 1/3: 1.02–1.08 (M0=8) → 0.988
+   (12) → 0.97 (16); ρ = .25: 1.19–1.27 → 1.05–1.12 → 1.09.  "Max payable minority density"
+   for this (over-strong) ledger ≈ between 0.25 and 1/3 at M0 = 12–16, decreasing.
+3. The exact mod-3 lattice (lat3) is markedly CHEAPER (δ ≈ .56–.62, Hall 1.30–1.33) than
+   near-lattice random gap-3 sets of the same density: periodic structure lowers demand.
+   (lat3-type minorities are the Q-ODD-gated live candidates of notes/83 §2b.)
+4. None of this contradicts a valid pair: Hall_IP < 1 says D_0 + D_1 > |B0 ∪ B1 ∪ B2|, i.e.
+   the forced displaced sets of adjacent anchors MUST overlap — a counting fact, true for
+   every valid order.  The literal AFFORD′ ledger (1 fresh value per two octaves; 4-adic
+   windows disjoint) has slack ≈ D_j ≥ 16 and passes trivially.
+
+### e1 scaling (rand, ρ = .3, seed 1, K = 3)
+| M0 | μ_A (MmM) | LP price | IP price | LP/μ | LP/M0² |
+|---|---|---|---|---|---|
+| 16 | 48 | 91.7 | 186 (opt) | 1.91 | 0.358 |
+| 24 | 102 | 202.1 | 305 ≤ IP ≤ 397 (CP-SAT 900 s) | 1.98 | 0.351 |
+| 32 | 172 | 376.0 | – (too large for exact CP-SAT here) | 2.19 | 0.367 |
+LP demand is Θ(M0²) (≈ 0.36 M0²) and its dual is an explicit certificate (e3) — but it is a
+DEMAND certificate only (R3/NG4).
+
+## 5. Verdict of this room (2026-11-29)
+* The LP route does NOT produce a contradiction for GAP-AFFORD′ / ‴-SPLIT; it passes.
+  Two independent reasons, both now exact:
+  (a) LP-BLIND: the ledger LP's dual is always a pure counting (Hall) certificate — the
+      x ≡ 1/2 point makes every AP/transitivity row slack.  The AP structure enters only via
+      demands, and the LP's own demands are ≈ 0.5× the true ones, so the fully relaxed ledger
+      has slack ≥ 2.03 at every instance tested (M0 = 8, 12).
+  (b) Order-LP with budgets certifies demand (price LP ≈ 0.36 M0², IP/LP ≈ 1.5–2.1) but by
+      NG4 demand-only certificates cannot cap supply.
+* Exact-demand counting (IP demands + Hall): the every-octave FULL-demand single-use ledger
+  becomes infeasible near the gap-3 maximum (Hall 0.988 at M0=12, 0.97 at 16, ρ=1/3), with
+  the crossing density drifting down with scale.  This is a counting identity (adjacent
+  displaced sets must overlap), true for every valid order: it is not a contradiction, but it
+  does pin the "fresh-mint" accounting to be sparse at near-maximal minority density.
+* Exact mod-3 lattice minorities are the cheapest shape (Hall ≈ 1.3) — the same Q-ODD-gated
+  family notes/83 §2b flags as live.
+* What would be needed to beat (a): rows the x ≡ 1/2 point violates, i.e. an ω-type
+  (finite-predecessor) constraint or order-dependent supply — outside finite LP.
+Next candidates listed at the time: SA level-2 lifting; K = 5 chains; lat3 at M0 = 24.
+[CORRECTION 2026-11-29 05:xx: the claim that SA-2 'kills x ≡ 1/2' was WRONG — see §6.]
+
+
+## 6. Lifting round (2026-11-29, second request): does SA/RLT cut x ≡ 1/2?
+
+**Theorem HULL-HALF (proved, two lines).**  Whenever team T has an AP-free order π of its
+finite value set, the reversed order π^R is also AP-free (a monotone 3-AP of π^R is a
+monotone 3-AP of π read backwards).  So x ≡ 1/2 = (χ(π) + χ(π^R))/2 lies in the INTEGER
+HULL of AP-free orders.  Consequently no lifting of any level — Sherali–Adams SA_k, RLT,
+Lasserre — can remove x ≡ 1/2 from the order block: those hierarchies never cut points of
+the integer hull.  The obstruction is the finite window's REVERSAL SYMMETRY, which the
+ω-order (finitely many predecessors) breaks and no finite window LP sees.
+Machine check (e6 'hull', M0=8 ρ=1/3 s1): CP-SAT order π found for both teams; π and π^R
+both AP-free ✓.
+
+**Lifting actually applied (e6):** exact local integer hull on every cluster S = union of two
+in-team APs sharing values (|S| = 4 'quad', all; |S| = 5 'quint', those inside the window):
+distribution over AP-free orders of S with pair marginals = x.  This contains the SA level-2
+products (AP row × pair variable) on S.
+| instance | objective | base LP (AP + Δ) | + quads | + quads + quints | IP (CP-SAT opt) | gap closed |
+|---|---|---|---|---|---|---|
+| M0=8 K=4 rand 1/3 s1 | demand D_0 (values) | 8.30 | 8.30 | 9.02 (3839 clusters, 145k vars) | 16 | 9 % |
+| M0=8 K=3 rand 1/3 s1 | price max_T Inv | 19.33 | 19.33 | 23.75 (2802 clusters) | 36 | 26 % |
+| M0=12 K=3 rand 1/3 s1 | price | 47.07 | 47.07 | did not finish (> 5000 s, 2 cores) | 92 | 0 % (quads) |
+| M0=8 K=4 FUND (D = 16,39) | λ | 56/55 | – | **56/55 (unchanged)** | 1.000 | 0 |
+Quads add nothing (the 3-dicycle + AP rows already give the exact 4-cluster hull here);
+quints move demand/price a little.  FUND λ cannot move by HULL-HALF/LP-BLIND: its only
+room is the 1.8 % integrality gap 56/55 → 1.
+
+**HSPLIT (mod 4, plus mod 8 on blocks ≥ 32) combined (e7).**  HSPLIT is a COLORING
+constraint; it does not touch the order hull, so it can act only through the demands D_j.
+M0=12, ρ=1/3, three HSPLIT-compatible colorings (seeds 117/133/176, found in 76 tries):
+D = (28,58)/(28,57)/(27,58), Hall = 0.977 / 0.988 / 0.988 — the same as without HSPLIT.
+At ρ = 0.25 and M0 = 12 NO compatible coloring exists (0/400): the 12-value block's minority
+has 3 values and cannot touch all four classes mod 4 — HSPLIT forces minority ≥ 4 per block
+(≥ 8 where mod 8 is imposed), a small-block effect only.
+
+**Verdict of the lifting round.**  (1) The premise "SA-2 cuts the symmetric point" is false
+in principle (HULL-HALF) and in practice (FUND λ unchanged).  (2) Lifting does tighten
+DEMAND/PRICE (9–26 % of the gap at M0 = 8), but demand-only certificates cannot cap supply
+(NG4), and the exact-demand counting (Hall_IP) already uses the best possible demands.
+(3) With HSPLIT added, alternating MmM/mMm still gives NO contradiction: Hall_IP < 1 near
+ρ = 1/3 is the same overlap-counting identity as before, true for every valid order.
+What would actually cut x ≡ 1/2: a reversal-breaking row — an ω-type constraint (each value
+has finitely many predecessors), finitely proxied by seam budgets / anchor orientation —
+and every such finite proxy is a demand-side row (NG4).
+
+## 7. Round 3 (2026-11-29, third request): K = 5 chains, lat3 at M0 = 24, reversal-breaking prefixes
+
+### 7.1 Three-anchor chains (e8, K = 5, anchors 0,1,2, exact IP demands, M0 = 8)
+| shape | ρ | D_0, D_1, D_2 | δ_j | Hall = λ_LP | λ_IP (CP-SAT 300 s) | K=4 Hall (same shape) |
+|---|---|---|---|---|---|---|
+| rand | 1/3 | 17, 41, 79 | .71 .85 .82 | **0.876** (binding J = {0,1,2}: 120/137) | 0.873 feasible (bound 1.15) | 1.018 |
+| rand | .25 | 14, 37, 79 | .58 .77 .82 | **0.923** | – | 1.19 |
+| lat3 | 1/3 | 13, 28, 58 | .54 .58 .60 | 1.212 | – | 1.33 |
+LP demands (rand 1/3): 8.5, 18.3, 34.6 → fully relaxed Hall 120/61.5 = 1.95 (still passes).
+Reading: yes, the middle-block competition (anchors 0 and 2 compete through anchor 1's
+B1∪B2) pulls the margin below 1 — rand ρ = .25 drops 1.19 → 0.92.  Long-chain limit of the
+counting: margin → 2/(3δ̄), so it falls below 1 exactly when the average δ exceeds 2/3.
+Random gap-3 minorities have δ ≈ .7–.85 (fail); lat3 has δ ≈ .54–.63 (survives).
+As before this is an overlap-counting identity for every valid order, NOT a contradiction.
+
+### 7.2 Exact mod-3 lattice at M0 = 24 (e10, position-model CP-SAT; the O(n³) clause model
+### was OOM-killed at 6.3 GB)
+| M0 | D_0, D_1 | δ | Hall (K = 4) |
+|---|---|---|---|
+| 12 | 20, 43 | .56 .60 | 1.333 |
+| 16 | 27, 59 | .56 .62 | 1.302 |
+| 24 | 44, 91 | .61 .63 | **1.244** |
+(position model re-validated on M0 = 16: 27, 59 ✓).  lat3 stays fundable but its δ creeps
+up toward the 2/3 long-chain threshold (long-chain margin 2/(3δ̄) ≈ 1.06 at M0 = 24).
+
+### 7.3 Reversal-breaking one-way constraints (e8 + e9)
+Modes on the K = 5 rand-1/3 instance: `min` (smallest value of each team first — 246 fixed
+pairs from ONE value per team), `next` (B0∩T ≺ B1∩T), `far` (B0∩T ≺ B4∩T only, middle free),
+`all` (B0∩T ≺ everything above).
+* `min`: orders exist.  Demand jumps on the LP side: LP D_1 18.3 → 31.5, LP D_2 34.6 → 59.7
+  (LP/IP from ≈ 0.45 to ≈ 0.72); IP D_1 41 → 44, D_2 79 → 82.  FUND: Hall 0.889 = λ_LP,
+  λ_IP = 0.886 (OPTIMAL) — the supply side is unchanged (still counting).
+* `next`, `far`, `all`: the bare order system is INTEGER-INFEASIBLE (CP-SAT), but the LP
+  (AP rows + triangle cuts) stays FEASIBLE.  Per-team test F(s): (B0∩T) ≺ (B_s∩T):
+  | coloring (M0 = 8) | s = 2 | s = 3 | s = 4 |
+  |---|---|---|---|
+  | alternating rand 1/3: A / B | IP ✗ / ✓ | ✗ / ✗ | ✗ / ✗ |
+  | CONTROL random density-1/2: A / B | ✓ / ✓ | ✗ / ✗ | ✗ / ✗ |
+  | CONTROL dense (all but a gap-3 set) / its sparse complement | ✗ / ✓ | ✗ / ✓ | (timeout) |
+  LP (both with and without triangle cuts): feasible in EVERY cell.
+Reading:
+1. The one-way constraint does break HULL-HALF (x ≡ 1/2 violates the fixed pairs) and
+   produces a real DEMAND lift (`min`: LP demand +70 %).  It does not touch supply: λ stays
+   the counting ratio.
+2. F(s) infeasibility at s ≤ 4 is GENERIC for dense teams (random density-1/2 controls die
+   too; only the sparse gap-3 side survives) — a Lemma-K-type short-range effect, not an
+   alternation effect.  An omega-order only guarantees F(s) for some s = s(t) that may grow,
+   so a finite-s F(s) is not a valid consequence; it cannot be used as a constraint.
+3. Even where the integer system is dead, the LP is alive — the same LP gap reappears one
+   level down: breaking reversal symmetry removes x ≡ 1/2 but leaves other fractional points.
+
+### 7.4 Verdict of round 3
+* Middle-block sharing: yes, below 1 (0.876 / 0.923 at K = 5), consistent with the 2/3
+  long-chain threshold; lat3 is the shape that stays above (1.21 at K = 5, 1.24 at M0 = 24, K = 4).
+* Reversal-breaking boundary: meaningful DEMAND lift; NO supply-side change; the integer
+  deaths it causes are generic short-range (also for random controls) and invisible to the LP.
+* So, within finite LP: no contradiction for AFFORD′.  The surviving quantitative lead is
+  δ(lat3, M) → 2/3: if a proof showed δ ≥ 2/3 + ε for every gap-3 alternating shape at every
+  scale, the every-octave full-demand ledger would be overloaded — but, again, that ledger
+  is stronger than what AFFORD′ needs.
+
+## 8. Round 4 (2026-11-29, fourth request)
+
+### 8.2 H-role flow / duality LP (e11; order-free, so HULL-HALF does not apply)
+Model: each mono H-triple (u, y, z) must be broken by one window edge (edge injectivity):
+LOW role y ≺ u ⇒ u displaced (y advanced), HIGH role z ≺ y ⇒ y displaced (z advanced).
+Value level: X_j must be a vertex cover of the bipartite H-graph G_j (u ∈ T∩B_j, y ∈ T∩B_{j+1}).
+* cover(j) LP: always INTEGRAL (bipartite ⇒ totally unimodular), dual = maximum matching —
+  this is exactly the campaign's D-FLOOR (notes/80-pincer, Lemmas D-FLOOR/D-SAT).  So the
+  flow LP is immune to x ≡ 1/2, but its certificate is a known lemma.
+* flow(K): strict single use across anchors (d[v,j], Σ_j d[v,j] ≤ 1, every triple covered λ).
+* advance: + role variables and "a value cannot be both displaced and advanced for one anchor".
+| M0 | K | shape | ρ | H-cover per anchor | cover/(|B_j|+|B_{j+1}|) | λ_flow | λ_advance |
+|---|---|---|---|---|---|---|---|
+| 8 | 5 | rand | 1/3 | 6, 13, 26 | .25 .27 .27 | 1.333 | 1.0 |
+| 8 | 5 | lat3 | 1/3 | 4, 8, 16 | .167 ×3 | 2.0 | 1.0 |
+| 12 | 4 | rand | 1/3 | 9, 19 | .25 .26 | 1.5 | 1.0 |
+| 16 / 24 | 4 | lat3 | 1/3 | 8,16 / 12,24 | .167 | 2.0 | 1.0 |
+| 32 | 5 | rand | 1/3 | 24, 53, 93 | .25 .28 .24 | 1.333 | 1.0 |
+| 32 | 5 | lat3 | 1/3 | 16, 32, 64 | .167 | 2.0 | 1.0 |
+| 64 | 6 | rand | 1/3 | 51, 92, 214, 391 | .27 .24 .28 .26 | 1.25 | 1.0 |
+| 64 | 6 | rand | .2 | 32, 65, 130, 253 | .17 | 1.25 | 1.0 |
+| 64 | 6 | altw | ~.3 | 42, 79, 157, 325 | .21 | 1.25 | 1.0 |
+| 64 | 6 | lat3 | 1/3 | 32, 64, 128, 256 | .167 (exact law: cover = |B_j|/2) | 2.0 | 1.0 |
+(Triples per team, M0 = 16, K = 5: anchor 0 A48/B26, anchor 1 A59/B224, anchor 2 A562/B583 —
+both teams carry H mass, the competition is real but slack.)
+Readings:
+1. Every role-flow LP is feasible with λ ≥ 1 (λ_advance = 1 exactly: the cap, not a deficit).
+   No contradiction, and no density lower bound beyond D-FLOOR.
+2. H-roles explain only ≈ 1/3 of the true demand (M0 = 8 rand: H-cover 6 vs IP D_0 = 17; lat3:
+   4 vs 13).  The other ≈ 2/3 is mixed order theory (transitivity: the 122-pattern APs and
+   triangle rows of the e3 dual), which is exactly what an order-free flow cannot see, and
+   re-introducing orders brings back the LP gap.
+3. H-demand density is scale-stable and small: δ_H ≈ 1/6 (lat3, exact) to ≈ 0.28 (rand), far
+   below the 2/3 long-chain threshold — the H-role ledger can never overload supply.
+
+### 8.1 lat3 at M0 = 32 (e10, position model)
+D_0 = 61, D_1 = 123 (both OPTIMAL; anchor 1 re-run after an environment restart).
+| M0 | D_0, D_1 | δ_0 | δ_1 | Hall (K = 4) | long-chain margin 2/(3δ̄) |
+|---|---|---|---|---|---|
+| 12 | 20, 43 | .556 | .597 | 1.333 | 1.16 |
+| 16 | 27, 59 | .562 | .615 | 1.302 | 1.13 |
+| 24 | 44, 91 | .611 | .632 | 1.244 | 1.07 |
+| 32 | 61, 123 | .635 | .641 | 1.217 | **1.045** |
+Reading: at M0 = 32 lat3 is still BELOW the 2/3 threshold (δ̄ ≈ 0.638) — the long-chain
+full-demand margin is still > 1 (≈ 1.045).  δ keeps rising but the increments shrink
+(δ_1: +.018, +.017, +.009), so whether it crosses 2/3 at some larger scale or saturates
+below it is undetermined by M0 ≤ 32.  K = 5 at M0 = 32 is out of reach here (2 cores, 7 GB).
+(Reminder: crossing would overload only the over-strong every-octave full-demand ledger.)
+
+### 8.3 Verdict of round 4
+* lat3 at M0 = 32: δ̄ ≈ 0.638 < 2/3, long-chain margin ≈ 1.045 > 1 — no crossing yet.
+* H-role flow/duality LP: integral, immune to x ≡ 1/2, but its dual is the D-FLOOR matching;
+  it explains ≈ 1/3 of the demand, stays fundable (λ ≥ 1.25, advance λ = 1) at every scale up
+  to M0 = 64, K = 6, and yields no density lower bound or contradiction.
+* Overall: the order-free route avoids the LP gap only by discarding the transitivity part of
+  the demand, which is the larger part; the order-based route keeps it but hits HULL-HALF.
+
+## 9. Round 5 (2026-11-29, fifth request)
+
+### 9.2 Role/flow model + minimal transitivity (e12): nested relaxations of the value demand D_j
+All levels keep the exact AP rows and the displacement cover; they differ only in which
+3-cycle (transitivity) clauses are kept.  IP = CP-SAT (all OPTIMAL), LP = same rows linear.
+| instance (j0) | H-cover | none (AP chains) | cross (3 blocks, "1-step" advance/displacement chains) | adj (all but in-block) | full = D_j |
+|---|---|---|---|---|---|
+| M0=8 rand 1/3 (0) | 6 | 6 / 6 | 6 / 6 | 13 / 7.53 | 16 / 8.30 |
+| M0=8 rand 1/3 (1) | 13 | 13 / 13 | 17 / 15.33 | 31 / 16.0 | 39 / 17.08 |
+| M0=8 lat3 (0) | 4 | 4 / 4 | 4 / 4 | 11 / 6.5 | 13 / 7.0 |
+| M0=12 rand 1/3 (0) | 9 | 9 / 9 | 9 / 9 | 27 / 14.56 | 27 / 14.56 |
+| M0=12 lat3 (0) | 6 | 6 / 6 | 6 / 6 | 18 / 9.67 | 20 / 10.81 |
+(entries IP / LP)
+Readings.
+1. AP chains with NO transitivity give exactly the H-cover (= D-FLOOR matching), IP = LP.
+2. The minimal "1-step" propagation along the advance/displacement chain (cross-block
+   triples u ∈ B_j, y ∈ B_{j+1}, z ∈ B_{j+2}) adds nothing at anchor 0 (+4 at one anchor-1
+   case).  The chain u ← y ← z is already fully encoded by the AP rows.
+3. The missing ≈ 2/3 of the demand sits in triples with TWO values in one block and one in
+   the neighbour ("2+1" triples): adj recovers 81–100 % of D_j.  This is the in-block order
+   theory (zigzag / Lemma-Z species), i.e. genuinely order-theoretic.
+4. Its LP relaxation is weak again: LP(adj)/IP(adj) ≈ 0.52–0.59.  The 2+1 rows are satisfied
+   by in-block x = 1/2 fractional points whenever the two seam orientations agree, so the
+   LP pays about half.  No LP-certifiable density bound beyond D-FLOOR appears.
+
+### 9.1 lat3 at M0 = 40, 48, 64 (e10 position model; M0 = 48/64 seeded with the recursive
+### even/odd AP-free order as a CP-SAT hint, which turned an UNKNOWN/3000 s run into OPTIMAL)
+| M0 | K | D_0 | D_1 | δ_0 | δ_1 | Hall (K = 4) | long-chain 2/(3δ̄) |
+|---|---|---|---|---|---|---|---|
+| 12 | 4 | 20 | 43 | .556 | .597 | 1.333 | 1.16 |
+| 16 | 4 | 27 | 59 | .562 | .615 | 1.302 | 1.13 |
+| 24 | 4 | 44 | 91 | .611 | .632 | 1.244 | 1.07 |
+| 32 | 4 | 61 | 123 | .635 | .641 | 1.217 | 1.045 |
+| 40 | 3 | 72 (lower bound for K = 4) | – | .600 | – | – | – |
+| 40 | 4 | 74 | – | .617 | – | – | – |
+| 48 | 3 | 91 (lower bound for K = 4) | – | .632 | – | – | – |
+| 48 | 4 | 92 | 187 | .639 | **.649** | 1.204 | **1.032** |
+| 64 | 4 | bound 24, incumbent 161 (2700 s, FEASIBLE) | – | ≤ .839 (uninformative) | – | – | – |
+All listed values are OPTIMAL unless marked.  Readings:
+1. Up to M0 = 48, δ stays BELOW 2/3 (max .649); the long-chain margin is still > 1 (1.032).
+2. δ_0 depends on M0 mod 3 (the lattice phase): class 0: .556 → .611 → .639 (M0 = 12, 24, 48);
+   class 1: .562 → .617 (16, 40); class 2: .635 (32).
+3. The increments roughly halve per doubling of M0 (δ_1: 12→24 +.035, 24→48 +.017).  A
+   geometric extrapolation of either series lands at ≈ 0.666 — consistent with convergence to
+   exactly 2/3 FROM BELOW, and not with a clean crossing.  M0 ≤ 48 cannot decide which; M0 = 64
+   is out of reach for exact CP-SAT here (2 cores, 7 GB): no lower bound, only an upper bound.
+
+## 10. FINAL — limitation theorem for the LP / flow relaxation route (this room)
+
+Setting: alternating MmM/mMm ownership, gap-≥3 minorities, single-use value ledger
+(displaced value = low member of an inverted seam pair), any finite chain of anchors.
+
+**(L0) FINITE-FEAS.**  Every finite set of integers has a monotone-3-AP-free arrangement
+(recursive even/odd construction; restriction of an arrangement of an interval).  So every
+finite truncation of the order system is feasible, for every coloring.  A finite contradiction
+can only come from rows that are not consequences of AP-freeness alone: budgets, prefixes,
+or ledger (single-use) rows.
+
+**(L1) HULL-HALF (supply side).**  If a relaxation P of the order system is convex and closed
+under reversal π ↦ π^R (every relaxation built from AP rows, transitivity rows, SA_k/RLT/
+Lasserre liftings of them, and HSPLIT-type coloring constraints is), then x ≡ 1/2 ∈ P, and
+the FUND optimum over P equals the Hall ratio  min_J |∪_{j∈J} Supply_j| / Σ_{j∈J} D_j
+(LP-BLIND).  So the supply side of any such LP is pure counting.  Verified: λ_LP = Hall in
+every instance (e4, e6b with quint lifting, e8).
+
+**(L2) ORDER-FREE FLOW (demand side, roles).**  The H-role flow is a bipartite vertex cover:
+integral, dual = maximum matching = D-FLOOR.  AP chains with no transitivity give exactly the
+same number (e12 'none').  1-step cross-block transitivity adds ≈ nothing (e12 'cross').
+These formulations escape HULL-HALF but certify only ≈ 1/3 of the demand.
+
+**(L3) ORDER-BASED DEMAND.**  The remaining ≈ 2/3 of the demand lives in 2+1 in-block
+transitivity (e12 'adj').  Its LP is ≈ 0.55 × IP (e12), and Sherali–Adams-type lifting
+closes only 9–26 % of the gap (e6).  In every case these are DEMAND certificates, which by
+NG4 can never cap supply.
+
+**(L4) COUNTING CEILING.**  Even with EXACT demands (IP), the strongest ledger statement
+obtainable is Σ_{j∈J} D_j > |∪ Supply_j|, which says only that adjacent displaced sets must
+overlap.  It holds for every valid order and therefore contradicts nothing.  The literal
+AFFORD′ ledger (≥ 1 fresh value per two octaves, 4-adic windows disjoint) is fundable as
+soon as D_j ≥ 1.
+
+**(L5) REVERSAL-BREAKING ROWS.**  The only rows that cut x ≡ 1/2 without being demand rows
+are one-way orientation rows.  At fixed distance s they are not consequences of the
+ω-order (they kill random density-1/2 controls too, e9), and the LP stays feasible even
+where they make the integer system infeasible.  The valid ω-version (for each block there
+EXISTS some s) is non-local and not expressible in a finite LP.
+
+**Conclusion.**  Within finite LP / flow relaxations, GAP-AFFORD′ (and its residue
+‑‴‑SPLIT) cannot be closed.  Supply-side rows reduce to counting (L1, L4), and demand-side
+rows are either known (L2 = D-FLOOR) or only lower bounds (L3, NG4).  A proof must use the
+ω-structure non-locally: a statement coupling infinitely many anchors that no finite
+window can express.  The only quantitative open item this room leaves is δ(lat3, M) vs 2/3
+(§9.1: .649 at M0 = 48, extrapolating to ≈ 2/3 from below), and even a crossing would overload only the over-strong every-octave full-demand
+ledger, not AFFORD′ itself.
+
+## 11. Round 6 (2026-11-29, sixth request): ω-structure, and δ(lat3) asymptotics
+
+### 11.0 Existing results checked first
+The ω-chain argument I set out to derive is the campaign's **lem:orbit** (paper/main.tex, "Orbit obstruction"):
+a permutable S has no infinite u₀ < u₁ < … in S with u_{k+1} = 2u_k − f_k, f_k in a finite F ⊆ S.  Related:
+notes/34 Criterion (rays A·2^m within bounded distance), notes/74 (R3) ROT4 subcritical for every finite F,
+notes/79 S5 YES-construction (orbit censor + window floor + gap-3, SAT at 4096/8192), notes/83 axis (e).
+Proof sketch, for the record: the forced arcs that a finite prefix X imposes on later values are exactly
+"b = 2m − a ≺ m" (a ∈ X), and an infinite run of them is a lem:orbit orbit.  So the first-order ω-closure of any finite
+prefix IS the orbit obstruction; nothing new is gained by re-deriving it.  What is new below is where it bites.
+
+### 11.1 Correction to notes/83 §2b: lem:orbit kills the block-alternating mod-3 colorings (e13, exact)
+notes/83 states the block-alternating mod-3 variant "is killed ONLY by Lemma Q-g at g = 3 = Cor. Q-ODD … i.e. by
+NO fully-proved instrument".  It is killed by lem:orbit (fully proved):
+* alt3z (minority of O_t = 3ℤ, owner A for odd t): **u_k = 2 + 34·2^k** is an infinite in-team orbit of team A with
+  the single reflector f = 2 ∈ A.  Proof: 2^{k+5} < 34·2^k + 2 ≤ 2^{k+6}, so u_k ∈ O_{k+5}; u_k ≡ 2 + 2^k (mod 3)
+  is ≡ 0 for k even (t = k+5 odd: A owns the 3ℤ minority) and ≡ 1 for k odd (t even: A owns the non-multiples). ∎
+  Team B likewise (f = 4: 56 → 108 → 212 → …, verified 400 steps).
+* lat3s (minority class shifts, residue t mod 3): no single-reflector ray exists (residue parity argument), but a
+  mixed-reflector orbit does: the transfer table on states (u mod 3, t mod 6) has a successor from every state once
+  F ⊆ T covers all residues mod 3; verified 400 steps (405-bit values), both teams.
+Generalization (decision procedure): for any coloring whose membership depends only on (x mod q, t mod p, cell of
+relative position (x − 2^t)/2^t at resolution 2^{−s}), u ↦ 2u − f keeps the cell up to a geometrically decaying drift,
+so lem:orbit reduces to cycle detection in the finite graph on (x mod q, t mod p) per cell with edges labelled by
+reflector residues.  ROT4 is the q = 1, p = 4, s = 2 instance; the graph has no cycle, matching notes/74 (R3).
+
+### 11.2 Every test coloring of this room is orbit-supercritical (e14)
+Reflectors F = T ∩ [1, Fmax], seeds > 4·max F, 14 dyadic blocks (to 131072):
+| coloring | Fmax | reached fraction of T, last 5 blocks (A / B) |
+|---|---|---|
+| alt3z, lat3 | 64 | 1.0 everywhere / 1.0 |
+| rand ρ=1/3 (seeds 1,2,3), altw (seeds 1,2) | 64 | 0.998–1.0 / 0.998–1.0 |
+| rand ρ=1/3 s1 | 16 (7–9 reflectors) | 0.999–1.0 / 1.0 |
+| CONTROL octave-3 (DEGS type) | 64 | 0 / 0 |
+| CONTROL ROT4 | 64 | 0 / 0 |
+So all LP/ledger experiments of §1–§10 ran on (finite shadows of) colorings that lem:orbit already rules out.
+Finite demand numbers are still correct statements about those windows, but none of those colorings is a
+candidate valid pair.
+
+### 11.3 Alternation vs subcriticality: S5-censor searches (e16)
+Censor = S5's (no in-team chain of depth ≥ D, reflectors ≤ F, seeds > u₀); gap-3 minority and minority ≥ |O_t|/4 for
+t ≥ 5; "alt" forces MmM/mMm ownership, "free" does not.
+| hor | D | F | u₀ | extra | free | alt |
+|---|---|---|---|---|---|---|
+| 1024 | 2 | 12 | 32 | – | SAT 14 s | **UNSAT 0.8 s** |
+| 4096 | 2 | 12 | 32 | – | (S5: SAT) | **UNSAT 3.1 s** |
+| 4096 | 2 | 64 | 256 | – | SAT 298 s | **UNSAT 24 s** |
+| 4096 | 3 | 12 | 32 | – | – | SAT 66 s |
+| 4096 | 3 | 64 | 256 | – | – | SAT 445 s |
+| 4096 | 3 | 64 | 256 | minority max gap ≤ 6 / 12 / 24 | SAT 389 s (≤ 24) | **UNSAT 5–7 s** (all three) |
+(the 1024-horizon relaxations — D = 3/4, F = 2/4, u₀ = 128, floor 1/8 or none — are all SAT for alt; the D = 4 ones at
+1024 are vacuous for lack of room.)
+Readings:
+1. Alternation forbids 2-step-chain-free colorings (UNSAT at every (F, u₀) tried), but not 3-step-chain-free ones.
+2. **Alternation + bounded minority gaps forbids even 3-step-chain-free colorings** (UNSAT for caps 6, 12, 24),
+   while free ownership with the same cap is SAT.  The alternating subcritical-proxy witnesses all have minority
+   max-gaps that grow with the block (D3/F64 witness: 21, 12, 46, 57, 171, 96).
+3. Mechanism (heuristic, matches the steering argument): in an alternating coloring every minority value t of T in
+   O_{t+1} has an orbit predecessor in T's majority block (if a, a+2 ∈ F then (t+a)/2 and (t+a+2)/2 are consecutive,
+   and the other team's gap-3 minority there cannot contain both); bounded minority gaps let a rich reflector set
+   steer from the majority block back into the minority of the next block.  Breaking all orbits forces the minority
+   to cluster, with gaps growing with scale.
+
+### 11.4 What drives the alternating kill: reflector richness vs minority gap (e16, D = 3)
+| hor | F | u₀ | minority max-gap cap | alt |
+|---|---|---|---|---|
+| 4096 | 64 | 256 | 6, 12, 24, 48, 96 | UNSAT (5–23 s each) |
+| 4096 | 64 | 256 | 192 | SAT 438 s |
+| 4096 | 64 | 256 | none | SAT 445 s |
+| 2048 | 32 | 128 | 24, 48, 96, none | SAT (2–25 s) |
+| 2048 | 48 | 128 | 24 | UNSAT 2.0 s |
+| 2048 | 64 | 128 | 24, 48, 96 | UNSAT (3–5 s) |
+| 4096 (free ownership) | 64 | 256 | 12, 24 | SAT 242 s, 389 s |
+Readings: the threshold is set by the reflector budget (F = 32 → SAT, F = 48/64 → UNSAT at the same horizon and cap),
+not by scale; free ownership with the same caps stays SAT.  In a real ω-order the reflector set is eventually
+every small team element (unbounded), so the finite evidence points to:
+
+**Conjecture ALT-ORBIT.**  Alternating ownership (MmM/mMm), gap-≥3 minorities of density ≥ 1/4 per dyadic block, and
+a uniform bound G on minority gaps ⇒ some team has an infinite in-team doubling orbit with reflectors from a finite
+F ⊆ T ⇒ not a valid pair (lem:orbit).  Proved cases: minority = a residue class mod 3 in every block (alt3z, lat3s;
+§11.1).  Machine evidence: UNSAT at D = 3 for G ≤ 96 with F = 64 (h4096) and G ≤ 96 with F = 48–64 (h2048).
+Status of a general proof: the one-step half is easy (every minority value has an in-team orbit predecessor once F
+holds a, a+2 of its parity — the other team's gap-3 minority cannot contain two consecutive values).  The two-step
+covering half is open: an adversary can align reflector residues with a difference-6 AP inside the other team's
+minority, so a proof has to use the coordination across blocks (as the mod-3 transfer table does), not a single
+sumset step.
+Consequence if true: in Case 2 with alternating ownership, every surviving coloring has minority gaps growing
+with scale (the SAT witnesses do: max gaps 21, 12, 46, 57, 171, 96 over t = 6..11).
+
+### 11.5 δ(lat3) asymptotics: exact finite-size laws, approach to 2/3 from below (e17, e18)
+All OPTIMAL values satisfy
+* **D₁ = 4M − 5** for M ∈ {12, 16, 24, 32, 48} (all five), i.e. **δ₁ = 2/3 − 5/(6M)** (fit rms 3·10⁻⁹);
+* **D₀ = 2M − c(M)**: c = 4 for M ≡ 0 (mod 3) (M = 12, 24, 48 exactly), c = 5, 6 at M = 16, 40, c = 3 at M = 32,
+  i.e. δ₀ = 2/3 − c/(3M).
+Structure of the optimum (e18, M = 12): in each block of the window, ONE residue class of the majority team is
+entirely undisplaced (anchor 1: B1's B-class ≡ 0, 8/8; B2's A-class ≡ 1, 16/16); the minority and the other
+majority class are displaced except for O(1) boundary values.  Hence demand = window − (one class per block) − O(1)
+= 2/3·window − O(1).
+**Verdict:** δ converges to 2/3 from below at rate Θ(1/M), and in these instances it never crosses.  With
+D_j = 2m_j − c_j (m_j = |B_j|), the every-octave full-demand ledger has, on any run of consecutive anchors j₁..j₂,
+supply − demand = m_{j₁} + Σ c_j > 0: asymptotically tight in ratio (→ 1) but never infeasible.  This rests on the
+K = 4 instances; more blocks above can only raise D (monotonicity) — at K = 5, M0 = 8: D = 13, 28, 58, consistent
+with the law to ±1.
+Moot for AFFORD′ anyway: lat3 is not permutable (§11.1).
+
+### 11.6 Verdict of round 6
+1. The ω-structure the user asked for is already a proved lemma (lem:orbit).  Its finite reduction for
+   self-similar colorings is a cycle check on (residue, phase, cell) (§11.1).  Applied here it (a) corrects notes/83
+   (the block-alternating mod-3 colorings are killed by a proved instrument) and (b) kills every coloring this room
+   used as a test bed (§11.2).
+2. Alternation interacts with lem:orbit: 2-step-chain-free alternating colorings do not exist at any tested
+   budget, and with bounded minority gaps not even 3-step-chain-free ones (Conjecture ALT-ORBIT, §11.4).  The live
+   alternating Case-2 colorings must have minority gaps growing with scale.
+3. δ(lat3) → 2/3 from below with exact laws; no crossing (§11.5).
+Next step suggested (not run): turn ALT-ORBIT into the campaign's language as an axis-(e) lemma for alternating
+ownership, and rerun the D = 3, F = 64 alternating search at horizon 8192 (the started runs were stopped to free
+the CPU for the gap tests).
+
+## 12. Round 7 (2026-11-29, seventh request): ALT-ORBIT proved (modulo one finite, doubly machine-checked lemma)
+
+Notation.  O_t = (2^t, 2^{t+1}].  A 2-colouring of ℤ⁺ into teams A, B is **alternating gap-3 from t₁** if for every
+t ≥ t₁: (H1) one team is the minority of O_t and the minority owner alternates with t; (H2) the minority of O_t is
+gap-≥3 (no two minority values at distance 1 or 2).  For a team X, "X-majority block" / "X-minority block" refer to
+t ≥ t₁.  hole_X(t) := the largest number of consecutive integers of O_t containing no X-value.
+No density floor is assumed anywhere in this section.
+
+### Theorem A (residue-periodic colourings) — PROVED
+Suppose there are q ≥ 1 and c such that for all large t and each team X, X ∩ (2^t + c, 2^{t+1} − c) is a non-empty
+union of residue classes mod q.  Then A and B are not both permutable.
+Proof.  If some residue r mod q meets X in no interior for all large t, the other team Y contains every interior
+point ≡ r.  Take f ∈ Y, f ≡ r, and u₀ ∈ Y interior, u₀ ≡ r, u₀ ≥ 2^{t}+2^{t-1} with 2^t ≫ f: u_{k+1} = 2u_k − f stays
+≡ r, moves to the next block, and its relative position (u − 2^t)/2^t drops by f/2^{t+1} per step (summable), so it
+stays interior; hence an infinite in-team orbit, and lem:orbit ⇒ Y is not permutable.  Otherwise X meets every
+residue class; choose finite F ⊆ X containing every residue.  From an interior u ∈ X ∩ O_t, the values 2u − f, f ∈ F,
+cover every residue mod q and lie in the interior of O_{t+1}; pick f so that 2u − f lies in a class contained in
+X ∩ O_{t+1} (non-empty by hypothesis).  Induction gives an infinite orbit ⇒ X not permutable. ∎
+(Covers alt3z, lat3s, every pure gap-3/gap-4 lattice pattern with arbitrary block phases, and any "q-periodic with
+block-dependent residue sets" colouring.  Cell-dependent colourings such as ROT4 are NOT covered — and ROT4 is
+subcritical, so the cell-freeness is essential.)
+
+### Lemma RUN4 — PROVED
+Let X be alternating gap-3 from t₁ and let O_s (s ≥ t₁) be an X-majority block containing four consecutive X-values.
+Put F := X ∩ O_s.  If for some t₀ every X-minority block O_t with t ≥ t₀ has hole_X(t) < 2^s − 2, then X has an infinite
+in-team doubling orbit with reflectors in F, so X is not permutable (lem:orbit).
+Proof.  Let S_s = O_s \ F (the other team's minority there, gap ≥ 3).
+(i) Interval: for 2^s + 3 ≤ n ≤ 2^{s+1}, n ∈ F or n − 2 ∈ F (otherwise n, n−2 ∈ S_s at distance 2).  So
+    F ∪ (F + 2) ⊇ [2^s + 3, 2^{s+1}], an interval of 2^s − 2 integers.
+(ii) Let u ∈ X lie in an X-minority block O_t, t ≥ t₀ large, with relative position ≥ 1/4.  R_u := {f ∈ F :
+    2u − f ∈ S_{t+1}}, where S_{t+1} is the other team's minority in O_{t+1} (an X-majority block, by H1); R_u is gap ≥ 3
+    (a reflection of S_{t+1}).  R_u removes at most two of the four consecutive values {a, …, a+3} ⊆ F (only a and a+3
+    can both go), so F \ R_u contains a consecutive pair c, c+1.  Then w = 2u − c and w′ = 2u − c − 1 lie in
+    X ∩ O_{t+1}.
+(iii) Their next steps 2w − f′, 2w′ − f′ (f′ ∈ F) cover 4u − 2c − (F ∪ (F + 2)) ⊇ an interval J of 2^s − 2
+    consecutive integers inside O_{t+2} (an X-minority block again).  Since hole_X(t+2) < 2^s − 2, J ∩ X ≠ ∅: u has a
+    two-step successor v ∈ X ∩ O_{t+2}, with v = 4u − O(2^{s+2}), so the relative position drops by O(2^{s−t}), which is
+    summable — the orbit stays interior.
+(iv) Induction from one u gives u < w < v < … with steps u ↦ 2u − f, f ∈ F. ∎
+Machine check (e19): built literally on rand/altw colourings wherever a 4-run block exists — every claim
+(consecutive pair present, interval covered, w ∈ X, v ∈ X) held at every step, and the orbit reached the horizon.
+
+### Lemma CASE34-SWITCH(20) — finite, verified twice
+Window I = [0, 20).  For EVERY S₀ ⊆ I whose gaps are all in {3,4} (boundary holes ≤ 4) with an adjacent switch
+(gap 3 next to gap 4, either order) whose first point is at the centre 10, for EVERY R ⊆ I of the same {3,4} type,
+and for EVERY {3,4}-gap sequence Q′ ⊆ [20, 40]: some f ∈ I \ (S₀ ∪ R), f′ ∈ I \ S₀ has 2f + f′ ∈ Q′.
+Verified by CP-SAT (e20: INFEASIBLE for the adversary at L = 20, 24, 32, 48, 64, both orders) and by exhaustive
+enumeration + DP (e21: L = 20 order 34: 7 S₀ × 118 R, 0 adversary wins; order 43: 0 wins; L = 24: 18 × 263, 0 wins
+both orders).  Sharpness: at L = 16 order 43 the adversary wins (S₀ = {0,4,8,12,15}, R = {2,6,10,14}); pure windows
+(all gaps 3 or all gaps 4) always lose for us (lattice obstruction) — that is exactly Theorem A's territory.
+Use: if both minorities are {3,4}-gap sequences from some block on, and an X-majority block O_s (2^s ≥ 40) has such a
+switch ≥ 10 away from both ends, take F := X ∩ (window of length 20 centred there).  For an interior X-minority u, the
+lemma's R is the reflection of S_{t+1} (a {3,4}-sequence) and its Q′ is the reflection of X's minority near 4u
+(a {3,4}-sequence), so u has a two-step successor 2(2u − f) − f′ ∈ X ∩ O_{t+2}.  Induction ⇒ infinite orbit ⇒ X
+not permutable.
+
+### Theorem ALT-ORBIT — PROVED (modulo CASE34-SWITCH(20), checked twice by machine)
+Let the colouring be alternating gap-3 from t₁.  If both teams are permutable, then for each team X:
+ (a) X-majority blocks containing four consecutive X-values occur at arbitrarily large scales s; and
+ (b) for each such s and every t₀ there is an X-minority block O_t, t ≥ t₀, with **hole_X(t) ≥ 2^s − 2**.
+In particular hole_X(t) is unbounded: for every K, infinitely many X-minority blocks contain ≥ K consecutive
+integers free of X.  Equivalently, contrapositive: **if some team's minority has uniformly bounded holes, one of the
+two teams is not permutable.**
+Proof.  (b) is RUN4.  For (a), suppose that for some team X no X-majority block beyond t₂ contains four consecutive
+X-values.  Then in those blocks the other team Y's minority has all gaps ≤ 4 (and ≥ 3): Y's minority holes are ≤ 3.
+By RUN4 applied to Y (any Y-majority block with a Y 4-run would force Y-holes ≥ 2^{s′} − 2 ≥ 6 for s′ ≥ 3), Y-majority
+blocks have no Y 4-runs, so X's minority is also a {3,4}-sequence.  Now both minorities are {3,4}-sequences from
+some block on.  By CASE34-SWITCH applied to X (and to Y), every majority block's other-team minority has no interior
+switch, i.e. it is a pure gap-3 or pure gap-4 progression on the interior (2^s + 10, 2^{s+1} − 10).  Then each team's
+interior part of every large block is a union of residue classes mod 12, and Theorem A says the two teams are not
+both permutable — a contradiction. ∎
+
+**Quantitative content (the sparsity forced on a surviving alternating minority):** no uniform hole bound; and
+every scale s at which a majority block has a 4-run of its own team forces, beyond any point, a minority hole of
+length ≥ 2^s − 2 in that team.  Gap-3 alone gives holes ≥ 2; ALT-ORBIT forces holes larger than any constant.
+
+Consistency with the machine record: the alternating censor searches (§11.4) are UNSAT for every hole cap up to
+96 with F = 64 (F ⊆ [1, 64] contains the 4-run block O_5 = (32, 64], so RUN4 alone forces holes ≥ 30 there; caps 48/96
+are excluded by the finite-depth censor beyond what RUN4 needs); the SAT witnesses have hole sequences
+21, 12, 46, 57, 171, 96 — unbounded-looking, as required.
+
+### Axis-(e) form for the campaign
+**Lemma AXIS-E-ALT.**  In the block-alternating gap-3 corner, axis (e) (subcriticality: no infinite in-team doubling
+orbit for any finite reflector family) implies axis (e′): every team's minority has unbounded holes; precisely, for
+each own-team 4-run majority block O_s, holes ≥ 2^s − 2 recur forever.  Axis (e) also excludes every residue-periodic
+alternating colouring (Theorem A), which corrects notes/83 §2b's claim that the block-alternating mod-3 variant is
+untouched by fully proved instruments.
+Interface with the other room's DOUBLING-BRIDGE: AXIS-E-ALT puts every surviving alternating colouring into the
+"sparse-minority octave / dense-majority octave" regime (unbounded minority holes, majority blocks ⊇ 2/3 of their
+octave) that the DOUBLING-BRIDGE gadgets (x → 2x − z) target.
+
+### 12.1 Horizon-8192 alternating censor runs (resumed from §11)
+alt, hor 8192, D = 3, F = 64, u₀ = 256, no hole cap: **UNKNOWN after 3900 s** (no witness, no infeasibility proof).
+The D = 4 run was stopped after 10 min CPU (same budget, same expected outcome).  Not needed for ALT-ORBIT, which
+does not forbid uncapped colourings — it forces their holes to grow, and the h4096 witnesses already show that.
+To push these runs further: warm-start from the h4096 witness extended periodically, and add the RUN4 consequence
+(holes ≥ 30 above O_5) as a redundant constraint.
+
+## 13. Round 8 (2026-11-29, eighth request): relative void mass, and a human proof of CASE34-SWITCH
+
+Notation as §12.  λ(x) := log₂ x mod 1 ("log-position").  For an X-minority block O_t, the relative void mass
+μ_X(t) := (fraction of O_t covered by maximal X-free runs of length ≥ some fixed K).  For a gap-3 minority of density
+ρ_t, this is essentially 1 − 3ρ_t (a gap-3 packing leaves exactly 1 − 3ρ of the block to longer gaps).
+
+### 13.1 Orbit Confinement Lemma — PROVED
+Let F ⊆ [1, m] and u₀ > m, u_{k+1} = 2u_k − f_k (f_k ∈ F).  Then (i) u_{k+1} < 2u_k, so the orbit visits every dyadic
+block above u₀ (no block is skipped); (ii) λ(u_{k+1}) = λ(u_k) − δ_k (mod 1) with
+0 < δ_k = −log₂(1 − f_k/(2u_k)) ≤ m/(u_k ln 2); (iii) u_k − m ≥ 2^k (u₀ − m), so Σ_k δ_k ≤ Δ := 2m/((u₀ − m) ln 2).
+Hence every point of the orbit has λ in the arc C(u₀) = [λ(u₀) − Δ, λ(u₀)] (mod 1): **an orbit is pinned to one
+log-position, up to a summable downward drift.**
+(Proof: log₂(2u − f) = 1 + log₂ u + log₂(1 − f/2u); for x ≤ 1/2, −ln(1 − x) ≤ 2x; sum the geometric bound.)
+
+### 13.2 Theorem C (sharpness: positive relative void mass cannot be forced by orbits) — PROVED
+Let ε_t ∈ (0, 1/10] satisfy Σ_{t odd} ε_t = Σ_{t even} ε_t = ∞ (e.g. ε_t = 1/(10t)).  Build an alternating colouring:
+the minority owner of O_t is A for odd t, B for even t; the minority of O_t is a fixed {3,4}-gap sequence of density
+≥ 2/7 (e.g. gaps 3,4,3,4,…) MINUS all x with λ(x) ∈ H_t := [φ_t, φ_t + ε_t), where within each parity class
+φ advances by ε_t/2 per block (consecutive holes overlap by ε_t/2).  Then:
+ (a) alternating ownership, gap-≥3 minorities, minority density ≥ 2/7 − ε_t ≥ 1/4 in every block;
+ (b) relative void mass μ(t) = ε_t (1 + o(1)) → 0, i.e. 1 − 3ρ_t → 0 along the minority blocks;
+ (c) NEITHER team has an infinite in-team doubling orbit for ANY finite reflector set — lem:orbit, RUN4 and
+     ALT-ORBIT say nothing about this colouring.
+Proof of (c).  Take an orbit of team X with reflectors ≤ m and a late seed u₀ ∈ O_{t₀}; by 13.1 all its points have λ
+in C(u₀), an arc of length Δ ≤ 4m·2^{−t₀}.  Within X's minority parity class the arcs H_t (t ≥ t₀) sweep the circle
+with overlaps ε_t/2; since Σ ε_t = ∞, the sweep starting at t₀ covers the whole circle by some block T(t₀), and as
+long as ε_t/2 ≥ Δ along the sweep, every arc of length Δ lies inside a single H_t.  For ε_t = 1/(10t),
+T(t₀) ≤ t₀·e^{20} while Δ ≤ 4m·2^{−t₀} ≤ ε_{T}/2 for t₀ large — so C(u₀) ⊆ H_t for some X-minority block t ≥ t₀.
+The orbit visits O_t (13.1(i)) at a point of X with λ ∈ C(u₀) ⊆ H_t, but X ∩ O_t has no point with λ ∈ H_t.
+Contradiction. ∎
+Machine illustration (e22, finite, large ε for a short horizon): no holes → orbits reach 100% of both teams in
+every block up to 2^18; one FIXED hole arc of width 1/4 → orbits survive with their log-positions confined to exactly
+the complementary 3/4 of the circle for ever (confinement); sweeping holes ε_t = 6/t → both teams' reach dies
+completely (A by block 13, B by block 16) while the relative void mass falls from 0.69 to 0.32–0.38; ε_t = 4/t →
+still shrinking at the horizon (the sweep has not completed).
+
+### 13.3 What orbits DO force (necessary side)
+**Prop N (log-dense, unbounded holes) — PROVED.**  Alternating gap-3 colouring, both teams permutable.  Then for each
+team X, every log-arc A of positive length and every K, infinitely many X-minority blocks have an X-free run of
+length ≥ K with log-position inside A.
+Proof: ALT-ORBIT (a) gives an X-majority 4-run block O_s with 2^s − 2 > K.  Seed u with λ(u) in the middle of A and
+u large enough that C(u) ⊆ A (13.1).  RUN4's two-step targets J (length 2^s − 2) lie at log-positions inside C(u) ⊆ A;
+if eventually no X-free run of length ≥ K had log-position inside A, every J would meet X, giving an infinite orbit. ∎
+**Covering law (sufficiency proved = Theorem C; necessity: sketch).**  Orbit death for all seeds and all finite F is
+equivalent, up to constants, to: for every t₀ and every arc C of length ~ m·2^{−t₀}, C is covered by the union of the
+(eroded) hole arcs of X-minority blocks t ≥ t₀.  This forces Σ_{t ≥ t₀} μ_X(t) ≥ 1 for every t₀, i.e. a
+NON-SUMMABLE relative void mass.  Missing step in the necessity proof: showing that the set of log-limits reachable
+from one seed (with RUN4 choices) has no gaps, so an uncovered point of the circle carries a surviving orbit; the
+choice set at each step is discrete (gap-3 points inside J), and I have not ruled out a Cantor-type reachable set.
+So: proved "holes unbounded in every log-arc"; conjectured "Σ μ_t = ∞"; refuted "μ_t ≥ c > 0".
+
+### 13.4 Answer to (A)
+RUN4's hole bound cannot be lifted to a positive fraction of the own block by orbit arguments: Theorem C gives
+alternating gap-3 colourings with void mass 1 − 3ρ_t → 0 (any non-summable rate) that defeat lem:orbit for every
+finite reflector set.  The orbit-theoretic content is: absolute holes unbounded and log-dense (proved), void mass
+non-summable (conjectured, sufficiency proved).  For the BRIDGE room this means the relative-gap strengthening
+"void mass ≥ 1 − 3ρ − o(1)" must come from the bridge/payment side, not from lem:orbit — and the sweeping-hole
+colourings of Theorem C are the natural test objects for DOUBLING-BRIDGE and ALT-SPARSE-PAY (they have Θ(ε_t·2^t)
+hidden values per block, absolute holes → ∞, relative holes → 0).  e22_sweep.py generates them.
+
+### 13.5 CASE34-SWITCH(20): human proof (replaces the machine-only status of §12)
+Coordinates: window I = [0, 20), centre c = 10, S₀ ∋ 10.  Y := {2f + f′ : f ∈ A \ R, f′ ∈ A}, A = I \ S₀.  Q′ is a
+{3,4}-gap sequence, so **every 4 consecutive integers of [20, 40] contain a point of Q′**; it suffices to show that
+Y contains 4 consecutive integers of [20, 40].  Two facts used throughout: (F1) S₀ has gaps ≥ 3, so for n ∈ [2, 19]
+at least one of n, n − 2 lies in A, i.e. A ∪ (A + 2) ⊇ [2, 19]; (F2) R has gaps in {3,4} and a point within every 4
+consecutive positions, so R contains at most one of any 3 consecutive integers.
+Case 3|4 (S₀ ∋ 10, 13, 17; hence A ⊇ {8, 9, 11, 12, 14, 15, 16, 18, 19}).  By F2, R removes at most one of 14, 15, 16.
+ • If 14, 15 ∉ R or 15, 16 ∉ R: a consecutive pair d, d+1 ∈ A \ R (d ∈ {14, 15}), and by F1
+   Y ⊇ 2d + (A ∪ (A + 2)) ⊇ [2d + 2, 2d + 19] ⊇ [32, 40].
+ • Otherwise 15 ∈ R, so R has a point in {11, 12} (gap ≤ 4) and exactly one (they are adjacent): the other one,
+   e ∈ {11, 12}, lies in A \ R.  With f = 14: 36 = 28 + 8, 37 = 28 + 9, 39 = 28 + 11 ∈ Y.  For 38: 38 − 28 = 10 ∈ S₀,
+   but 38 = 2·11 + 16 = 2·12 + 14, so 38 ∈ Y via f = e.  Hence [36, 39] ⊆ Y.
+Case 4|3 (S₀ ∋ 10, 14, 17; A ⊇ {8, 9, 11, 12, 13, 15, 16, 18, 19}).  R removes at most one of 11, 12, 13.
+ • A consecutive pair d, d+1 ∈ A \ R with d ∈ {11, 12}: Y ⊇ [2d + 2, 2d + 19] ⊇ [26, 40].
+ • Otherwise 11, 13 ∈ A \ R.  With f = 11: 37 = 22 + 15, 38 = 22 + 16, 40 = 22 + 18 ∈ Y; and 39 = 26 + 13 (f = 13).
+   Hence [37, 40] ⊆ Y.  ∎
+(This also explains the machine sharpness result: at L = 16 the targets needed fall outside [16, 32].)
+With 13.5, **ALT-ORBIT (§12) is now a fully human-proved theorem**: Theorem A, RUN4 and CASE34-SWITCH are all hand
+proofs; the machine checks (e19–e21) are confirmations.
+
+## 14. Round 9 (2026-11-29, ninth request): the covering law is a theorem (necessity proved; no Cantor obstruction)
+
+### 14.1 Theorem D (necessity of the covering law) — PROVED
+Setting: X alternating gap-3 from t₁; O_s an X-majority block containing four consecutive X-values {a, …, a+3};
+F := X ∩ O_s.  Put
+  K := ⌊(2^s − 7)/12⌋ − 1,     η_t := 2^{s+3−t},
+  𝓗_t := maximal X-free runs of length ≥ K in the X-minority block O_t,
+  U_t := union over h ∈ 𝓗_t of the log-arc λ(h) enlarged by η_t on both sides.
+**If for some t₀ the open set ∪_{t ≥ t₀} U_t is not the whole circle, X has an infinite in-team doubling orbit with
+reflectors in F, so X is not permutable.**
+Consequently (each run has length ≥ K ≍ 2^s/12, so its enlargement is at most an absolute constant times its own
+log-length): **X permutable ⇒ Σ_t μ_X^{(K)}(t) = ∞**, where μ^{(K)}(t) is the relative (log-)measure of the X-free runs
+of length ≥ K in O_t.  Together with ALT-ORBIT (a) (4-run scales s are unbounded when both teams are permutable):
+for every K, the void mass of X-free runs of length ≥ K is NON-SUMMABLE, and their enlarged log-arcs cover the whole
+circle in every tail.
+
+Proof.  Fix t₀ and λ* ∉ ∪_{t≥t₀} U_t.
+(1) Two-step move (as RUN4).  For an X-minority u ∈ O_t (t ≥ t₀ large), R_u := {f ∈ F : 2u − f ∉ X} is gap-≥3, so for
+    some c ∈ {a, a+1, a+2} both c, c+1 ∉ R_u; w = 2u − c, w′ = 2u − c − 1 ∈ X.  Their successors are v = 4u − z with
+    z ∈ 2c + (F ∪ (F+2)) ⊇ 2c + [2^s + 3, 2^{s+1}] (F1 of §13.5).  Whatever c is, this contains the FIXED interval
+    Z* := [2a + 2^s + 7, 2a + 2^{s+1}] (length 2^s − 7).  So the available successors include every v ∈ X ∩ (4u − Z*).
+(2) Log bookkeeping.  λ(v) = λ(u) − δ(z/4u), δ(x) := −log₂(1 − x), δ(x) = x/ln 2 · (1 + O(x)).  Over the window,
+    the decrement ranges over an interval [p(u), q(u)] with q − p = (2^s − 7)/(4u ln 2)·(1 + O(2^s/u)); consecutive
+    available values differ by at most (gap of X in the window)/(4u ln 2)·(1 + O(2^s/u)).
+(3) Steering (no Cantor gaps: "each step's gap ≤ total width of all later steps").  Successive points satisfy
+    u_{k+1} = 4u_k(1 + O(2^s/u_k)), so the decrements still available after the current step fill a range of width
+    W(u) = Σ_{j≥1}(q − p)(4^j u) = (2^s − 7)/(12 u ln 2)·(1 + O(2^s/u)).  Invariant: r := λ(u) − λ* lies in the
+    range [L(u), H(u)] of totals the future steps can produce.  Given r, the admissible decrements for this step form
+    an interval of length W(next) inside [p, q]; the available decrements have gaps ≤ (K+1)/(4u ln 2)(1 + o(1)),
+    which is < W(next) ≈ (2^s − 7)/(12 u ln 2)·... as soon as K + 1 < (2^s − 7)/3 (true with room: K ≈ (2^s − 7)/12).
+    So some available successor keeps the invariant — PROVIDED the window 4u − Z* contains no X-free run ≥ K.
+(4) Avoidance.  Only the admissible part of the window matters: it consists of successors v with
+    λ(v) − λ* ∈ [L(v), H(v)], i.e. log-positions in [λ*, λ* + H(u)], plus one X-free stretch of length ≤ K at each end.
+    With u ≥ (5/4)·2^t and z ≤ 3·2^{s+1}: H(u) ≤ 1.1·3·2^{s+1}/(12·(5/4)·2^t·ln 2) < 0.7·2^{s−t}, and K/(2^{t+2} ln 2)
+    is smaller still.  λ* ∉ U_{t+2} says no run of length ≥ K in O_{t+2} comes within η_{t+2} = 2^{s+1−t} of λ*; since
+    2^{s+1−t} > 0.7·2^{s−t} + K/(2^{t+2} ln 2), the admissible part meets no such run and X has gaps ≤ K there. ✓
+(5) Seeding.  In the X-minority block t₀ (large), the points u₀ ∈ X near log-position λ* have gaps ≤ K (λ* ∉ U_{t₀});
+    the admissible arcs [λ(u₀) − H(u₀), λ(u₀) − L(u₀)] (length W(u₀) ≈ (2^s − 7)/(12 u₀ ln 2)) of consecutive
+    such u₀ overlap because consecutive u₀ differ by ≤ K < (2^s − 7)/12; so λ* lies in one of them: pick that u₀.
+(6) Induction gives u₀ < w < v < … with steps u ↦ 2u − f, f ∈ F: an infinite orbit. ∎
+(The constants are generous; any K ≤ c·2^s with c < 1/12 and η_t ≍ 2^{s−t} works.  The essential point is (3):
+choosing the hole threshold proportional to the reflector block makes the achievable log-limits an interval.)
+
+### 14.2 The covering law, both directions
+For alternating gap-3 colourings and a team X (constants absolute; F ranges over finite reflector sets):
+* (C, §13.2) if, in every tail, the X-minority hole arcs (enlarged by the confinement width ~ m·2^{−t₀}) cover the
+  circle, X has no infinite orbit for that F;
+* (D, §14.1) if X has no infinite orbit for F = X ∩ O_s (O_s a 4-run block), then in every tail the arcs of X-free runs
+  of length ≥ K_s ≍ 2^s/12, enlarged by ~2^{s−t}, cover the circle; in particular Σ_t μ^{(K_s)}(t) = ∞.
+So "all orbits die" ⟺ "tail covering of the circle by hole arcs", up to constant factors in hole length and margin;
+in measure terms Σ μ_t = ∞ is necessary (D) and, with a sweeping arrangement, sufficient (C).  A summable void mass
+never kills all orbits; a non-summable one can (Theorem C), but only if its arcs actually sweep the circle — Prop N
+(holes in every arc) is the local shadow of the same law.
+
+### 14.3 Numerical check (e24): summable holes leave exactly the uncovered log-positions alive
+Same base colouring as e22; X-minority blocks t ≥ 6 get 4 random hole arcs of total log-width W_t = w₀·2^{−(t−6)/2}
+(summable).  Reachability from all seeds of one block, reflectors T ∩ [1, 64], log-positions binned at 1/512:
+| w₀ | total hole log-mass A / B | reached bins at top (A / B) | predicted free bins | free but NOT reached |
+|---|---|---|---|---|
+| 0.25 | 0.35 / 0.49 | 512 / 511 | 395 / 426 | 0 / 0 |
+| 0.5 | 0.70 / 0.98 | 502 / 494 | 308 / 390 | 0 / 3 |
+| 0.8 | 1.11 / 1.58 | 443 / 466 | 305 / 336 | 2 / 1 |
+| non-summable sweep ε_t = 6/t | 3.28 / 3.55 | 0 / 0 | 0 / 0 | – |
+"Free but not reached" ≤ 3 of ~300–430 bins (bin-edge effects): every uncovered log-position carries a surviving
+orbit — no Cantor-type gaps, as (3) predicts.  Reached bins INSIDE hole arcs are drift at these small scales (the
+confinement width 2m/(u ln 2) is ≈ 0.18 at u ≈ 2^10 with m = 64), not a violation of confinement.  Even total hole
+mass > 1 does not kill orbits when the random arcs leave gaps; the sweep does.
+
+### 14.4 Answer
+The covering law's necessity holds: the set of log-limits reachable from one seed is an interval once the hole
+threshold is taken ≍ 2^s/12 (each step's gap ≤ the total width of later steps), so there is no Cantor obstruction, and
+a summable void mass (Σ μ_t < ∞) never kills all orbits of an alternating gap-3 team.  Combined with Theorem C:
+orbit death ⟺ tail covering of the log-circle by holes; quantitatively, non-summable void mass of long runs is
+necessary, and it can tend to 0.
+
+## 15. Round 10 (2026-11-29, tenth request): Theorem C sweep colourings vs doubling bridges and order constraints
+
+Scope note.  The other rooms' exact gadget definitions (DOUBLING-BRIDGE, ALT-SPARSE-PAY) were not available here (their
+folders are off-limits; only one-line summaries were relayed).  I therefore formalised "doubling bridge with a placed
+reflector" in the campaign's public language and judged the sweep colourings against (i) its closure consequences and
+(ii) its full order-level consequences.
+
+### 15.1 Prop P (bridge closure = orbit theory) — PROVED
+Let Π be a finite initial segment of an omega-order of team X and x ∉ Π, x > max Π.  For z ∈ Π with y = 2x − z ∈ X,
+(z, x, y) is a 3-AP with z placed first, so y ≺ x (else increasing).  Iterating (z ≺ y as well, since y ∉ Π), x is
+preceded by its whole in-team descendant tree Desc_Π(x) under y ↦ 2y − z (z ∈ Π).  These are ALL the relations forced
+by APs that have an endpoint in Π (reflections through x of z > x do not occur since x > max Π).  The forced relation
+is acyclic (values increase along descendant edges) and transitive-closed by construction, so it extends to an
+omega-order iff every Desc_Π(x) is finite, iff (König: finitely branching tree) X has no infinite orbit with
+reflectors in Π.  Hence any argument that uses only "placed reflector ⇒ completion before" (bridges x → 2x − z of any
+range, iterated) is exactly lem:orbit, and Theorem C colourings pass all of them, for every finite Π.
+Payment.  The forced inversions of x number |Desc_Π(x)|.  Measured (e25, Π = X ∩ [1, 64], seeds in block 10, horizon
+2^20): no holes or a fixed hole → every tree hits the horizon (21k–70k and growing: effectively infinite); sweep
+ε_t = 6/t → every tree finite, median 95/221 (A/B), max 2083, trees end by block 16; ε_t = 8/t → medians 0/38.
+Payment–void trade-off (sketch): with void mass μ_t ≤ ε beyond t₀, the worst-placed x waits ≳ 1/(4ε) blocks before
+the sweep covers half of its confinement cone, and its tree fills that cone meanwhile, so
+max_x |Desc_Π(x)| ≳ 2^{s + 1/(2ε)}/(24G): small void mass forces payments exponential in 1/ε (finite, so no
+contradiction by itself; for ε_t ≍ κ/t this is polynomial in x).
+
+### 15.2 Full order-level bridge propagation (e26) — sweep colourings FAIL it
+Instrument (sound): assume Π = X ∩ [1, Pmax] precedes every value of a window W = X ∩ (2^a, 2^b] (true in any
+omega-order for every window above a finite set Q).  Seed the bridge relations y ≺ x, then close under
+(AP) the middle of an in-team 3-AP is first or last (e ≺ m ⇒ e′ ≺ m; m ≺ e ⇒ m ≺ e′) and (TR) transitivity.
+A two-way forced pair = contradiction = "some value of W must precede some element of Π".
+Soundness control: restricted Ardal–Brown–Jungić order (a genuine 3-AP-free order, checked) with Π = its first
+30–60 elements: up to 12k pairs oriented, NO contradiction (3 runs).
+Discrimination controls:
+| colouring | window(s) | contradiction? |
+|---|---|---|
+| ROT4 (subcritical, campaign YES-material for (i)+(ii)) | [9,12] A; [12,15] A and B | no (97k–131k pairs oriented) |
+| S5 witness censored at F = 64 (h4096) | [8,11] A and B | no |
+| S5 witness censored only at F = 12 (orbit-dead at F = 64) | [8,11] A | yes |
+Sweep colourings (Theorem C) and alternating controls:
+| base | holes | window | Π | contradiction |
+|---|---|---|---|---|
+| random gaps {3,4,5} | none | [9,12] A, B; [13,15] A | X∩[1,64] | yes, yes, yes |
+| random {3,4,5} | fixed arc 1/4 | [9,12] A | [1,64] | yes |
+| random {3,4,5} | sweep 6/t | [9,12] A, B; [11,13] A; [13,15] A, B | [1,64] | yes in all 5 |
+| deterministic {3,4} (Theorem C's own base) | none / sweep 6/t | [9,12] A | [1,64] | yes / yes |
+| deterministic {3,4} | sweep 6/t | [12,15] A, B; [14,16] A | [1,64] | yes, yes, yes |
+| deterministic {3,4} | sweep 6/t | [12,15] A, B | X∩[1,16] only | yes, yes |
+Exact cross-check (e27, CP-SAT position model with all in-window AP constraints + bridge seeds): deterministic sweep,
+team A, window [9,11], 961 values, 213,286 APs, 1,005 seeds → INFEASIBLE; same base without holes, team A → INFEASIBLE.
+Team B in window [9,11]: propagation finds no contradiction and CP-SAT returns UNKNOWN after 1200 s (that smaller
+window is undecided; B's contradictions appear from window [12,15] on, both with Π = [1,64] and Π = [1,16]).
+Locality: restricted to narrow log-arcs (width 0.006–0.04) no contradiction appears even where bridges fire — the
+certificates use APs linking different log-positions across the three octaves.  So holes (which sit in thin arcs)
+cannot protect against them: orbit-avoidance by sweeping holes gives no protection against the bridge–order clash.
+
+### 15.3 Verdict
+* Against bridge CLOSURE (= every "placed reflector forces completion first" argument, any range): sweep colourings
+  SURVIVE — Prop P + Theorem C, a proof.  The price is finite but growing payment (forced inversions), exponential in
+  the inverse void mass.  Any claim that such bridges alone explode in the sparse-minority/dense-majority regime is
+  refuted by these colourings.
+* Against bridges COMBINED with the AP order constraints: sweep colourings (random and deterministic base) DIE in
+  every window tested — heights 2^9 to 2^16, prefixes down to X ∩ [1,16] — while ROT4 and the F = 64 S5 witness pass
+  the same instrument.  Each window contradiction is rigorous (sound propagation; one window independently confirmed
+  INFEASIBLE by CP-SAT) and proves that some window value must precede the prefix.  A KILL needs this in infinitely
+  many windows: established at every tested height, NOT proved for all heights (the certificates are non-local in
+  log-position, so there is no periodic local certificate to transport).
+* Interpretation: the holes that defeat orbits do nothing against bridge–order gadgets; surviving gadgets requires
+  structure of the ROT4 / S5 type (rotating quarter-cells, lattice minorities with constant ownership), not sparse
+  holes.  This agrees with rooms 2/4: bridges are strictly stronger than orbits, and the only escape is a
+  structural one.
+* Next step that would turn this into a theorem: a scale-uniform certificate — e.g. show that for the deterministic
+  {3,4} base the window-[h, h+3] contradiction derivation depends only on (h mod 21, hole arcs ∩ window) and survives
+  thin holes, so finitely many verified heights cover all.

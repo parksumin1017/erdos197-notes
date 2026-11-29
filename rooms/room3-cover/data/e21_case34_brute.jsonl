@@ -1,0 +1,7 @@
+{"exp": "e21", "L": 20, "order": "34", "n_S0": 7, "n_R": 118, "adversary_wins": 0, "lemma_holds": true, "example": null}
+{"exp": "e21", "L": 20, "order": "43", "n_S0": 7, "n_R": 118, "adversary_wins": 0, "lemma_holds": true, "example": null}
+{"exp": "e21", "L": 24, "order": "34", "n_S0": 18, "n_R": 263, "adversary_wins": 0, "lemma_holds": true, "example": null}
+{"exp": "e21", "L": 24, "order": "43", "n_S0": 18, "n_R": 263, "adversary_wins": 0, "lemma_holds": true, "example": null}
+{"exp": "e21", "L": 16, "order": "34", "n_S0": 4, "n_R": 53, "adversary_wins": 0, "lemma_holds": true, "example": null}
+{"exp": "e21", "L": 16, "order": "43", "n_S0": 4, "n_R": 53, "adversary_wins": 1, "lemma_holds": false, "example": [[0, 4, 8, 12, 15], [2, 6, 10, 14]]}
+{"exp": "e21", "L": 20, "order": "34", "n_S0": 7, "n_R": 118, "adversary_wins": 0, "lemma_holds": true, "example": null}

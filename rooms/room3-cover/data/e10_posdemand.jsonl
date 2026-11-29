@@ -1,0 +1,10 @@
+{"exp": "e10", "M0": 16, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [16, 32, 64, 128], "D": {"0": 27.0, "1": 59.0}, "D_inc": {"0": 27.0, "1": 59.0}, "status": {"0": "OPTIMAL", "1": "OPTIMAL"}, "hall": 1.302325581395349}
+{"exp": "e10", "M0": 24, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [24, 48, 96, 192], "D": {"0": 44.0, "1": 91.0}, "D_inc": {"0": 44.0, "1": 91.0}, "status": {"0": "OPTIMAL", "1": "OPTIMAL"}, "hall": 1.2444444444444445}
+{"exp": "e10", "M0": 32, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [32, 64, 128, 256], "D": {"1": 123.0}, "D_inc": {"1": 123.0}, "status": {"1": "OPTIMAL"}}
+{"exp":"e10","M0":40,"K":3,"shape":"lat3","D":{"0":72.0},"status":{"0":"OPTIMAL"},"note":"row reconstructed from logs/e10_lat3_40_k3.log (hall step crashed on 1 anchor; fixed)"}
+{"exp": "e10", "M0": 40, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [40, 80, 160, 320], "D": {"0": 74.0}, "D_inc": {"0": 74.0}, "status": {"0": "OPTIMAL"}}
+{"exp": "e10", "M0": 48, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [48, 96, 192, 384], "D": {"0": 21.0}, "D_inc": {"0": null}, "status": {"0": "UNKNOWN"}}
+{"exp": "e10", "M0": 48, "K": 3, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [48, 96, 192], "D": {"0": 91.0}, "D_inc": {"0": 91.0}, "status": {"0": "OPTIMAL"}, "hall": 1.5824175824175823}
+{"exp": "e10", "M0": 48, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [48, 96, 192, 384], "D": {"0": 92.0}, "D_inc": {"0": 92.0}, "status": {"0": "OPTIMAL"}}
+{"exp": "e10", "M0": 64, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [64, 128, 256, 512], "D": {"0": 24.0}, "D_inc": {"0": 161.0}, "status": {"0": "FEASIBLE"}}
+{"exp": "e10", "M0": 48, "K": 4, "shape": "lat3", "rho": 0.3, "seed": 1, "blocks": [48, 96, 192, 384], "D": {"1": 187.0}, "D_inc": {"1": 187.0}, "status": {"1": "OPTIMAL"}}
