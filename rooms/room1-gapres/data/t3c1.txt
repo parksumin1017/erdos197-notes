@@ -1,0 +1,4 @@
+r=9: PROVED for u>=17 (A>=281); below threshold SAT exceptions/unchecked: [] (135.2s)
+r=10: PROVED for u>=17 (A>=282); below threshold SAT exceptions/unchecked: [] (170.6s)
+r=11: PROVED for u>=17 (A>=283); below threshold SAT exceptions/unchecked: [] (195.6s)
+r=12: PROVED for u>=17 (A>=284); below threshold SAT exceptions/unchecked: [] (173.5s)

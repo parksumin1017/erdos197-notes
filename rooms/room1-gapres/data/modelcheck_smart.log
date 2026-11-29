@@ -1,0 +1,6 @@
+Smart prover (priority point selection + half-step g seeds), clauses evaluated on genuine orders of alive pairs at M=48:
+(8,48)  cell 0.05-0.09 x 0.41-0.45 : 13594 evaluable, 0 violated
+(16,40) cell 0.12-0.16 x 0.34-0.38 : 10753 evaluable, 0 violated
+(33,16) cell 0.27-0.31 x 0.12-0.16 : 37373 evaluable, 0 violated
+(20,32) cell 0.16-0.20 x 0.27-0.31 : 31192 evaluable, 0 violated
+(12,48) cell 0.09-0.13 x 0.41-0.45 : 38276 evaluable, 0 violated

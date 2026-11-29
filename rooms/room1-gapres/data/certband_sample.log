@@ -1,0 +1,14 @@
+[0, 0, 7] cert gen 11s pts 836 just 389098 proof 467511
+   check True [] S= 3/4 174s
+[0, 1, 7] cert gen 10s pts 824 just 371727 proof 445739
+   check True [] S= 45/64 166s
+[0, 2, 5] cert gen 8s pts 723 just 268701 proof 324716
+   check True [] S= 9/16 73s
+[0, 2, 7] cert gen 11s pts 834 just 386923 proof 464294
+   check True [] S= 11/16 178s
+[0, 3, 7] cert gen 12s pts 835 just 407420 proof 488937
+   check True [] S= 15/8 149s
+[0, 4, 7] cert gen 13s pts 843 just 439500 proof 534586
+   check True [] S= 7/4 194s
+
+[exited with code 0]

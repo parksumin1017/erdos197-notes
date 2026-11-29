@@ -1,0 +1,63 @@
+{"M": 0, "N": 15, "A": 15, "pairs": 60, "alive_odd": [[0, 9, true], [4, 9, true], [6, 9, true], [8, 9, true], [1, 10, true], [5, 10, true], [7, 10, true], [9, 10, true], [0, 11, true], [4, 11, true], [6, 11, true], [8, 11, true], [10, 11, true], [1, 12, true], [3, 12, true], [5, 12, true], [7, 12, true], [9, 12, true], [11, 12, true], [0, 13, true], [2, 13, true], [4, 13, true], [6, 13, true], [8, 13, true], [10, 13, true], [12, 13, true], [1, 14, true], [3, 14, true], [5, 14, true], [7, 14, true], [9, 14, true], [11, 14, true], [13, 14, true], [0, 15, true], [2, 15, true], [4, 15, true], [6, 15, true], [8, 15, true], [10, 15, true], [12, 15, true], [14, 15, true]], "trans": 378, "sec": 0.0}
+{"M": 1, "N": 17, "A": 16, "pairs": 67, "alive_odd": [[0, 11, true], [4, 11, true], [6, 11, true], [8, 11, true], [10, 11, true], [1, 12, true], [3, 12, true], [5, 12, true], [9, 12, true], [11, 12, true], [0, 13, true], [4, 13, true], [6, 13, true], [8, 13, true], [10, 13, true], [12, 13, true], [1, 14, true], [3, 14, true], [5, 14, true], [9, 14, true], [11, 14, true], [13, 14, true], [0, 15, true], [2, 15, true], [4, 15, true], [6, 15, true], [8, 15, true], [10, 15, true], [12, 15, true], [14, 15, true], [1, 16, true], [3, 16, true], [5, 16, true], [7, 16, true], [9, 16, true], [11, 16, true], [13, 16, true], [15, 16, true]], "trans": 510, "sec": 0.0}
+{"M": 2, "N": 19, "A": 17, "pairs": 74, "alive_odd": [[0, 13, true], [4, 13, true], [8, 13, true], [12, 13, true], [1, 14, true], [3, 14, true], [5, 14, true], [9, 14, true], [11, 14, true], [13, 14, true], [0, 15, true], [2, 15, true], [4, 15, true], [8, 15, true], [10, 15, true], [12, 15, true], [14, 15, true], [1, 16, true], [3, 16, true], [5, 16, true], [9, 16, true], [11, 16, true], [13, 16, true], [15, 16, true], [0, 17, true], [2, 17, true], [4, 17, true], [6, 17, true], [8, 17, true], [10, 17, true], [12, 17, true], [14, 17, true], [16, 17, true]], "trans": 700, "sec": 0.0}
+{"M": 3, "N": 21, "A": 18, "pairs": 83, "alive_odd": [[0, 15, true], [4, 15, true], [8, 15, true], [12, 15, true], [14, 15, true], [1, 16, true], [5, 16, true], [9, 16, true], [13, 16, true], [15, 16, true], [0, 17, true], [2, 17, true], [4, 17, true], [8, 17, true], [10, 17, true], [12, 17, true], [14, 17, true], [16, 17, true], [1, 18, true], [5, 18, true], [9, 18, true], [11, 18, true], [13, 18, true], [15, 18, true], [17, 18, true]], "trans": 834, "sec": 0.0}
+{"M": 4, "N": 23, "A": 19, "pairs": 91, "alive_odd": [[0, 17, true], [4, 17, true], [8, 17, true], [10, 17, true], [12, 17, true], [14, 17, true], [16, 17, true], [1, 18, true], [5, 18, true], [9, 18, true], [13, 18, true], [15, 18, true], [17, 18, true], [0, 19, true], [4, 19, true], [8, 19, true], [10, 19, true], [12, 19, true], [14, 19, true], [16, 19, true], [18, 19, true]], "trans": 1046, "sec": 0.0}
+{"M": 5, "N": 25, "A": 20, "pairs": 100, "alive_odd": [[0, 19, true], [4, 19, true], [8, 19, true], [12, 19, true], [14, 19, true], [16, 19, true], [18, 19, true], [1, 20, true], [3, 20, true], [5, 20, true], [9, 20, true], [11, 20, true], [13, 20, true], [15, 20, true], [17, 20, true], [19, 20, true]], "trans": 1274, "sec": 0.0}
+{"M": 6, "N": 27, "A": 21, "pairs": 109, "alive_odd": [[0, 21, true], [4, 21, true], [8, 21, true], [12, 21, true], [16, 21, true], [20, 21, true]], "trans": 1509, "sec": 0.0}
+{"M": 7, "N": 29, "A": 22, "pairs": 118, "alive_odd": [], "trans": 1681, "sec": 0.0}
+{"M": 8, "N": 31, "A": 23, "pairs": 129, "alive_odd": [], "trans": 2025, "sec": 0.0}
+{"M": 9, "N": 33, "A": 24, "pairs": 138, "alive_odd": [], "trans": 2107, "sec": 0.0}
+{"M": 10, "N": 35, "A": 25, "pairs": 150, "alive_odd": [], "trans": 2561, "sec": 0.0}
+{"M": 11, "N": 37, "A": 26, "pairs": 160, "alive_odd": [], "trans": 2721, "sec": 0.0}
+{"M": 12, "N": 39, "A": 27, "pairs": 172, "alive_odd": [], "trans": 3043, "sec": 0.1}
+{"M": 13, "N": 41, "A": 28, "pairs": 184, "alive_odd": [], "trans": 3218, "sec": 0.1}
+{"M": 14, "N": 43, "A": 29, "pairs": 196, "alive_odd": [], "trans": 3592, "sec": 0.1}
+{"M": 15, "N": 45, "A": 30, "pairs": 209, "alive_odd": [], "trans": 3841, "sec": 0.1}
+{"M": 16, "N": 47, "A": 31, "pairs": 221, "alive_odd": [], "trans": 4335, "sec": 0.1}
+{"M": 17, "N": 49, "A": 32, "pairs": 235, "alive_odd": [], "trans": 4609, "sec": 0.2}
+{"M": 18, "N": 51, "A": 33, "pairs": 249, "alive_odd": [], "trans": 4942, "sec": 0.1}
+{"M": 19, "N": 53, "A": 34, "pairs": 263, "alive_odd": [], "trans": 5202, "sec": 0.2}
+{"M": 20, "N": 55, "A": 35, "pairs": 278, "alive_odd": [], "trans": 5668, "sec": 0.2}
+{"M": 21, "N": 57, "A": 36, "pairs": 292, "alive_odd": [], "trans": 6227, "sec": 0.2}
+{"M": 22, "N": 59, "A": 37, "pairs": 308, "alive_odd": [], "trans": 6601, "sec": 0.3}
+{"M": 23, "N": 61, "A": 38, "pairs": 323, "alive_odd": [], "trans": 7374, "sec": 0.2}
+{"M": 24, "N": 63, "A": 39, "pairs": 340, "alive_odd": [], "trans": 7719, "sec": 0.2}
+{"M": 25, "N": 65, "A": 40, "pairs": 356, "alive_odd": [], "trans": 8114, "sec": 0.3}
+{"M": 26, "N": 67, "A": 41, "pairs": 373, "alive_odd": [], "trans": 7622, "sec": 0.4}
+{"M": 27, "N": 69, "A": 42, "pairs": 390, "alive_odd": [], "trans": 8736, "sec": 0.4}
+{"M": 28, "N": 71, "A": 43, "pairs": 408, "alive_odd": [], "trans": 9333, "sec": 0.5}
+{"M": 29, "N": 73, "A": 44, "pairs": 426, "alive_odd": [], "trans": 9885, "sec": 0.8}
+{"M": 30, "N": 75, "A": 45, "pairs": 444, "alive_odd": [], "trans": 10240, "sec": 0.6}
+{"M": 31, "N": 77, "A": 46, "pairs": 463, "alive_odd": [], "trans": 10753, "sec": 0.9}
+{"M": 32, "N": 79, "A": 47, "pairs": 482, "alive_odd": [], "trans": 11421, "sec": 0.9}
+{"M": 33, "N": 81, "A": 48, "pairs": 502, "alive_odd": [], "trans": 12467, "sec": 0.8}
+{"M": 34, "N": 83, "A": 49, "pairs": 522, "alive_odd": [], "trans": 12810, "sec": 1.0}
+{"M": 35, "N": 85, "A": 50, "pairs": 542, "alive_odd": [], "trans": 13222, "sec": 1.4}
+{"M": 36, "N": 87, "A": 51, "pairs": 563, "alive_odd": [], "trans": 13484, "sec": 1.3}
+{"M": 37, "N": 89, "A": 52, "pairs": 583, "alive_odd": [], "trans": 14568, "sec": 2.2}
+{"M": 38, "N": 91, "A": 53, "pairs": 606, "alive_odd": [], "trans": 14878, "sec": 1.9}
+{"M": 39, "N": 93, "A": 54, "pairs": 627, "alive_odd": [], "trans": 16013, "sec": 2.0}
+{"M": 40, "N": 95, "A": 55, "pairs": 650, "alive_odd": [], "trans": 16711, "sec": 2.0}
+{"M": 41, "N": 97, "A": 56, "pairs": 672, "alive_odd": [], "trans": 17415, "sec": 1.8}
+{"M": 42, "N": 99, "A": 57, "pairs": 695, "alive_odd": [], "trans": 17468, "sec": 1.9}
+{"M": 43, "N": 101, "A": 58, "pairs": 719, "alive_odd": [], "trans": 18207, "sec": 2.5}
+{"M": 44, "N": 103, "A": 59, "pairs": 742, "alive_odd": [], "trans": 18172, "sec": 3.9}
+{"M": 45, "N": 105, "A": 60, "pairs": 767, "alive_odd": [], "trans": 19366, "sec": 4.1}
+{"M": 46, "N": 107, "A": 61, "pairs": 791, "alive_odd": [], "trans": 20547, "sec": 3.6}
+{"M": 47, "N": 109, "A": 62, "pairs": 816, "alive_odd": [], "trans": 20976, "sec": 3.0}
+{"M": 48, "N": 111, "A": 63, "pairs": 842, "alive_odd": [], "trans": 21790, "sec": 4.7}
+{"M": 49, "N": 113, "A": 64, "pairs": 867, "alive_odd": [], "trans": 22197, "sec": 7.3}
+{"M": 50, "N": 115, "A": 65, "pairs": 894, "alive_odd": [], "trans": 23972, "sec": 4.9}
+{"M": 51, "N": 117, "A": 66, "pairs": 919, "alive_odd": [], "trans": 25795, "sec": 6.0}
+{"M": 52, "N": 119, "A": 67, "pairs": 947, "alive_odd": [], "trans": 24804, "sec": 4.1}
+{"M": 53, "N": 121, "A": 68, "pairs": 974, "alive_odd": [], "trans": 26190, "sec": 9.8}
+{"M": 54, "N": 123, "A": 69, "pairs": 1002, "alive_odd": [], "trans": 27608, "sec": 8.0}
+{"M": 55, "N": 125, "A": 70, "pairs": 1030, "alive_odd": [], "trans": 27555, "sec": 5.5}
+{"M": 56, "N": 127, "A": 71, "pairs": 1058, "alive_odd": [], "trans": 27995, "sec": 10.0}
+{"M": 57, "N": 129, "A": 72, "pairs": 1087, "alive_odd": [], "trans": 28949, "sec": 8.9}
+{"M": 58, "N": 131, "A": 73, "pairs": 1116, "alive_odd": [], "trans": 29925, "sec": 6.7}
+{"M": 59, "N": 133, "A": 74, "pairs": 1146, "alive_odd": [], "trans": 30914, "sec": 10.5}
+{"M": 60, "N": 135, "A": 75, "pairs": 1176, "alive_odd": [], "trans": 34083, "sec": 11.5}
+{"M": 61, "N": 137, "A": 76, "pairs": 1206, "alive_odd": [], "trans": 33489, "sec": 22.6}
+{"M": 62, "N": 139, "A": 77, "pairs": 1237, "alive_odd": [], "trans": 32863, "sec": 21.1}

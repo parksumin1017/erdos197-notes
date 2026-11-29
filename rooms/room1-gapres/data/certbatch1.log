@@ -1,0 +1,14 @@
+progress 0/484 ok=1 fail=0 notproved/timeout=0 1s
+progress 50/484 ok=51 fail=0 notproved/timeout=0 25s
+progress 100/484 ok=101 fail=0 notproved/timeout=0 50s
+progress 150/484 ok=151 fail=0 notproved/timeout=0 199s
+progress 200/484 ok=201 fail=0 notproved/timeout=0 503s
+progress 250/484 ok=251 fail=0 notproved/timeout=0 818s
+progress 300/484 ok=301 fail=0 notproved/timeout=0 877s
+progress 350/484 ok=351 fail=0 notproved/timeout=0 903s
+TIMEOUT (1, 7, 1) (0.357, 0.391, 0.0014999999999999996, 0.011)
+progress 400/484 ok=400 fail=0 notproved/timeout=1 1075s
+TIMEOUT (6, 2, 7) (0.386, 0.42000000000000004, 0.0, 0.0095)
+TIMEOUT (5, 1, 5) (0.386, 0.42000000000000004, 0.0, 0.0095)
+progress 450/484 ok=448 fail=0 notproved/timeout=3 1328s
+DONE 484 ok=481 fail=0 notproved/timeout=3 1405s

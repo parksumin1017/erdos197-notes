@@ -1,0 +1,37 @@
+(0, 0, 1)  genuine                  python=True  C=True  agree  py 0.1s  C 0.05s
+(0, 0, 1)  drop 20% CNF clauses     python=True  C=True  agree  py 0.1s  C 0.04s
+(0, 0, 1)  flip lit in a lemma      python=True  C=True  agree  py 0.1s  C 0.04s
+(0, 0, 1)  truncate proof 50%       python=True  C=True  agree  py 0.1s  C 0.03s
+(0, 0, 1)  remove empty clause      python=False C=False agree  py 0.1s  C 0.04s
+(0, 0, 1)  30 random deletions      python=True  C=True  agree  py 0.1s  C 0.03s
+(3, 2, 5)  genuine                  python=True  C=True  agree  py 0.6s  C 0.16s
+(3, 2, 5)  drop 20% CNF clauses     python=True  C=True  agree  py 0.7s  C 0.18s
+(3, 2, 5)  flip lit in a lemma      python=True  C=True  agree  py 0.6s  C 0.14s
+(3, 2, 5)  truncate proof 50%       python=True  C=True  agree  py 0.6s  C 0.12s
+(3, 2, 5)  remove empty clause      python=False C=False agree  py 0.7s  C 0.16s
+(3, 2, 5)  30 random deletions      python=True  C=True  agree  py 0.6s  C 0.15s
+(1, 4, 3)  genuine                  python=True  C=True  agree  py 1.9s  C 0.19s
+(1, 4, 3)  drop 20% CNF clauses     python=True  C=True  agree  py 2.0s  C 0.16s
+(1, 4, 3)  flip lit in a lemma      python=True  C=True  agree  py 2.3s  C 0.23s
+(1, 4, 3)  truncate proof 50%       python=True  C=True  agree  py 2.1s  C 0.19s
+(1, 4, 3)  remove empty clause      python=False C=False agree  py 2.4s  C 0.23s
+(1, 4, 3)  30 random deletions      python=True  C=True  agree  py 2.1s  C 0.19s
+(6, 1, 7)  genuine                  python=True  C=True  agree  py 8.2s  C 0.28s
+(6, 1, 7)  drop 20% CNF clauses     python=True  C=True  agree  py 7.4s  C 0.31s
+(6, 1, 7)  flip lit in a lemma      python=True  C=True  agree  py 6.7s  C 0.29s
+(6, 1, 7)  truncate proof 50%       python=True  C=True  agree  py 6.5s  C 0.25s
+(6, 1, 7)  remove empty clause      python=False C=False agree  py 6.2s  C 0.32s
+(6, 1, 7)  30 random deletions      python=True  C=True  agree  py 6.6s  C 0.39s
+(2, 7, 1)  genuine                  python=True  C=True  agree  py 0.6s  C 0.12s
+(2, 7, 1)  drop 20% CNF clauses     python=False C=False agree  py 0.1s  C 0.08s
+(2, 7, 1)  flip lit in a lemma      python=True  C=True  agree  py 0.5s  C 0.12s
+(2, 7, 1)  truncate proof 50%       python=True  C=True  agree  py 0.5s  C 0.11s
+(2, 7, 1)  remove empty clause      python=False C=False agree  py 0.6s  C 0.13s
+(2, 7, 1)  30 random deletions      python=True  C=True  agree  py 0.6s  C 0.11s
+(5, 5, 5)  genuine                  python=True  C=True  agree  py 8.7s  C 0.38s
+(5, 5, 5)  drop 20% CNF clauses     python=True  C=True  agree  py 9.1s  C 0.60s
+(5, 5, 5)  flip lit in a lemma      python=True  C=True  agree  py 8.3s  C 0.38s
+(5, 5, 5)  truncate proof 50%       python=True  C=True  agree  py 8.3s  C 0.34s
+(5, 5, 5)  remove empty clause      python=False C=False agree  py 7.9s  C 0.36s
+(5, 5, 5)  30 random deletions      python=True  C=True  agree  py 8.3s  C 0.32s
+agree 36, disagree 0

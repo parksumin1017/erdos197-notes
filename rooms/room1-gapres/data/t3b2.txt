@@ -1,0 +1,4 @@
+r=12: not proved (4.7s)
+r=13: not proved (2.6s)
+r=14: not proved (3.2s)
+r=15: not proved (1.4s)

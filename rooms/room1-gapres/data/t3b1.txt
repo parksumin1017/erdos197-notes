@@ -1,0 +1,4 @@
+r=8: PROVED for u>=18 (A>=296); below threshold SAT exceptions/unchecked: [] (296.4s)
+r=9: not proved (5.7s)
+r=10: not proved (4.7s)
+r=11: not proved (5.3s)
