@@ -1,11 +1,11 @@
 # room4-cex STATUS
-- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-11-29 23:02 KST / 기준 main 커밋: fc6c74f
+- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-11-29 23:40 KST (PM 2회차) / 기준 main 커밋: fc6c74f
 
 ## 1. 한 줄 요약
-교대 소유 + 소수팀 간격 ≥ 3에서, ω-열거의 "이른 반사점 쌍"이 큰 창마다 소수팀 전원의 변위(WMD)를 강제하고(Lemma EP, 손 증명), 여기에 단일 사용과 mod 4 분할을 더하면 M=8·12의 4블록 유한 모델이 UNSAT이 된다(Lemma P5·Q4 등 짧은 순환 증명서). 그러나 "큰 창마다 짧은 순환 배치가 반드시 존재한다"는 존재 보조정리는 미해결이며, P5 하나로는 거짓이다.
+3번 방의 Theorem C 회전 구멍 색칠(ε = 1/10)은 4블록 순서 판정에서 시험한 30개 전부 UNSAT이었다(반례 후보 0). 죽이는 재료는 WMD가 아니라 단일 사용이고, 결정적 기반에서는 새 보조정리 L5로 "모든 큰 소수 이음매에서 double duty"가 ω에서 증명된다(Theorem TC-L5). 그러나 Kasel L-DOUBLE-DUTY(notes/79 §1)는 금지가 아니라 가격(앵커에서 |O_m∩T|+1개의 뒤집힌 쌍)이며, double duty는 창마다 Θ(M)개씩 상례로 나타난다. 따라서 4번 방 결과는 존재 규모 수요 하한일 뿐 GAP-AFFORD′를 닫지 못한다(NG4). 닫으려면 존재 미만 지불이 무한히 자주 일어난다는 공급 쪽 진술이 따로 필요하다.
 
 ## 2. 결과 표
-경로는 `rooms/room4-cex/` 기준. 재현 명령은 `code/`에서 실행(스크립트가 `/root/gapafford_cex` 경로를 가정하므로 해당 경로에 복사하거나 `sys.path`/출력 경로를 맞출 것). 기호는 §3.
+경로는 `rooms/room4-cex/` 기준. 재현 명령은 `rooms/room4-cex/`에서 `python3 code/...`로 실행한다. 스크립트는 자기 위치 기준 경로를 쓴다(데이터는 `../data/`, 없으면 스크립트 폴더). 필요 패키지는 python-sat. 기호는 §3.
 
 | ID | 진술 (가정·범위 포함, 정확히) | 등급 | 근거 파일 | 재현 명령 |
 |---|---|---|---|---|
@@ -25,7 +25,14 @@
 | R14 | M=12 4블록 SAT 해 27개(블록 1 패턴 27종): 블록 0~3 색칠 고정 5블록 연장이 단일 사용(팀 B) 아래 27/27 UNSAT, 단일 사용 OFF 27/27 SAT. | FINITE-UNSAT (각 사례) / 일반화는 EMPIRICAL | results.jsonl (exp=sample4, ext5); code/sample4.py, ext5.py | `python3 code/ext5.py data/witness/s4_M12_a_1.json` |
 | R15 | P5·P6의 모든 사본을 금지해도 축(ABAB, 간격 3, 하한 1/4, 상한 1/2, mod 4 또는 mod 3+4)을 만족하는 색칠이 M=8,12,16,24,32에서 존재. 그 색칠들은 WMD+단일 사용 순서 판정에서 모두 UNSAT(증명서 16,14,7,5,4 AP). | EMPIRICAL (유한 SAT 증거 저장, 독립 검증 미실시) | data/witness/p5avoid_*.json; results.jsonl (exp=p5avoid, ordchk) | `python3 code/p5avoid.py 32 P5,P6`; `python3 code/ordchk.py data/witness/p5avoid_M32_P5P6.json` |
 | R16 | 구멍(소수에 길이 \|B\|/4, \|B\|/2, B1·B2·B3의 아래·가운데·위) 강제 색칠 96개 표본(M=16, 32): WMD+단일 사용 아래 전부 UNSAT, 증명서 4~61 AP. | EMPIRICAL | results.jsonl (exp=holes); code/holes.py | `python3 code/holes.py 32 B1bot 2 4` |
-| R17 | 존재 보조정리: mod 4 분할 + 간격 ≥3 + 밀도 공리 ⇒ 큰 창마다 P5 또는 다른 짧은 순환 배치 존재. | CONJECTURE | lemma_drafts.md (Assembled skeleton, Addendum 2) | — |
+| R17 | 존재 보조정리(일반 축): mod 4 분할 + 간격 ≥3 + 밀도 공리 ⇒ 큰 소수 이음매마다 (EP 변위 + 그 이음매의 double duty 없음) 아래 AP ≤ S개, 점 ≤ 2S개의 모순 증명서가 (N/2, 4N] 안에 존재(S 상수). Theorem C 족에서는 S = 7로 증명(R24). 일반 축에서는 미증명. | CONJECTURE | lemma_drafts.md (Addendum 3) | — |
+| R23 | **Lemma L5 (이음매 빗)**: B_{i−1}=(N/2,N], B_i=(N,2N], T가 B_i 소수. 소수값 y<y'=y+d에 대해 T∩B_{i−1} 전부가 y, y'보다 앞서고 a=y−5d, a+2d, a+3d, a+4d=y−d ∈ T∩B_{i−1}이면 3-AP 없는 순서가 없다(AP 5개, 점 6개). | PROVED-HUMAN | lemma_drafts.md (Addendum 3); data/logs/theoremC.jsonl (M=32, φ=0.8 증명서가 a=34, d=7 사례) | `python3 code/theoremC_gen.py 32 4 0.8` |
+| R24 | **Theorem TC-L5**: 결정적 Theorem C 색칠(O_t 소수 = 잔여 {t, t+3} mod 7, 소유 A ⟺ t 홀수, 구멍 폭 ε_t ≤ 1/10, 위상 임의)의 팀 T의 3-AP 없는 ω-순서에서, 충분히 큰 모든 t(T가 O_t 소수 소유)에 대해 T∩O_t의 어떤 값이 double duty(β_{t−1}의 높은 원소이자 β_t의 낮은 원소). 따라서 Inv_T(2^{t−1}) ≥ \|O_t∩T\|+1. 증명서 크기 AP ≤ 7, 점 ≤ 10(t와 무관), t ≥ max(10, t_EP). | PROVED-HUMAN (자체 검토) + 산술 부분 수치 확인 660사례(t ≥ 9 전부 성립) | lemma_drafts.md (Addendum 3); REPORT.md §13.3; code/tc_l5.py; data/logs/tc_l5_7_17.json | `python3 code/tc_l5.py 7 17` |
+| R25 | Theorem C 색칠(ε = 1/10, 구멍 t ≥ 3 전 블록, φ_A ∈ {0, 0.1, …, 0.9}, φ_B = φ_A+1/2), 4블록 M=8·16·32, 존재형 WMD + 두 팀 단일 사용: 30/30 UNSAT. 증명서 5~32 AP. 분류: P5 6개, P5 퇴화형(y2=y1) 2개, L5 1개, 새 패턴 21개. 축을 전부 만족하는 경우는 M=32의 9개(크기 16 블록은 mod 4 분할 실패, 밀도 미달 3회). | FINITE-UNSAT | REPORT.md §13.2; data/logs/theoremC.jsonl; code/theoremC_gen.py, classify_tc.py, run_tc.sh | `bash code/run_tc.sh`; `python3 code/classify_tc.py` |
+| R26 | 비교(Theorem C 가정 밖, ε = min(0.9, 6/t)): 3번 방과 같은 t ≥ 6 구멍에서 M=8·16·32 × φ 0, 0.5 → 6/6 UNSAT. 모든 블록 구멍판은 M=8 SAT(블록 0·1 소수가 비어 WMD 공허, 축 위반 — 반례 아님), M=16·32 UNSAT. | FINITE-UNSAT (비교용, 가정 밖) | data/logs/theoremC.jsonl (eps 필드 "OUTSIDE HYPOTHESIS"), data/logs/theoremC_SAT_M8_phi*.json | `python3 code/theoremC_gen.py 32 4 0.0 --room3 --hole_from 6` |
+| R27 | 절제: 같은 Theorem C 색칠(ε = 1/10)에서 WMD만 → 30/30 SAT, 단일 사용만 → 31/31 UNSAT(M=8·16·32). | FINITE-UNSAT / SAT (각 사례) | data/logs/theoremC_ablate.jsonl; code/tc_ablate.py | `python3 code/tc_ablate.py 32 0.0 0 1` |
+| R28 | 고정 Theorem C 색칠(ε = 1/10) 4블록 창의 모든 3-AP 없는 순서에서 double-duty 값 수의 최솟값(정확, WMD 없음): M=8 → 12(φ 0), 10(φ 0.5) / 가운데 값 48. M=16 → 50(φ 0), 46(φ 0.5) / 가운데 값 96. WMD를 더해도 M=8은 같음. | FINITE-UNSAT (하한 쪽) + SAT 증인 (상한 쪽) | data/logs/theoremC_mindd.jsonl; code/tc_mindd.py | `python3 code/tc_mindd.py 16 0.0 0 96` |
+| R29 | "단일 사용"(double duty 금지)은 ω에서 공짜가 아니다: Kasel L-DOUBLE-DUTY는 가격이며(R24의 결론이 바로 그 가격), double duty는 창마다 Θ(M)개 강제된다(R28). 따라서 R10·R25·R24는 GAP-AFFORD′에 대해 존재 규모 수요 하한이고, 공급 상한이 없으면 모순이 아니다(NG4). | PROVED-HUMAN (논리적 귀결; NG4는 Kasel notes/62 §4) | REPORT.md §13.6; §8 아래 | — |
 | R18 | 다수팀도 창마다 Θ(M) 지불 | RETRACTED | REPORT.md §2.1 | `python3 code/majority.py 16 3 1 --asplit 4` |
 | R19 | 블록 2 비둘기집(Adv_B(1)+D_B(2) > \|B∩B2\|)으로 5블록 충돌 폐쇄 | RETRACTED | REPORT.md §3.2 | — |
 | R20 | COVER-2(다수 블록 전원 역할) | RETRACTED | REPORT.md §4.1 | — |
@@ -36,6 +43,7 @@
 - `logs/patlib.json`, `logs/patlib_M8_run1.json` — 각 2,548,094 바이트, sha256 `cd94318d9becd54fd8d4fe0b44309be9ed8ba4e848149642ca320bdf53aa16ff` (패턴 CEGAR 중단 시 잘린 JSON, 동일 파일).
 - `logs/ext5_done.txt` (441 B, sha256 `14c5e8366568580a09f08ab194ce9a5ec241392b9f7949b7e8307d0abbfd26fa`), `logs/ext5_timeout.txt` (117 B, sha256 `99a4773f7a7429c93068a646cd842793ebbef5c16384b2f153fce66306c5392b`) — 진행 상태 파일.
 - `ref/` — 외부 저장소 읽기 전용 클론(erdos197-notes, Wkasel/erdos197). `__pycache__/`.
+- `logs/theoremC_M64_p0.out` 등 M=64 실행: 메모리 부족으로 판정 없이 종료, 출력은 축 표뿐이라 제외(아래 §4).
 - 5MB를 넘는 파일은 없음. 비밀정보(토큰·키) 검색 결과 없음.
 
 ## 3. 정의와 가정
@@ -48,7 +56,9 @@
 - **단일 사용**: 같은 팀의 값이 이음매 i−1에서 advanced이면서 이음매 i에서 displaced일 수 없음 — Kasel L-DOUBLE-DUTY를 **금지 제약**으로 읽은 것. Kasel 원문은 가격 진술(double duty ⇒ 그 앵커에서 존재 규모 가격)이므로, 우리의 UNSAT은 "모든 모델에 double-duty 값 존재 ⇒ 존재 규모 가격"으로 번역된다.
 - **WMD(존재형)**: 블록 i ≤ L−2의 모든 소수값이 블록 i+1의 같은 팀 값보다 뒤 — Lemma EP의 유한 완화판.
 - **큰 창**: 희소 창 i 중 이른 반사점 쌍(z0,z0')이 모두 열거된 시점 q 이후에 B_i의 소수값이 열거되는 창(EP의 "pos(y) > q"). 수식으로는 i ≥ i0 where 모든 y ∈ T∩B_i에 대해 pos(y) > q가 되는 최소 i0(q 이전 값은 유한하므로 존재).
-- **다른 방과 다를 수 있는 점**: "큰 구멍"·창 O_s·Theorem C/D의 정확한 수식은 이 방에서 확인하지 못했다(§7). 이 방의 구멍은 "한 블록의 소수에 강제로 비운 연속 구간"이다.
+- **double duty (Kasel 정의)**: u ∈ O_m이 β_{m−1}의 뒤집힌 쌍 (u′,u)의 높은 원소(u′ ∈ O_{m−1}, u ≺ u′)이면서 β_m의 뒤집힌 쌍 (u,w)의 낮은 원소(w ∈ O_{m+1}, w ≺ u). 가격(notes/79 §1): Inv_T(2^{m−1}) = x_{m−1}(T)+x_m(T) ≥ |O_m∩T|+1. 우리의 "단일 사용" = double duty 금지.
+- **Theorem C 색칠(이 방의 시험판)**: §13.1 그대로. 3번 방 NOTES §13.2의 가정(ε_t ∈ (0, 1/10], 각 홀짝 부류에서 Σε_t = ∞)에 맞추려고 ε_t = 1/10 상수를 썼다. 3번 방 실험의 ε_t = 6/t는 시험 높이에서 가정 밖이라 비교용으로만 돌렸다.
+- **이 방의 이전 구멍 실험(R16)**: "한 블록의 소수에 강제로 비운 연속 구간"으로, Theorem C의 로그 호 구멍과 다르다.
 
 ## 4. 철회·막다른 길
 - 다수팀 Θ(M) 지불(R18): 패리티 탈출로 최소 변위 O(1)(M=16·24에서 정확히 2). 다시 시도 금지.
@@ -58,38 +68,75 @@
 - DD-k만 보는 색칠 판정기(R22)·블록 3판 계단·AP-6 추가판: 전체 모델이 UNSAT인 M=8에서도 회피 색칠 존재 → 느슨함.
 - 무효 기록: 첫 maxidle 버전(ITotalizer를 하한으로 잘못 사용) 결과 무효, 해당 행 삭제·기록. 전 블록 단일 사용 M=8 L=5의 idle 판정은 기저 모델이 UNSAT이라 공허.
 - 막다른 길(계산): M=12 이상 5블록 자유 색칠 eager는 7GB에서 메모리 초과, lazy는 5000초 내 미판정. 패턴 일반화 CEGAR는 M=8에서 1700개 이상 패턴으로 발산.
+- 막다른 길(계산): Theorem C 4블록 판정 M=64는 8GB 메모리 부족으로 종료.
+- 막다른 길(논리): "큰 창마다 double duty 1개(또는 몇 개)"를 뒤집힘 수로 세어 GAP-AFFORD′와 모순을 내는 길. 가격이 선형(|O_m∩T|+1)인데 가능한 쌍 수는 제곱이고, NG4에 따라 수요 하한만으로는 닫히지 않는다. 다시 시도하려면 공급 상한이 먼저 있어야 한다.
+- 정정: 이전 STATUS의 "단일 사용 = 금지 제약"은 모델 정의로는 맞지만, ω에서 저절로 성립하는 가정이 아니다(R28: double duty는 상례).
 
 ## 5. 지금 실행 중인 작업
-없음(모든 백그라운드 작업 종료).
+없음(모든 백그라운드 작업 종료). DRUP 인증과 구멍 위치 전수 탐색은 PM 지시로 보류·취소.
 
 ## 6. 다음 태스크 제안 (우선순위순, 최대 3개)
-1. **존재 보조정리의 구조적 증명 시도**
-   - 목표: 모두-disp + EP를 블록 내부 등차열(mod 4 분할이 보장)을 따라 반복 적용하는 귀납 논증으로, 패턴 하나가 아니라 모든 역할-일관 순서에 대해 짧은 순환을 강제.
-   - 산출물: lemma_drafts.md의 증명 또는 반례 구조.
-   - 중단 기준: 정확한 M=16 4블록 판정에서 WMD+단일 사용+mod 4가 SAT로 나오면(유한 반례) 중단·방향 전환.
-   - 자기 평가: 성공하면 모든 큰 창(모든 M)에 대한 진술로 이어진다.
-2. **R10의 인증**
-   - 목표: M=8·12 4블록 UNSAT을 DRUP/DRAT 증명 로그(CaDiCaL proof 출력 + drat-trim)로 독립 검증.
-   - 산출물: 증명 파일(크기에 따라 해시만), 검증 로그.
-   - 중단 기준: 증명 파일이 수 GB를 넘거나 drat-trim이 수 시간 내 끝나지 않으면.
-   - 자기 평가: 유한 사례만 강화(FINITE-UNSAT → CERTIFIED).
-3. **구멍 포함 정확 판정(표본이 아닌 전수)**
-   - 목표: M=16 4블록, WMD 강제 + mod 4 + 단일 사용 + 블록별 길이 1/4 구멍(위치 고정)에서 전체 SAT 판정.
-   - 산출물: 위치별 SAT/UNSAT 표.
-   - 중단 기준: 각 판정 2시간 초과.
-   - 자기 평가: 유한 사례만 늘림. 다만 SAT가 나오면 존재 보조정리의 반례 후보.
+1. **공급 쪽 고리: 존재 미만 지불이 무한히 자주 일어나는가**
+   - 목표: 어떤 팀이 무한히 많은 소수 앵커에서 Inv_T(2^{m−1}) ≤ |O_m∩T|를 지불해야 한다는 진술의 성립 여부를 Kasel 원장(T-TEL″, L-2PRICE, P3)에서 검토. 성립하면 R24와 합쳐 Theorem C 족이 닫힌다.
+   - 산출물: 진술 또는 반례 구조(유한 모델에서 "모든 소수 앵커에서 존재 규모 지불"이 가능한 순서의 존재 여부). 4블록 Theorem C 창에서 Inv_T 최솟값을 정확히 재는 것부터.
+   - 중단 기준: 유한 모델에서 모든 앵커가 존재 규모를 지불하는 순서가 쉽게 나오면(공급 상한 없음) 중단.
+   - 자기 평가: GAP-AFFORD′에 직접 닿는 유일한 고리. 실패해도 "4번 방 결과의 한계"가 확정된다.
+2. **TC-L5를 격자 없는 색칠로 일반화**
+   - 목표: L5가 쓴 "한 잔여류가 통째로 T"를 mod 4 분할·밀도 공리에서 나오는 약한 성질로 바꿔, 일반 축에서 S 상수 증명서의 존재(R17)를 증명.
+   - 산출물: lemma_drafts.md 증명 또는 반례 색칠.
+   - 중단 기준: P5/P6/L5 회피 색칠이 M=32에서 순서 판정까지 통과하면 반례.
+   - 자기 평가: 성공해도 1번 없이는 수요 하한까지만.
+3. **double duty 덧셈적 가격 보조정리의 진위**
+   - 목표: 값-서로소 증인을 가진 k개의 double duty가 k·|O_m∩T|에 가까운 가격을 강제하는지 손·기계로 확인.
+   - 산출물: 보조정리 또는 반례(M=8·16에서 R28의 순서들의 실제 Inv_T).
+   - 중단 기준: 반례 1개.
+   - 자기 평가: 성립해도 제곱 상한(C0 증인 528/640)과 비교해 모순은 어렵다. 우선순위 낮음.
 
 ## 7. 다른 방과의 접점
 - 받아야 할 것:
-  - 3번 방: ALT-ORBIT의 O_s·구멍 정의, Theorem C/D의 정확한 수식(빈틈 질량의 정의와 합 발산 조건). §3·§8 Q3의 대조에 필요.
+  - 3번 방: Theorem D의 덮개 조건 수식(R17 일반화에 필요). Theorem C 생성 논리는 room3-cover 브랜치에서 읽어 받았다.
   - DOUBLING-BRIDGE 방: 가젯 6,408개의 정의(다리의 블록 배치, 반사점 위치)와 데이터.
 - 줄 수 있는 것:
+  - 3번 방에: Theorem TC-L5(R24) — R19(회전 구멍 색칠 사멸)의 "모든 높이" 부분을 L-DOUBLE-DUTY 가격 형태로 증명. 3번 방 R18의 창별 모순과 달리 높이와 무관한 상수 크기 증명서. 절제 결과(R27): 우리 모델의 추가 재료는 단일 사용.
   - Lemma EP: 큰 창마다 WMD 강제(고정된 이른 반사점 쌍의 2배 다리) — 다른 방의 궤도·다리 논증에 그대로 쓸 수 있는 ω 사실.
   - Lemma P5·Q4·AP-6·DD-k: 짧은 순환/double-duty 패턴과 증명.
   - 5블록 core K2, 증명서 분류(다리 33~63%, 조밀 옥타브 내부 AP 7~30%).
   - P5/P6 회피 색칠(data/witness/p5avoid_*.json): 단일 패턴 존재 논증의 반례.
 
 ## 8. PM 질문 답변
+**[2회차 핵심] L-DOUBLE-DUTY의 원문과 가격, 그리고 "큰 창마다 double duty 1개"가 GAP-AFFORD′와 모순인가**
+- 원문 위치: Kasel `notes/79-afford-tournament.md` §1 "S1 RECURSION — Lemma L-DOUBLE-DUTY [PROVED, machine-exact ×2]"(사전 등록 §0 S1). 세 번째 규모(M=24) 재검증은 `notes/80-final-adjudication.md` §1, 원장 등재는 `notes/50-assembly.md`.
+- 정확한 진술: u ∈ O_m이 β_{m−1}의 뒤집힌 쌍 (u′,u)의 높은 원소(u′ ∈ O_{m−1}, pos(u) < pos(u′))이면서 β_m의 뒤집힌 쌍 (u,w)의 낮은 원소(w ∈ O_{m+1}, pos(w) < pos(u))이면 **Inv_T(2^{m−1}) = x_{m−1}(T) + x_m(T) ≥ |O_m∩T| + 1**. 날카로움은 M=8(5에서 SAT)과 M=16(9에서 SAT)에서 확인됐다.
+- **double duty 하나의 비용**: 앵커 2^{m−1}(이음매 β_{m−1}, β_m)에서 |O_m∩T|+1개의 뒤집힌 쌍. 금지가 아니라 가격이다. Kasel의 독해는 "존재 미만 지불(Inv ≤ |O_m∩T|)이면 이웃 경계의 민트 값이 서로 다르다".
+- **판정: 아니다.** "큰 창마다 double duty 최소 1개"만으로는 GAP-AFFORD′와 모순이 나지 않는다.
+  - 그것이 주는 것은 Inv_T(2^{m−1}) ≥ |O_m∩T|+1이라는 앵커별 수요 하한이다. NG4(notes/62 §4): 예산 하한만으로는 닫을 수 없고, 쌍은 어디서나 과지불해서 피한다.
+  - 크기 비교: 가격은 선형(≈ 소수 밀도 × 2^m)이고, 그 앵커에서 가능한 쌍 수는 |O_{m−1}∩T||O_m∩T| + |O_m∩T||O_{m+1}∩T|로 제곱이다. Kasel의 C0 증인은 약 640쌍 중 528쌍을 지불하므로 존재 규모 지불은 실제로 일어난다.
+  - 몇 개·어떤 규모가 필요한가: 뒤집힘 화폐로는 **창마다 몇 개라도 부족**하다. 같은 옥타브의 double duty k개는 원문 증명으로는 여전히 |O_m∩T|+1만 준다. 덧셈적 가격이 있다 해도 상한이 2|O_m∩T|라 제곱 상한에 못 미친다. 측정해 보면 double duty는 이미 창마다 Θ(M)개다(R28: M=16에서 가운데 값의 약 절반).
+  - 모순에 필요한 것은 **공급 쪽 상한**이다. 예: 한 팀이 무한히 많은 자기 소수 앵커에서 Inv_T(2^{m−1}) ≤ |O_m∩T|를 지불한다. 이것이 있으면 R24(Theorem C 족)나 R17(일반 축)과 즉시 모순이지만, 이 진술은 GAP-AFFORD′의 한 형태다.
+- **4번 방 결과 전체의 가치**:
+  - R10·R25(유한 UNSAT)와 R24(ω 정리)는 "그 창(그 앵커)에서 존재 규모 지불이 강제된다"는 수요 쪽 결과로 읽어야 한다. 기존 3블록 하한 v*(N)보다 훨씬 강한 하한이고, 회전 구멍(궤도 면역) 색칠에도 걸린다.
+  - 그러나 단일 사용을 금지로 둔 모델의 UNSAT을 GAP-AFFORD′의 증거로 쓸 수는 없다. 공급 상한이 없으면 GAP-AFFORD′를 닫지 않는다. 다음 일(§6-1)은 바로 그 공급 고리다.
+
+**[2회차] Q5. EP의 이른 쌍은 3번 방 R18 다리 씨앗과 같은 메커니즘인가 / 실제 모순을 만드는 추가 재료는 무엇인가**
+- 같은 메커니즘이다: 둘 다 "놓인 반사점 z ≺ x ⇒ 2x − z ≺ x"(L-STEP, lem:orbit, 2배 다리)다. 차이는 다음과 같다.
+  - EP는 차이 < g인 두 점 {z0, z0'}만 쓰고, 상대팀 간격 ≥ g 덕분에 큰 창의 모든 소수값에 다리가 반드시 걸린다. 색칠과 무관한 최소 씨앗이다.
+  - R18의 Π(= X∩[1,64] 등)는 색칠에 따라 걸리는 모든 다리를 쓰고, 추가로 "Π 전체가 창보다 앞"이라는 위치 전제를 둔다.
+  - z0, z0' ≤ max Π이면 EP의 씨앗은 R18 씨앗의 부분집합이다. Prop P에 따라 EP의 닫힘만으로는 Theorem C 색칠이 죽지 않는다.
+- 추가 재료는 **단일 사용**이다(이 방 모델 기준). Theorem C 색칠(ε = 1/10)에서:
+  - WMD(= EP의 유한판, Prop P의 닫힘 부류)만 → 30/30 SAT.
+  - 단일 사용만 → 31/31 UNSAT(R27).
+  - 단일 사용은 "변위된 y는 아래 블록 어떤 같은 팀 값보다도 먼저 오지 않는다"는 닫힘 밖의 부등식이다. TC-L5에서도 EP는 변위만 주고, 모순은 단일 사용이 준 "아래 블록 전부가 y보다 앞"과 AP 5개에서 나온다.
+  - 3번 방 R18의 추가 재료는 "Π가 창보다 앞" + AP 가운데 규칙 전파로, 우리와 다른 재료다.
+  - 단일 사용은 Kasel 원문에서 가격이므로, 이 재료가 실제로 주는 결론은 "존재 규모 지불이 강제된다"까지다(위 핵심 질문).
+
+**[2회차] 과제별 상태**
+- 1(Theorem C 교차 시험): §13.1~13.4, R25~R27. ε = 1/10 고정, φ 10개, M=8·16·32. 반례 후보 없음.
+- 2(L-DOUBLE-DUTY): 위 핵심 질문.
+- 3(존재 보조정리): Theorem C 족에서 증명(R24, 증명서 크기 AP ≤ 7·점 ≤ 10, t ≥ max(10, t_EP)). 일반 축은 CONJECTURE(R17), 크기 목표는 상수 S.
+- 4(보류): DRUP 인증·구멍 위치 전수 탐색은 하지 않음.
+- 5(경로): `code/` 전 스크립트의 `/root/gapafford_cex` 하드코딩을 스크립트 위치 기준(`_ROOT`, `_DATA = ../data`)으로 바꿈. 다른 작업 디렉터리에서 `ordchk.py`로 R15 증명서(M=16, 7 AP)를 재현해 확인.
+
+**[1회차 답변 — 유지]**
 **Q1. Lemma EP·P5의 정확한 진술과 등급, M=8·12 4블록 UNSAT의 인증 여부**
 - Lemma EP: 표 R7의 진술 그대로. 등급 PROVED-HUMAN(자체 검토만).
 - Lemma P5: 표 R8의 진술 그대로(조건 y2 < y1+2d 포함). 등급 PROVED-HUMAN(자체 검토만).

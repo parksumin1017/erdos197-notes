@@ -1,8 +1,12 @@
 """chain2.py M L [--desig D] [--pay A,B,AB,...] [--asplit 3,4] [--asplit_min 4]
            [--nosu] [--minfrac 4] [--seam_cap b] [--fix w.json] [--tl secs] [--tag x]
 Single decision run of the chunked witness model; witness audited by cex.audit."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import argparse, os, sys, time
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import audit, save_witness, load_witness, log
 from cex2 import Model2
 
@@ -54,7 +58,7 @@ if w:
     row["double_duty"] = {t: len(au["double_duty"][t]) for t in "AB"}
     name = (f"c2_M{a.M}_L{a.L}_{desig}_pay{'-'.join(m.pay)}_as{'-'.join(map(str, mods))}"
             f"_su{int(not a.nosu)}_f{a.minfrac}{a.tag}.json")
-    os.makedirs('/root/gapafford_cex/witness', exist_ok=True)
-    save_witness(w, '/root/gapafford_cex/witness/' + name)
+    os.makedirs(_DATA + '/witness', exist_ok=True)
+    save_witness(w, _DATA + '/witness/' + name)
     row["witness"] = name
 log(row)

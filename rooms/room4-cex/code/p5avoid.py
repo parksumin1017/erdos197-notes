@@ -1,7 +1,11 @@
 """p5avoid.py M [pats] : colouring-only SAT: axioms (ABAB, gap 3, floor 1/4, cap 1/2, mod-4 split) + forbid every
 instance of P5 (and P6) for both teams (shifted windows).  SAT => the existence lemma 'P5/P6 always present' fails
 at this scale; the witness colouring is saved and its B1 minority printed."""
-import sys, json; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, json; sys.path.insert(0,_ROOT)
 from patlib import generalise, colouring_solver, add_pattern, blocks_of
 from cex import log
 M=int(sys.argv[1]); which=sys.argv[2] if len(sys.argv)>2 else "P5,P6"
@@ -16,5 +20,5 @@ row={"exp":"p5avoid","M":M,"patterns":which,"mods":mods,"instances":n,"verdict":
 if ok:
     mdl=set(l for l in s.get_model() if l>0); col={v:("A" if A[v] in mdl else "B") for v in A}
     bl=blocks_of(M,4); row["B_in_B1"]=[v for v in bl[1] if col[v]=="B"]; row["A_in_B2_count"]=sum(col[v]=="A" for v in bl[2])
-    json.dump({"M":M,"L":4,"col":"".join(col[v] for v in sorted(col))},open(f"/root/gapafford_cex/witness/p5avoid_M{M}_{which.replace(',','')}.json","w"))
+    json.dump({"M":M,"L":4,"col":"".join(col[v] for v in sorted(col))},open(f"{_DATA}/witness/p5avoid_M{M}_{which.replace(',','')}.json","w"))
 log(row)

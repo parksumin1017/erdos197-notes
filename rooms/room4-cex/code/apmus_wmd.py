@@ -1,7 +1,11 @@
 """apmus_wmd.py witness.json : fixed colouring; both teams' orders; forced WMD (every minority value of block
 i<=L-2 is preceded by a same-team value of block i+1); single use both teams; AP groups -> deletion-minimal
 AP certificate."""
-import sys, json; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, json; sys.path.insert(0,_ROOT)
 from cex import load_witness, log
 from pysat.solvers import Cadical195
 w=load_witness(sys.argv[1]); M,L,col,desig=w["M"],w["L"],w["col"],w["desig"]

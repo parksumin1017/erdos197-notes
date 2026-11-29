@@ -6,8 +6,12 @@ Colouring-level search with learned order certificates (CEGAR):
     under the colouring as assumptions.  UNSAT -> the core (subset of membership literals) is a no-good:
     no colouring containing it admits AP-free orders with single use.  SAT -> genuine full witness.
 Final UNSAT of the colouring solver = the same verdict as the full model, reached through certificates."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import argparse, sys, time, json
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 import numpy as np
 from pysat.card import CardEnc, EncType
 from pysat.solvers import Cadical195
@@ -57,7 +61,7 @@ while it < a.maxit and time.time() - t0 < a.tl:
     if v == "SAT":
         verdict = "SAT"
         au = audit(w)
-        save_witness(w, f"/root/gapafford_cex/witness/cegar_M{M}_L{L}_{'-'.join(map(str,mods))}.json")
+        save_witness(w, f"{_DATA}/witness/cegar_M{M}_L{L}_{'-'.join(map(str,mods))}.json")
         break
     core = [l for l in m.solver.get_core() if abs(l) in set(m.a.values())]
     if a.shrink:   # greedy shrink of the no-good

@@ -18,8 +18,12 @@ b0  (B0 anchors, from the all-disp certificates):  u in B∩B0, y,y2 in B∩B1 w
 Regimes: mixed = some H-value disp and some B1 value notDisp; alladv = no H-value disp; alldisp = every
 B-value of B1 disp; any = no restriction.  UNSAT => every colouring+role choice in the regime is killed
 by the selected rules (a proof modulo the hand lemmas).  SAT => the rules are avoidable (relaxation)."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import argparse, json, sys, time
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from pysat.card import CardEnc, EncType
 from pysat.solvers import Cadical195
 from cex import log
@@ -128,5 +132,5 @@ row = {"exp": "stair2", "M": M, "mods": mods, "mode": a.mode, "rules": sorted(ru
 if found:
     row["first"] = {k: found[0][k] for k in ("B_in_B1", "roles")}
     if a.save:
-        json.dump(found, open(f"/root/gapafford_cex/logs/stair2_M{M}_{a.mode}_{'-'.join(sorted(rules))}.json", "w"))
+        json.dump(found, open(f"{_DATA}/logs/stair2_M{M}_{a.mode}_{'-'.join(sorted(rules))}.json", "w"))
 log(row)

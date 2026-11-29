@@ -1,7 +1,11 @@
 """bq_pay.py M conf minfrac mods : 3-block window ABA, centre B1 with B minority.  conf=1 confines B's minority
 of B1 to the bottom quarter (bridge-free zone, Lemma GP demand = 0); conf=0 free.  Minimise B's displaced values
 (seams 0 and 1) under single use, gap 3, floor ceil(|B|/minfrac), ASPLIT mods."""
-import sys, time; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, time; sys.path.insert(0,_ROOT)
 from cex import *
 from hgraph import hgraph, max_matching
 M=int(sys.argv[1]); conf=int(sys.argv[2]); mf=int(sys.argv[3]); mods=tuple(int(x) for x in sys.argv[4].split(',') if x) if len(sys.argv)>4 else ()

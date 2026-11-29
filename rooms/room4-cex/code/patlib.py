@@ -11,9 +11,13 @@ parametric pattern (points = rational affine functions of a basis), enumerate al
 forbid them in a colouring-only SAT; candidate colourings are re-checked by the exact order oracle; new
 certificates are generalised and added.  Terminates with UNSAT (library + axioms exclude every colouring at
 this scale) or SAT (a colouring whose order problem is satisfiable: genuine finite escape)."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import sys, json, time, itertools
 from fractions import Fraction as F
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from pysat.card import CardEnc, EncType
 from pysat.solvers import Cadical195
 from cex import log
@@ -204,7 +208,7 @@ def add_pattern(s, A, inT, pat, M, L):
 if __name__ == "__main__":
     M = int(sys.argv[1]); L = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     tl = float(sys.argv[3]) if len(sys.argv) > 3 else 3000
-    libfile = sys.argv[4] if len(sys.argv) > 4 else "/root/gapafford_cex/logs/patlib.json"
+    libfile = sys.argv[4] if len(sys.argv) > 4 else _DATA + "/logs/patlib.json"
     try: lib = json.load(open(libfile))
     except Exception: lib = []
     s, A, inT = colouring_solver(M, L)
@@ -219,7 +223,7 @@ if __name__ == "__main__":
         r = order_check(col, M, L)
         if r is None:
             verdict = "SAT"
-            json.dump({"M": M, "L": L, "col": "".join(col[v] for v in sorted(col))}, open(f"/root/gapafford_cex/witness/patlib_escape_M{M}_L{L}.json", "w"))
+            json.dump({"M": M, "L": L, "col": "".join(col[v] for v in sorted(col))}, open(f"{_DATA}/witness/patlib_escape_M{M}_L{L}.json", "w"))
             break
         mus = r["mus"]
         if r["mixed"]:

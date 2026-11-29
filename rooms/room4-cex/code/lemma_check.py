@@ -6,8 +6,12 @@ in B_{i-1} and B_{i+1}; block floor: minority >= ceil(|B|/4).
 Claim: nu(G_T) >= min(|Y|, N/6 - 1) with Y = T ∩ B_i ∩ [5N/4 + 2, 2N] (coordinates
 B_i = (N, 2N]); and |Y| >= N/6 - 1 from the floor.  Hence payment >= N/6 - 1.
 """
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import random, sys
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from hgraph import max_matching
 
 

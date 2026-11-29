@@ -1,7 +1,11 @@
 """bottomq.py M L gap qfrac mods [su] : minority of every block confined to the bottom 1/qfrac of its block
 (qfrac=4 => the bridge-free bottom quarter of the sparse octave).  Minority floor = 1 (no diffuse axis).
 Decides the single-use model (both teams) and, if SAT, reports displaced counts and H-bridge counts."""
-import sys, time; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, time; sys.path.insert(0,_ROOT)
 from cex import *
 from hgraph import hgraph, max_matching
 M,L,g,q=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
@@ -23,5 +27,5 @@ if w:
         for T in "AB":
             if desig[i]==T: nus.append(max_matching(hgraph(w["col"],m.blocks,T,i)))
     row["nu_centre_minority"]=nus
-    save_witness(w,f"/root/gapafford_cex/witness/bq_M{M}_L{L}_g{g}_q{q}_{'-'.join(map(str,mods))}_su{int(su)}.json")
+    save_witness(w,f"{_DATA}/witness/bq_M{M}_L{L}_g{g}_q{q}_{'-'.join(map(str,mods))}_su{int(su)}.json")
 log(row)

@@ -1,8 +1,12 @@
 """majority.py M L centre [--asplit 4,8] [--amin 4] [--nosu] [--payer_free]
 Minimise the displaced-value count of the MAJORITY team of block `centre` at the two seams
 of the window (centre-1, centre, centre+1); everything else free.  Logs the optimum curve."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import argparse, sys, time
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import *
 p = argparse.ArgumentParser()
 p.add_argument("M", type=int); p.add_argument("L", type=int); p.add_argument("centre", type=int)
@@ -29,7 +33,7 @@ while True:
     val = len(au["disp"][maj][c - 1]) + len(au["disp"][maj][c])
     best = val
     nm = f"maj_M{a.M}_L{a.L}_c{c}_as{'-'.join(map(str,mods))}m{a.amin}_q{a.qs}_su{int(not a.nosu)}_v{val}.json"
-    save_witness(w, "/root/gapafford_cex/witness/" + nm)
+    save_witness(w, _DATA + "/witness/" + nm)
     log(dict(base, step="sat", maj_disp=val, disp={t: [len(x) for x in au["disp"][t]] for t in "AB"},
              minority_sizes=au["minority_sizes"], double_duty={t: len(au["double_duty"][t]) for t in "AB"},
              secs=s, witness=nm))

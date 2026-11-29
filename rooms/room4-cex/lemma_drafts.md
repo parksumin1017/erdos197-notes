@@ -224,3 +224,64 @@ varied. A proof therefore needs a structural argument over all role-consistent o
 inductive "descent along the minority" (all-disp forces each minority value y to sit after the dense block;
 WMD forces 2y − z0 ahead of y; iterate inside B1 using the internal APs that HSPLIT guarantees) — rather
 than exhibiting one bounded configuration. This is not done here.
+
+# Addendum 3 (2026-11-29, PM round 2): Theorem C colourings, the seam comb L5, and what single use buys
+
+## Lemma L5 (seam comb) [PROVED]
+Let B_{i−1} = (N/2, N], B_i = (N, 2N], T minority in B_i. All-disp hypothesis at seam i−1 for two minority
+values y < y' of T∩B_i: every value of T∩B_{i−1} precedes y and y'. Suppose d = y' − y and
+  a = y − 5d,  a + 2d,  a + 3d,  a + 4d = y − d  all lie in T∩B_{i−1}  (so a > N/2 and y − d ≤ N).
+Then there is no 3-AP-free order. Proof (5 APs): (a+3d, a+4d, y): both ends ≺ y ⇒ a+4d ≺ a+3d.
+(a+2d, a+4d, y'): ⇒ a+4d ≺ a+2d. (a, a+3d, y'): ⇒ a+3d ≺ a. (a+2d, a+3d, a+4d) with a+4d ≺ a+3d ⇒ a+2d ≺ a+3d.
+Now a+4d ≺ a+2d ≺ a+3d ≺ a puts a+2d between a+4d and a: the AP (a, a+2d, a+4d) is monotone. ∎
+(6 points, 5 APs; the machine found it verbatim at M = 32, phase 0.8: a = 34, d = 7, y = 69, y' = 76.)
+
+## Theorem TC-L5 (deterministic Theorem C colourings force a double duty at every minority seam) [PROVED]
+Colouring: room 3's deterministic base (minority of O_t = residues {t, t+3} mod 7, owner A ⟺ t odd) with
+holes of log-width ε_t ≤ 1/10 at arbitrary phases (each hole = one arc of λ = log2 x mod 1; removed minority
+values go to the majority). Let ≺ be a 3-AP-free ω-order of a team T. Then there is t1 such that for every
+t ≥ t1 with T the minority owner of O_t = (N, 2N], some value of T∩O_t is DOUBLE-DUTY in the sense of Kasel
+L-DOUBLE-DUTY (high member of an inverted pair at β_{t−1} and low member of one at β_t). Hence (notes/79 §1)
+    Inv_T(2^{t−1}) = x_{t−1}(T) + x_t(T) ≥ |O_t ∩ T| + 1   for all such t.
+Proof.
+(1) Arithmetic (t ≥ 10). Values ≡ y (mod 7) with y a minority residue (t or t+3) are never in the other team's
+    minority of O_{t−1} (residues t−1, t+2; differences 1, 2, 3, 4 mod 7 are nonzero), so every x ≡ y (mod 7) in
+    O_{t−1} belongs to T (holes only add values to T there). Choose y, d with d ≡ 0 (mod 7):
+    Case A — the hole of O_t misses λ ∈ [0, 0.05): y = a minority value in (N, N+7], d = 7, y' = y + 7;
+      both have λ < 0.05 once N > 397, and a = y − 35 > N/2.
+    Case B — the hole meets [0, 0.05): it lies inside λ ∈ (−0.1, 0.15), so λ ∈ [0.15, 0.9) is hole-free.
+      Let y be the smallest minority value with λ(y) ≥ 0.15, y = N(1+h), h ≤ 2^0.15 − 1 + 7/N ≈ 0.1096 + 7/N.
+      Pick d ≡ 0 (mod 7) with hN ≤ d < (0.5+h)N/5; the window has length (0.1 − 0.8h)N ≥ 0.0123N − 6 > 7 for
+      N ≥ 1024. Then y − d ≤ N, a = y − 5d > N/2, and λ(y + d) ≤ log2(1.232) < 0.31, hole-free.
+    In both cases y, y' = y + d are minority values of T in O_t and a, a+2d, a+3d, a+4d ∈ T∩O_{t−1}.
+(2) Displacement (Lemma EP). T's dense octaves contain consecutive values; fix z0 < z0' in T with z0' − z0 ≤ 2 < 3
+    = the other team's minority gap in O_{t+1}. For t large, pos(y), pos(y') > q and y > N + z0'/2, so EP gives
+    w ∈ T∩O_{t+1} with w ≺ y, and likewise for y': y and y' are low members of inverted pairs at β_t.
+(3) If neither y nor y' were double-duty, neither would be the high member of an inverted pair at β_{t−1}, i.e.
+    all of T∩O_{t−1} precedes y and y' — the all-disp hypothesis of L5 — contradiction. So y or y' is
+    double-duty, and L-DOUBLE-DUTY gives the bound. ∎
+Explicit size of the "short cycle": 5 APs on 6 points inside (N/2, 1.25N], plus 2 EP bridge APs
+(z0 or z0', y, 2y − z0^(′)) and (·, y', ·) — at most 7 APs on 10 points, independent of t; valid for
+t ≥ max(10, t_EP), where t_EP is the first octave above all values enumerated before z0, z0'.
+Machine check (`tc_l5.py`): eps ∈ {1/10, 1/20, 1/40}, 20 phases, t = 7..17 (660 cases): the configuration exists
+in all cases with t ≥ 9 (two failures at t = 7, 8, below the proof's threshold).
+
+## Explicit form of the existence lemma (general axes) [CONJECTURE, now with an explicit size target]
+For colourings satisfying the room-4 axes (alternating, gap ≥ 3, block density in [1/4, 1/2], mod-4 split) the
+target is: for every large minority seam t there is a contradiction certificate under (EP displacement + no
+double duty at seam t) using at most S APs on at most 2S points inside (N/2, 4N], with S a constant
+(TC-L5 gives S = 7 for the Theorem C family; the machine certificates have 4..61 APs on the general axes (R15, R16)
+and 5..32 APs on the Theorem C colourings at eps = 1/10, M ≤ 32). No proof for the general axes: L5 used the mod-7 lattice
+(a whole residue class of O_{t−1} owned by T), which the general axes do not supply.
+
+## What single use buys, and why it is not free (answer to PM Q2 in lemma form)
+* L-DOUBLE-DUTY (Kasel notes/79 §1) is a PRICE: a double duty at u ∈ O_m costs Inv_T(2^{m−1}) ≥ |O_m∩T| + 1.
+  "Single use" (no double duty) is therefore equivalent, for the purposes of the ledger, to a SUB-PRESENCE
+  payment hypothesis Inv_T(2^{m−1}) ≤ |O_m∩T| at that anchor.
+* Measured (`tc_mindd.py`): in the Theorem C colourings (eps = 1/10), EVERY 3-AP-free order of the 4-block
+  window has at least 12 / 10 (M = 8, phases 0 / 0.5) and 50 / 46 (M = 16) double-duty values among the 48 / 96
+  middle values — with no WMD premise at all. Double duty is ubiquitous, not exceptional.
+* So TC-L5 and the 4-block UNSATs are presence-scale DEMAND floors. By NG4 (notes/62 §4) they cannot by
+  themselves contradict GAP-AFFORD′: the pair can pay at presence scale (the C0 witness pays 528 of ~640
+  possible pairs). A contradiction needs a SUPPLY upper bound — e.g. Inv_T(2^{m−1}) ≤ |O_m∩T| at infinitely many
+  minority anchors of one team — which is a form of GAP-AFFORD′ itself.

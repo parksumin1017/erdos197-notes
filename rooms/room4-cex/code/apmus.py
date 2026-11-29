@@ -3,8 +3,12 @@ Fix the witness colouring; encode ONLY team T's enumeration order (full transiti
 single-use rule for T on the given blocks (default 1..L-2), and every T-AP as a separately selectable
 group.  If UNSAT, extract a deletion-minimal set of APs that already forces a double-duty value:
 the human-readable mechanism.  Output -> logs/apmus_<witness>.json and results.jsonl."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import sys, json, time
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import load_witness, log
 from pysat.solvers import Cadical195
 
@@ -84,4 +88,4 @@ row["mus_size"] = len(mus)
 row["mus"] = [[a, b, c, [blk[a], blk[b], blk[c]]] for a, b, c in mus]
 row["secs_total"] = round(time.time() - t0, 1)
 log(row)
-json.dump(row, open(f"/root/gapafford_cex/logs/apmus_{path.split('/')[-1]}_su{'-'.join(map(str,sub))}_s{seed}.json", "w"), indent=1)
+json.dump(row, open(f"{_DATA}/logs/apmus_{path.split('/')[-1]}_su{'-'.join(map(str,sub))}_s{seed}.json", "w"), indent=1)

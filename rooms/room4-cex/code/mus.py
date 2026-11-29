@@ -2,8 +2,12 @@
 Groups (each behind a selector literal): ASPLIT (mod, block), diffuse floor (block),
 single-use (team, block).  Gap>=3, minority cap, k=1 floor, AP-freeness are hard.
 Prints the core returned by CaDiCaL, then greedily tries to drop each core group."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import sys, time, json
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import *
 
 M, L = int(sys.argv[1]), int(sys.argv[2])

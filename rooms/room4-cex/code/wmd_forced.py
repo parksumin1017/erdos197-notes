@@ -2,7 +2,11 @@
 block i (i <= L-2) of team t = desig[i] is preceded by some t-value of block i+1 (displaced at seam i).
 (Early-pair lemma: in an omega-enumeration this holds for all but finitely many minority values.)
 Other inversions free.  Free payer, diffuse, gap 3."""
-import sys; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys; sys.path.insert(0,_ROOT)
 from cex import *
 M,L=int(sys.argv[1]),int(sys.argv[2]); mods=tuple(int(x) for x in sys.argv[3].split(',') if x) if sys.argv[3]!='-' else ()
 su=(sys.argv[4]!='off') if len(sys.argv)>4 else True
@@ -20,5 +24,5 @@ v,s,w=m.solve()
 row={"exp":"wmd_forced","M":M,"L":L,"mods":mods,"su":su,"verdict":v,"secs":s}
 if w:
     a=audit(w); row["disp"]={t:[len(x) for x in a["disp"][t]] for t in "AB"}; row["minority_sizes"]=a["minority_sizes"]; row["double_duty"]={t:len(a["double_duty"][t]) for t in "AB"}
-    save_witness(w,f"/root/gapafford_cex/witness/wmdF_M{M}_L{L}_{'-'.join(map(str,mods))}_su{int(su)}.json")
+    save_witness(w,f"{_DATA}/witness/wmdF_M{M}_L{L}_{'-'.join(map(str,mods))}_su{int(su)}.json")
 log(row)

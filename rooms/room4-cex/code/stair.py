@@ -14,8 +14,12 @@ mode mixed: require some H-value of B1 with role disp AND some B-value of B1 wit
 Colouring constraints: minority gap>=3, minority <= |B|/2, minority >= ceil(|B|/4) (diffuse),
 ASPLIT mods on blocks with |B| >= amin*mod.
 """
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import argparse, json, sys, time
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from pysat.card import CardEnc, EncType
 from pysat.solvers import Cadical195
 from cex import log
@@ -122,5 +126,5 @@ row = {"exp": "stair", "M": M, "mods": mods, "amin": a.amin, "mode": a.mode, "km
 if found:
     row["first"] = {k: found[0][k] for k in ("B_in_B1", "roles")}
     if a.save:
-        json.dump(found, open(f"/root/gapafford_cex/logs/stair_M{M}_{a.mode}_k{K}_{'-'.join(map(str,mods))}.json", "w"))
+        json.dump(found, open(f"{_DATA}/logs/stair_M{M}_{a.mode}_k{K}_{'-'.join(map(str,mods))}.json", "w"))
 log(row)

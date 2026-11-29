@@ -3,8 +3,12 @@ usage: chain.py M L [--desig D] [--payer] [--asplit 4,8] [--su] [--diffuse]
                 [--seam_cap b]  (per team per seam displaced <= b)
                 [--fix witness.json] (fix the colouring of the witness's blocks)
 """
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import argparse, os, sys, time
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import *
 
 p = argparse.ArgumentParser()
@@ -44,7 +48,7 @@ if w:
     row["minority_sizes"] = au["minority_sizes"]
     row["double_duty"] = {t: len(au["double_duty"][t]) for t in "AB"}
     name = f"chain_M{a.M}_L{a.L}_{desig}_p{int(a.payer)}_as{'-'.join(map(str,mods))}_su{int(a.su)}_d{int(a.diffuse)}{a.tag}.json"
-    os.makedirs('/root/gapafford_cex/witness', exist_ok=True)
-    save_witness(w, '/root/gapafford_cex/witness/' + name)
+    os.makedirs(_DATA + '/witness', exist_ok=True)
+    save_witness(w, _DATA + '/witness/' + name)
     row["witness"] = name
 log(row)

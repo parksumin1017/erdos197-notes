@@ -1,4 +1,8 @@
-import sys; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys; sys.path.insert(0,_ROOT)
 from cex import *; from cex2 import Model2
 w=load_witness('witness/chain_M16_L3_ABA_p1_as_su1_d1.json')
 print(audit(w)['inv_counts'])

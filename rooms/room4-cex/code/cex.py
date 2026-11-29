@@ -19,6 +19,10 @@ Finite model W(M, L, desig):
 Transitivity is added lazily (3-cycles found in the model's tournaments);
 the final model is always a genuine linear order on every team.
 """
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import json
 import sys
 import time
@@ -318,7 +322,7 @@ def load_witness(path):
     return w
 
 
-def log(row, path="/root/gapafford_cex/results.jsonl"):
+def log(row, path=_DATA + "/results.jsonl"):
     row["ts"] = time.strftime("%Y-%m-%d %H:%M:%S")
     with open(path, "a") as f:
         f.write(json.dumps(row) + "\n")

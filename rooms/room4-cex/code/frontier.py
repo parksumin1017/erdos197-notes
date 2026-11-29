@@ -7,8 +7,12 @@ NOT be procrastinated for window i).  For hidden points H = T ∩ (N, 5N/4] and 
 Upper points (y > 5N/4) are covered through H-bridges (Lemma GP) -- payments of y or of u in B_{i-1},
 never by procrastination; reported as |Y_up|.
 The minority of B_i may carry a hole (ALT-ORBIT): 'bottom' = (N, N+L], 'top' = (2N-L, 2N], or none."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import random, sys, json
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from hgraph import max_matching
 from lemma_lb import sparse_set
 from cex import log
@@ -47,5 +51,5 @@ if __name__ == "__main__":
             for frac in (2, 8, 32, 128, 512):
                 r = analyse(N, g, rng, hole, L, N // frac); out.append(r)
                 print(json.dumps(r))
-    json.dump(out, open('/root/gapafford_cex/logs/frontier.json', 'w'), indent=1)
+    json.dump(out, open(_DATA + '/logs/frontier.json', 'w'), indent=1)
     log({"exp": "frontier", "rows": len(out), "file": "logs/frontier.json"})

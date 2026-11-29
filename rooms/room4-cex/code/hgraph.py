@@ -4,8 +4,12 @@ u in B_{i-1}, y in B_i, z in B_{i+1}, non-monotonicity forces u displaced at
 seam i-1 or y displaced at seam i.  So D_T(i-1) ∪ D_T(i) is a vertex cover of
 the bipartite graph G_T(i) = {(u,y)}; by König, |D_T(i-1)|+|D_T(i)| >= nu(G_T(i)).
 Prints nu vs actual displaced counts for every (team, centre block)."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import sys
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import load_witness, audit
 
 

@@ -3,8 +3,12 @@ Case analysis on the roles of chosen values ys (team T, block j): role in {adv (
 block j-1), disp (some value of block j+1 precedes it), idle}.  Uses only the APs listed in apfile
 (an apmus json) + full transitivity + single-use on blocks 1..L-2.  For each role vector prints
 SAT/UNSAT and a deletion-minimal AP subset."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import sys, json, itertools
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import load_witness, log
 from pysat.solvers import Cadical195
 
@@ -61,6 +65,6 @@ for roles in itertools.product(["adv", "disp", "idle"], repeat=len(ys)):
         rec["mus"] = sorted(G[g] for g in core)
     out.append(rec)
     print(json.dumps(rec))
-json.dump(out, open("/root/gapafford_cex/logs/cases_" + sys.argv[1].split('/')[-1], "w"), indent=1)
+json.dump(out, open(_DATA + "/logs/cases_" + sys.argv[1].split('/')[-1], "w"), indent=1)
 log({"exp": "cases", "witness": sys.argv[1].split('/')[-1], "ys": ys,
      "summary": [(r["roles"], r["verdict"], len(r.get("mus", []))) for r in out]})

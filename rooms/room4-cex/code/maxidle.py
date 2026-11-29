@@ -1,5 +1,9 @@
 """maxidle.py M L desig team j mods(or -) [tl]: maximise the number of IDLE values of team in block j."""
-import sys, time; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, time; sys.path.insert(0,_ROOT)
 from cex import *
 M,L,desig,T,j=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],sys.argv[4],int(sys.argv[5])
 mods=tuple(int(x) for x in sys.argv[6].split(',')) if sys.argv[6]!='-' else ()

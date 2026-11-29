@@ -1,15 +1,19 @@
 """payment.py M L [single_use 0/1] [diffuse 0/1] [desig]
 Minimise total #displaced values (both teams, all seams) for the alternating
 designation; log the optimum curve + save every improving witness."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import sys, os, time
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from cex import *
 
 M, L = int(sys.argv[1]), int(sys.argv[2])
 su = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 df = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 desig = sys.argv[5] if len(sys.argv) > 5 else ("AB" * L)[:L]
-os.makedirs('/root/gapafford_cex/witness', exist_ok=True)
+os.makedirs(_DATA + '/witness', exist_ok=True)
 t0 = time.time()
 payer = int(sys.argv[6]) if len(sys.argv) > 6 else 0
 lag = int(sys.argv[7]) if len(sys.argv) > 7 else 0
@@ -33,7 +37,7 @@ while True:
     total = sum(sum(x) for x in nd.values())
     best = total
     tag = f"M{M}_L{L}_{desig}_su{su}_d{df}_p{payer}_lag{lag}_as{'-'.join(map(str,mods))}_disp{total}"
-    save_witness(w, f"/root/gapafford_cex/witness/{tag}.json")
+    save_witness(w, f"{_DATA}/witness/{tag}.json")
     log({"exp": "payment_step", "M": M, "L": L, "desig": desig, "su": su, "diffuse": df, "payer": payer, "lag": lag, "asplit": mods,
          "total_disp": total, "disp_per_team_seam": nd, "inv_counts": a["inv_counts"],
          "double_duty": {t: len(a["double_duty"][t]) for t in "AB"},

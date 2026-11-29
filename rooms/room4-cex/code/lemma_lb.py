@@ -5,8 +5,12 @@ Team T is sparse (minority, gap >= g) in B_i, B_{i-2}, B_{i-4}, ... and dense in
 the other team S is the minority (gap >= g) in T's dense octaves.  Hidden points H = T ∩ (N, 5N/4].
 Long bridge: (z, y, 2y-z), z in T, z <= N/2, y in H, 2y-z in T ∩ B_{i+1}.
 Claim (g >= 6): nu(G_long) >= |H| - 3 ;  (g = 5): nu >= |H|/2 - 3.  Prints min over trials of nu - |H| etc."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import random, sys
-sys.path.insert(0, '/root/gapafford_cex')
+sys.path.insert(0, _ROOT)
 from hgraph import max_matching
 
 def sparse_set(lo, hi, g, rng, dens, mode):

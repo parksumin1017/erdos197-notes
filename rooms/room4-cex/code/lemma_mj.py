@@ -2,8 +2,12 @@
 T minority (gap>=3) in B_i.  Claim: for each parity p with Z_p = S ∩ (2N,3N] ∩ (p mod 2) nonempty,
 nu(G_S) >= floor(|E_p|/2), E_p = S ∩ B_{i-1} ∩ (p mod 2).  Also reports the escape value:
 nu when S puts B_{i-1}-minority in parity p and keeps (2N,3N] free of parity p."""
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
 import random, sys
-sys.path.insert(0,'/root/gapafford_cex')
+sys.path.insert(0,_ROOT)
 from hgraph import max_matching
 from lemma_check import rand_sparse
 rng=random.Random(11); fails=0; n=0

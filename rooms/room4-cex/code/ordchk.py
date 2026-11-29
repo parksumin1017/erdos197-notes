@@ -1,4 +1,8 @@
-import sys, json, time; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, json, time; sys.path.insert(0,_ROOT)
 from patlib import order_check
 from cex import log
 f=sys.argv[1]; w=json.load(open(f)); M,L=w["M"],w["L"]

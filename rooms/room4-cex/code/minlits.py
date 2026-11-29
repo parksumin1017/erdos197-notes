@@ -1,7 +1,11 @@
 """minlits.py M L mods target [--su]: minimise a count in the free-payer model (default single-use OFF).
 target: advB1 = #B values of B2 advanced at seam 1 ; dispB2 = #B values of B2 displaced at seam 2 ;
         advB1+dispB2 (sum) ; dispB1 ; advB0 (#B values of B1 advanced at seam 0)"""
-import sys, time; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, time; sys.path.insert(0,_ROOT)
 from cex import *
 M,L=int(sys.argv[1]),int(sys.argv[2]); mods=tuple(int(x) for x in sys.argv[3].split(',') if x); tgt=sys.argv[4]
 su="--su" in sys.argv; tl=float(sys.argv[sys.argv.index("--tl")+1]) if "--tl" in sys.argv else 1e9

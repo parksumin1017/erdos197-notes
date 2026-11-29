@@ -4,6 +4,10 @@ Room: counterexample / witness side (Erdős #197, Case 2). Work only in this
 directory. No push. Context sources (read-only clones): `ref/erdos197-notes`
 (수민's notes), `ref/kasel` (Wkasel/erdos197, notes 54, 62, 70, 79, 81, 83).
 
+## Running (repo layout)
+Run from `rooms/room4-cex/` as `python3 code/<script>.py ...`; scripts resolve paths relative to their own
+location (data in `../data/`: `results.jsonl`, `logs/`, `witness/`). Needs `python-sat`.
+
 ## Finite model W(M, L, desig)  (`cex.py`, class `Model`)
 * values (M, M·2^L], blocks B_i = (M2^i, M2^{i+1}], i = 0..L−1
 * two teams A/B partition the values; each team has a linear order with no

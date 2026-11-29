@@ -1,7 +1,11 @@
 """fixb1.py start end : for each B1 pattern allowed by mod4-B1 alone (45 patterns), fix B1's colouring
 and solve K2 - {mod3 B1, mod4 B1} (= mod8 B2, mod8 B3, diffuse B0, diffuse B3, su B on B1,B2,B3).
 SAT for a pattern other than (17,22,27,32) => mod3 B1 is necessary in K2 (witness saved)."""
-import sys, time; sys.path.insert(0,'/root/gapafford_cex')
+import os as _os
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = (_os.path.normpath(_os.path.join(_ROOT, '..', 'data'))
+         if _os.path.isdir(_os.path.join(_ROOT, '..', 'data', 'witness')) else _ROOT)
+import sys, time; sys.path.insert(0,_ROOT)
 from itertools import combinations
 from cex import *
 import numpy as np
@@ -32,5 +36,5 @@ for P in pats[a0:a1]:
     if ok:
         pos=np.zeros(m.top+2,dtype=bool); mv=np.array([l for l in m.solver.get_model() if 0<l<=m.top]); pos[mv]=True
         w=m.extract(pos); au=audit(w); row["double_duty_B"]=au["double_duty"]["B"]
-        save_witness(w,f"/root/gapafford_cex/witness/fixb1_{'-'.join(map(str,P))}.json")
+        save_witness(w,f"{_DATA}/witness/fixb1_{'-'.join(map(str,P))}.json")
     log(row)
