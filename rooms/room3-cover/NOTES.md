@@ -1187,3 +1187,101 @@ class with a pair has (1) all class values outside the own hole in X, (2) a cert
 starts, width 1/8), 0 failures; 280 re-derived by the dependency-free checker.  R23 is fully written in
 docs/lemmaW.md §4 and needs neither Σε = ∞ nor (R) nor any density bound: it applies to every det34-based alternating
 colouring whose minority blocks lose at most one log-arc of width ≤ 1/10.
+
+## 18. Round 13 (2026-11-30): W₀ is a double-fan instance; R26 (Theorem C family, conditional on room 1's R1)
+
+### 18.1 W₀ = ThFG(N−1, N; T−N) (PM's observation, re-verified here)
+Kasel's double-fan theory ThFG(q, p; L) (room 1, rooms/room1-gapres STATUS §3): a linear order of [1, L] without
+monotone 3-AP in which (2a + r) ≺ a for r ∈ {q, p}, a ≥ 1, 2a + r ≤ L.
+Claim: W₀(N, T) (Π′ = {0,1} first, window (N, T], no monotone 3-AP in {0,1} ∪ (N, T]) is satisfiable iff
+ThFG(N−1, N; T−N) is.  Proof: put a = x − N ∈ [1, L], L = T − N.  (i) 3-APs inside the window are translation
+invariant.  (ii) 3-APs meeting {0,1}: such an AP has z ∈ {0,1} as its smallest term (no window value is below 2,
+and (0,1,2) does not meet the window), so it is (z, x, y) with x, y in the window and y = 2x − z; since z precedes
+both, the only constraint is y ≺ x (SEED) — in a-coordinates y − N = 2a + (N − z), i.e. the fan unit
+(2a + r) ≺ a with r ∈ {N, N − 1}.  (iii) The order between 0 and 1 is free (no AP uses both: (0,1,2) is outside).
+So q = N − 1, p = N, g = 1 (odd).  With holes: W₀ minus a set R ⊆ (N, T] ≡ ThFG on [1, L] minus R − N (the fan units
+and APs restricted to the remaining values) — "ThFG with a hole".
+Exact verification (e48, three encoders): (A) literal W₀ with {0,1} as elements, every 3-AP, EAGER transitivity
+(Cadical 1.5.3; SAT models decoded and re-checked); (B) ThFG eager; (C) room 1's sat_fan (fan.py, read-only copy,
+lazy transitivity).  N = 6..16, T ∈ [2N, 3.4N]: 176 instances, A = B = C in all.  Holey version (A vs B with the
+hole translated): N ∈ {10,12,14,16}, T ∈ {2.6N, 3.0N, 3.4N}, three starts, widths 1/8 and 1/4: 72 instances, 0
+mismatches.
+Exact thresholds (least T with UNSAT, A): N = 8: 23; 12: 31; 16: 39; 20: 47; 24: 55; 28: 63; 32: 69 (ratios 2.88 →
+2.16; T_min = 2N + 7 for N = 8–28) — identical to the PM's values.
+**Correction to R25:** the "critical ratio ≈ 3.069" is the threshold of our PROPAGATION ENGINE (sound but
+incomplete), not of W₀; the true (exact) threshold is far lower (≈ 2N + 7 at N ≤ 28).  All "contradiction" data of
+§16–§17 remain valid (the engine is sound); only the claimed sharpness of 3.069 is withdrawn.
+
+### 18.2 R23′ / R26: hole-avoiding windows reduce the rotating-hole family to room 1's R1
+Room 1 R1 (quoted, rooms/room1-gapres/STATUS.md, commit 44f241f, grade PROVED-PROVER):
+"ODD-KILL on D (점근). 두 계열(N = 2M+15, N = 2M)과 256개 잉여류 (M mod 8, q mod 8, g mod 8, g 홀수) 모두에 대해
+성립한다. D = {0.001 < q/N < 0.47, 0 ≤ g/N < 0.47 − q/N} \ COR (COR = {7q + 10g ≤ 2N})이고, D에 비율이 속하는 모든
+쌍 (q, p = q + g)은 N ≥ N₀(점) 에서 ThFG(q, p; N)이 UNSAT이다. … 균일한 N₀는 유한하지만 계산하지 않았다.
+덮개 검사는 열린 직사각형 합집합에 대한 정확 검사로, 빈틈 0이다."  (Their N is our window length L; attacker range
+0 ≤ q < p ≤ A = M + 15; "자유 g" cells 0 ≤ g < dN include constant g.)
+
+(a) Where W₀ windows land in D.  For W₀(N, T) with c := T/N: q = N − 1, g = 1, L = (c − 1)N, so
+    x + y = p/L = 1/(c − 1) exactly, y = 1/L → 0.  Hence  x + y < 0.47 ⟺ c > 1 + 1/0.47 = 3.12766…;
+    COR: 7q + 10g ≤ 2L ⟺ (9 − 2c)N ≤ −3, impossible for c < 4.5 (and for c ≥ 4.5 it holds for large N);
+    x > 0.001 always; p = N ≤ L/2 < A for c > 3.  So the W₀ point lies in D iff 3.1277 < c < 4.5 (asymptotically,
+    with x → 1/(c−1) ∈ (2/7, 0.47)).  We use c = 2^{1.7} = 3.2490: x* = 1/(c−1) = 0.44463, margin 0.0254 to the
+    diagonal x + y = 0.47 and 0.158 to COR's x = 2/7.  Our points (x, y) = ((N−1)/L, 1/L) lie in the compact set
+    K = {x ∈ [0.43, 0.445], 0 ≤ y ≤ 0.01, x + y ≤ 0.4447} ⊂ D, which finitely many of R1's open cells cover, so a
+    single L₀ works.
+(b) Translation of the reflector pair to {0,1}.  A pair {z′, z′+1} (z′ ≤ 5) becomes {0,1} by n ↦ n − z′; the
+    window (N, T] becomes (N − z′, T − z′] with ratio c′ = c + (c − 1)z′/(N − z′) = c + O(1/N) — it only increases,
+    by ≤ 5(c−1)/(N−5).  Scaling x = 7n + r changes ratios by a factor (1 − r/x₁)/(1 − r/x₀) = 1 + O(2^{−t}).
+(c) Hole-free class runs.  For an X-minority block O_t and r ∈ {t, t+3} (mod 7), the class r is in X on
+    O_{t−1} ∪ O_t ∪ O_{t+1} except X's own hole in O_t: in O_{t+1} the other team's minority uses residues
+    {t+1, t+4}; in O_{t−1} it uses {t−1, t+2}; r avoids both pairs, and the other team's holes only add values to X.
+    (O_{t−2} and O_{t+2} are X-minority blocks with residues {t−2, t+1}, {t+2, t+5}, which exclude r — so the run is
+    exactly three octaves.)  With H_t = [φ, φ + ε) and φ + ε ≤ 1 (no wrap), the hole-free sub-runs are
+    log-spans [t−1, t+φ) (length 1 + φ) and [t+φ+ε, t+2] (length 2 − φ − ε).  A window of ratio c fits iff
+        φ ≥ log₂c − 1   or   φ + ε ≤ 2 − log₂c        (+ O(2^{−t}) for scaling/rounding).
+    For c = 2^{1.7}: φ ≥ 0.7 or φ + ε ≤ 0.3.  We use the slightly stronger
+        (L)  3/4 ≤ φ_t ≤ 1 − ε_t     or     (U)  φ_t + ε_t ≤ 1/4,
+    which leaves log-span ≥ 7/4 and absorbs all O(2^{−t}) errors for t ≥ t₁.
+(d) Rotating holes satisfy (L) infinitely often, for both teams, in a usable phase.  In a Theorem C colouring the
+    X-phase advances by ε_t/2 ≤ 1/20 per X-minority block and Σ ε_t = ∞ in X's parity class, so the lifted phase
+    Φ = φ₀ + Σ ε_t/2 → ∞ with steps ≤ 1/20.  Each time Φ crosses an interval [k + 3/4, k + 9/10] (length 3/20) it
+    lands there at ≥ ⌈(3/20)/(1/20)⌉ − 1 = 2 consecutive X-minority blocks t and t + 2 (no step can jump the
+    interval, and consecutive landings are ≤ 1/20 apart), and at each landing 3/4 ≤ φ_t ≤ 9/10 ≤ 1 − ε_t, i.e. (L).
+    For team A the usable phases are t ≢ 11 (mod 14) (docs/lemmaW.md §4 table); t and t + 2 are different mod 14, so
+    one of them is usable.  For team B every phase is usable.  So both teams have infinitely many usable t with (L).
+    No regularity (R) and no density bound is needed; only ε_t ≤ 1/10 and divergence.
+(e) R26 (conditional).  Let the det34-based Theorem C colouring have ε_t ≤ 1/10, Σ ε_t = ∞ in each parity class,
+    arbitrary initial phases.  Assume room 1's R1 (including the soundness of its parametric prover).  Then neither
+    team is permutable.  Proof: suppose team X has an ω-order without monotone 3-AP.  Let Q be the finite set of
+    values preceding max_≺(X ∩ [1, 64]) (finite by the ω-property — the only use of it).  By (d) pick a usable t with
+    (L), 2^{t−1} > max Q, t ≥ t₁, and with the scaled window long enough that L ≥ L₀.  Take the class r and pair
+    {z₁, z₁ + 7} ⊆ X ∩ [1, 64] of the usable phase; the hole-free sub-run of (c) contains a window of ratio 2^{1.7}
+    (after scaling and translation), all of whose class values are in X and come after z₁, z₁ + 7.  The restriction
+    of ≺ to the pair and the window, scaled and translated, is a W₀(N, T) witness with T/N ∈ [2^{1.7}, 2^{1.7} + O(1/N)],
+    i.e. (18.1) a witness of ThFG(N−1, N; L) with (q/L, g/L) ∈ K ⊂ D — contradicting R1 for L ≥ L₀. ∎
+    Dependencies, exactly: room 1 R1 (PROVED-PROVER, asymptotic, prover soundness); 18.1 (W₀ = ThFG, proved above);
+    the class-run lemma (c) and phase table (docs/lemmaW.md §4, R23 reduction); Q2's finiteness argument.  Not used:
+    Lemma W with holes, orbits, Σ-regularity (R), density 1/4.
+(f) Finite confirmation (e49): actual colourings ε = 1/10 (phases A 0, B 0.9 → condition U at t = 7, 9, 10, 12;
+    phases A 0.75, B 0.7 and ε = 1/12 with A 0.8, B 0.85 → condition L at t = 7–10): 19 hole-avoiding windows,
+    every class value in X, every point in D \ COR (q/L = 0.389–0.423), every instance UNSAT by room 1's sat_fan
+    (L = 18–1531), the 8 with L ≤ 70 also UNSAT by the eager encoder.  (These small L are below R1's L₀; they are
+    direct exact checks, not instances of R1.)
+
+### 18.3 Arbitrary hole positions need a holey ThFG (specification for room 1)
+If the hole does not rotate, (L)/(U) may fail for every t (e.g. φ_t ≡ 0.45, ε = 1/10: sub-runs 1.45 and 1.45 < 1.646).
+Then the full three-octave class run must be used with the hole inside, i.e. a ThFG with a removed interval:
+ThFG_H(q, q+1; L, I): order of [1, L] ∖ I without monotone 3-AP, fan units (2a + r) ≺ a for r ∈ {q, q+1} with
+a, 2a + r ∈ [1, L] ∖ I, where I = [⌈αL⌉, ⌊βL⌋].  Parameters (x, α, β) with x = q/L.
+Derivation from the class run: the run spans x-log [t−1, t+2]; the hole is in the middle octave; with window start
+at the run start and reflector pair translated to {0,1}: N ≈ 2^{t−1}/7, L ≈ 7N, x = q/L ≈ 1/7 (ratio c ≈ 8) —
+outside D (x < 2/7 is COR-side: 7q ≤ 2L).  So one should use sub-windows of ratio c ∈ (3.13, 4.5) containing the
+hole: x ∈ (2/7, 0.47) and the hole interval lies at a ∈ N·(2^{h₀} − 1) … N·(2^{h₀+ε} − 1) for the hole's relative
+log-position h₀ ∈ [0, log₂c − ε] inside the window, i.e.
+    α = x·(2^{h₀} − 1),  β = x·(2^{h₀+ε} − 1),  0 ≤ h₀ ≤ log₂(1 + 1/x) − ε,  ε ≤ 1/10 (+ O(1/L)).
+Requested statement for room 1's parametric prover: for (x, h₀) in the compact set {x ∈ [0.30, 0.46],
+0 ≤ h₀ ≤ log₂(1 + 1/x) − 1/10} and ε = 1/10 (the removal I as above; both families, all residue classes,
+q = xL rounded, p = q + 1), ThFG_H is UNSAT for L ≥ L₀.  Then for every det34-based colouring whose minority
+blocks lose one arc of width ≤ 1/10 at ARBITRARY position, choosing the window so that it contains the hole
+(always possible: any window of log-span log₂c inside the three-octave run that covers the hole's octave part)
+gives non-permutability of both teams (same proof as R26).  Our finite evidence for the holey case: e45/e47
+(engine) and e48 (exact, holey W₀ = holey ThFG).

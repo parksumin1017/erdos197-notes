@@ -1,0 +1,255 @@
+{"exp": "e48", "mode": "compare", "N": 6, "T": 12, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 13, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 14, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 15, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 16, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 17, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 18, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 19, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 6, "T": 20, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 14, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 15, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 16, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 17, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 18, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 19, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 20, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 21, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 22, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 7, "T": 23, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 16, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 17, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 18, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 19, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 20, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 21, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 22, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 23, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 24, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 25, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 26, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 8, "T": 27, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 18, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 19, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 20, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 21, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 22, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 23, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 24, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 25, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 26, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 27, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 28, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 29, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 9, "T": 30, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 20, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 21, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 22, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 23, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 24, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 25, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 26, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 27, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 28, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 29, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 30, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 31, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 32, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 33, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 10, "T": 34, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 22, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 23, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 24, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 25, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 26, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 27, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 28, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 29, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 30, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 31, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 32, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 33, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 34, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 35, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 36, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 11, "T": 37, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 24, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 25, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 26, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 27, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 28, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 29, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 30, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 31, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 32, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 33, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 34, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 35, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 36, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 37, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 38, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 39, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 12, "T": 40, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 26, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 27, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 28, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 29, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 30, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 31, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 32, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 33, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 34, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 35, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 36, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 37, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 38, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 39, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 40, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 41, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 42, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 43, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 13, "T": 44, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 28, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 29, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 30, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 31, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 32, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 33, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 34, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 35, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 36, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 37, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 38, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 39, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 40, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 41, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 42, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 43, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 44, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 45, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 46, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 14, "T": 47, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 30, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 31, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 32, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 33, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 34, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 35, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 36, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 37, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 38, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 39, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 40, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 41, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 42, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 43, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 44, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 45, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 46, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 47, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 48, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 49, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 50, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 15, "T": 51, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 32, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 33, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 34, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 35, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 36, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 37, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 38, "W0_exact": true, "fan_exact": true, "room1_sat_fan": true}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 39, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 40, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 41, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 42, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 43, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 44, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 45, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 46, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 47, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 48, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 49, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 50, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 51, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 52, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 53, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "compare", "N": 16, "T": 54, "W0_exact": false, "fan_exact": false, "room1_sat_fan": false}
+{"exp": "e48", "mode": "thresholds", "N": 8, "Tmin_unsat": 23, "ratio": 2.875}
+{"exp": "e48", "mode": "thresholds", "N": 12, "Tmin_unsat": 31, "ratio": 2.5833}
+{"exp": "e48", "mode": "thresholds", "N": 16, "Tmin_unsat": 39, "ratio": 2.4375}
+{"exp": "e48", "mode": "thresholds", "N": 20, "Tmin_unsat": 47, "ratio": 2.35}
+{"exp": "e48", "mode": "thresholds", "N": 24, "Tmin_unsat": 55, "ratio": 2.2917}
+{"exp": "e48", "mode": "thresholds", "N": 28, "Tmin_unsat": 63, "ratio": 2.25}
+{"exp": "e48", "mode": "thresholds", "N": 32, "Tmin_unsat": 69, "ratio": 2.1562}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 26, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 26, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 26, "alpha": 0.4, "w": 0.125, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 26, "alpha": 0.4, "w": 0.25, "n_removed": 6, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 26, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 26, "alpha": 0.7, "w": 0.25, "n_removed": 4, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 30, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 30, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 30, "alpha": 0.4, "w": 0.125, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 30, "alpha": 0.4, "w": 0.25, "n_removed": 6, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 30, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 30, "alpha": 0.7, "w": 0.25, "n_removed": 4, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 34, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 34, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 34, "alpha": 0.4, "w": 0.125, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 34, "alpha": 0.4, "w": 0.25, "n_removed": 6, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 34, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 10, "T": 34, "alpha": 0.7, "w": 0.25, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 31, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 31, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 31, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 31, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 31, "alpha": 0.7, "w": 0.125, "n_removed": 5, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 31, "alpha": 0.7, "w": 0.25, "n_removed": 8, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 36, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 36, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 36, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 36, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 36, "alpha": 0.7, "w": 0.125, "n_removed": 5, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 36, "alpha": 0.7, "w": 0.25, "n_removed": 8, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 40, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 40, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 40, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 40, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 40, "alpha": 0.7, "w": 0.125, "n_removed": 5, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 12, "T": 40, "alpha": 0.7, "w": 0.25, "n_removed": 8, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 36, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 36, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 36, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 36, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 36, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 36, "alpha": 0.7, "w": 0.25, "n_removed": 6, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 42, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 42, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 42, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 42, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 42, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 42, "alpha": 0.7, "w": 0.25, "n_removed": 6, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 47, "alpha": 0.1, "w": 0.125, "n_removed": 1, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 47, "alpha": 0.1, "w": 0.25, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 47, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 47, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 47, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 14, "T": 47, "alpha": 0.7, "w": 0.25, "n_removed": 6, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 41, "alpha": 0.1, "w": 0.125, "n_removed": 4, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 41, "alpha": 0.1, "w": 0.25, "n_removed": 7, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 41, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 41, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 41, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 41, "alpha": 0.7, "w": 0.25, "n_removed": 5, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 48, "alpha": 0.1, "w": 0.125, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 48, "alpha": 0.1, "w": 0.25, "n_removed": 7, "W0": true, "fan": true}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 48, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 48, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 48, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 48, "alpha": 0.7, "w": 0.25, "n_removed": 5, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 54, "alpha": 0.1, "w": 0.125, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 54, "alpha": 0.1, "w": 0.25, "n_removed": 7, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 54, "alpha": 0.4, "w": 0.125, "n_removed": 2, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 54, "alpha": 0.4, "w": 0.25, "n_removed": 4, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 54, "alpha": 0.7, "w": 0.125, "n_removed": 3, "W0": false, "fan": false}
+{"exp": "e48", "mode": "holes", "N": 16, "T": 54, "alpha": 0.7, "w": 0.25, "n_removed": 5, "W0": false, "fan": false}

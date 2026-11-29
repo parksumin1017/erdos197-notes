@@ -19,3 +19,8 @@
 - 한 일: 2번 방 REVIEW_room3.md(77f5832) 반영 — Theorem C (a)(b)(c)·Theorem A interior 정정(NOTES §12–§13); Kasel Z(M)·DEGS·Geneson 과 Lemma W 대조(NOTES §17.0); 경로 (a) Z(M) 환원과 (b) 반분 하강 시도(둘 다 방법에서 막힘, 반분 보조정리는 증명); R23 을 쌍 {0,1} 하나짜리 W₀ 으로 축소하고 실제 색칠에서 확인(e46); W₀ 960건·경계 시험(e45, e47); 독립 검사기 lemmaW_check.py; 자기완결 문서 docs/lemmaW.md.
 - 바뀐 등급: R13 진술 범위 축소(정규성 (R) 추가, ε=1/10·1/12 고정 증명 명시); R21 을 W₀ 중심으로 재진술(CONJECTURE 유지); R23 은 W₀ 만 필요하고 Σε·(R)·밀도 불필요로 강화(PROVED-HUMAN, 외부 검토 전); 신규 R24 반분 보조정리(PROVED-HUMAN), R25 W 의 경계(EMPIRICAL).
 - 남은 일: W₀ 구조적 증명(자기상사 배치 I, 2I, 1.5I, 3I), 고정 N 인증 형식, (보류) 일반 기반 확장.
+
+## 2026-11-30 05:00 KST — Round 13: W₀ = ThFG 확인, R26 (회전 구멍 det34 색칠, 1번 방 R1 에 조건부), 구멍 ThFG 명세
+- 한 일: 1번 방 room1-gapres(44f241f) STATUS R1·code/fan.py 읽기 전용 확인; W₀ ≡ ThFG(N−1,N;T−N) 를 정확 SAT 2개 + sat_fan 으로 248건 대조(불일치 0)하고 정확 경계(T=2N+7) 재현; R25 정정; 구멍 회피 창으로 회전 구멍 족을 R1 에 환원(NOTES §18.2, docs §9), 실제 색칠 19건 정확 SAT UNSAT; 임의 위치 구멍용 ThFG_H 명세(STATUS §7); export/theoremC.py 에 초기 위상 인자 추가.
+- 바뀐 등급: R25 를 엔진 기준 진술로 정정(정확 경계는 FINITE-UNSAT); 신규 R26 (PROVED-HUMAN, 1번 방 R1 에 조건부), R27 W₀ = ThFG (PROVED-HUMAN + 기계 대조). W₀ 손 구조 증명은 보류.
+- 남은 일: R26 의 L₀ 명시(1번 방 칸 확인), ThFG_H 결과 대기, (보류) 일반 기반.

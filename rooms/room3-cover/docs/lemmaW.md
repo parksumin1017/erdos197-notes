@@ -1,7 +1,9 @@
 # Lemma W and the reduction R23 — self-contained write-up (room 3, Round 12)
 
 Status in one line: **Lemma W is open (strong finite evidence, no proof). The reduction "Lemma W₀ ⇒ the
-det34-based Theorem C colourings are not 3-AP-permutable" (R23) is proved here in full.** This file is meant to be
+det34-based Theorem C colourings are not 3-AP-permutable" (R23) is proved here in full. Round 13: W₀ is the
+double-fan instance ThFG(N−1, N; T−N) (§8), and with hole-avoiding windows the rotating-hole family reduces to
+room 1's ODD-KILL theorem R1 (R26, §9).** This file is meant to be
 checked without any other file of the project. Section 5 lists the reproduction commands.
 
 ---
@@ -57,8 +59,9 @@ Negative controls:
 * Factor-2 windows (N, 2N] never do.
 * Without the condition "P first", every finite instance has an order (CP-SAT, room-3 audit e42).
 
-Critical window: the least T with a certificate satisfies T/N → 3.069 (3.0691 at N = 2662). In the translated form,
-(T − p)/(N − p) ≈ 3.07 for p up to 300. So W₀ holds with a wide margin.
+Critical window: for the *propagation engine* (sound but incomplete) the least T with a certificate satisfies
+T/N → 3.069. **This is not the true threshold (Round 13 correction):** exact SAT (§8) gives UNSAT already at
+T = 2N + 7 for N = 8–28 (N = 32: T = 69). So W₀ holds with an even wider margin than the engine shows.
 
 ## 4. R23: Lemma W₀ ⇒ non-permutability of the det34 colourings (complete proof)
 
@@ -191,3 +194,92 @@ Prop P (closure of seeds is acyclic), no contradiction comes from SEED + TR alon
 
 To our reading Lemma W is a new statement. The literature check covered Kasel's paper and notes; the Geneson PDF
 itself was not read.
+
+## 8. W₀ is a double-fan instance: W₀(N, T) = ThFG(N−1, N; T−N)
+
+**Double-fan theory** (Kasel; used by room 1). ThFG(q, p; L) asks for an order of [1, L] without monotone 3-APs in
+which (2a + r) ≺ a for r ∈ {q, p}, whenever a ≥ 1 and 2a + r ≤ L.
+
+**Correspondence.** Put a = x − N and L = T − N.
+* 3-APs inside the window are translation-invariant.
+* A 3-AP that meets {0, 1} has z ∈ {0, 1} as its smallest term, because no window value is ≤ 1 and (0, 1, 2) misses
+  the window. So it is (z, x, 2x − z), and with z first the only constraint is (2x − z) ≺ x. In a-coordinates this
+  reads (2a + (N − z)) ≺ a: the fan units with r ∈ {N − 1, N}.
+* The relative order of 0 and 1 is unconstrained.
+
+Hence q = N − 1, p = N, g = p − q = 1 (odd): an ODD-KILL instance in room 1's language.
+
+**Parity.** g = 1 for every N. q = N − 1 runs over all residues. ThFG's two families (window length L even or odd)
+cover all L = T − N.
+
+**Holes.** W₀ minus a set R ⊆ (N, T] is ThFG on [1, L] minus R − N, with the fan units and 3-APs restricted to the
+remaining values ("holey ThFG").
+
+**Verification** (`code/e48_W0_exact.py`) with three encoders:
+* the literal W₀ with eager transitivity, SAT models decoded and re-checked;
+* ThFG with eager transitivity;
+* room 1's `sat_fan` (lazy).
+
+They agree on 176 hole-free instances (N = 6–16, T ∈ [2N, 3.4N]). The two eager encoders also agree on 72 holey
+instances.
+
+**Exact thresholds** (least T with UNSAT): N = 8: 23, 12: 31, 16: 39, 20: 47, 24: 55, 28: 63, 32: 69.
+
+## 9. R26: the rotating-hole family reduces to room 1's R1 (conditional theorem)
+
+**Room 1's R1** (quoted from rooms/room1-gapres/STATUS.md at commit 44f241f, graded PROVED-PROVER there):
+
+> For both families of window length and all 256 residue classes: if the ratios (q/L, g/L) of an odd-gap pair lie in
+> D = {0.001 < q/L < 0.47, 0 ≤ g/L < 0.47 − q/L} minus COR = {7q + 10g ≤ 2L}, then ThFG(q, q + g; L) is UNSAT for
+> L ≥ L₀(point). A uniform L₀ exists on compact subsets (finite cover by open cells).
+
+**(a) Where W₀(N, cN) lies.** It has x + y = p/L = 1/(c − 1) exactly and y = 1/L → 0.
+* It is in D ⟺ c > 1 + 1/0.47 = 3.1277.
+* It avoids COR ⟺ (9 − 2c)N > −3, which holds for every N when c < 4.5.
+* We use c = 2^{1.7} = 3.2490. Then x* = 0.4446, with margin 0.025 to the diagonal x + y = 0.47 and 0.158 to COR.
+
+**(b) Translation.** Moving the reflector pair {z′, z′ + 1} (z′ ≤ 5) to {0, 1} changes the ratio to
+c + (c − 1)z′/(N − z′) = c + O(1/N). The mod-7 scaling changes it by a factor 1 + O(2^{−t}).
+
+**(c) Hole-free class runs.**
+* For an X-minority block O_t and r ∈ {t, t+3} (mod 7), class r is in X on O_{t−1} ∪ O_t ∪ O_{t+1}, except for X's
+  own hole in O_t. The other team's minority uses residues {t−1, t+2} in O_{t−1} and {t+1, t+4} in O_{t+1}, and its
+  holes only add values to X.
+* With hole H_t = [φ, φ + ε) and φ + ε ≤ 1, a window of ratio c fits in a hole-free sub-run iff
+  φ ≥ log₂c − 1 or φ + ε ≤ 2 − log₂c (up to O(2^{−t})).
+* We use (L): 3/4 ≤ φ_t ≤ 1 − ε_t, or (U): φ_t + ε_t ≤ 1/4. Either leaves log-span ≥ 7/4 > 1.7.
+
+**(d) Infinitely often, for both teams.**
+* The lifted phase increases by ε_t/2 ≤ 1/20 per X-minority block and tends to ∞, because Σε_t = ∞.
+* Each pass through [k + 3/4, k + 9/10] lands there at least twice, in consecutive X-minority blocks t and t + 2.
+  At each landing (L) holds.
+* For team A one of t, t + 2 is ≢ 11 (mod 14), so a usable phase exists (§4 table). For team B every phase is usable.
+
+**(e) Theorem R26.** Assume room 1's R1, including the soundness of its prover. Then in every det34-based Theorem C
+colouring with ε_t ≤ 1/10 and Σε_t = ∞ in each parity class (any initial phases), neither team is permutable.
+
+*Proof.* As in §4 Step 4: take a usable t with (L), 2^{t−1} > max Q, and window length L ≥ L₀. The pair and the
+hole-free window give a W₀(N, ≈2^{1.7}N) witness. By §8 this is a ThFG(N − 1, N; L) witness with ratios in a compact
+subset of D, contradicting R1. ∎
+
+*Dependencies:* R1, §8, the class-run lemma (c) together with the §4 phase table, and the finiteness argument of §4
+Step 4. *Not used:* holey W₀, orbits, regularity of ε_t, density bounds.
+
+**(f) Exact checks on actual colourings** (`code/e49_R26_instances.py`):
+* ε = 1/10 and ε = 1/12, several initial phases, t = 7–12.
+* 19 hole-avoiding windows. In each, every class value is in X and the point lies in D \ COR.
+* All 19 are UNSAT by `sat_fan` (L = 18–1531). The 8 with L ≤ 70 are also UNSAT by the eager encoder.
+
+## 10. Arbitrary hole positions (open; specification sent to room 1)
+
+If holes do not rotate, (L) and (U) can fail at every t. Then the window must contain the hole, which gives a holey
+ThFG.
+
+**ThFG_H(q, q+1; L, I):** I = [⌈αL⌉, ⌊βL⌋], with α = x(2^{h₀} − 1) and β = x(2^{h₀+ε} − 1).
+* x = q/L ∈ [0.30, 0.46].
+* h₀ ∈ [0, log₂(1 + 1/x) − ε] is the hole's relative log-position in the window.
+* ε ≤ 1/10.
+
+**Wanted from room 1's prover:** UNSAT for L ≥ L₀, uniformly on this compact parameter set, for both families and
+all residues. With that, the same proof as R26 kills every det34-based colouring with one arc of width ≤ 1/10 at
+arbitrary position.

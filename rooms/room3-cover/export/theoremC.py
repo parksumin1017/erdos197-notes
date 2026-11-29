@@ -42,11 +42,11 @@ def eps_of(rule, t):
         return float(val)
     raise ValueError(rule)
 
-def colour(base='det34', eps='kappa/t:6', seed=1, t_hi=16, hole_from=6):
+def colour(base='det34', eps='kappa/t:6', seed=1, t_hi=16, hole_from=6, phiA0=0.0, phiB0=0.5):
     """returns (col: dict v -> 'A'/'B' for 1 <= v <= 2^(t_hi+1), holes: dict t -> (owner, start, width, removed, kept))"""
     rng = random.Random(seed)
     col = {v: ('A' if v % 2 else 'B') for v in range(1, 9)}
-    phi = {'A': 0.0, 'B': 0.5}
+    phi = {'A': phiA0, 'B': phiB0}   # initial phases (defaults = room-3 convention)
     holes = {}
     for t in range(3, t_hi + 1):
         owner = 'A' if t % 2 else 'B'
@@ -72,7 +72,7 @@ def colour(base='det34', eps='kappa/t:6', seed=1, t_hi=16, hole_from=6):
             col[v] = owner if v in S else other
     return col, holes
 
-def team_of(v, base='det34', eps='kappa/t:6', hole_from=6, _cache={}):
+def team_of(v, base='det34', eps='kappa/t:6', hole_from=6, phiA0=0.0, phiB0=0.5, _cache={}):
     """team of an arbitrarily large value v for base det34 (rand345 needs the RNG stream: use colour()).
     Hole phases are computed by iterating the sweep recursion up to v's block (cached per eps rule)."""
     if base != 'det34':
@@ -85,9 +85,9 @@ def team_of(v, base='det34', eps='kappa/t:6', hole_from=6, _cache={}):
         return other
     if eps == 'none' or t < hole_from:
         return owner
-    key = (eps, hole_from)
+    key = (eps, hole_from, phiA0, phiB0)
     if key not in _cache:
-        _cache[key] = ({'A': 0.0, 'B': 0.5}, {}, hole_from)   # phi state, arcs per t, next t to compute
+        _cache[key] = ({'A': phiA0, 'B': phiB0}, {}, hole_from)   # phi state, arcs per t, next t to compute
     phi, arcs, nxt = _cache[key]
     while nxt <= t:
         own = 'A' if nxt % 2 else 'B'; e = eps_of(eps, nxt)
