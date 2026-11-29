@@ -1,0 +1,1 @@
+{"exp": "maxidle", "M": 8, "L": 5, "desig": "ABABA", "team": "B", "block": 2, "mods": [3, 4, 8], "step": "final", "verdict_above": "UNSAT", "tested": 1, "best": 0, "secs": 191.7, "ts": "2026-11-29 09:17:47"}

@@ -1,0 +1,1 @@
+{"exp": "chain", "M": 8, "L": 5, "desig": "ABABA", "payer": false, "asplit": [3, 4, 8], "asplit_min": 4, "su": true, "diffuse": true, "seam_cap": null, "fix": null, "lag": 0, "qs": 0, "both": "", "verdict": "UNSAT", "secs": 100.6, "build": 8.9, "trans": 0, "tag": "_h348", "ts": "2026-11-29 05:26:39"}

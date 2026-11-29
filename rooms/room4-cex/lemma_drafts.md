@@ -1,0 +1,226 @@
+# Lemma drafts — sparsified alternating regime (room 4, 2026-11-29 evening)
+
+Status tags: [PROVED] = hand proof, self-checked only; [CHECKED] = randomized check (`lemma_lb.py`, `lemma_check.py`);
+[OPEN] = not proved.
+
+## Setting
+Octaves B_k = (2^k, 2^{k+1}] (scaled), team T sparse (minority, gaps ≥ g) in octaves of one parity and dense
+in the other; the other team S is the minority (gaps ≥ g) in T's dense octaves (alternating ownership, both
+minorities gap ≥ g, g ≥ 3). Fix a sparse octave B_i = (N, 2N]. Enumeration ≺ of T has no monotone 3-AP.
+For y ∈ T ∩ B_i write δ_y = (y − N)/N ∈ (0, 1].
+
+Bridge = AP (z, y, w), w = 2y − z, all in T, with y ∈ B_i and w ∈ B_{i+1} (the map y ↦ 2y − z crosses one octave up).
+- H-bridge: z ∈ B_{i−1} (dense).  Long bridge: z ≤ N/2 (two or more octaves down).
+
+## Lemma BFZ (bridge-free zone) [PROVED]
+If w = 2y − z ∈ B_{i+1} then z < 2(y − N) = 2δ_y N. Hence a point y with δ_y ≤ 1/4 (the bottom quarter
+(N, 5N/4]) has no H-bridge, and all its bridges have reflectors z < N/2, i.e. in octaves ≤ i − 2.
+Proof: 2y − z > 2N ⇔ z < 2y − 2N. ∎
+
+## Lemma GP(g) (upper part) [PROVED]
+Y = T ∩ B_i ∩ [5N/4 + 2, 2N]. For y ∈ Y with I_y = (N/2, min(N, 2y − 2N − 1)] the H-bridge neighbours
+number ≥ |I_y| − 2⌈|I_y|/g⌉. For g ≥ 4 Hall's condition holds on all of Y, so the H-bridge graph has a matching
+saturating Y (ν = |Y|). (g = 3: ν ≥ min(|Y|, N/6 − O(1)), the original Lemma GP.)
+
+## Lemma LB (long bridges for hidden points) [PROVED for g ≥ 6; CHECKED g ≥ 4]
+H = T ∩ (N, 5N/4] (hidden points), G_long = bipartite graph H × {z ∈ T : z ≤ N/2} with an edge when
+2y − z ∈ T ∩ B_{i+1}. Assume alternation of ownership holds on all octaves below B_i down to size M0.
+Then  **ν(G_long) ≥ |H| − 4 − 2M0/g  for g ≥ 6**, and ν ≥ |H|/2 − 4 − 2M0/g for g = 5.
+
+Proof. For y ∈ H put X = 2(y − N) − 1, so admissible reflectors are z ∈ T ∩ [1, X] (Lemma BFZ) and X ≤ N/2.
+(1) Dense length. Among the octaves meeting (X/4, X], one full octave (P, 2P] with X/4 < P ≤ X/2 lies
+inside. If it is T-dense, dense length ≥ P ≥ X/4. If it is T-sparse, both neighbours are T-dense and their
+parts inside (X/4, X] have total length (P − X/4) + (X − 2P) = 3X/4 − P ≥ X/4. So (X/4, X] contains ≥ X/4
+of T-dense length in at most two intervals.
+(2) Reflectors. In T-dense octaves S has gaps ≥ g, so S takes at most ⌈ℓ/g⌉ of an interval of length ℓ:
+#(T ∩ (X/4, X]) ≥ (X/4)(1 − 1/g) − 2.
+(3) Blocking. The images w = 2y − z for z ∈ (X/4, X] form an interval of length 3X/4 inside the bottom of
+B_{i+1} (T-dense, S gap ≥ g): at most 3X/(4g) + 1 of them are in S, and z ↦ w is injective.
+(4) Degree. deg(y) ≥ (X/4)(1 − 4/g) − 3.
+(5) Hall. Order H as y_1 < y_2 < …; gaps ≥ g give y_k − N ≥ 1 + g(k − 1), X_k ≥ 2g(k − 1) + 1,
+deg(y_k) ≥ (k − 1)(g − 4)/2 − 3. For any S ⊆ H with largest index k, |N(S)| ≥ deg(y_k) ≥ |S| − 4 when g ≥ 6
+(and ≥ |S|/2 − 4 when g = 5). By the deficiency form of Hall, ν ≥ |H| − 4 (resp. |H|/2 − 4).
+Octaves below size M0 (where alternation may fail) remove at most the hidden points with y − N < 2M0,
+i.e. ≤ 2M0/g + 1 of them. ∎
+Check: `lemma_lb.py` (random + every-g-th adversarial patterns, N up to 8192, octaves down to the bottom):
+min(ν − |H|) = −1 for g = 4, 5, 6, 8 (better than the proved −4); with the octaves truncated below N/64
+the deficiency grows linearly in N — i.e. **the matched reflectors for the lowest hidden points are tiny
+absolute numbers** (z < 2(y − N)).
+
+## Lemma VC-long (what a long bridge costs) [PROVED]
+For a long bridge (z, y, w): non-monotonicity forces w ≺ y (y displaced at seam i) or y ≺ z. In the second
+case either y precedes some x ∈ T ∩ B_{i−1} (y advanced at seam i − 1) or every x ∈ T ∩ B_{i−1} precedes y,
+hence precedes z: z is **procrastinated** past the whole dense block T ∩ B_{i−1} (z displaced; by Kasel P4
+this costs ≥ |T ∩ B_{i−1}| inversions — presence scale).
+So {y : y has a role (displaced at i or advanced at i−1)} ∪ {procrastinated z} is a vertex cover of G_long.
+
+## Proposition ALT-SPARSE-PAY (draft) [PROVED modulo the lemmas above]
+Alternating ownership, both minorities gap ≥ g ≥ 6, alternation down to size M0. For every sparse
+window B_i of T:
+  #(points of T ∩ B_i with a role) + #(procrastinated reflectors for window i) ≥ |T ∩ B_i| − O(1 + M0/g),
+where upper-part points are covered through H-bridges (GP(g): roles of y or displaced u ∈ T ∩ B_{i−1}) and
+hidden points through long bridges (LB + VC-long). In words: **hiding in the bottom quarter does not reduce
+the payment; it only changes the currency** from H-bridge payments to either roles of the hidden points
+or procrastination of deep (small) reflectors.
+
+## ω-refinement [PROVED]
+In an ω-enumeration a fixed z has finitely many predecessors, so for all large i every element of
+T ∩ B_{i−1} comes after z: z cannot be procrastinated for window i. The lowest hidden points (y − N < R/2)
+have only reflectors z < R. Hence for every R there is i0(R) such that in every sparse window i ≥ i0(R)
+every hidden point with y − N < R/2 that lies on a long bridge must pay by its own role (the minority may
+of course leave that strip empty; then the statement is vacuous there). So procrastination cannot cover
+the lowest strip of hidden points, whose width R/2 can be taken to grow along the windows; the argument
+gives no linear rate.
+
+## What remains open [OPEN]
+The draft does NOT close the regime. The only escape it leaves is **presence-scale procrastination of
+reflectors at linearly many values per window** (all but the lowest hidden points can be covered by
+reflectors z ∈ (R, N/2] placed after the whole dense block T ∩ B_{i−1}). This is exactly Kasel's
+placement dichotomy (L-STEP/L-DESC: "reflectors procrastinated past an exponentially larger value") and the
+GAP-AFFORD′ supply question in another currency: closing needs a statement that presence-scale
+procrastinations cannot be sustained at Θ(|T ∩ B_i|) per window forever. Neither the finite models of this
+room nor the lemmas above provide it.
+
+---
+
+# Addendum (2026-11-29 20:20~): the procrastination escape is closed in ω
+
+## Lemma EP (early pair) [PROVED]
+Let ≺ be an ω-enumeration of T with no monotone 3-AP. Pick z0 < z0' in T with 1 ≤ z0' − z0 < g (T's dense
+octaves contain consecutive values, so such a pair exists for g ≥ 2). Let q = max(pos z0, pos z0').
+For every sparse octave B_i = (N, 2N] of T and every y ∈ T ∩ B_i with pos(y) > q and y > N + z0'/2:
+both w = 2y − z0 and w' = 2y − z0' lie in B_{i+1} = (2N, 4N] (T-dense; the other team S has gaps ≥ g there),
+w − w' = z0' − z0 < g so not both are in S, and for the one in T, L-STEP (reflector early) gives w ≺ y.
+Hence **y is displaced at seam i, by a doubling bridge with a fixed tiny reflector.**
+Only finitely many values have pos ≤ q, so for all sufficiently large sparse windows every minority value
+of T except the ≤ z0'/(2·3) + 1 lowest ones is displaced at its upper seam.  ∎
+(This is L-STEP/lem:orbit's mechanism with a two-element early reflector set; it is exactly the
+DOUBLING-BRIDGE x → 2x − z with z ∈ {z0, z0'} fixed.)
+
+## Consequence for ALT-SPARSE-PAY
+The finite-window analysis allowed hidden points to be covered by procrastinated reflectors. In ω this
+is impossible for all large windows: the tiny reflectors z0, z0' cannot be procrastinated (fixed finite
+positions) and every hidden point (indeed every minority point beyond y − N > z0'/2) has a bridge with one
+of them. **Upper bound: the number of procrastination-covered minority points per window is eventually 0.**
+So the escape "Θ(minority) procrastinated reflectors per window" does not exist; what is forced instead is
+**Whole-Minority Donation (WMD) at every large window, for both teams** (each team is the minority of every
+other octave). Holes (ALT-ORBIT) do not change this: every minority value that exists is forced; holes
+only shrink the minority.
+
+## Where the contradiction must come from now
+With WMD forced and single use (L-DOUBLE-DUTY as prohibition), every minority value of B_i is displaced at
+seam i, hence NOT advanced at seam i−1: every T-value of the dense octave B_{i−1} precedes every minority
+value of B_i ("all-disp" regime of part 5 — previously one of several cases, now forced).
+Finite test (`wmd_forced.py`: free payer, both teams, gap 3, floor 1/4, single use both teams, plus the
+existential WMD — a relaxation of EP, so UNSAT is meaningful):
+
+| M, L | split | WMD forced + single use | controls |
+|---|---|---|---|
+| 8, 4 | none | SAT | — |
+| 8, 4 | mod 4 only | **UNSAT** (110.7 s) | WMD + no single use: SAT; single use, no WMD: SAT |
+| 8, 4 | mod 3 only | SAT | |
+| 8, 4 | mod 3+4 / 4+8 / 3+4+8 | **UNSAT** (12 / 284 / 42 s) | 3+4+8 without single use: SAT |
+| 12, 4 | none | SAT (67 s) | |
+| 12, 4 | mod 4 only | **UNSAT** (2499 s) | WMD, no single use: SAT (0.9 s); single use, no WMD: SAT |
+| 12, 4 | 3+4+8 | timeout 3000 s | WMD, no single use: SAT |
+
+**The mod-3 (Q-ODD, conditional) split is not needed: the 2-adic split mod 4 alone suffices at M=8.**
+
+Minimal AP certificate (M=8, mod 4, colouring from the WMD witness without single use; `apmus_wmd.py`):
+6 APs, team B only:
+  (15,18,21), (18,21,24), (11,21,31), (24,31,38), (10,24,38), (11,38,65)
+with 10, 11, 15 ∈ B∩B0 (dense), 18, 21, 24, 31 ∈ B∩B1 (minority), 38 ∈ B∩B2, 65 ∈ B∩B3. Reading:
+WMD + single use ⇒ 10, 11, 15 precede 18, 21, 24, 31. Then (15,18,21): 21 ≺ 18; (18,21,24): 21 ≺ 24;
+(11,21,31): 31 ≺ 21; so 31 ≺ 24 and (24,31,38): 31 ≺ 38; (10,24,38): 38 ≺ 24, so 38 is advanced at seam 1;
+11 ≺ 31 ≺ 38 and (11,38,65): 65 ≺ 38, so 38 is displaced at seam 2 — double duty at 38. ∎
+Pattern: dense anchors of B0 reflect the minority of B1 onto itself (B1-internal APs) and onto B2, and an
+anchor reflects that B2 value onto the next minority octave B3.
+
+## Additive form of the remaining obstruction [heuristic, not proved]
+In the all-disp regime every w = 2y − u (y ∈ T∩B_i minority, u ∈ T∩B_{i−1}, w ∈ T∩B_{i+1}) is advanced at
+seam i; by EP such w is displaced at seam i+1 as soon as 2w − z0 or 2w − z0' ∈ T∩B_{i+2}. Single use
+therefore requires the next minority Y_{i+2} to avoid  4y − 2u − z  (z ∈ {z0, z0'}) except where u ∉ T or
+2y − u ∉ T. For fixed y > 3N/2 these values fill a length-N window of B_{i+2} in both parities, and only
+≈ N/g of them are excused by the other team's holes. Converting this into a contradiction needs a lower
+bound on |Y_{i+2} ∩ [4y − 2N, 4y − N)| above ≈ N/g; gap ≥ 3 plus floor 1/4 does not give it for g = 3
+(both sides ≈ N/3), so this route is open. The finite certificates close it instead through B1-internal APs.
+
+## Lemma P5 (eight-point cycle) [PROVED]
+All-disp hypothesis for team T at window i: every T-value u that is used below precedes every minority value
+y of T ∩ B_i that is used below (forced by EP + single use when u ∈ T ∩ B_{i−1}).
+Let y1 < y1 + d and y2 be minority values of T in B_i with y2 < y1 + 2d, and let
+  u3 = y1 − d,  u2 = 2y2 − y1 − 2d,  u1 = y2 − 2d   (in T ∩ B_{i−1}),
+  w1 = y1 + 2d,  w2 = 2y1 + 4d − y2                (in T, any block).
+Then there is no valid order. Proof: u3 ≺ y1 and AP (u3, y1, y1+d) give y1+d ≺ y1; AP (y1, y1+d, w1) then
+gives y1+d ≺ w1; u2 ≺ y2 and AP (u2, y2, w1) give w1 ≺ y2; u1 ≺ y1+d and AP (u1, y1+d, w2) give w2 ≺ y1+d;
+AP (y2, w1, w2) with w1 ≺ y2 forces w1 ≺ w2. So y1+d ≺ w1 ≺ w2 ≺ y1+d, a cycle. ∎
+Machine instance (M = 12, mod-4 split): y1 = 30, d = 10, y2 = 33; u = 20, 16, 13; w = 50, 67 —
+the complete 5-AP certificate. (The M = 8 certificate is a different 6-AP pattern of the same kind.)
+
+**Why the split matters.** If the minority Y of B_i lies in one residue class c mod m, every point of a P5
+configuration is ≡ c (mod m) (d ≡ 0, y2 ≡ y1), so a colouring whose other team fills class c in the dense
+octaves avoids all P5 configurations — the lattice escape. HSPLIT (every class mod 4 bichromatic) forbids
+exactly this. Finite data agree: WMD + single use is SAT without split and UNSAT with mod 4 at M = 8 and 12.
+
+## Assembled skeleton [PROVED parts + one OPEN existence lemma]
+ω-enumeration, alternating ownership, minorities gap ≥ 3:
+1. Lemma EP: in every large sparse window, every minority value is displaced (doubling bridge with the fixed
+   early pair z0, z0').
+2. Single use (L-DOUBLE-DUTY read as prohibition) ⇒ no minority value is also advanced ⇒ all-disp.
+   (Read as Kasel's price version instead: otherwise some minority value is double-duty, costing a
+   presence-scale price ≥ |O_m ∩ T| + 1 at that window.)
+3. Lemma P5 (or the 6-AP M = 8 pattern): any P5 configuration in T at that window gives a cycle.
+4. **OPEN — existence lemma:** HSPLIT (mod 4) + gap ≥ 3 + the density axioms force a P5 (or other short
+   cycle) configuration in every large window. Naive union bounds fail for gap 3 (four dense points, each
+   blocked with density up to 1/3); finite evidence: every mod-4-split colouring at M = 8 and M = 12
+   (four blocks) contains a short cycle certificate.
+If 4 holds, the conclusion would be: **in every large sparse window of either team, some minority value is
+double-duty, i.e. a presence-scale price is paid at every window** — the procrastination escape is closed
+and the alternating sparsified regime is reduced to the presence-scale-price-every-window statement
+(T-TEL′ branch (a) at every window), which is what GAP-AFFORD′'s supply side must then refute.
+
+---
+
+# Addendum 2 (2026-11-29 22:10~): the existence lemma
+
+## Status in one line
+The existence lemma in the form "P5 (or the M=8 six-AP pattern P6) is always present" is **false**; every
+colouring we tested still dies under forced WMD + single use, but through a growing variety of short
+certificates — no finite pattern basis is visible. The existence lemma remains **OPEN**.
+
+## Lemma Q4 (four-AP double duty) [PROVED] — read off the M = 32 certificate
+Blocks B0 = (N/2, N] (T dense), B1 = (N, 2N] (T minority), B2 = (2N, 4N] (T dense), B3 (T minority).
+Premises: all-disp at B1 (every T-value of B0 precedes every minority value of B1); single use at B2.
+Let y1 < y2 and y3 be minority values of B1, d = y2 − y1, and suppose
+  u1 = y1 − d ∈ T∩B0,  w = y2 + d ∈ T∩B2,  u2 = 2y3 − w ∈ T∩B0,  and some u3 ∈ T∩B0 with v = 2w − u3 ∈ T∩B3.
+Then w is double-duty. Proof: u1 ≺ y1 and (u1, y1, y2) give y2 ≺ y1; (y1, y2, w) then gives y2 ≺ w;
+u2 ≺ y3 and (u2, y3, w) give w ≺ y3 (w advanced at seam 1); u3 ≺ y2 ≺ w and (u3, w, v) give v ≺ w
+(w displaced at seam 2). ∎   Instance (M = 32): y1 = 86, y2 = 123, y3 = 103, u = 49, 46, 59, w = 160, v = 261.
+Q4 has four free parameters (y1, y2, y3, u3); its only block-crossing requirement besides the dense octaves is
+that the minority of B3 meets the window 2w − (T∩B0) of length N/2 — a long hole of the B3 minority there
+blocks it, which is why holes matter for single patterns.
+
+## What the machine shows (`p5avoid.py`, `ordchk.py`, `patlib.py`, `holes.py`)
+1. **P5/P6 can be avoided.** Colouring-only SAT (ABAB, gap 3, floor 1/4, cap 1/2, mod-4 split, and also with
+   mod 3+4) forbidding every P5 and P6 instance (both teams, shifted windows): SAT at M = 8, 12, 16, 24, 32.
+   The avoiding minorities are lattice-like (difference 3 or 5 progressions).
+2. **The avoiders still die.** Exact order oracle (forced WMD + single use) on those colourings: UNSAT with
+   minimal certificates of 16, 14, 7, 5, 4 APs at M = 8, 12, 16, 24, 32 (shorter at larger M; the M = 32 one is Q4).
+3. **No small pattern basis.** Scale-free pattern CEGAR (certificates generalised to their exact affine
+   solution space, kept only if UNSAT in isolation under monotone premises): at M = 8 it produced >1700
+   rigid patterns (18–54 APs) without converging; at M = 24 and 32, 11–12 patterns in ~40 min with
+   certificate sizes growing from 5–7 to 30–50 as the small ones are excluded.
+4. **Holes do not create escapes (sampled).** 96 sampled colourings with a forced hole of length |B|/4 or
+   |B|/2 in the minority of B1, B2 or B3 (bottom / middle / top), M = 16 and 32: all UNSAT under forced WMD +
+   single use, certificates of 4–61 APs. No escape found. Sampling, not exhaustive.
+5. **Control completing the M = 12 table:** single use ON, mod 4, WMD not forced: SAT (122.8 s, double duty 0).
+   So at M = 12 the collision needs exactly the conjunction (forced WMD, single use, mod-4 split).
+
+## What a proof would have to look like
+Single-pattern existence fails because a colouring can align its minorities with the other team's
+minorities (lattice-like progressions) to dodge any one affine family, and a long hole can switch off any
+pattern that needs points in the holed interval. The certificates that survive these dodges are long and
+varied. A proof therefore needs a structural argument over all role-consistent orders — e.g. an
+inductive "descent along the minority" (all-disp forces each minority value y to sit after the dense block;
+WMD forces 2y − z0 ahead of y; iterate inside B1 using the internal APs that HSPLIT guarantees) — rather
+than exhibiting one bounded configuration. This is not done here.

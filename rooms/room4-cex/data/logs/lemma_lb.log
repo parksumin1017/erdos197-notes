@@ -1,0 +1,33 @@
+g= 4 trials=120 min(nu-|H|)=-8  min(nu/|H|)=0.906
+g= 5 trials=120 min(nu-|H|)=-6  min(nu/|H|)=0.900
+g= 6 trials=120 min(nu-|H|)=-6  min(nu/|H|)=0.900
+g= 7 trials=120 min(nu-|H|)=-5  min(nu/|H|)=0.889
+g= 8 trials=120 min(nu-|H|)=-4  min(nu/|H|)=0.909
+g=12 trials=120 min(nu-|H|)=-3  min(nu/|H|)=0.875
+4 512 min nu-|H| = -2  max|H| = 32
+4 2048 min nu-|H| = -8  max|H| = 128
+4 8192 min nu-|H| = -32  max|H| = 512
+5 512 min nu-|H| = -1  max|H| = 26
+5 2048 min nu-|H| = -5  max|H| = 103
+5 8192 min nu-|H| = -18  max|H| = 410
+6 512 min nu-|H| = -2  max|H| = 22
+6 2048 min nu-|H| = -5  max|H| = 86
+6 8192 min nu-|H| = -21  max|H| = 342
+8 512 min nu-|H| = -1  max|H| = 16
+8 2048 min nu-|H| = -3  max|H| = 64
+8 8192 min nu-|H| = -9  max|H| = 256
+full-depth 4 512 min nu-|H| = -1  max|H| = 32
+full-depth 4 2048 min nu-|H| = -1  max|H| = 128
+full-depth 4 8192 min nu-|H| = -1  max|H| = 512
+full-depth 5 512 min nu-|H| = -1  max|H| = 26
+full-depth 5 2048 min nu-|H| = -1  max|H| = 103
+full-depth 5 8192 min nu-|H| = -1  max|H| = 410
+full-depth 6 512 min nu-|H| = -1  max|H| = 22
+full-depth 6 2048 min nu-|H| = -1  max|H| = 86
+full-depth 6 8192 min nu-|H| = -1  max|H| = 342
+full-depth 8 512 min nu-|H| = -1  max|H| = 16
+full-depth 8 2048 min nu-|H| = -1  max|H| = 64
+full-depth 8 8192 min nu-|H| = -1  max|H| = 256
+full-depth 3 512 min nu-|H| = -5  max|H| = 43
+full-depth 3 2048 min nu-|H| = -6  max|H| = 171
+full-depth 3 8192 min nu-|H| = -1  max|H| = 683

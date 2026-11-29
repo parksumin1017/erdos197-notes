@@ -1,0 +1,275 @@
+{
+ "apmus_chain_M12_L5_ABABA_p0_as3-4-8_su0_d1_ext_a1_nosu.json_su2_s0.json": {
+  "n": 124,
+  "bridge": 45,
+  "intra": 79,
+  "long": 0,
+  "top_kinds": [
+   [
+    "intra",
+    "ddd",
+    36
+   ],
+   [
+    "intra",
+    "sdd",
+    25
+   ],
+   [
+    "bridge",
+    "dsd",
+    25
+   ],
+   [
+    "intra",
+    "dss",
+    13
+   ],
+   [
+    "bridge",
+    "ssd",
+    9
+   ],
+   [
+    "bridge",
+    "sds",
+    6
+   ],
+   [
+    "intra",
+    "sss",
+    5
+   ],
+   [
+    "bridge",
+    "dds",
+    5
+   ]
+  ]
+ },
+ "apmus_chain_M12_L5_ABABA_p0_as3-4-8_su0_d1_h348_extL4_nosu.json_su1-2-3_s0.json": {
+  "n": 27,
+  "bridge": 17,
+  "intra": 10,
+  "long": 0,
+  "top_kinds": [
+   [
+    "bridge",
+    "dsd",
+    10
+   ],
+   [
+    "intra",
+    "dss",
+    5
+   ],
+   [
+    "intra",
+    "sss",
+    3
+   ],
+   [
+    "bridge",
+    "sds",
+    3
+   ],
+   [
+    "intra",
+    "ddd",
+    2
+   ],
+   [
+    "bridge",
+    "ssd",
+    2
+   ],
+   [
+    "bridge",
+    "dds",
+    2
+   ]
+  ]
+ },
+ "apmus_chain_M8_L5_ABABA_p0_as3-4-8_su0_d1_h348_su2.json": {
+  "n": 45,
+  "bridge": 14,
+  "intra": 31,
+  "long": 0,
+  "top_kinds": [
+   [
+    "intra",
+    "sdd",
+    16
+   ],
+   [
+    "intra",
+    "ddd",
+    10
+   ],
+   [
+    "bridge",
+    "dsd",
+    7
+   ],
+   [
+    "intra",
+    "dss",
+    4
+   ],
+   [
+    "bridge",
+    "ssd",
+    4
+   ],
+   [
+    "bridge",
+    "dds",
+    2
+   ],
+   [
+    "bridge",
+    "sds",
+    1
+   ],
+   [
+    "intra",
+    "sss",
+    1
+   ]
+  ]
+ },
+ "apmus_chain_M8_L5_ABABA_p0_as3-4-8_su0_d1_h348_nosu.json_su1-2-3_s0.json": {
+  "n": 18,
+  "bridge": 11,
+  "intra": 7,
+  "long": 0,
+  "top_kinds": [
+   [
+    "bridge",
+    "dsd",
+    4
+   ],
+   [
+    "bridge",
+    "dds",
+    4
+   ],
+   [
+    "intra",
+    "sdd",
+    4
+   ],
+   [
+    "intra",
+    "ddd",
+    3
+   ],
+   [
+    "bridge",
+    "sds",
+    2
+   ],
+   [
+    "bridge",
+    "ssd",
+    1
+   ]
+  ]
+ },
+ "apmus_dd_M8_L5_3-4-8_m4_k32.json_su1-2-3_s0.json": {
+  "n": 24,
+  "bridge": 8,
+  "intra": 16,
+  "long": 0,
+  "top_kinds": [
+   [
+    "intra",
+    "sdd",
+    7
+   ],
+   [
+    "intra",
+    "ddd",
+    6
+   ],
+   [
+    "bridge",
+    "dsd",
+    3
+   ],
+   [
+    "bridge",
+    "sds",
+    3
+   ],
+   [
+    "intra",
+    "dss",
+    2
+   ],
+   [
+    "bridge",
+    "dds",
+    1
+   ],
+   [
+    "intra",
+    "sss",
+    1
+   ],
+   [
+    "bridge",
+    "ssd",
+    1
+   ]
+  ]
+ },
+ "apmus_dd_M8_L5_3-4-8_m4_k46.json_su1-2-3_s0.json": {
+  "n": 22,
+  "bridge": 13,
+  "intra": 9,
+  "long": 0,
+  "top_kinds": [
+   [
+    "bridge",
+    "dsd",
+    5
+   ],
+   [
+    "intra",
+    "ddd",
+    4
+   ],
+   [
+    "bridge",
+    "dds",
+    3
+   ],
+   [
+    "intra",
+    "sdd",
+    3
+   ],
+   [
+    "bridge",
+    "sds",
+    3
+   ],
+   [
+    "bridge",
+    "ssd",
+    2
+   ],
+   [
+    "intra",
+    "dss",
+    1
+   ],
+   [
+    "intra",
+    "sss",
+    1
+   ]
+  ]
+ }
+}

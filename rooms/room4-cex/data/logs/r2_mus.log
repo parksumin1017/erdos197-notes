@@ -1,0 +1,1 @@
+{"exp": "mus", "M": 8, "L": 5, "mods": [3, 4, 8], "amin": 4, "all_groups_verdict": "UNSAT", "secs": 1067.1, "core": ["asplit mod3 B1", "asplit mod3 B2", "asplit mod3 B3", "asplit mod4 B1", "asplit mod4 B3", "asplit mod8 B2", "asplit mod8 B3", "diffuse B0", "diffuse B3", "su B B1", "su B B2", "su B B3"], "step": "core", "ts": "2026-11-29 07:29:01"}
