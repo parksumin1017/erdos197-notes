@@ -4,3 +4,8 @@
 - 한 일: ~/gapafford의 코드(code/), 라운드별 보고서와 NO_RETRY(docs/), 5MB 이하 결과 데이터(data/)를 옮기고, STATUS.md를 작성했습니다.
 - 바뀐 등급: 11–12R CEGAR "긴장"은 RETRACTED입니다. 결합 대조군·한 팀 숲 셀·g=.5 창은 CERTIFIED(SAT 감사)입니다. d=2 두 팀 충돌, 유한 Theorem D 사다리, 꽉 찬 구간 장애물은 FINITE-UNSAT입니다.
 - 남은 일: HOLE-INTERVAL 손 증명, Y1–X2 충돌의 매개변수 증명, 두 팀 d=3 셀 판정. 3번·4번 방의 정확한 정의를 받는 것도 남았습니다.
+
+## 2026-11-30 00:40 KST — [R15] DOUBLING-BRIDGE 음의 판정으로 마무리, 적대적 검증 방으로 전환
+- 한 일: docs/bridge_verdict_ko.md(Theorem C ε=1/10 색칠: 구멍 밖 국소 밀도 0.282~0.289 < 1/3, 구멍 선형 폭 ≤ 0.137 ≪ 0.56) 작성. review/REVIEW_room4.md(L5, TC-L5, EP)와 REVIEW_room3.md(Theorem C, D, CASE34, ALT-ORBIT) 작성. 계산 code/r15_*.py.
+- 바뀐 등급: R2-15(판정) 추가, 검증 결과 R2-16~22 추가. 3번 방 Theorem C (a)(b)는 오류, (c)는 틈. 4번 방 EP의 괄호 속 주장은 오류(본 결과는 OK).
+- 남은 일: Theorem C 정정안과 하류 영향 추적, (c)를 일반 ε_t로 보강, 다음 검증 대상(LB, GP, VC-long, Prop N, Prop P).
