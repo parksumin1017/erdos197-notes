@@ -1,0 +1,14 @@
+killed bisection run (team A, phi 0, >45 min CPU without result); replaced by tc_inv_rc2.py
+1 {'min': 180, 'presence': 22, 'threshold': 23} 33.7
+rc2 run killed: B phi0 anchor 2 (with top block B3) >25 min; restarting anchor-1-first schedule
+1 {'min': 180, 'presence': 22, 'threshold': 23} 34.4
+{"exp": "tc_inv", "solver": "rc2", "M": 16, "phiA": 0.0, "wmd": 0, "team": "B", "n": 138, "anchors": {"1": {"min": 180, "presence": 22, "threshold": 23, "role": "majority"}}, "joint_minima_attainable": null, "secs": 34.9}
+1 {'min': 223, 'presence': 10, 'threshold': 11} 38.9
+{"exp": "tc_inv", "solver": "rc2", "M": 16, "phiA": 0.0, "wmd": 0, "team": "A", "n": 102, "anchors": {"1": {"min": 223, "presence": 10, "threshold": 11, "role": "minority"}}, "joint_minima_attainable": null, "secs": 39.2}
+1 {'min': 212, 'presence': 24, 'threshold': 25} 48.9
+{"exp": "tc_inv", "solver": "rc2", "M": 16, "phiA": 0.5, "wmd": 0, "team": "B", "n": 141, "anchors": {"1": {"min": 212, "presence": 24, "threshold": 25, "role": "majority"}}, "joint_minima_attainable": null, "secs": 49.6}
+1 {'min': 169, 'presence': 8, 'threshold': 9} 21.6
+{"exp": "tc_inv", "solver": "rc2", "M": 16, "phiA": 0.5, "wmd": 0, "team": "A", "n": 99, "anchors": {"1": {"min": 169, "presence": 8, "threshold": 9, "role": "minority"}}, "joint_minima_attainable": null, "secs": 22.0}
+1 {'min': 180, 'presence': 22, 'threshold': 23} 39.8
+timeout(2400s) M16 0.0 B anchors12
+stopped: anchor 2 at M=16 not decided in 2400 s for B phi0; remaining anchor-2 runs cancelled (each needs >40 min; anchor 2 includes the 128-value top block)

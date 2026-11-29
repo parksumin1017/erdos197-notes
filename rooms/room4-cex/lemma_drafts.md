@@ -285,3 +285,41 @@ and 5..32 APs on the Theorem C colourings at eps = 1/10, M ≤ 32). No proof for
   themselves contradict GAP-AFFORD′: the pair can pay at presence scale (the C0 witness pays 528 of ~640
   possible pairs). A contradiction needs a SUPPLY upper bound — e.g. Inv_T(2^{m−1}) ≤ |O_m∩T| at infinitely many
   minority anchors of one team — which is a form of GAP-AFFORD′ itself.
+
+# Addendum 4 (2026-11-30, PM round 3): is the "supply link" just GAP-AFFORD′ again?
+
+## Kasel's statement, verbatim
+* notes/50-assembly.md §2d: "a NO needs the matching supply cap: **no valid pair of teams can fund one displaced
+  value per octave forever in donation currency (single-use colored values)**."
+* notes/50-assembly.md ledger row: "for every valid Case-2 pair, the donation supply (single-use colored values,
+  P3-accounted) cannot fund the T-TEL″ mint system (≥ 1 displaced value per 2 octaves) forever".
+* notes/79-afford-tournament.md header: "for every valid Case-2 pair, the donation supply (single-use colored
+  values, P3-accounted) cannot fund the T-TEL″ forced mint system (≥ 1 displaced value per two octaves, disjoint,
+  forever)."
+* notes/62-afford.md §5 (origin): "[GAP-AFFORD′] — an upper bound on the OVERPAYMENT capacity of Θ(M)-dense teams in
+  the donation currency" (rest of the box: obligations pushed up the chain; not closable by budget rectangles, NG4).
+* Its role (notes/50 §5): hypothesis (iv) of the assembly theorem; with the demand theorem T-TEL″ (proved mod
+  GAP-N6a) it yields NO. Notes/50 §2d also records "inversion-currency closure impossible (X-INTERLEAVE pays every
+  boundary legally)".
+
+## Logic
+Let V = the set of valid Case-2 pairs, D = T-TEL″ (every p ∈ V carries the forced mint system).
+* GAP-AFFORD′ says: no p ∈ V can fund its mint system. With D, GAP-AFFORD′ ⟹ V = ∅; and V = ∅ ⟹ GAP-AFFORD′
+  vacuously. So, modulo D, GAP-AFFORD′ ≡ (V = ∅): it is the whole NO answer, not a lemma on the way to it.
+* Supply link S: every p ∈ V has a team T paying Inv_T(2^{m−1}) ≤ |O_m∩T| at infinitely many of T's minority
+  anchors m.
+  - GAP-AFFORD′ ⟹ S (mod D: V = ∅, S vacuous).
+  - S ⟹ GAP-AFFORD′ is known only together with a double-duty forcing theorem X ("every p ∈ V has a double duty at
+    every large minority anchor of each team"): S + X + L-DOUBLE-DUTY ⟹ V = ∅. For the residue axes X is R17
+    (open); for the Theorem C family F, X is Theorem TC-L5 (proved).
+* Hence:
+  - On F: S_F ≡ (V_F = ∅) ≡ GAP-AFFORD′ restricted to F (mod D). Equivalent — circular as a route.
+  - In general: S is formally no stronger than GAP-AFFORD′ and implies it only with R17; what S lacks is exactly
+    the double-duty forcing on the general axes. As a proof target it is the same species (an inversion-currency
+    payment cap), the species notes/50 §2d calls impossible to close by inversion counting (X-INTERLEAVE).
+  - Neither implication can be shown strict while the answer is unknown: if NO is true, all these statements are
+    true. "Weaker" here means "follows from GAP-AFFORD′, converse needs R17".
+* Decision: drop the general S. New target = GAP-AFFORD′_F: no Theorem C colouring (det34 base, ε_t ≤ 1/10) is a
+  valid pair, i.e. room 3's R19. By TC-L5 every valid order of F would pay ≥ |O_t∩T| + 1 at every large minority
+  anchor, so what must be shown is that F cannot sustain those payments — or, failing that, find structure showing
+  it can (YES evidence).
