@@ -874,3 +874,158 @@ cannot protect against them: orbit-avoidance by sweeping holes gives no protecti
 * Next step that would turn this into a theorem: a scale-uniform certificate — e.g. show that for the deterministic
   {3,4} base the window-[h, h+3] contradiction derivation depends only on (h mod 21, hole arcs ∩ window) and survives
   thin holes, so finitely many verified heights cover all.
+
+## 16. Round 11 (2026-11-29, eleventh request + PM supplement): what the R18 certificates are made of
+
+### 16.0 Hypothesis correction (PM supplement) — R18 as stated in §15 was OUTSIDE Theorem C
+e22/e26 used ε_t = min(0.9, 6/t): at the tested heights t = 9–16 this is ε = 0.375–0.67, while R13 (Theorem C)
+assumes ε_t ≤ 1/10; at those widths the minority density is ≈ 2/7·(1−ε) ≈ 0.10–0.18 < 1/4.  So §15.2's sweep rows
+are evidence about a DIFFERENT (much holier) colouring family, not about Theorem C colourings.  Everything below is
+redone on ε_t = 1/10 fixed (eps rule `const:0.1`: arc width 1/10, start advancing by 1/20 per own block, Σε = ∞ in
+each parity class, so R13's hypotheses hold).  The `kappa/t:6` results are kept only as "out-of-hypothesis" data.
+
+Density caveat found while doing this (affects R13 clause (a)).  A log-arc [a, a+ε) of an octave contains the
+integer fraction 2^a(2^ε − 1) of it, maximal 2 − 2^{1−ε} at a = 1 − ε.  So the minority density is
+2/7·(1 − 2^a(2^ε − 1)) ≥ 2/7·(2^{1−ε} − 1), which is ≥ 1/4 iff ε ≤ 0.0931.  §13.2's "≥ 2/7 − ε_t ≥ 1/4" is
+arithmetically wrong as written; with ε = 1/10 the worst block has density 0.2474 (reached once the arc start passes
+≈ 0.9; at t ≤ 16 the arcs are still low and the measured minimum is 0.2512).  Fix: R13(a) needs ε_t ≤ 1/12
+(worst density 0.2536); orbit-freeness (R13's main clause) is unaffected.  Hence below: ε = 1/10 (PM's choice) AND
+ε = 1/12 (`const:0.083333`, strictly inside the corrected hypotheses).
+
+### 16.1 ε = 1/10 and ε = 1/12 fixed: the contradictions persist (main result of the round)
+e36 (`code/e36_eps01.py`), Π = X ∩ [1, Pmax], windows (2^a, 2^b], both teams, Pmax ∈ {16, 64}:
+| base | windows | A | B | per-block minority density |
+|---|---|---|---|---|
+| det34 (R13's own base) | (9,12], (9,11], (10,12], (11,13], (12,14], (12,15], (13,15], (14,16] | contradiction in all 8 (both Pmax) | contradiction in all 8 (both Pmax) | min 0.2524 ≥ 1/4 ✓ (0.2549 at t=9–11) |
+| rand345 seed 1 | same 8 | all 8 | all 8 | min 0.2197 < 1/4 ✗ |
+ε = 1/12 (e36 with `const:0.083333`), det34, windows (9,12], (11,13], (12,14], (12,15], (13,15], (14,16], A and B,
+Pmax 16 and 64: contradiction in all 24; per-block minority density min 0.2587.
+rand345 is outside R13 anyway (R13 needs a {3,4}-gap base of density ≥ 2/7; i.i.d. {3,4,5} gaps have density ≈ 1/4
+before holes).  So the R18 phenomenon is confirmed INSIDE R13's hypotheses for det34 at every tested height
+2^9–2^16, with Π as small as X ∩ [1,16].
+
+Hole-position independence (e37): det34 base team minus its own-minority values with λ ∈ [α, α+w) (other team's
+holes ignored — they only ADD values to X, and the propagation is monotone in the value set), α on a grid of 40,
+w ∈ {0.1, 0.2}, windows A (9,11], (11,13], (13,15]; B (9,11], (10,12], (12,14]; Pmax ∈ {16, 64}:
+**contradiction at all 40 × 2 × 2 positions in every window (0 failures of 480 per team).**  Since a two-block window
+contains exactly one X-minority block, this covers every Theorem C colouring (any phase, any ε ≤ 0.2 at that
+height) in those windows.
+
+Robustness (item 2): ε_t = 1/t (`kappa/t:1`), det34, (11,13] and (12,14], A and B, Pmax 16/64: contradiction in all
+8.  rand345 hole-free: all 8.  rand345 with the out-of-hypothesis 6/t sweep: contradictions disappear exactly in the
+windows whose single own-minority block carries a wide own hole (A (12,14] with ε_13 = 0.46; B (11,13] with
+ε_12 = 0.5) — consistent with 16.4: wide own holes delete whole class intervals; thin ones (≤ 0.2) never did.
+
+### 16.2 Minimal cores (MUS) at ε = 1/10 (e28, `code/e28_core.py`, now with REFL_FIRST option)
+Reduction = chunked element deletion (1-minimal at chunk 1) → reflector deletion → seed/AP deletion (exact engine) →
+derivation by back-tracking.  1-minimal, not globally minimum.
+| team, window | Π used | core values (per block) | seeds | APs | steps | own-minority λ range |
+|---|---|---|---|---|---|---|
+| A (9,11] | {3, 10, 13} | 33 (18 + 15) | 16 | 31 | 81 | 0.003–0.98 |
+| A (9,11] REFL_FIRST | {10, 13} | 98 (18 + 80) | 13 | 166 | 289 | |
+| A (11,13] | {1, 5, 7} | 77 (45 + 32) | 32 | 86 | 186 | 0.002–0.9996 |
+| B (9,11] | {4,6,8,11,14,15} | 62 (14 + 48) | 26 | 95 | 199 | |
+| B (9,11] REFL_FIRST | {12,14,15,16} | 58 (16 + 42) | 14 | 97 | 180 | |
+| B (12,14] | 9 reflectors ≤ 16 | 252 (138 + 114) | 85 | 267 | 660 | |
+All ε = 1/10 cores lie inside the HOLE-FREE det34 base team (none uses a value donated by the other team's hole) and
+avoid the own hole only because they must; by 16.1 other cores exist for every other hole position.
+Hole-free det34 cores (rows 1–5 of data/e28_core.jsonl): 43/40 (h=9), 96 (10), 113 (11), 112 (12) values — growth is
+mild, far from exponential (stop criterion not triggered).
+Minimum reflector sets (hole-free det34, greedy on full windows, e31 and data/e28_single_reflector.json):
+**no single-reflector contradiction in any tested window; two reflectors always suffice**:
+A: h=9 {5,10}, h=10 {1,5}, 11 {1,5}, 12 {3,7}, 13 {3,7};  B: 9 {4,6}, 10 {4,6,9}, 11 {2,6}, 12 {2,6}, 13 {4,8}
+(window (2^h, 2^{h+2}]; h=14 A timed out at 1500 s).  The least prefix L*_Π(h) with X ∩ [1, L] contradicting is
+5–10 for h = 9–13: bounded.
+Log-arc width (item 1d, e38, ε=1/10, window (2^h,2^{h+2}], Π = X∩[1,64], 20 arc starts, 7-step bisection):
+L*_arc(h) = 0.47–0.53 (A) and 0.47–0.50 (B) for h = 9–14, flat in h; the optimal arc starts at α ≈ 0.8–0.95, i.e.
+it straddles the dyadic seam 2^{h+1}.  (§15.2's "0.006–0.04 arcs never contradict" is consistent: the certificates
+need about half an octave.)
+
+Smallest derivation (A (9,11], Π = {3,10,13}, ε = 1/10; 33 values, all in the det34 base team; 81 steps, full list in
+data/e28_core.jsonl).  Skeleton: bridges with z = 3, 10, 13 put the block-10 images first: 1013 ≺ 513, 1027 ≺ 520,
+1041 ≺ 527, 1352 ≺ 681, 1366 ≺ 688, ...; doubled bridges 2023 = 2·1013 − 3, 2044 = 2·1027 − 10 and the AP rule give
+1352 ≺ 1013, 1366 ≺ 1027; then a cascade of AP-middle moves (688,1027,1366), (681,1027,1373), ... pushes every
+block-9 value 667, 681, 688, 695, 730 before 1027 ≺ 520, hence before 520; the second cascade through 940, 1450,
+1960 = 2·985 − 10 and (513, 985, 1457) gives 1013 ≺ 985 ≺ 1041 and so on, until (569,625,681), (513,569,625) and
+(569, 1013, 1457) force both 1013 ≺ 569 and 569 ≺ 1013.  Pattern: two or three reflectors whose differences are
+small (3, 7, 10, 13 here; 4 in {1,5},{3,7},{2,6},{4,8}) generate PARALLEL bridge chains at a common offset, and APs
+inside the window compare the parallel chains — the same comparison that DEGS use to show ℕ has no 3-AP-free order.
+
+### 16.3 Dependence table (item 1b)
+| quantity | does the contradiction depend on it? | evidence |
+|---|---|---|
+| h mod base period (owner parity h mod 2, residue phase h mod 7; joint period 14, membership period 42) | yes — which residue classes are available and which reflector pairs work (16.4 table) | e31 pairs change with h; 16.4 |
+| own hole arc position | **no** (for width ≤ 0.2) | e37: 0 failures at 40 positions |
+| own hole width | no up to 0.2; yes for wide holes (≥ 0.46 kills some windows) | e37, e32 |
+| concrete ε_t rule | no (1/10, 1/t, 6/t at thin heights all contradict) | e36, e32 |
+| size of Π | needs ≥ 2 reflectors; X ∩ [1,16] suffices at all tested heights | e31, e28_single_reflector |
+| absolute height h (window size) | **yes, for any single certificate**: every core is RIGID (16.4) | rank computation |
+
+### 16.4 Why period-42 transport of a certificate is impossible, and what replaces it
+Rigidity (computed): for every core (det34 hole-free rows 1–5 and the 6/t row 0), the homogeneous system
+c_y = 2c_x (seeds), c_a + c_c = 2c_b (APs) has full column rank (e.g. 43 unknowns, 98 equations, rank 43).  So the
+values of a core are the UNIQUE solution of its relations given the reflectors: no nonzero c, hence no affine family
+v ↦ 2^k(v − e) + e.  **Retraction (pre-commit):** a first run of e29 reported "transport at k = 42, 84, 126 works";
+it was vacuous — CP-SAT's minimum-max particular solution was e = v itself (B = max v), so c = 0 and the
+"transported" core was the original.  A certificate is therefore tied to its absolute height; the contradiction at
+height h needs a NEW certificate (bounded reflectors, size growing mildly).  So R19 is blocked for the "finitely many
+heights + periodic transport" method.
+
+What the certificates actually use (structure found this round).  In det34, for a team-X minority block O_t:
+X ∩ O_t ⊇ classes r ∈ {t, t+3} (mod 7) minus X's own hole, and X ∩ O_{t+1} ⊇ ALL classes except {t+1, t+4}; so the
+classes r = t and r = t+3 are entirely in X on O_t ∪ O_{t+1} except X's own hole arc in O_t.  The other team's holes
+only add.  The ε = 1/10 core A (11,13] has 62 of its 77 values in class 0 ≡ t+3; the hole-free core A (9,11] row 1
+lies entirely in class 5 ≡ t+3 with all reflectors ≡ 5 (mod 7).  Writing x = 7n + r, a class-r window becomes an
+interval of ℕ: (N, ≈4N] with one log-arc hole of width ε (+O(2^{-t})) in its lower half (x ∈ O_t); in-class APs stay
+APs and a seed y = 2x − z with z ≡ r becomes y′ = 2x′ − z′, z′ = (z − r)/7.  Scaled reflector sets Π′_r (from
+X ∩ [1,64]):
+| team | t mod 14 | classes {t, t+3} | Π′ for each class | pair available? |
+|---|---|---|---|---|
+| A | 1 | 1, 4 | {0,3,…,9}, ∅ | yes |
+| A | 3 | 3, 6 | {0,…,4}, {1,2,3} | yes |
+| A | 5 | 5, 1 | {0,2,…,8}, {0,3,…,9} | yes |
+| A | 7 | 0, 3 | {1}, {0,…,4} | yes |
+| A | 9 | 2, 5 | {3,4}, {0,2,…,8} | yes |
+| A | 11 | 4, 0 | ∅, {1} | **no (single reflector only)** |
+| A | 13 | 6, 2 | {1,2,3}, {3,4} | yes |
+| B | every even phase | — | each phase has a class with ≥ 2 | yes (t≡12: class 1, {1,2}) |
+
+Lemma W (scaled window lemma) — FINITE evidence, not proved.  Let Π′ = {p, q} (p ≠ q small), N large,
+V = (N, 4N] ∩ ℤ minus {n ≤ 2N : λ(n) ∈ H} for one arc H of width ≤ 1/10.  Then no 3-AP-free order of V ∪ Π′ puts
+Π′ first.
+Evidence (e39, e35): Π′ ∈ {{0,1},{0,2},{0,3},{3,4},{1,2},{0,4}}, N = 2^h·u, h = 6–11, u ∈ {1, 1.17, 1.41, 1.71},
+20 hole starts: contradiction in all 6·6·4·20 = 2,880 cases; hole widths up to 0.2 in either half and Π′ = {0..L}
+(L ≤ 8), h ≤ 12: all contradict except some width-0.4 holes.  Single reflector Π′ = {0} or {1}: NO contradiction at
+any tested h (as Prop P predicts: one reflector only forces a forest).  Control: ℕ itself with Π = [1,8] contradicts
+in every window (2^h, 2^{h+2}], h = 5–11 (e33) — consistent with Davis–Entringer–Graham–Simmons (1977): ℕ has no
+3-AP-free permutation; factor-2 windows (N, 2N] never contradict (e34), for ℕ or for single det34 classes.
+
+Conditional transport (draft of item 1c).  Lemma W ⇒ R19 for det34-based Theorem C colourings (any ε_t ≤ 1/10, any
+phases).  Proof sketch: take team X and a residue phase with a reflector pair (all A phases except t ≡ 11 (mod 14);
+all B phases).  For each such t, the class-r part of X ∩ (O_t ∪ O_{t+1}) contains the scaled window of Lemma W with
+Π′ = (Π ∩ r − r)/7, Π = X ∩ [1,64]; the class-r subset is a subset of X, and a contradiction on a subset of X with Π
+placed first is a contradiction for X (soundness of the three rules).  Lemma W at N ≈ 2^t/7 therefore yields a
+contradiction at height t for infinitely many t, and Q2 (STATUS §8) turns that into non-permutability.  Gaps in the
+sketch: (a) Lemma W itself (the DEGS argument must be redone in a window with a hole, with the two reflectors
+placed first — a scale-uniform human proof is the next task); (b) boundary bookkeeping: the scaled class window is
+((2^t − r)/7, (2^{t+2} − r)/7], so Lemma W must be stated for (N, 4N − c] with a fixed c — checked (e40):
+c = 1..4, Π′ ∈ {{0,1},{0,2},{3,4},{1,2}}, h = 6–10, u ∈ {1, 1.41}, 20 hole starts: 3,200 cases, 0 failures.  Note the mechanism does NOT need holes to be thin beyond ≤ 1/10, nor the seam: it lives in
+one residue class that stays in X for two octaves.  It is det34-specific (full classes); for rand345 there is
+evidence (16.1) but no reduction.
+
+### 16.5 Relation to room 4's Lemma EP (read-only, branch room4-cex, rooms/room4-cex/lemma_drafts.md Addendum)
+Lemma EP fixes an early pair z0 < z0′ (z0′ − z0 < g) and, for every minority y of a large sparse window placed after
+both, notes that one of 2y − z0, 2y − z0′ lies in T (the other team's gaps ≥ g), giving w ≺ y: every minority value
+is displaced.  This is exactly our bridge seed rule with Π = {z0, z0′}, and its conclusion is one step of Prop P's
+forced relation "x after Desc_Π(x)".  Prop P says that this closure ALONE never contradicts (it extends to an
+ω-order iff no infinite Π-orbit, and Theorem C colourings have none); room 4 therefore adds a ledger axiom (single
+use, a prohibition reading of Kasel's price statement) to reach UNSAT.  Our R18 contradictions add instead only the
+two order rules (AP middle, transitivity): no ledger, no single-use proxy — a pure order contradiction.  The two
+mechanisms share the ingredient that matters: two early reflectors at small distance (EP's z0′ − z0 < g; our minimal
+pairs {1,5}, {3,7}, {2,6}, {4,8}, {10,13}).  One reflector never suffices in either (16.2, 16.4).  We keep R18/R19
+ledger-free.
+
+### 16.6 Theorem C generator export
+`export/theoremC.py` (standalone; identical to e22/e25/e26/e28 colourings, checked to 2^16 for det34 and rand345)
+and `team_of(v, ...)` for arbitrarily large v (det34; float λ with a 60-bit mantissa).  Properties and per-block
+tables in `export/README.md` and `export/samples/`.

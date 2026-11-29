@@ -1,0 +1,90 @@
+{"part": "nat_factor2", "L": 2, "h": 4, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 5, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 6, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 7, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 8, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 9, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 10, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 11, "contradiction": false}
+{"part": "nat_factor2", "L": 2, "h": 12, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 4, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 5, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 6, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 7, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 8, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 9, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 10, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 11, "contradiction": false}
+{"part": "nat_factor2", "L": 3, "h": 12, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 4, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 5, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 6, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 7, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 8, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 9, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 10, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 11, "contradiction": false}
+{"part": "nat_factor2", "L": 4, "h": 12, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 4, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 5, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 6, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 7, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 8, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 9, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 10, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 11, "contradiction": false}
+{"part": "nat_factor2", "L": 6, "h": 12, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 4, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 5, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 6, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 7, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 8, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 9, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 10, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 11, "contradiction": false}
+{"part": "nat_factor2", "L": 8, "h": 12, "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 8, "r": 0, "Pi_r": [7], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 8, "r": 2, "Pi_r": [23, 30], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 8, "r": 3, "Pi_r": [3, 10, 17, 24, 31], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 8, "r": 5, "Pi_r": [5, 19, 26, 33, 40, 47, 54, 61], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 8, "r": 6, "Pi_r": [13, 20, 27], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 10, "r": 0, "Pi_r": [7], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 10, "r": 1, "Pi_r": [1, 22, 29, 36, 43, 50, 57, 64], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 10, "r": 2, "Pi_r": [23, 30], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 10, "r": 4, "Pi_r": [], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 10, "r": 5, "Pi_r": [5, 19, 26, 33, 40, 47, 54, 61], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 12, "r": 0, "Pi_r": [7], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 12, "r": 2, "Pi_r": [23, 30], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 12, "r": 3, "Pi_r": [3, 10, 17, 24, 31], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 12, "r": 4, "Pi_r": [], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 12, "r": 6, "Pi_r": [13, 20, 27], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 14, "r": 1, "Pi_r": [1, 22, 29, 36, 43, 50, 57, 64], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 14, "r": 2, "Pi_r": [23, 30], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 14, "r": 4, "Pi_r": [], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 14, "r": 5, "Pi_r": [5, 19, 26, 33, 40, 47, 54, 61], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 14, "r": 6, "Pi_r": [13, 20, 27], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 16, "r": 0, "Pi_r": [7], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 16, "r": 1, "Pi_r": [1, 22, 29, 36, 43, 50, 57, 64], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 16, "r": 3, "Pi_r": [3, 10, 17, 24, 31], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 16, "r": 4, "Pi_r": [], "contradiction": false}
+{"part": "det34_class", "team": "A", "s": 16, "r": 6, "Pi_r": [13, 20, 27], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 9, "r": 0, "Pi_r": [14, 21, 28, 35, 42, 49, 56, 63], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 9, "r": 1, "Pi_r": [8, 15], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 9, "r": 3, "Pi_r": [38, 45, 52, 59], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 9, "r": 4, "Pi_r": [4, 11, 18, 25, 32, 39, 46, 53, 60], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 9, "r": 6, "Pi_r": [6, 34, 41, 48, 55, 62], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 11, "r": 1, "Pi_r": [8, 15], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 11, "r": 2, "Pi_r": [2, 9, 16, 37, 44, 51, 58], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 11, "r": 3, "Pi_r": [38, 45, 52, 59], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 11, "r": 5, "Pi_r": [12], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 11, "r": 6, "Pi_r": [6, 34, 41, 48, 55, 62], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 13, "r": 0, "Pi_r": [14, 21, 28, 35, 42, 49, 56, 63], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 13, "r": 1, "Pi_r": [8, 15], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 13, "r": 3, "Pi_r": [38, 45, 52, 59], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 13, "r": 4, "Pi_r": [4, 11, 18, 25, 32, 39, 46, 53, 60], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 13, "r": 5, "Pi_r": [12], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 15, "r": 0, "Pi_r": [14, 21, 28, 35, 42, 49, 56, 63], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 15, "r": 2, "Pi_r": [2, 9, 16, 37, 44, 51, 58], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 15, "r": 3, "Pi_r": [38, 45, 52, 59], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 15, "r": 5, "Pi_r": [12], "contradiction": false}
+{"part": "det34_class", "team": "B", "s": 15, "r": 6, "Pi_r": [6, 34, 41, 48, 55, 62], "contradiction": false}

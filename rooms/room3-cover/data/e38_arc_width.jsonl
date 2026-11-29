@@ -1,0 +1,12 @@
+{"h": 9, "Lstar_upper": 0.4794, "Lstar_lower": 0.4718, "alpha": 0.85, "exp": "e38", "team": "A", "secs": 0.5}
+{"h": 10, "Lstar_upper": 0.5177, "Lstar_lower": 0.5101, "alpha": 0.9, "exp": "e38", "team": "A", "secs": 1.1}
+{"h": 11, "Lstar_upper": 0.5101, "Lstar_lower": 0.5024, "alpha": 0.8, "exp": "e38", "team": "A", "secs": 2.7}
+{"h": 12, "Lstar_upper": 0.5254, "Lstar_lower": 0.5177, "alpha": 0.95, "exp": "e38", "team": "A", "secs": 19.3}
+{"h": 13, "Lstar_upper": 0.5177, "Lstar_lower": 0.5101, "alpha": 0.9, "exp": "e38", "team": "A", "secs": 25.0}
+{"h": 14, "Lstar_upper": 0.533, "Lstar_lower": 0.5254, "alpha": 0.9, "exp": "e38", "team": "A", "secs": 319.3}
+{"h": 9, "Lstar_upper": 0.4794, "Lstar_lower": 0.4718, "alpha": 0.85, "exp": "e38", "team": "B", "secs": 0.5}
+{"h": 10, "Lstar_upper": 0.4947, "Lstar_lower": 0.4871, "alpha": 0.9, "exp": "e38", "team": "B", "secs": 2.0}
+{"h": 11, "Lstar_upper": 0.5024, "Lstar_lower": 0.4947, "alpha": 0.8, "exp": "e38", "team": "B", "secs": 3.5}
+{"h": 12, "Lstar_upper": 0.5024, "Lstar_lower": 0.4947, "alpha": 0.9, "exp": "e38", "team": "B", "secs": 14.4}
+{"h": 13, "Lstar_upper": 0.5024, "Lstar_lower": 0.4947, "alpha": 0.8, "exp": "e38", "team": "B", "secs": 38.6}
+{"h": 14, "Lstar_upper": 0.5024, "Lstar_lower": 0.4947, "alpha": 0.8, "exp": "e38", "team": "B", "secs": 248.3}

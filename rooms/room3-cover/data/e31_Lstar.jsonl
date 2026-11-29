@@ -1,0 +1,10 @@
+{"exp": "e31", "base": "det34", "eps": "none", "team": "A", "h": 9, "Lstar": 10, "n_prefix": 5, "min_refl_greedy": [5, 10], "secs": 0.6}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "A", "h": 10, "Lstar": 5, "n_prefix": 3, "min_refl_greedy": [1, 5], "secs": 0.5}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "A", "h": 11, "Lstar": 5, "n_prefix": 3, "min_refl_greedy": [1, 5], "secs": 0.7}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "A", "h": 12, "Lstar": 7, "n_prefix": 4, "min_refl_greedy": [3, 7], "secs": 7.3}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "A", "h": 13, "Lstar": 7, "n_prefix": 4, "min_refl_greedy": [3, 7], "secs": 5.5}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "B", "h": 9, "Lstar": 6, "n_prefix": 3, "min_refl_greedy": [4, 6], "secs": 0.2}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "B", "h": 10, "Lstar": 9, "n_prefix": 5, "min_refl_greedy": [4, 6, 9], "secs": 6.7}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "B", "h": 11, "Lstar": 6, "n_prefix": 3, "min_refl_greedy": [2, 6], "secs": 1.6}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "B", "h": 12, "Lstar": 6, "n_prefix": 3, "min_refl_greedy": [2, 6], "secs": 4.2}
+{"exp": "e31", "base": "det34", "eps": "none", "team": "B", "h": 13, "Lstar": 8, "n_prefix": 4, "min_refl_greedy": [4, 8], "secs": 53.2}

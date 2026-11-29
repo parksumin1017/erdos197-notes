@@ -1,8 +1,8 @@
 # room3-cover STATUS
-- 방/세션: 3번 방 (GAP-AFFORD′ #3 ω 구조) / 갱신: 2026-11-29 22:33 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
+- 방/세션: 3번 방 (GAP-AFFORD′ #3 ω 구조) / 갱신: 2026-11-30 00:05 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
 
 ## 1. 한 줄 요약
-유한 LP/유량 장부 경로는 구조적으로 막힘(L0–L5)을 확정했고, ω 쪽에서는 교대 소유 gap-3 색칠에 대해 ALT-ORBIT과 덮개 법칙(궤도 소멸 ⟺ 로그 원의 꼬리 덮개; 빈틈 질량 합 발산은 필요, 질량 자체는 0으로 가도 됨)을 사람 증명으로 완결했으며, 궤도를 피하는 회전 구멍 색칠(Theorem C)은 다리+AP 순서 전파에서 시험한 모든 창(2⁹–2¹⁶)마다 모순이 남(모든 높이 증명은 미완).
+Theorem C 가정(ε_t ≤ 1/10, 밀도 조건은 ε ≤ 1/12 로 정정) 안의 결정적 {3,4} 색칠에서도 다리+AP+추이 순서 모순이 시험한 모든 창(2⁹–2¹⁶)에 남고 구멍 위치와 무관함(폭 ≤0.2)을 확인했으며, 모순 증명서는 높이마다 강체(전이 불가)이지만 "두 블록 동안 팀에 통째로 남는 mod 7 클래스 = 구멍 하나 뚫린 ℕ 구간"이라는 구조를 찾아 R19 를 ℕ 위의 창 보조정리(Lemma W, 유한 증거 6,080건 실패 0)로 환원함.
 
 ## 2. 결과 표
 재현 명령은 모두 `rooms/room3-cover/` 에서 실행(스크립트는 `data/` 에 행을 덧붙임). `ext/` 가 필요한 명령은 아래 "외부 데이터" 참고.
@@ -21,16 +21,20 @@
 | R10 CASE34-SWITCH(20) | 창 [0,20), 중심 10 에 3\|4 또는 4\|3 인접 전환을 가진 {3,4}-간격 S₀, 같은 종류 R, {3,4}-간격 Q′⊆[20,40] 에 대해 항상 f∈I∖(S₀∪R), f′∈I∖S₀ 가 2f+f′∈Q′ 를 만족. (L=16 의 4\|3 은 반례 존재.) | PROVED-HUMAN | NOTES.md §13.5; 기계 확인 data/e20_case34.jsonl, data/e21_case34_brute.jsonl, data/e23_check_handproof.json | `python3 code/e21_case34_brute.py 20 43; python3 code/e23_check_handproof.py` |
 | R11 ALT-ORBIT | 교대 gap-3(t≥t₁) 이고 두 팀이 permutable 이면 각 팀 X 에 대해 (a) X 다수 블록의 X 4연속이 임의로 큰 s 에서 나타나고 (b) 그런 s 마다 임의 t₀ 이후 hole_X(t) ≥ 2^s−2 인 X 소수 블록이 있음. 밀도 하한 불필요. | PROVED-HUMAN | NOTES.md §12 (+§13.5 로 완전 사람 증명) | (증명) |
 | R12 궤도 구속 | 반사점 ≤ m, u₀ > m 인 궤도의 모든 점은 λ = log₂ mod 1 이 [λ(u₀)−Δ, λ(u₀)] 안(Δ = 2m/((u₀−m)ln2)), 블록을 건너뛰지 않음. | PROVED-HUMAN | NOTES.md §13.1, data/e22_sweep.jsonl | `python3 code/e22_sweep.py fixed 0 64 18 1` |
-| R13 Theorem C | ε_t∈(0,1/10], 각 홀짝 부류에서 Σε_t=∞ 이면, 기반 {3,4}-간격(밀도 ≥2/7) 소수에서 로그 호 H_t(폭 ε_t, 반씩 겹치며 회전)를 비운 교대 색칠은 밀도 ≥1/4, 상대 빈틈 질량 ε_t→0 이면서 어떤 유한 반사점 집합에도 두 팀 모두 무한 궤도 없음. | PROVED-HUMAN | NOTES.md §13.2, data/e22_sweep.jsonl | `python3 code/e22_sweep.py sweep 6 64 18 1` |
+| R13 Theorem C | ε_t∈(0,1/10], 각 홀짝 부류에서 Σε_t=∞ 이면, 기반 {3,4}-간격(밀도 ≥2/7) 소수에서 로그 호 H_t(폭 ε_t, 반씩 겹치며 회전)를 비운 교대 색칠은 밀도 ≥1/4, 상대 빈틈 질량 ε_t→0 이면서 어떤 유한 반사점 집합에도 두 팀 모두 무한 궤도 없음. **정정(R11): "밀도 ≥1/4" 부분은 ε_t ≤ 1/12 에서만 성립(최악 밀도 2/7·(2^{1−ε}−1); ε=1/10 이면 0.2474). 궤도 없음 부분은 그대로.** | PROVED-HUMAN | NOTES.md §13.2, data/e22_sweep.jsonl | `python3 code/e22_sweep.py sweep 6 64 18 1` |
 | R14 Prop N | 교대 gap-3, 두 팀 permutable 이면 모든 양의 길이 로그 호와 모든 K 에 대해 그 호 안에 길이 ≥K 인 X 없는 구간을 가진 X 소수 블록이 무한히 많음. | PROVED-HUMAN | NOTES.md §13.3 | (증명) |
 | R15 Theorem D | 위 설정, O_s 가 4연속 블록, K = ⌊(2^s−7)/12⌋−1, η_t = 2^{s+3−t}. 어떤 t₀ 이후 "길이 ≥K 인 X 없는 구간의 로그 호 ±η_t" 합집합이 원 전체가 아니면 X 는 F=X∩O_s 무한 궤도를 가짐. 따라서 X permutable ⇒ Σ_t μ_X^{(K)}(t) = ∞. | PROVED-HUMAN | NOTES.md §14.1, data/e24_summable.jsonl | `python3 code/e24_summable.py summ 0.5 64 18 2` |
 | R16 Prop P | 유한 초기 구간 Π 이 강제하는 관계(AP 끝점이 Π)는 정확히 "x 는 Desc_Π(x) 전부 뒤" 이며, ω-확장 가능 ⟺ Π 반사점 무한 궤도 없음. Theorem C 색칠은 모든 유한 Π 에 대해 통과. | PROVED-HUMAN | NOTES.md §15.1, data/e25_bridge_payment.jsonl | `python3 code/e25_bridge_payment.py sweep 6 64 20 1 20` |
 | R17 지불–빈틈 교환 | 빈틈 질량 ≤ ε 이면 최악 x 의 강제 선행자 수 ≳ 2^{s+1/(2ε)}/(24G). | CONJECTURE | NOTES.md §15.1 (개요) | – |
-| R18 다리+순서 모순 | Theorem C 색칠(무작위 {3,4,5} 및 결정적 {3,4} 기반, ε_t=6/t), Π = X∩[1,64] 또는 [1,16]: 창 (2⁹,2¹²], (2¹¹,2¹³], (2¹²,2¹⁵], (2¹³,2¹⁵], (2¹⁴,2¹⁶] 에서 건전한 전파(다리 시드 + AP 가운데 규칙 + 추이성)가 모순. 결정적 기반 A 팀 (2⁹,2¹¹] 은 CP-SAT INFEASIBLE. 각 모순 = "창의 어떤 값이 Π 보다 앞" 이라는 유한 진술. 대조: ROT4, F=64 S5 해는 통과. | FINITE-UNSAT | NOTES.md §15.2, data/e26_forced_order.jsonl, data/e27_bridge_cpsat.jsonl | `BASE=det34 python3 code/e26_forced_order.py sweep 6 64 16 12 15 1 A` |
-| R19 회전 구멍 색칠 사멸 | R18 의 모순이 모든 높은 창에서 성립 ⇒ Theorem C 색칠은 permutable 아님. | CONJECTURE | NOTES.md §15.3 | – |
+| R18 다리+순서 모순 | 결정적 {3,4} 기반(det34) Theorem C 색칠, **ε_t = 1/10 고정 및 1/12 고정(가정 안)**, Π = X∩[1,16] 또는 [1,64]: 창 (2⁹,2¹²], (2⁹,2¹¹], (2¹⁰,2¹²], (2¹¹,2¹³], (2¹²,2¹⁴], (2¹²,2¹⁵], (2¹³,2¹⁵], (2¹⁴,2¹⁶] 의 A·B 모두에서 건전한 전파(다리 시드 + AP 가운데 규칙 + 추이성)가 모순 (ε=1/10 32건, ε=1/12 24건, 실패 0; 블록 소수 밀도 ≥0.2524 / ≥0.2587). 각 모순 = "창의 어떤 값이 Π 의 어떤 원소보다 앞" (장부 없는 순수 순서 진술). **가정 밖 자료(ε=6/t → t=9–16 에서 ε=0.375–0.67, 밀도 0.10–0.18)는 Round 10 의 원래 R18 이며 Theorem C 증거가 아님**; 무작위 {3,4,5} 기반도 R13 밖(밀도 <1/4). 대조: ROT4, F=64 S5 해는 통과. | FINITE-UNSAT | NOTES.md §15.2, §16.0–16.1, data/e36_eps01.jsonl, data/e26_forced_order.jsonl | `python3 code/e36_eps01.py det34 1 12 15 A 16 const:0.1` |
+| R19 회전 구멍 색칠 사멸 | det34 기반 Theorem C 색칠(임의 ε_t ≤ 1/10, 임의 위상)은 두 팀 모두 permutable 아님. **현재 방법(유한 높이 검증 + 주기 전이)으로는 막힘**: 모든 증명서가 강체(R22). R23 으로 Lemma W(R21) 에 환원됨. | CONJECTURE | NOTES.md §16.4 | – |
+| R21 Lemma W (ℕ 창 보조정리) | Π′ = {p,q} (서로 다른 작은 두 수), V = (N, 4N−c] ∩ ℤ 에서 아래 절반 (N,2N] 의 로그 호 하나(폭 ≤ 1/10)를 뺀 집합: Π′ 를 먼저 둔 3-AP 없는 순서 없음. 증거: Π′ 6종, N = 2^h·u (h=6–11, u 4종), c=0–4, 구멍 시작 20곳 — 6,080건 모두 모순(e39, e40); 반사점 1개면 모순 없음(h≤11). | CONJECTURE (FINITE-UNSAT 증거) | NOTES.md §16.4, data/e39_lemmaW.jsonl, data/e40_lemmaW_edge.jsonl | `python3 code/e39_lemmaW.py` |
+| R22 강체성 / 구멍 위치 무관 | (a) 추출한 모든 최소 코어(6개)의 동차 관계식(c_y=2c_x, c_a+c_c=2c_b)이 열 풀랭크 → 값이 반사점으로 유일하게 결정, 주기 전이 불가. (b) det34 창 6개(A (9,11],(11,13],(13,15]; B (9,11],(10,12],(12,14]), 자기 구멍 폭 0.1·0.2, 시작 40곳, Π ≤16·≤64: 960건 모두 모순. (c) 최소 반사점 수 = 2 (단일 반사점 모순 없음), 최소 접두 L*_Π = 5–10, 최소 호 폭 L*_arc = 0.47–0.53 (h=9–14, 평탄). | PROVED (a 는 정확 계산) / FINITE-UNSAT (b) / EMPIRICAL (c) | NOTES.md §16.2–16.4, data/e37_hole_scan.jsonl, data/e31_Lstar.jsonl, data/e38_arc_width.jsonl | `python3 code/e37_hole_scan.py` |
+| R23 Lemma W ⇒ R19 | det34 에서 팀 X 소수 블록 O_t 의 클래스 r ∈ {t, t+3} (mod 7) 은 O_t∪O_{t+1} 에서 X 자신의 구멍만 빼고 전부 X; x = 7n+r 로 줄이면 Lemma W 의 창, 반사점 Π′ = (X∩[1,64]∩r − r)/7. 쌍이 있는 위상: A 는 t ≢ 11 (mod 14) 전부, B 는 전부. 부분집합 모순은 X 의 모순(규칙 건전성) → 무한히 많은 높이 → Q2 로 비permutable. | PROVED-HUMAN (초안, 외부 검토 없음) | NOTES.md §16.4 | (증명) |
 | R20 교대 검열 탐색 | 교대 소유 + gap-3 + 밀도 ≥1/4: 깊이 2 사슬 금지 검열은 시험한 모든 (F,u₀) 에서 UNSAT(자유 소유는 SAT); 깊이 3, F=64 에서 소수 간격 상한 6–96 은 UNSAT, 192/무상한은 SAT (h4096). | FINITE-UNSAT | NOTES.md §11.3–11.4, data/e16_s5alt.jsonl | `python3 code/e16_s5alt.py alt 4096 3 64 256 1200 4 24` |
 
-외부 데이터(복사 안 함, 출처 Wkasel/erdos197 `data/`): `ext/e179_s5_witness_h4096_D2F12_lin4.json` 17,558 B sha256 e6fb17b6a08d63d930cf2dcd9d10f4f65839907085fe431d11599de02f6ac4e1; `ext/e179_s5_witness_h4096_D2F64_lin4.json` 6,027 B sha256 61ce1d1639a3ae4c8b0e8ef6d6828eb96b4cec7848d71cae71437e88fdea3d54. e15/e26 의 witness 모드는 이 파일을 `ext/` 에 두고 실행. 5MB 초과 파일 없음. 제외: logs/(중간 로그), __pycache__/, src/(다른 저장소 클론).
+외부 데이터(복사 안 함, 출처 Wkasel/erdos197 `data/`): `ext/e179_s5_witness_h4096_D2F12_lin4.json` 17,558 B sha256 e6fb17b6a08d63d930cf2dcd9d10f4f65839907085fe431d11599de02f6ac4e1; `ext/e179_s5_witness_h4096_D2F64_lin4.json` 6,027 B sha256 61ce1d1639a3ae4c8b0e8ef6d6828eb96b4cec7848d71cae71437e88fdea3d54. e15/e26 의 witness 모드는 이 파일을 `ext/` 에 두고 실행. 5MB 초과 파일 없음. 제외: logs/(중간 로그), __pycache__/, src/(다른 저장소 클론), data/*_run.log 중간 로그, e30(오류로 결과 없음).
+Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/samples/rand345_s1_k6_t6_16.json 575,907 B, export/samples/det34_k6_t6_16.json 567,008 B — sha256 은 아래 "Round 11 파일 목록".
 
 ## 3. 정의와 가정
 - 블록: §11 이후 O_t = (2^t, 2^{t+1}]. §1–§10 의 LP 실험은 B_j = (M0·2^j, M0·2^{j+1}], 앵커 j = B_j∪B_{j+1}∪B_{j+2}.
@@ -52,40 +56,72 @@
 - 고정 거리 단방향 prefix 제약 F(s) 를 ω 결과처럼 쓰는 것: 무작위 밀도 1/2 대조군도 죽어 ω 결과가 아님.
 - 주의: §1–§10 의 무작위/격자 시험 색칠은 모두 lem:orbit 으로 이미 죽는 색칠이었음(§11.2). 그 위의 LP 수치는 창 단위로는 맞지만 후보 쌍은 아님.
 
+- RETRACTED (커밋 전): "e29 주기 42 전이로 모순이 k=42,84,126 에서 재현" — CP-SAT 의 최소 특수해가 e = v 자체라 c = 0, 전이된 코어가 원래 코어였음(공허). 강체성(R22a)이 원인.
+- 정정: R13 의 "밀도 ≥ 2/7 − ε_t ≥ 1/4" 는 산술 오류 — 로그 호 [a,a+ε) 는 정수의 2^a(2^ε−1) 비율(최대 2−2^{1−ε})을 덮음. 밀도 1/4 는 ε ≤ 0.0931 에서만 보장.
+- 정정: Round 10 의 R18 (ε = 6/t) 은 Theorem C 가정 밖. 가정 안 재시험이 새 R18.
+- 막다른 길: 한 코어를 주기(42)로 옮겨 모든 높이 증명 — 강체성 때문에 불가.
+
 ## 5. 지금 실행 중인 작업
-없음. (h8192 교대 검열 D=3 은 3900 s UNKNOWN 으로 종료, D=4 는 중단 — 결과 등급 변화 없음.)
+없음. (e31 의 h=14 A 는 1500 s 시간 초과로 중단 — 등급 영향 없음.)
 
 ## 6. 다음 태스크 제안 (우선순위순, 최대 3개)
-1. **회전 구멍 색칠의 규모 균일 다리–순서 증명서** — 목표: 결정적 {3,4} 기반에서 창 [h,h+3] 모순 유도가 (h mod 21, 창 안 구멍 호)에만 의존하고 얇은 구멍에 견딤을 보여 R19 를 증명. 산출물: 유한 개 높이 검증 + 전이 논증, 또는 최소 모순 호 폭 L*(h) 의 이분 탐색 표. 중단 기준: L*(h) 가 h 와 함께 커지거나 유도가 창 전체 크기에 의존하면 중단. 자기 평가: 성공 시 **모든 높이(모든 N)** 진술로 이어짐; 실패 시 유한 사례만 늘어남.
-2. **지불–빈틈 교환(R17) 엄밀화** — 목표: 빈틈 질량 ε 일 때 강제 선행자 수 2^{Ω(1/ε)} 하한 증명(Theorem D 의 조향 논증 재사용). 산출물: NOTES 새 절 + e25 로 지수 확인. 중단 기준: 도달 가능 집합의 "절반 덮임" 단계에서 계수 손실이 지수를 깨면 중단. 자기 평가: 매개변수 전체(모든 ε, 모든 N) 진술.
-3. **ALT-ORBIT/Theorem D 를 axis-(e) 보조정리로 정리해 2·4번 방 정의와 대조** — 목표: 2·4번 방의 빈틈 질량·다리 정의를 받아 R11/R15 를 그 가정 형태로 옮김. 산출물: 정리 한 장 + 대응표. 중단 기준: 정의가 오지 않으면 대기. 자기 평가: 이미 증명된 모든-N 진술의 번역(새 유한 사례 아님).
+1. **Lemma W(R21) 사람 증명** — 목표: Davis–Entringer–Graham–Simmons(1977, ℕ 은 3-AP 없는 순열이 없음)의 논증을 "두 반사점을 먼저 둔 창 (N,4N] 에 폭 ≤1/10 구멍 하나" 형태로 다시 함. 산출물: NOTES 새 절 증명 + 유도 길이가 N 에 무관한 모양임을 e28 로 확인. 중단 기준: 증명에 구멍 폭 의존이 1/10 보다 강하게 필요하거나(예: 구멍 없는 경우만 성립) 반사점 2개로 부족하면 중단. 자기 평가: 성공하면 R23 으로 det34 기반 Theorem C 색칠 전체(모든 N, 모든 ε ≤ 1/10)의 사멸.
+2. **잔여 클래스가 없는 기반(rand345, 비주기 {3,4} 간격)으로 확장** — 목표: 소수 팀이 두 블록 동안 통째로 갖는 산술 구조가 없을 때도 R18 형 모순이 나는 이유 찾기(e36 은 rand345 에서도 32/32 모순). 산출물: rand345 최소 코어의 클래스·간격 구조 표 + "구간형 부분집합" 존재 보조정리 후보. 중단 기준: 코어가 높이와 함께 지수적으로 커지면 중단. 자기 평가: 이것이 R19 를 det34 에서 일반 Theorem C(임의 {3,4} 기반)로 넓히는 유일한 길.
+3. **4번 방 Lemma EP 와 R18 통합 정리** — 목표: EP(이른 쌍 다리)+AP 가운데 규칙+추이성만으로(장부 없이) 4번 방의 P5/Q4 순환을 재유도. 산출물: 대응표 + 장부 없는 순환 보조정리. 중단 기준: 단일 사용 없이는 순환이 안 닫히면 그 사실을 기록하고 중단. 자기 평가: 모든 N 진술의 번역/강화.
+(R17 은 보류.)
 
 ## 7. 다른 방과의 접점
 - 받아야 할 것: 2번 방 DOUBLING-BRIDGE 가젯의 정확한 정의(반사점 크기 범위, 창 크기, 사용하는 AP 종류)와 "빈틈 질량" 정의; 4번 방 ALT-SPARSE-PAY 의 지불·미루기 정의; 1번 방의 MmM/mMm 인코딩.
 - 줄 수 있는 것: Theorem C 회전 구멍 색칠 생성기(code/e22_sweep.py, 결정적 기반은 e26 의 BASE=det34) — 궤도로는 안 죽는 리트머스 시험지; Prop P(다리 닫힘 = 궤도 이론) — 닫힘만 쓰는 다리 논증은 이 색칠을 못 죽임; 건전한 다리+AP+추이성 전파기 code/e26_forced_order.py(ABJ 건전성 대조 포함); Theorem D 의 덮개 조건(아래 Q2)을 가정으로 쓸 수 있음.
 
-## 8. PM 질문 답변
-**Q1.** 정확한 진술은 §2 의 R10, R11, R13, R15. 등급은 모두 PROVED-HUMAN.
-- CASE34-SWITCH(20): 사람 증명 NOTES.md §13.5 (기계 확인 e20 CP-SAT, e21 전수열거 + DP, e23 손 증명 산술 1,652 경우 실패 0).
-- ALT-ORBIT: NOTES.md §12 (Theorem A, RUN4, 조립) — §13.5 로 남은 유한 보조정리까지 사람 증명화 완료. "사람 증명화 완료" 문장은 §13.5 마지막 문단.
-- Theorem C: NOTES.md §13.2 (궤도 구속 §13.1 사용).
-- Theorem D: NOTES.md §14.1 (덮개 법칙 양방향 정리 §14.2). 상수는 넉넉하게 잡았고 외부 검토는 아직 없음.
+- 4번 방(room4-cex, 읽기 전용) Lemma EP = 이 방의 다리 시드 규칙에 Π = {z0, z0′} 을 넣은 것, 결론은 Prop P 의 강제 관계 한 단계. Prop P 상 닫힘만으로는 모순 불가 → 4번 방은 단일 사용(장부 프록시)을 더하고, 이 방은 AP 가운데 규칙+추이성만 더해 장부 없는 순수 순서 모순을 얻음(NOTES §16.5). 공통 핵심: 차이가 작은 이른 반사점 쌍; 반사점 하나로는 둘 다 안 됨.
+- 줄 수 있는 것(갱신): export/theoremC.py + export/README.md (Theorem C 색칠 생성기, mod 4·mod 7 클래스별 밀도·간격 표).
 
-**Q2.** 4번 방이 가정으로 쓸 수 있는 형태 (교대 gap-3, 두 팀 permutable 가정에서 도출):
-- (H-D) 각 팀 X 와 X 다수 4연속 블록 규모 s(임의로 큰 s 가 존재, ALT-ORBIT(a)) 에 대해, K_s = ⌊(2^s−7)/12⌋−1, η_t = 2^{s+3−t} 로 두면, 모든 t₀ 와 모든 로그 호 A 에 대해 { 길이 ≥ K_s 인 X 없는 구간의 로그 호 ± η_t : t ≥ t₀, t 는 X 소수 블록 } 가 A 를 덮는다.
-- 측도 형태: 모든 t₀, A 에 대해 Σ_{t≥t₀} μ_X^{(K_s)}(t; A) ≥ |A|/C (C 는 절대 상수, 확장 여유 때문) — 특히 Σ_t μ_X^{(K_s)}(t) = ∞.
-- 절대 형태(Prop N): 모든 호 A 와 모든 K 에 대해 A 안에 길이 ≥K 인 구멍을 가진 X 소수 블록이 무한히 많음.
-- 주의: μ_t → 0 은 허용됨(Theorem C). "양의 비율" 가정은 쓸 수 없음.
+## 8. PM 질문 답변 (Round 11)
+**Q1.** R18 의 모순은 "Π 의 마지막 원소" 진술이 아니고, **작은 반사점 쌍 전체가 창 코어보다 먼저 올 수 없다**는 진술입니다. 엔진이 쓰는 가정은 "쓰인 반사점 z 가 쓰인 창 값 x, 2x−z 보다 먼저"뿐이므로, 결론은 "최소 반사점 집합 R 의 어떤 원소 뒤에 창 코어의 어떤 값이 오지 않는다"입니다.
+- 최소 R 은 항상 2개 이상(단일 반사점 모순은 시험한 모든 창에서 없음, data/e28_single_reflector.json, e39).
+- 높이마다 다름: A — h=9 {5,10}, 10·11 {1,5}, 12·13 {3,7}; B — 9 {4,6}, 10 {4,6,9}, 11·12 {2,6}, 13 {4,8} (창 (2^h,2^{h+2}], ε 없음). ε=1/10 코어: A (9,11] {3,10,13}, A (11,13] {1,5,7}. 반사점 2(=B 의 원소)를 특별히 쓰는 것도 아님.
+- 공통점: 모두 X∩[1,16] 안, 차이가 작은 쌍(대개 4). R23 에서는 같은 mod 7 클래스의 두 원소가 쌍 역할. 따라서 모든 높이에 쓸 고정 유한 집합으로 Π = X∩[1,16] (또는 [1,64]) 하나를 쓰면 충분하고, 시험 범위에서는 실제로 그렇게 됨.
 
-**Q3.** 결정적 Theorem C 색칠 = O_t 의 소수 {x ∈ O_t : x mod 7 ∈ {t mod 7, (t+3) mod 7}}(간격 3,4 교대, 밀도 2/7), 소유 A ⟺ t 홀수, t ≥ 6 에서 로그 호 폭 ε_t = 6/t 를 반씩 겹치며 회전시켜 비움. 내용:
-- Π = X∩[1,64] 를 창보다 먼저 놓으면, 창 (2⁹,2¹²] 의 A, (2¹²,2¹⁵] 의 A·B, (2¹⁴,2¹⁶] 의 A 에서 건전한 전파가 모순을 냄. Π = X∩[1,16] 로 줄여도 (2¹²,2¹⁵] 의 A·B 에서 모순이 남.
-- (2⁹,2¹¹] 의 A 는 CP-SAT 정확 모형(값 961, AP 213,286개, 시드 1,005개) 으로도 INFEASIBLE. 같은 창의 B 는 전파로 모순이 없고 CP-SAT 는 1200 s UNKNOWN.
-- 의미: 각 창마다 "그 창의 어떤 값이 Π 의 어떤 원소보다 먼저 와야 함" 이 증명됨. 모든 높은 창에서 성립하면 Π 의 마지막 원소가 선행자를 무한히 가져 모순(= R19).
+**Q2.** (R19 ⇐ R18, 정확히는 "고정 유한 Π 로 무한히 많은 높이에서 모순 ⇒ 비permutable") X 가 3-AP 단조열 없는 ω-순서 ≺ (각 원소의 선행자가 유한) 를 가진다고 하자. Π 는 유한이므로 Q = {y ∈ X : y ⪯ max_≺ Π} 는 **ω-순서의 선행자 유한성 때문에 유한 집합**이다 — 증명에서 유한성을 쓰는 곳은 오직 여기다. 높이 h 를 2^h > max Q 로 잡으면 창 W = X ∩ (2^h, 2^{h+k}] 의 모든 값은 Π 의 모든 원소 뒤에 온다. 그러면 다리 시드(z ∈ Π, y = 2x−z: (z,x,y) 가 3-AP 이고 z 가 먼저이므로 y ≺ x), AP 가운데 규칙(e ≺ m ⇒ e′ ≺ m, m ≺ e ⇒ m ≺ e′), 추이성이 모두 ≺ 에서 참이므로 엔진이 도출한 모든 관계가 ≺ 에서 성립한다. 그 높이에서 엔진이 p ≺ q 와 q ≺ p 를 함께 도출하면 모순이므로, 그런 높이가 max Q 위에 하나라도 있으면 ≺ 는 존재할 수 없다. 따라서 "고정된 Π 에 대해 임의로 큰 높이에서 모순" 이 필요충분한 요구이고, Π 가 높이와 함께 커지면(Q 도 커지므로) 이 논증은 성립하지 않는다 — 그래서 Q1 의 "Π ⊆ X∩[1,16] 고정" 이 중요하다.
 
-좁은 로그 호 실험이 답하려는 질문은 "모순 증명서가 로그 위치에서 국소적인가" 입니다. 국소적이면 결정적 기반의 주기성으로 모든 높이에 옮길 수 있습니다. 지금까지의 답은 아니오입니다: 폭 0.006–0.04 호로 제한하면, 다리가 발화하는 호에서도 모순이 없었습니다.
-- 최소 호 길이: L*(h) := 창 [h,h+3] 안 어떤 호에서 모순이 나는 최소 폭 으로 정의하면, 지금 아는 것은 0.04 < L*(h) ≤ 1 (h = 12–15) 뿐입니다.
-- 폭에 대한 이분 탐색으로 L*(h) 를 높이별로 뽑을 수 있고, L*(h) 가 h 에 무관한 상수로 수렴하면 규모 균일 증명서의 신호입니다. 이것이 §6 의 1번 태스크입니다.
-
-**Q4.** 덮개 법칙이 닫는 것과 남는 것:
-- 닫는 것: 교대 gap-3 색칠에 대해 "어떤 유한 반사점 집합으로 lem:orbit 이 이 색칠을 죽이는가" 를 완전히 특징지음 — 궤도 소멸 ⟺ 로그 원의 꼬리 덮개(상수배 차이). 따라서 Case 2 교대 영역에서 궤도 도구가 할 수 있는 일의 한계가 확정됨: 살아남는 색칠은 정확히 "긴 구멍이 로그 원을 끝없이 다시 덮는(질량 합 발산, 질량은 0 가능)" 색칠.
-- 닫지 않는 것: GAP-AFFORD′ 자체(T-TEL'' 발행을 일회용 값으로 영원히 지불할 수 없다는 장부 진술)는 닫지 않음. 유한 LP 경로는 L0–L5 로 불가능 확정. 남는 것은 (i) 궤도가 없는 교대 색칠(회전 구멍형)에서 장부/다리–순서 도구로 죽이는 모든 높이 증명(R19), (ii) 1번 방 인코딩 기준의 AFFORD‴-SPLIT 잔여 경우와의 대응, (iii) 교대가 아닌 소유 패턴(S5 해처럼 소유가 길게 고정되는 경우)은 이 방 결과의 범위 밖.
+### Round 11 파일 목록 (이름·크기·sha256)
+- `NOTES.md` 83381 B sha256 7c076a4bc9aa5b89e036174a645e61d3401f69fd427831d2d7c98b82f717c61d
+- `code/__pycache__/e28_core.cpython-313.pyc` 14487 B sha256 d963e618e58d018c260fec15e8559c9c38e6cfae7656725dc95973b5d53e568b
+- `code/e28_core.py` 8066 B sha256 f9331e12a2a31d04b81bce5f2ec086cd3e7a4b0880cf2529830f274304cdccf8
+- `code/e29_transport.py` 4393 B sha256 e6acf71377bca7fd5e98c7a941dc21764efc1158f5786f1a1acc336fe3faa183
+- `code/e31_Lstar.py` 1698 B sha256 71e9606f3d1fad543fc85e268af8d24a16c88c544b7431eb325cbf42e93d53ae
+- `code/e32_robust.py` 1215 B sha256 e78bc1a3fdfa2b5c4aa182bab97aae5700d0f79efff236a404a4348b5973ab11
+- `code/e33_nat_control.py` 873 B sha256 076c8715fdb49efa25e3ab51116183f3ba22c99f273eded984b826ca123d015c
+- `code/e34_class_window.py` 1829 B sha256 dbe9790d2e72c8ac7900e7b291b71ee9d826f0fd4d48de0dbd3ef0bca0fffdef
+- `code/e35_nat_hole.py` 1549 B sha256 53c8a81cd153e8b5ee4f1e67957e71db27ce3a0f5ba516609c258c1b0f696be3
+- `code/e36_eps01.py` 1686 B sha256 63d40da7dd6a43e8870b871ce1f8b9dbb2c0d3749aec3acf7d2153effed61f50
+- `code/e37_hole_scan.py` 1710 B sha256 0f73d856342c9c6397e4df11c1d29019768cf7be8f8fda30570089abe3816ca3
+- `code/e38_arc_width.py` 1618 B sha256 6b41fb9999675f96f7bb13c7119345fcd94cff2ebfbc2f1cd182869965f37c19
+- `code/e39_lemmaW.py` 1437 B sha256 1c0fc00591dd13c3754a6afecb191b746a9eafad49a87a08d8c65dd018828500
+- `code/e40_lemmaW_edge.py` 1069 B sha256 6b6df61f0723c50f4f0408ddf272592eb61cfb7643689bbf86954405a304bdba
+- `code/run_e36.sh` 259 B sha256 d1961fa730fa4d16fb3f75d7c8e80404603881073742e4be8b8e46bddf621cb2
+- `data/e28_core.jsonl` 339371 B sha256 c4fc2d85f3e1ab9e2118277259227e7d739a7f8beaaa8bddda7abe00ef8451ae
+- `data/e28_single_reflector.json` 1306 B sha256 293bbd531849cdfa389a41e1766cb78361b9323dc7585729500f1570996f7f6f
+- `data/e29_transport.jsonl` 20282 B sha256 a149f4409f4cba9d1e228cd21cd81746d6305e6c37ff245444501381bc65d279
+- `data/e31_Lstar.jsonl` 1364 B sha256 ffc2de1ff7ade015606e8835085dafe564bfc6c70cd6d8d3f510756e98746b71
+- `data/e32_robust.jsonl` 5776 B sha256 985d3a2f39d77835b8f6aec944d4f7e0e70490990a5b3b6e823ad4a4fb47134f
+- `data/e33_nat_control.jsonl` 1359 B sha256 b2b7650ad082c7702e7cc94c561cdeeccd221670fd19c2000390dc7bfa159ecf
+- `data/e34_class_window.jsonl` 7572 B sha256 ece3937ea1c541b6c9d258384f1d5f1d070aa8630db7241e3845d8e39b7b5f9b
+- `data/e35_nat_hole.jsonl` 5370 B sha256 102338a6b265c1abe050e805273a5f742d0c56acf5e1c7dea41a796786ea8139
+- `data/e36_eps01.jsonl` 29574 B sha256 02b394bf7fa626eb6737443f4694f932069ee8a4b2466b0e80300cce070c2de2
+- `data/e37_hole_scan.jsonl` 2992 B sha256 fda31c01f9767e0b8bb897ddda0c2a3dfd2f5da480e60a73000c92353bcd9d40
+- `data/e38_arc_width.jsonl` 1328 B sha256 13a195a5000a0a1adf5a6d01c0d23dd596730e2249bbe816c113f5767667f622
+- `data/e39_lemmaW.jsonl` 15450 B sha256 03098c66238eb717f945ab3a6930df13734934de2361792a3c15358882a972b3
+- `data/e39_single_reflector_run.log` 684 B sha256 946216add819d751ca83d7f1d729477517d7aef04a3086799ef7861331a711a3
+- `data/e40_lemmaW_edge.jsonl` 13392 B sha256 a26e84f07da16263d16c682f8aca5f4ce31861359d41740a34c70dff69b3c144
+- `export/README.md` 6293 B sha256 b2426af530551b7520b58fe91bb7a7f7baaed3a1d90bc7e15893f1e4df49fb7e
+- `export/__pycache__/theoremC.cpython-313.pyc` 12884 B sha256 f50f4cc72baf86dd66271e4c5e3c2561677d024312f3c0850ecb1c635c268281
+- `export/samples/det34_eps01_stats.json` 19312 B sha256 e6b851577f4acdf754b1fa6c76e6e8e21070ffb36dc17ac038a148ceb20a5204
+- `export/samples/det34_eps01_table.md` 1720 B sha256 c959e42da1fcf8dbb8b99637371c12fcd1ec2c02321bff85504fcd29105c8fc2
+- `export/samples/det34_k6_stats.json` 26446 B sha256 4d41fa2f1e7b3d6b09bb4cf4465cbd17e38902c84cf4edf5e7c334641264ab47
+- `export/samples/det34_k6_t6_16.json` 567008 B sha256 a9a8ad24eab650fb126042c19450e26a259dad17cd6905b56635b864aea194fd
+- `export/samples/rand345_s1_k6_stats.json` 26760 B sha256 28a11f17b6b9520728198a0ea256a57449f053de77af83cbeb0f4a401e0055a4
+- `export/samples/rand345_s1_k6_t6_16.json` 575907 B sha256 3e01453739bce8e511ed237f4f88b84549858cabfcec8e61f81cf3e6fc24deee
+- `export/samples/summary_tables.md` 3382 B sha256 1d4a04c66786f93a19ead085188af78b261812b208553c64193efe6ff5d00fce
+- `export/theoremC.py` 8025 B sha256 34237d34cd744af449c9eed6e7a08a75bd83c73d2a6ca6026b04689cbe802208
