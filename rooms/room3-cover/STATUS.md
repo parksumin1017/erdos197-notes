@@ -33,7 +33,6 @@ Theorem C 가정(ε_t ≤ 1/10, 밀도 조건은 ε ≤ 1/12 로 정정) 안의 
 | R23 Lemma W ⇒ R19 | det34 에서 팀 X 소수 블록 O_t 의 클래스 r ∈ {t, t+3} (mod 7) 은 O_t∪O_{t+1} 에서 X 자신의 구멍만 빼고 전부 X; x = 7n+r 로 줄이면 Lemma W 의 창, 반사점 Π′ = (X∩[1,64]∩r − r)/7. 쌍이 있는 위상: A 는 t ≢ 11 (mod 14) 전부, B 는 전부. 부분집합 모순은 X 의 모순(규칙 건전성) → 무한히 많은 높이 → Q2 로 비permutable. | PROVED-HUMAN (초안, 외부 검토 없음) | NOTES.md §16.4 | (증명) |
 | R20 교대 검열 탐색 | 교대 소유 + gap-3 + 밀도 ≥1/4: 깊이 2 사슬 금지 검열은 시험한 모든 (F,u₀) 에서 UNSAT(자유 소유는 SAT); 깊이 3, F=64 에서 소수 간격 상한 6–96 은 UNSAT, 192/무상한은 SAT (h4096). | FINITE-UNSAT | NOTES.md §11.3–11.4, data/e16_s5alt.jsonl | `python3 code/e16_s5alt.py alt 4096 3 64 256 1200 4 24` |
 
-외부 데이터(복사 안 함, 출처 Wkasel/erdos197 `data/`): `ext/e179_s5_witness_h4096_D2F12_lin4.json` 17,558 B sha256 e6fb17b6a08d63d930cf2dcd9d10f4f65839907085fe431d11599de02f6ac4e1; `ext/e179_s5_witness_h4096_D2F64_lin4.json` 6,027 B sha256 61ce1d1639a3ae4c8b0e8ef6d6828eb96b4cec7848d71cae71437e88fdea3d54. e15/e26 의 witness 모드는 이 파일을 `ext/` 에 두고 실행. 5MB 초과 파일 없음. 제외: logs/(중간 로그), __pycache__/, src/(다른 저장소 클론), data/*_run.log 중간 로그, e30(오류로 결과 없음).
 Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/samples/rand345_s1_k6_t6_16.json 575,907 B, export/samples/det34_k6_t6_16.json 567,008 B — sha256 은 아래 "Round 11 파일 목록".
 
 ## 3. 정의와 가정
@@ -87,7 +86,6 @@ Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/sa
 
 ### Round 11 파일 목록 (이름·크기·sha256)
 - `NOTES.md` 83381 B sha256 7c076a4bc9aa5b89e036174a645e61d3401f69fd427831d2d7c98b82f717c61d
-- `code/__pycache__/e28_core.cpython-313.pyc` 14487 B sha256 d963e618e58d018c260fec15e8559c9c38e6cfae7656725dc95973b5d53e568b
 - `code/e28_core.py` 8066 B sha256 f9331e12a2a31d04b81bce5f2ec086cd3e7a4b0880cf2529830f274304cdccf8
 - `code/e29_transport.py` 4393 B sha256 e6acf71377bca7fd5e98c7a941dc21764efc1158f5786f1a1acc336fe3faa183
 - `code/e31_Lstar.py` 1698 B sha256 71e9606f3d1fad543fc85e268af8d24a16c88c544b7431eb325cbf42e93d53ae
@@ -116,7 +114,6 @@ Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/sa
 - `data/e39_single_reflector_run.log` 684 B sha256 946216add819d751ca83d7f1d729477517d7aef04a3086799ef7861331a711a3
 - `data/e40_lemmaW_edge.jsonl` 13392 B sha256 a26e84f07da16263d16c682f8aca5f4ce31861359d41740a34c70dff69b3c144
 - `export/README.md` 6293 B sha256 b2426af530551b7520b58fe91bb7a7f7baaed3a1d90bc7e15893f1e4df49fb7e
-- `export/__pycache__/theoremC.cpython-313.pyc` 12884 B sha256 f50f4cc72baf86dd66271e4c5e3c2561677d024312f3c0850ecb1c635c268281
 - `export/samples/det34_eps01_stats.json` 19312 B sha256 e6b851577f4acdf754b1fa6c76e6e8e21070ffb36dc17ac038a148ceb20a5204
 - `export/samples/det34_eps01_table.md` 1720 B sha256 c959e42da1fcf8dbb8b99637371c12fcd1ec2c02321bff85504fcd29105c8fc2
 - `export/samples/det34_k6_stats.json` 26446 B sha256 4d41fa2f1e7b3d6b09bb4cf4465cbd17e38902c84cf4edf5e7c334641264ab47
