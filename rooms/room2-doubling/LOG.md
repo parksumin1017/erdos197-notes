@@ -9,3 +9,8 @@
 - 한 일: docs/bridge_verdict_ko.md(Theorem C ε=1/10 색칠: 구멍 밖 국소 밀도 0.282~0.289 < 1/3, 구멍 선형 폭 ≤ 0.137 ≪ 0.56) 작성. review/REVIEW_room4.md(L5, TC-L5, EP)와 REVIEW_room3.md(Theorem C, D, CASE34, ALT-ORBIT) 작성. 계산 code/r15_*.py.
 - 바뀐 등급: R2-15(판정) 추가, 검증 결과 R2-16~22 추가. 3번 방 Theorem C (a)(b)는 오류, (c)는 틈. 4번 방 EP의 괄호 속 주장은 오류(본 결과는 OK).
 - 남은 일: Theorem C 정정안과 하류 영향 추적, (c)를 일반 ε_t로 보강, 다음 검증 대상(LB, GP, VC-long, Prop N, Prop P).
+
+## 2026-11-30 01:59 KST — [R16] ERRATA 정리와 3번 방 핵심 사슬(R23·Q2·Lemma W·Theorem C (c)) 검증
+- 한 일: review/ERRATA.md(E1~E10, 방별 한 줄 문구)와 review/REVIEW_room3_R23.md를 작성했습니다. Lemma W 정확 SAT 판정기(code/r16_lemmaW.py), Glucose 교차 확인(r16_crosscheck.py), R23 산술 검사(r16_r23_checks.py)를 새로 썼습니다.
+- 바뀐 등급: R2-23~28을 추가했습니다. R23 환원 OK(경계 틈 E9), Q2 OK, Lemma W 반례 없음(정확 판정), 3번 방 엔진 음성 진술 반증(E10), Theorem C (c)는 ε=1/10 상수에서 증명됨.
+- 남은 일: Lemma W2 구조 분석과 DRUP 인증, Lemma W 사람 증명 검증 대기, 보류 검증(LB/GP/VC-long, Prop N/P).

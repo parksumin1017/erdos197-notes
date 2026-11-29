@@ -1,0 +1,300 @@
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8597, "lazy": 16115, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8708, "lazy": 33591, "secs": 0.3}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 184, "nhole": 8, "naps": 8092, "lazy": 32188, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8483, "lazy": 33045, "secs": 0.3}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8709, "lazy": 32971, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8598, "lazy": 43431, "secs": 0.3}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 184, "nhole": 8, "naps": 8093, "lazy": 44931, "secs": 0.3}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8484, "lazy": 42727, "secs": 0.4}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8711, "lazy": 16178, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8600, "lazy": 16086, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8486, "lazy": 15894, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 184, "nhole": 8, "naps": 8095, "lazy": 32139, "secs": 0.4}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8709, "lazy": 16259, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8598, "lazy": 16137, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 186, "nhole": 6, "naps": 8484, "lazy": 15849, "secs": 0.2}
+{"tag": "rep", "N": 64, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 184, "nhole": 8, "naps": 8093, "lazy": 32166, "secs": 0.3}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 260, "nhole": 10, "naps": 16585, "lazy": 60000, "secs": 0.7}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 259, "nhole": 11, "naps": 16092, "lazy": 60000, "secs": 0.6}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 264, "nhole": 6, "naps": 17427, "lazy": 30000, "secs": 0.9}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 262, "nhole": 8, "naps": 17010, "lazy": 30000, "secs": 0.8}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 260, "nhole": 10, "naps": 16586, "lazy": 60000, "secs": 0.4}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 259, "nhole": 11, "naps": 16093, "lazy": 87129, "secs": 0.6}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 264, "nhole": 6, "naps": 17428, "lazy": 60000, "secs": 0.6}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 262, "nhole": 8, "naps": 17011, "lazy": 60000, "secs": 0.7}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 260, "nhole": 10, "naps": 16588, "lazy": 30000, "secs": 1.0}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 259, "nhole": 11, "naps": 16095, "lazy": 60000, "secs": 0.5}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 264, "nhole": 6, "naps": 17430, "lazy": 30000, "secs": 1.1}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 262, "nhole": 8, "naps": 17013, "lazy": 30000, "secs": 0.9}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 259, "nhole": 11, "naps": 16093, "lazy": 60000, "secs": 0.5}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 260, "nhole": 10, "naps": 16586, "lazy": 60000, "secs": 0.7}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 264, "nhole": 6, "naps": 17428, "lazy": 30000, "secs": 0.8}
+{"tag": "rep", "N": 90, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 262, "nhole": 8, "naps": 17011, "lazy": 30000, "secs": 0.9}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34900, "lazy": 60000, "secs": 1.0}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 373, "nhole": 11, "naps": 34541, "lazy": 60000, "secs": 2.3}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33639, "lazy": 60000, "secs": 2.1}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 367, "nhole": 17, "naps": 32049, "lazy": 60000, "secs": 1.2}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34901, "lazy": 90000, "secs": 1.1}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33640, "lazy": 120000, "secs": 1.8}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 373, "nhole": 11, "naps": 34542, "lazy": 120000, "secs": 3.3}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34903, "lazy": 60000, "secs": 1.3}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 367, "nhole": 17, "naps": 32050, "lazy": 90000, "secs": 2.9}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33642, "lazy": 60000, "secs": 0.9}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 373, "nhole": 11, "naps": 34544, "lazy": 60000, "secs": 2.3}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 367, "nhole": 17, "naps": 32052, "lazy": 60000, "secs": 1.2}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34901, "lazy": 60000, "secs": 1.8}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 373, "nhole": 11, "naps": 34542, "lazy": 60000, "secs": 4.7}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33640, "lazy": 60000, "secs": 4.7}
+{"tag": "rep", "N": 128, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 367, "nhole": 17, "naps": 32050, "lazy": 60000, "secs": 1.9}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 518, "nhole": 22, "naps": 64289, "lazy": 90000, "secs": 9.2}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 521, "nhole": 19, "naps": 66587, "lazy": 90000, "secs": 12.3}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 523, "nhole": 17, "naps": 67669, "lazy": 90000, "secs": 9.2}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 527, "nhole": 13, "naps": 69363, "lazy": 60000, "secs": 15.4}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 521, "nhole": 19, "naps": 66588, "lazy": 150000, "secs": 10.2}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 518, "nhole": 22, "naps": 64290, "lazy": 120000, "secs": 6.3}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 527, "nhole": 13, "naps": 69364, "lazy": 120000, "secs": 4.9}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 523, "nhole": 17, "naps": 67670, "lazy": 120000, "secs": 11.2}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 521, "nhole": 19, "naps": 66590, "lazy": 90000, "secs": 9.1}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 518, "nhole": 22, "naps": 64292, "lazy": 90000, "secs": 7.3}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 523, "nhole": 17, "naps": 67672, "lazy": 90000, "secs": 10.9}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 527, "nhole": 13, "naps": 69366, "lazy": 90000, "secs": 18.4}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 521, "nhole": 19, "naps": 66588, "lazy": 90000, "secs": 10.0}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 518, "nhole": 22, "naps": 64290, "lazy": 90000, "secs": 7.8}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 523, "nhole": 17, "naps": 67670, "lazy": 90000, "secs": 10.3}
+{"tag": "rep", "N": 180, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "verdict": "UNSAT", "nV": 527, "nhole": 13, "naps": 69364, "lazy": 90000, "secs": 11.2}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 749, "nhole": 19, "naps": 140113, "lazy": 180000, "secs": 18.2}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 746, "nhole": 22, "naps": 138047, "lazy": 210000, "secs": 25.6}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 741, "nhole": 27, "naps": 133976, "lazy": 240000, "secs": 16.9}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 1], "verdict": "UNSAT", "nV": 735, "nhole": 33, "naps": 128642, "lazy": 210000, "secs": 13.3}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 749, "nhole": 19, "naps": 140114, "lazy": 330000, "secs": 10.9}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 746, "nhole": 22, "naps": 138048, "lazy": 240000, "secs": 13.8}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 735, "nhole": 33, "naps": 128643, "lazy": 270000, "secs": 9.0}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 2], "verdict": "UNSAT", "nV": 741, "nhole": 27, "naps": 133977, "lazy": 300000, "secs": 18.0}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 746, "nhole": 22, "naps": 138050, "lazy": 210000, "secs": 15.1}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 749, "nhole": 19, "naps": 140116, "lazy": 270000, "secs": 18.0}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 741, "nhole": 27, "naps": 133979, "lazy": 210000, "secs": 12.6}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [3, 4], "verdict": "UNSAT", "nV": 735, "nhole": 33, "naps": 128645, "lazy": 210000, "secs": 14.3}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 749, "nhole": 19, "naps": 140114, "lazy": 240000, "secs": 17.2}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 746, "nhole": 22, "naps": 138048, "lazy": 180000, "secs": 14.7}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 735, "nhole": 33, "naps": 128643, "lazy": 210000, "secs": 13.4}
+{"tag": "rep", "N": 256, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 741, "nhole": 27, "naps": 133977, "lazy": 240000, "secs": 15.7}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 1046, "nhole": 37, "naps": 268446, "lazy": 360000, "secs": 37.6}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 1038, "nhole": 45, "naps": 257876, "lazy": 360000, "secs": 41.7}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 1056, "nhole": 27, "naps": 278378, "lazy": 420000, "secs": 60.0}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 1050, "nhole": 33, "naps": 272728, "lazy": 360000, "secs": 82.9}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 1046, "nhole": 37, "naps": 268447, "lazy": 510000, "secs": 51.8}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 1038, "nhole": 45, "naps": 257877, "lazy": 450000, "secs": 45.9}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 1056, "nhole": 27, "naps": 278379, "lazy": 420000, "secs": 39.4}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 1050, "nhole": 33, "naps": 272729, "lazy": 480000, "secs": 53.8}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 1046, "nhole": 37, "naps": 268449, "lazy": 420000, "secs": 44.5}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 1038, "nhole": 45, "naps": 257879, "lazy": 330000, "secs": 34.1}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 1056, "nhole": 27, "naps": 278381, "lazy": 390000, "secs": 52.5}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 1050, "nhole": 33, "naps": 272731, "lazy": 300000, "secs": 55.5}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 1046, "nhole": 37, "naps": 268447, "lazy": 480000, "secs": 53.7}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 1038, "nhole": 45, "naps": 257877, "lazy": 300000, "secs": 42.6}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 1056, "nhole": 27, "naps": 278379, "lazy": 420000, "secs": 52.0}
+{"tag": "rep", "N": 361, "c": 0, "alpha": 0.85, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 1050, "nhole": 33, "naps": 272729, "lazy": 390000, "secs": 79.8}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 1481, "nhole": 55, "naps": 534750, "lazy": 690000, "secs": 291.9}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 1499, "nhole": 37, "naps": 561477, "lazy": 1110000, "secs": 241.0}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 7], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8411, "lazy": 15993, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 7], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8711, "lazy": 16569, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 15], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8415, "lazy": 16006, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 15], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8715, "lazy": 16709, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 31], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8423, "lazy": 15768, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 31], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8723, "lazy": 16529, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [5, 22], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8720, "lazy": 16531, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [5, 22], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8421, "lazy": 15895, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 40], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8728, "lazy": 16338, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [1, 40], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8426, "lazy": 15666, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 63], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8740, "lazy": 15985, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 63], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8436, "lazy": 15179, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [10, 11], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8717, "lazy": 16126, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [10, 11], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8418, "lazy": 15485, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [30, 31], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8737, "lazy": 15648, "secs": 0.1}
+{"tag": "bigpair", "N": 64, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [30, 31], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8438, "lazy": 14863, "secs": 0.1}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 7], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34903, "lazy": 60000, "secs": 0.8}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 15], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34907, "lazy": 60000, "secs": 0.7}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 7], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33811, "lazy": 60000, "secs": 1.9}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 15], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33815, "lazy": 60000, "secs": 0.9}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 31], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34915, "lazy": 60000, "secs": 0.8}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [5, 22], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34912, "lazy": 60000, "secs": 0.6}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 31], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33823, "lazy": 60000, "secs": 0.8}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [5, 22], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33821, "lazy": 60000, "secs": 0.8}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 40], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34919, "lazy": 60000, "secs": 1.1}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [1, 40], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33828, "lazy": 60000, "secs": 0.7}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 63], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34931, "lazy": 60000, "secs": 0.6}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [0, 63], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33839, "lazy": 60000, "secs": 0.6}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [10, 11], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34910, "lazy": 60000, "secs": 0.8}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [30, 31], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34929, "lazy": 60000, "secs": 0.6}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [10, 11], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33818, "lazy": 60000, "secs": 1.2}
+{"tag": "bigpair", "N": 128, "c": 0, "alpha": 0.5, "w": 0.1, "refl": [30, 31], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33838, "lazy": 60000, "secs": 0.7}
+{"tag": "bigpair", "N": 256, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 31], "topx": 0, "verdict": "UNSAT", "nV": 749, "nhole": 19, "naps": 140128, "lazy": 180000, "secs": 11.8}
+{"tag": "bigpair", "N": 256, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 7], "topx": 0, "verdict": "UNSAT", "nV": 749, "nhole": 19, "naps": 140116, "lazy": 210000, "secs": 15.9}
+{"tag": "edge_straddleN", "N": 64, "c": 0, "alpha": 0.95, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8299, "lazy": 32692, "secs": 0.2}
+{"tag": "edge_straddleN", "N": 64, "c": 0, "alpha": 0.95, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8302, "lazy": 32619, "secs": 0.2}
+{"tag": "edge_straddleN", "N": 64, "c": 0, "alpha": 0.95, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8299, "lazy": 32692, "secs": 0.2}
+{"tag": "edge_straddleN", "N": 64, "c": 0, "alpha": 0.95, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 185, "nhole": 7, "naps": 8302, "lazy": 32619, "secs": 0.3}
+{"tag": "edge_endAt2N", "N": 64, "c": 0, "alpha": 0.9, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 183, "nhole": 9, "naps": 7916, "lazy": 31690, "secs": 0.2}
+{"tag": "edge_endAt2N", "N": 64, "c": 0, "alpha": 0.9, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 183, "nhole": 9, "naps": 7916, "lazy": 31670, "secs": 0.2}
+{"tag": "edge_endAt2N", "N": 64, "c": 0, "alpha": 0.9, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 183, "nhole": 9, "naps": 7916, "lazy": 31690, "secs": 0.2}
+{"tag": "edge_endAt2N", "N": 64, "c": 0, "alpha": 0.9, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 183, "nhole": 9, "naps": 7916, "lazy": 31670, "secs": 0.2}
+{"tag": "edge_startAtN", "N": 64, "c": 0, "alpha": 0.0, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8708, "lazy": 33591, "secs": 0.3}
+{"tag": "bigpair", "N": 256, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 63], "topx": 0, "verdict": "UNSAT", "nV": 749, "nhole": 19, "naps": 140144, "lazy": 180000, "secs": 7.5}
+{"tag": "edge_startAtN", "N": 64, "c": 0, "alpha": 0.0, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8711, "lazy": 16178, "secs": 0.2}
+{"tag": "edge_justBelowN", "N": 64, "c": 0, "alpha": 0.999, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8711, "lazy": 16178, "secs": 0.2}
+{"tag": "edge_justBelowN", "N": 64, "c": 0, "alpha": 0.999, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8708, "lazy": 33591, "secs": 0.3}
+{"tag": "edge_justBelowN", "N": 64, "c": 0, "alpha": 0.999, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8711, "lazy": 16178, "secs": 0.2}
+{"tag": "edge_justBelowN", "N": 64, "c": 0, "alpha": 0.999, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 187, "nhole": 5, "naps": 8708, "lazy": 33591, "secs": 0.3}
+{"tag": "edge_straddleN", "N": 100, "c": 0, "alpha": 0.59386, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20445, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_straddleN", "N": 100, "c": 0, "alpha": 0.59386, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20442, "lazy": 60000, "secs": 0.9}
+{"tag": "edge_straddleN", "N": 100, "c": 0, "alpha": 0.59386, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20442, "lazy": 60000, "secs": 0.7}
+{"tag": "edge_straddleN", "N": 100, "c": 0, "alpha": 0.59386, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20445, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_endAt2N", "N": 100, "c": 0, "alpha": 0.54386, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 286, "nhole": 14, "naps": 19323, "lazy": 60000, "secs": 0.7}
+{"tag": "edge_endAt2N", "N": 100, "c": 0, "alpha": 0.54386, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 286, "nhole": 14, "naps": 19323, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_endAt2N", "N": 100, "c": 0, "alpha": 0.54386, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 286, "nhole": 14, "naps": 19323, "lazy": 60000, "secs": 0.4}
+{"tag": "edge_endAt2N", "N": 100, "c": 0, "alpha": 0.54386, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 286, "nhole": 14, "naps": 19323, "lazy": 60000, "secs": 0.6}
+{"tag": "edge_startAtN", "N": 100, "c": 0, "alpha": 0.64386, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 293, "nhole": 7, "naps": 21502, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_startAtN", "N": 100, "c": 0, "alpha": 0.64386, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 293, "nhole": 7, "naps": 21505, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_startAtN", "N": 100, "c": 0, "alpha": 0.64386, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 293, "nhole": 7, "naps": 21502, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_startAtN", "N": 100, "c": 0, "alpha": 0.64386, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 293, "nhole": 7, "naps": 21505, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_justBelowN", "N": 100, "c": 0, "alpha": 0.64286, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21262, "lazy": 60000, "secs": 0.6}
+{"tag": "edge_justBelowN", "N": 100, "c": 0, "alpha": 0.64286, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21265, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_justBelowN", "N": 100, "c": 0, "alpha": 0.64286, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21265, "lazy": 60000, "secs": 0.5}
+{"tag": "edge_justBelowN", "N": 100, "c": 0, "alpha": 0.64286, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21262, "lazy": 60000, "secs": 0.6}
+{"tag": "edge_straddleN", "N": 128, "c": 0, "alpha": 0.95, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33440, "lazy": 60000, "secs": 0.7}
+{"tag": "edge_straddleN", "N": 128, "c": 0, "alpha": 0.95, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33443, "lazy": 60000, "secs": 1.0}
+{"tag": "edge_straddleN", "N": 128, "c": 0, "alpha": 0.95, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33440, "lazy": 60000, "secs": 0.7}
+{"tag": "edge_straddleN", "N": 128, "c": 0, "alpha": 0.95, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 371, "nhole": 13, "naps": 33443, "lazy": 60000, "secs": 0.9}
+{"tag": "edge_endAt2N", "N": 128, "c": 0, "alpha": 0.9, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 366, "nhole": 18, "naps": 31627, "lazy": 60000, "secs": 0.7}
+{"tag": "edge_endAt2N", "N": 128, "c": 0, "alpha": 0.9, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 366, "nhole": 18, "naps": 31627, "lazy": 60000, "secs": 1.1}
+{"tag": "edge_endAt2N", "N": 128, "c": 0, "alpha": 0.9, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 366, "nhole": 18, "naps": 31627, "lazy": 60000, "secs": 0.7}
+{"tag": "edge_startAtN", "N": 128, "c": 0, "alpha": 0.0, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34900, "lazy": 60000, "secs": 0.9}
+{"tag": "edge_endAt2N", "N": 128, "c": 0, "alpha": 0.9, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 366, "nhole": 18, "naps": 31627, "lazy": 60000, "secs": 1.2}
+{"tag": "edge_justBelowN", "N": 128, "c": 0, "alpha": 0.999, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34900, "lazy": 60000, "secs": 0.9}
+{"tag": "edge_startAtN", "N": 128, "c": 0, "alpha": 0.0, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34903, "lazy": 60000, "secs": 1.2}
+{"tag": "edge_justBelowN", "N": 128, "c": 0, "alpha": 0.999, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34900, "lazy": 60000, "secs": 0.9}
+{"tag": "edge_justBelowN", "N": 128, "c": 0, "alpha": 0.999, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34903, "lazy": 60000, "secs": 1.2}
+{"tag": "edge_justBelowN", "N": 128, "c": 0, "alpha": 0.999, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 374, "nhole": 10, "naps": 34903, "lazy": 60000, "secs": 1.2}
+{"tag": "edge_straddleN", "N": 181, "c": 0, "alpha": 0.44985, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 524, "nhole": 19, "naps": 66645, "lazy": 90000, "secs": 2.4}
+{"tag": "edge_straddleN", "N": 181, "c": 0, "alpha": 0.44985, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 524, "nhole": 19, "naps": 66642, "lazy": 90000, "secs": 4.3}
+{"tag": "edge_straddleN", "N": 181, "c": 0, "alpha": 0.44985, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 524, "nhole": 19, "naps": 66645, "lazy": 90000, "secs": 2.2}
+{"tag": "edge_straddleN", "N": 181, "c": 0, "alpha": 0.44985, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 524, "nhole": 19, "naps": 66642, "lazy": 90000, "secs": 4.2}
+{"tag": "edge_endAt2N", "N": 181, "c": 0, "alpha": 0.39985, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 518, "nhole": 25, "naps": 63390, "lazy": 60000, "secs": 2.8}
+{"tag": "edge_endAt2N", "N": 181, "c": 0, "alpha": 0.39985, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 518, "nhole": 25, "naps": 63390, "lazy": 90000, "secs": 3.8}
+{"tag": "edge_endAt2N", "N": 181, "c": 0, "alpha": 0.39985, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 518, "nhole": 25, "naps": 63390, "lazy": 60000, "secs": 2.8}
+{"tag": "edge_startAtN", "N": 181, "c": 0, "alpha": 0.49985, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 531, "nhole": 12, "naps": 70563, "lazy": 90000, "secs": 2.1}
+{"tag": "edge_endAt2N", "N": 181, "c": 0, "alpha": 0.39985, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 518, "nhole": 25, "naps": 63390, "lazy": 90000, "secs": 4.0}
+{"tag": "edge_startAtN", "N": 181, "c": 0, "alpha": 0.49985, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 530, "nhole": 13, "naps": 70296, "lazy": 90000, "secs": 2.1}
+{"tag": "edge_startAtN", "N": 181, "c": 0, "alpha": 0.49985, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 531, "nhole": 12, "naps": 70566, "lazy": 90000, "secs": 4.6}
+{"tag": "edge_startAtN", "N": 181, "c": 0, "alpha": 0.49985, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 530, "nhole": 13, "naps": 70299, "lazy": 90000, "secs": 4.6}
+{"tag": "edge_justBelowN", "N": 181, "c": 0, "alpha": 0.49885, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 530, "nhole": 13, "naps": 70128, "lazy": 90000, "secs": 4.0}
+{"tag": "edge_justBelowN", "N": 181, "c": 0, "alpha": 0.49885, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 530, "nhole": 13, "naps": 70131, "lazy": 90000, "secs": 2.7}
+{"tag": "edge_justBelowN", "N": 181, "c": 0, "alpha": 0.49885, "w": 0.101, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 530, "nhole": 13, "naps": 70128, "lazy": 90000, "secs": 3.9}
+{"tag": "edge_justBelowN", "N": 181, "c": 0, "alpha": 0.49885, "w": 0.101, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 530, "nhole": 13, "naps": 70131, "lazy": 90000, "secs": 2.8}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 281, "nhole": 10, "naps": 19399, "lazy": 60000, "secs": 1.3}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 283, "nhole": 8, "naps": 19963, "lazy": 30000, "secs": 1.0}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 281, "nhole": 10, "naps": 19400, "lazy": 88765, "secs": 0.8}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 283, "nhole": 8, "naps": 19964, "lazy": 60000, "secs": 0.6}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 281, "nhole": 10, "naps": 19402, "lazy": 60000, "secs": 0.7}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 281, "nhole": 10, "naps": 19400, "lazy": 60000, "secs": 0.5}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 283, "nhole": 8, "naps": 19966, "lazy": 30000, "secs": 0.9}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 281, "nhole": 10, "naps": 19401, "lazy": 90000, "secs": 0.7}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 283, "nhole": 8, "naps": 19964, "lazy": 30000, "secs": 1.1}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20715, "lazy": 60000, "secs": 0.8}
+{"tag": "oddN", "N": 97, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 283, "nhole": 8, "naps": 19965, "lazy": 90000, "secs": 1.2}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20716, "lazy": 60000, "secs": 0.5}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21282, "lazy": 60000, "secs": 1.3}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21283, "lazy": 60000, "secs": 0.7}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20718, "lazy": 60000, "secs": 0.6}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21285, "lazy": 30000, "secs": 1.2}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20716, "lazy": 60000, "secs": 0.8}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 290, "nhole": 10, "naps": 20717, "lazy": 90000, "secs": 0.6}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21283, "lazy": 60000, "secs": 1.5}
+{"tag": "oddN", "N": 100, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 292, "nhole": 8, "naps": 21284, "lazy": 90000, "secs": 0.9}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 430, "nhole": 20, "naps": 43890, "lazy": 60000, "secs": 1.3}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 434, "nhole": 16, "naps": 46052, "lazy": 60000, "secs": 2.6}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 434, "nhole": 16, "naps": 46053, "lazy": 120000, "secs": 1.6}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 430, "nhole": 20, "naps": 43891, "lazy": 120000, "secs": 4.0}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 430, "nhole": 20, "naps": 43893, "lazy": 60000, "secs": 0.9}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 430, "nhole": 20, "naps": 43891, "lazy": 60000, "secs": 1.4}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 434, "nhole": 16, "naps": 46055, "lazy": 60000, "secs": 2.4}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 434, "nhole": 16, "naps": 46053, "lazy": 90000, "secs": 2.2}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 430, "nhole": 20, "naps": 43892, "lazy": 180000, "secs": 2.1}
+{"tag": "oddN", "N": 150, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 434, "nhole": 16, "naps": 46054, "lazy": 150000, "secs": 3.5}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 613, "nhole": 20, "naps": 92858, "lazy": 90000, "secs": 8.6}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 617, "nhole": 16, "naps": 95136, "lazy": 90000, "secs": 6.7}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 617, "nhole": 16, "naps": 95137, "lazy": 120000, "secs": 6.2}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 613, "nhole": 20, "naps": 92859, "lazy": 150000, "secs": 7.9}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 617, "nhole": 16, "naps": 95139, "lazy": 90000, "secs": 8.6}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 613, "nhole": 20, "naps": 92861, "lazy": 120000, "secs": 10.4}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 613, "nhole": 20, "naps": 92859, "lazy": 90000, "secs": 5.8}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 617, "nhole": 16, "naps": 95137, "lazy": 60000, "secs": 8.2}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 613, "nhole": 20, "naps": 92860, "lazy": 240000, "secs": 4.9}
+{"tag": "oddN", "N": 211, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 617, "nhole": 16, "naps": 95138, "lazy": 210000, "secs": 6.6}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 959, "nhole": 40, "naps": 221827, "lazy": 330000, "secs": 30.4}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "UNSAT", "nV": 967, "nhole": 32, "naps": 230563, "lazy": 360000, "secs": 48.5}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 959, "nhole": 40, "naps": 221828, "lazy": 390000, "secs": 33.8}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 967, "nhole": 32, "naps": 230564, "lazy": 420000, "secs": 34.2}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 959, "nhole": 40, "naps": 221830, "lazy": 240000, "secs": 28.7}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 959, "nhole": 40, "naps": 221828, "lazy": 270000, "secs": 32.3}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [3, 4], "topx": 0, "verdict": "UNSAT", "nV": 967, "nhole": 32, "naps": 230566, "lazy": 240000, "secs": 43.0}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.1, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 959, "nhole": 40, "naps": 221829, "lazy": 540000, "secs": 30.6}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [1, 2], "topx": 0, "verdict": "UNSAT", "nV": 967, "nhole": 32, "naps": 230564, "lazy": 330000, "secs": 45.3}
+{"tag": "ctrl1", "N": 64, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0], "topx": 0, "verdict": "SAT", "nV": 186, "nhole": 6, "naps": 8539, "lazy": 52467, "secs": 0.7, "order_check": true, "why": ""}
+{"tag": "ctrl1", "N": 64, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1], "topx": 0, "verdict": "SAT", "nV": 186, "nhole": 6, "naps": 8539, "lazy": 53454, "secs": 0.5, "order_check": true, "why": ""}
+{"tag": "ctrl1", "N": 128, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0], "topx": 0, "verdict": "SAT", "nV": 373, "nhole": 11, "naps": 34424, "lazy": 191554, "secs": 3.4, "order_check": true, "why": ""}
+{"tag": "ctrl1", "N": 128, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1], "topx": 0, "verdict": "SAT", "nV": 373, "nhole": 11, "naps": 34424, "lazy": 192300, "secs": 2.8, "order_check": true, "why": ""}
+{"tag": "oddN", "N": 333, "c": 0, "alpha": 0.8, "w": 0.1, "refl": [0, 4], "topx": 0, "verdict": "UNSAT", "nV": 967, "nhole": 32, "naps": 230565, "lazy": 570000, "secs": 49.0}
+{"tag": "ctrl1", "N": 256, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [0], "topx": 0, "verdict": "SAT", "nV": 746, "nhole": 22, "naps": 137813, "lazy": 833894, "secs": 31.8, "order_check": true, "why": ""}
+{"tag": "ctrl1", "N": 256, "c": 0, "alpha": 0.3, "w": 0.1, "refl": [1], "topx": 0, "verdict": "SAT", "nV": 746, "nhole": 22, "naps": 137813, "lazy": 784016, "secs": 31.6, "order_check": true, "why": ""}
+{"tag": "top1", "N": 64, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 184, "nhole": 8, "naps": 8052, "lazy": 32070, "secs": 0.2}
+{"tag": "top1", "N": 64, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 184, "nhole": 8, "naps": 8052, "lazy": 32091, "secs": 0.3}
+{"tag": "top1", "N": 64, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 184, "nhole": 8, "naps": 8052, "lazy": 31052, "secs": 0.3}
+{"tag": "top1", "N": 64, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 182, "nhole": 8, "naps": 7870, "lazy": 31412, "secs": 0.4}
+{"tag": "top1", "N": 64, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 182, "nhole": 8, "naps": 7868, "lazy": 31367, "secs": 0.2}
+{"tag": "top1", "N": 64, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 182, "nhole": 8, "naps": 7869, "lazy": 30395, "secs": 0.2}
+{"tag": "top1", "N": 64, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 180, "nhole": 8, "naps": 7690, "lazy": 30747, "secs": 0.2}
+{"tag": "top1", "N": 64, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 180, "nhole": 8, "naps": 7687, "lazy": 30704, "secs": 0.2}
+{"tag": "top1", "N": 64, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 180, "nhole": 8, "naps": 7689, "lazy": 29773, "secs": 0.2}
+{"tag": "top1", "N": 100, "c": 0, "alpha": 0.55386, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 286, "nhole": 14, "naps": 19310, "lazy": 60000, "secs": 0.5}
+{"tag": "top1", "N": 100, "c": 0, "alpha": 0.55386, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 286, "nhole": 14, "naps": 19308, "lazy": 60000, "secs": 0.7}
+{"tag": "top1", "N": 100, "c": 0, "alpha": 0.55386, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 286, "nhole": 14, "naps": 19309, "lazy": 60000, "secs": 0.8}
+{"tag": "top1", "N": 100, "c": 2, "alpha": 0.55386, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 284, "nhole": 14, "naps": 19026, "lazy": 60000, "secs": 0.6}
+{"tag": "top1", "N": 100, "c": 2, "alpha": 0.55386, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 284, "nhole": 14, "naps": 19023, "lazy": 60000, "secs": 0.5}
+{"tag": "top1", "N": 100, "c": 2, "alpha": 0.55386, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 284, "nhole": 14, "naps": 19025, "lazy": 60000, "secs": 0.5}
+{"tag": "top1", "N": 100, "c": 4, "alpha": 0.55386, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 282, "nhole": 14, "naps": 18744, "lazy": 60000, "secs": 0.5}
+{"tag": "top1", "N": 100, "c": 4, "alpha": 0.55386, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 282, "nhole": 14, "naps": 18741, "lazy": 60000, "secs": 0.7}
+{"tag": "top1", "N": 100, "c": 4, "alpha": 0.55386, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 282, "nhole": 14, "naps": 18743, "lazy": 60000, "secs": 0.6}
+{"tag": "top1", "N": 128, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 367, "nhole": 17, "naps": 31880, "lazy": 60000, "secs": 1.0}
+{"tag": "top1", "N": 128, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 367, "nhole": 17, "naps": 31878, "lazy": 60000, "secs": 1.5}
+{"tag": "top1", "N": 128, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 365, "nhole": 17, "naps": 31515, "lazy": 60000, "secs": 0.6}
+{"tag": "top1", "N": 128, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 367, "nhole": 17, "naps": 31879, "lazy": 60000, "secs": 1.6}
+{"tag": "top1", "N": 128, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 365, "nhole": 17, "naps": 31514, "lazy": 60000, "secs": 1.1}
+{"tag": "top1", "N": 128, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 363, "nhole": 17, "naps": 31152, "lazy": 60000, "secs": 0.8}
+{"tag": "top1", "N": 128, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 365, "nhole": 17, "naps": 31512, "lazy": 60000, "secs": 2.6}
+{"tag": "top1", "N": 128, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 363, "nhole": 17, "naps": 31149, "lazy": 60000, "secs": 2.1}
+{"tag": "top1", "N": 128, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 363, "nhole": 17, "naps": 31151, "lazy": 60000, "secs": 2.0}
+{"tag": "top1", "N": 181, "c": 0, "alpha": 0.40985, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 518, "nhole": 25, "naps": 63490, "lazy": 60000, "secs": 3.2}
+{"tag": "top1", "N": 181, "c": 0, "alpha": 0.40985, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 518, "nhole": 25, "naps": 63487, "lazy": 90000, "secs": 3.6}
+{"tag": "top1", "N": 181, "c": 0, "alpha": 0.40985, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 518, "nhole": 25, "naps": 63489, "lazy": 90000, "secs": 3.9}
+{"tag": "top1", "N": 181, "c": 2, "alpha": 0.40985, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 516, "nhole": 25, "naps": 62974, "lazy": 90000, "secs": 4.1}
+{"tag": "top1", "N": 181, "c": 2, "alpha": 0.40985, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 516, "nhole": 25, "naps": 62971, "lazy": 90000, "secs": 4.2}
+{"tag": "top1", "N": 181, "c": 2, "alpha": 0.40985, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 516, "nhole": 25, "naps": 62973, "lazy": 90000, "secs": 4.2}
+{"tag": "top1", "N": 181, "c": 4, "alpha": 0.40985, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 514, "nhole": 25, "naps": 62460, "lazy": 90000, "secs": 3.6}
+{"tag": "top1", "N": 181, "c": 4, "alpha": 0.40985, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 514, "nhole": 25, "naps": 62457, "lazy": 90000, "secs": 4.1}
+{"tag": "top1", "N": 181, "c": 4, "alpha": 0.40985, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 514, "nhole": 25, "naps": 62459, "lazy": 90000, "secs": 4.4}
+{"tag": "top1", "N": 256, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 734, "nhole": 34, "naps": 127650, "lazy": 210000, "secs": 8.4}
+{"tag": "top1", "N": 256, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 734, "nhole": 34, "naps": 127647, "lazy": 180000, "secs": 14.4}
+{"tag": "top1", "N": 256, "c": 0, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 734, "nhole": 34, "naps": 127649, "lazy": 150000, "secs": 14.3}
+{"tag": "top1", "N": 256, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 732, "nhole": 34, "naps": 126918, "lazy": 210000, "secs": 15.9}
+{"tag": "top1", "N": 256, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 732, "nhole": 34, "naps": 126915, "lazy": 180000, "secs": 12.9}
+{"tag": "top1", "N": 256, "c": 2, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 732, "nhole": 34, "naps": 126917, "lazy": 150000, "secs": 12.4}
+{"tag": "top1", "N": 256, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [0, 1], "topx": 2, "verdict": "UNSAT", "nV": 730, "nhole": 34, "naps": 126188, "lazy": 210000, "secs": 12.1}
+{"tag": "top1", "N": 256, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [3, 4], "topx": 2, "verdict": "UNSAT", "nV": 730, "nhole": 34, "naps": 126185, "lazy": 180000, "secs": 12.4}
+{"tag": "top1", "N": 256, "c": 4, "alpha": 0.91, "w": 0.1, "refl": [1, 2], "topx": 2, "verdict": "UNSAT", "nV": 730, "nhole": 34, "naps": 126187, "lazy": 150000, "secs": 11.0}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [0, 2], "topx": 0, "verdict": "UNSAT", "nV": 1481, "nhole": 55, "naps": 534751, "lazy": 1110000, "secs": 296.2}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [0, 1], "topx": 0, "verdict": "TIMEOUT", "secs": 600.1}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [3, 4], "topx": 0, "holeup": false, "verdict": "TIMEOUT", "secs": 600.1}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [3, 4], "topx": 0, "holeup": false, "verdict": "TIMEOUT", "secs": 600.1}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "topx": 0, "holeup": false, "verdict": "TIMEOUT", "secs": 600.1}
+{"tag": "rep", "N": 512, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 1481, "nhole": 55, "naps": 534751, "lazy": 810000, "secs": 486.2}
