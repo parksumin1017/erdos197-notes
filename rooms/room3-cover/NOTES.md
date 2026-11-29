@@ -567,6 +567,10 @@ stays interior; hence an infinite in-team orbit, and lem:orbit ⇒ Y is not perm
 residue class; choose finite F ⊆ X containing every residue.  From an interior u ∈ X ∩ O_t, the values 2u − f, f ∈ F,
 cover every residue mod q and lie in the interior of O_{t+1}; pick f so that 2u − f lies in a class contained in
 X ∩ O_{t+1} (non-empty by hypothesis).  Induction gives an infinite orbit ⇒ X not permutable. ∎
+[R12, gap noted by room 2: "interior" must be kept in the second case too.  Start from u₀ with relative position
+(u₀ − 2^{t₀})/2^{t₀} ∈ [1/4, 3/4] and 2^{t₀} ≥ 16(max F + c).  Each step changes the relative position by
+−f/2^{t+1} ∈ [−max F/2^{t+1}, 0), a summable total ≤ max F/2^{t₀} ≤ 1/16, so it stays in [1/8, 3/4]; hence
+2u − f ∈ (2^{t+1} + 2^{t+1}/8, 2^{t+2} − 2^{t+1}/4] ⊆ (2^{t+1} + c, 2^{t+2} − c) — the interior — at every step.]
 (Covers alt3z, lat3s, every pure gap-3/gap-4 lattice pattern with arbitrary block phases, and any "q-periodic with
 block-dependent residue sets" colouring.  Cell-dependent colourings such as ROT4 are NOT covered — and ROT4 is
 subcritical, so the cell-freeness is essential.)
@@ -652,6 +656,9 @@ To push these runs further: warm-start from the h4096 witness extended periodica
 Notation as §12.  λ(x) := log₂ x mod 1 ("log-position").  For an X-minority block O_t, the relative void mass
 μ_X(t) := (fraction of O_t covered by maximal X-free runs of length ≥ some fixed K).  For a gap-3 minority of density
 ρ_t, this is essentially 1 − 3ρ_t (a gap-3 packing leaves exactly 1 − 3ρ of the block to longer gaps).
+[CORRECTED R12, after room 2's review R15(b): "μ ≈ 1 − 3ρ" holds only when the minority consists of gaps exactly 3 plus
+long runs.  For a {3,4}-gap base (density 2/7) one has 1 − 3ρ = 1/7 with NO holes at all.  Throughout §13–§16 the
+quantity that matters is μ^{(K)}_X(t) = fraction of O_t covered by X-free runs of length ≥ K (K ≥ 5), NOT 1 − 3ρ_t.]
 
 ### 13.1 Orbit Confinement Lemma — PROVED
 Let F ⊆ [1, m] and u₀ > m, u_{k+1} = 2u_k − f_k (f_k ∈ F).  Then (i) u_{k+1} < 2u_k, so the orbit visits every dyadic
@@ -662,6 +669,7 @@ log-position, up to a summable downward drift.**
 (Proof: log₂(2u − f) = 1 + log₂ u + log₂(1 − f/2u); for x ≤ 1/2, −ln(1 − x) ≤ 2x; sum the geometric bound.)
 
 ### 13.2 Theorem C (sharpness: positive relative void mass cannot be forced by orbits) — PROVED
+[R12 CORRECTED STATEMENT — see the box after the proof.]
 Let ε_t ∈ (0, 1/10] satisfy Σ_{t odd} ε_t = Σ_{t even} ε_t = ∞ (e.g. ε_t = 1/(10t)).  Build an alternating colouring:
 the minority owner of O_t is A for odd t, B for even t; the minority of O_t is a fixed {3,4}-gap sequence of density
 ≥ 2/7 (e.g. gaps 3,4,3,4,…) MINUS all x with λ(x) ∈ H_t := [φ_t, φ_t + ε_t), where within each parity class
@@ -677,6 +685,36 @@ long as ε_t/2 ≥ Δ along the sweep, every arc of length Δ lies inside a sing
 T(t₀) ≤ t₀·e^{20} while Δ ≤ 4m·2^{−t₀} ≤ ε_{T}/2 for t₀ large — so C(u₀) ⊆ H_t for some X-minority block t ≥ t₀.
 The orbit visits O_t (13.1(i)) at a point of X with λ ∈ C(u₀) ⊆ H_t, but X ∩ O_t has no point with λ ∈ H_t.
 Contradiction. ∎
+
+**R12 corrections to Theorem C (room 2 review REVIEW_room3.md, room2-doubling 77f5832).**
+(a) Density.  A log-arc [a, a+ε) of an octave holds the integer fraction 2^a(2^ε − 1) ≤ 2(1 − 2^{−ε}) of it, so the
+    minority density is ≥ 2/7·(1 − 2(1 − 2^{−ε_t})) (0.2474 at ε = 1/10; room 2 measured 0.2471 including
+    discreteness); "≥ 2/7 − ε_t ≥ 1/4" is false (2/7 − 1/10 = 0.186).  Correct clause: density ≥ 1/4 iff
+    ε_t ≤ 0.093 (up to O(2^{−t}) boundary effects); we use ε_t ≤ 1/12 when the density 1/4 is needed (worst 0.2536).
+    Same correction as R13's in Round 11.
+(b) Void mass.  "μ(t) = ε_t(1 + o(1)), i.e. 1 − 3ρ_t → 0" is wrong twice: 1 − 3ρ_t ≥ 1/7 − O(ε) for the {3,4} base,
+    and in the LINEAR block measure the hole fraction is 2^{φ_t}(2^{ε_t} − 1) ∈ [0.69ε_t, 1.39ε_t] (ε_t(1+o(1)) only in
+    log measure).  Correct clause: μ^{(K)}(t) ≍ ε_t → 0 for K ≥ 5 when ε_t → 0 (constant multiple of ε_t in [0.69, 1.39]
+    for every K ≤ the hole length); for constant ε_t = ε it stays ≍ ε.  To keep "1 − 3ρ_t → 0" one would need a pure
+    gap-3 base — an exact mod-3 lattice piece, which is room 2's bridge/lattice territory (R2-04/R2-06); we do not
+    use that variant.
+(c) Orbit-freeness for general ε_t.  The written step "ε_t/2 ≥ Δ along the sweep" was checked only for
+    ε_t = 1/(10t) (and its constant should be T(t₀) ≤ t₀·e^{40}, not e^{20}; conclusion unaffected since Δ ≤ 4m·2^{−t₀}).
+    Complete argument (stepping lemma): let C = [c, c + Δ] and let the X-minority blocks t₁ < t₂ < … (t₁ ≥ t₀) have arcs
+    H_{t_i} = [φ_i, φ_i + ε_i) with φ_{i+1} = φ_i + ε_i/2.  Let j be the first index with φ_j + ε_j > c + Δ (it exists
+    once the sweep has advanced past c + Δ, i.e. within one revolution: Σ ε_i/2 ≥ 1).  If j > 1 then
+    φ_{j−1} + ε_{j−1} ≤ c + Δ, so φ_j = φ_{j−1} + ε_{j−1}/2 ≤ c + Δ − ε_{j−1}/2 ≤ c PROVIDED ε_{j−1} ≥ 2Δ; hence
+    C ⊆ H_{t_j}.  (If j = 1, start the revolution at a point of the circle just past C instead.)  So it suffices that
+      (R) for every K there are arbitrarily large t₁ such that ε_t ≥ K·2^{−t₁} for every X-minority block t in
+          [t₁, T(t₁)], where T(t₁) is the end of one full revolution of the sweep started at t₁,
+    because an orbit with reflectors ≤ m, restarted at its point in O_{t₁}, has Δ ≤ 4m·2^{−t₁} (13.1) and K = 8m works.
+    (R) holds for: ε_t ≡ ε constant (one revolution = 2/ε own blocks; IN PARTICULAR ε = 1/10 FIXED, the colouring of
+    every room-3/room-4 experiment, and ε = 1/12); ε_t = κ/t for any κ ∈ (0, 1] (T(t₁) ≤ t₁·e^{4/κ}, ε_T ≥ κe^{−4/κ}/t₁
+    ≫ K2^{−t₁}), including 1/(10t) and the out-of-hypothesis 6/t.  For irregular ε_t without (R) (long stretches of
+    ε_t ≪ 2^{−t} carrying a hole edge over C in steps smaller than Δ) the stepping step fails and we claim nothing.
+    **So R13 is now stated for ε_t ∈ (0, 1/10] with divergent parity sums AND (R); orbit-freeness is PROVED for
+    ε = 1/10 fixed and ε = 1/12 fixed; the density-1/4 clause needs ε_t ≤ 0.093.**  No counterexample to the
+    general statement was found (room 2).
 Machine illustration (e22, finite, large ε for a short horizon): no holes → orbits reach 100% of both teams in
 every block up to 2^18; one FIXED hole arc of width 1/4 → orbits survive with their log-positions confined to exactly
 the complementary 3/4 of the circle for ever (confinement); sweeping holes ε_t = 6/t → both teams' reach dies
@@ -700,8 +738,9 @@ So: proved "holes unbounded in every log-arc"; conjectured "Σ μ_t = ∞"; refu
 
 ### 13.4 Answer to (A)
 RUN4's hole bound cannot be lifted to a positive fraction of the own block by orbit arguments: Theorem C gives
-alternating gap-3 colourings with void mass 1 − 3ρ_t → 0 (any non-summable rate) that defeat lem:orbit for every
-finite reflector set.  The orbit-theoretic content is: absolute holes unbounded and log-dense (proved), void mass
+alternating gap-3 colourings with long-run void mass μ^{(K)}(t) → 0 (any non-summable rate satisfying (R) of §13.2;
+{3,4} base, so 1 − 3ρ_t stays ≥ 1/7 — corrected R12) that defeat lem:orbit for every finite reflector set.  Read
+together with §15–§16: these colourings defeat orbits but NOT the bridge-seeded AP propagation (R18, ε ≤ 1/10).  The orbit-theoretic content is: absolute holes unbounded and log-dense (proved), void mass
 non-summable (conjectured, sufficiency proved).  For the BRIDGE room this means the relative-gap strengthening
 "void mass ≥ 1 − 3ρ − o(1)" must come from the bridge/payment side, not from lem:orbit — and the sweeping-hole
 colourings of Theorem C are the natural test objects for DOUBLING-BRIDGE and ALT-SPARSE-PAY (they have Θ(ε_t·2^t)
@@ -1055,3 +1094,96 @@ R18-type pure order contradiction.  Audit that R18 is one:
   SAT) do not conflict with R18: their models place no Π elements and WMD is existential (one bridge per minority
   value), whereas R18 places Π first and uses every bridge from every z ∈ Π together with the AP-middle rule; their
   windows are at heights ≤ 16M ≤ 512, ours from 2^9 up.  Our certificates neither forbid nor use double duty.
+
+## 17. Round 12 (2026-11-30): Lemma W — prior results, proof attempts, boundaries
+
+### 17.0 Lemma W against the literature (item 0)
+Sources read: Kasel, paper/main.tex (Wkasel/erdos197 a62a839) §"Contiguous blocks cannot work" (zone system Z(M),
+Lemma halving descent, Lemma base cases (machine-checked, 16 ≤ M ≤ 31), Theorem no contiguous-run solutions) and
+§2 lem:orbit with its remark "S = ℤ⁺, F = {1,2} recovers DEGS"; DEGS (1977) as summarised there; Geneson
+arXiv 2608.12604 Lemmas 3.1/4.1 only through Kasel's notes/15-geneson-deep-dive.md (fetching the PDF needed an
+approval that was not answered).
+Lemma W (docs/lemmaW.md): Π′ = {p, q} placed first, V = (N, T] ∩ ℤ minus at most one log-arc hole, no monotone 3-AP
+⇒ impossible, for T − p ≥ c(N − p) (c = 4 in R21; numerically c* ≈ 3.069 suffices, 17.4).
+* DEGS / lem:orbit.  Their contradiction is an INFINITE descending chain u_{k+1} ≺ u_k (orbit u ↦ 2u − f, f ∈ {1,2}),
+  using infinitely many octaves and the ω-property.  Prop P (§15.1) shows that the relations forced by placed
+  reflectors alone are acyclic inside any finite window — so a window-local contradiction such as Lemma W's cannot
+  come from DEGS's mechanism; it needs the AP-middle rule.  Lemma W is NOT DEGS or a corollary of it.
+* Kasel Z(M).  Also finite and window-local and also "early elements force completions first", but: (i) Z(M)
+  places a WHOLE block (M/4, M/2] (≈ M/4 reflectors) before the window, Lemma W only two; (ii) Z(M)'s window is one
+  octave (M, 2M] at distance factor 4 from its early block, Lemma W's is ≈ 1.62 octaves adjacent to tiny reflectors;
+  (iii) Lemma W tolerates a hole.  Neither implies the other directly: Z(M)'s window, translated so that a
+  reflector pair {e, e+1} ⊆ (M/4, M/2] sits at 0, has ratio (2M − e)/(M − e) ≤ 7/3 < c*, so Lemma W says nothing
+  there; conversely the two-reflector propagation never produces a Z-shaped block precedence (17.2), so Z(M) is not
+  reached.  The halving-descent idea transfers partially (17.3).
+* Geneson.  Lemma 4.1's conclusion (A before B ⇒ cross APs are midpoint-first) is for ratio-4 doubling blocks
+  trimmed at both ends, separated by factor-4 gaps — exactly avoiding the adjacent-octave doubling that Lemma W uses.
+  Consistent with our e34 (single octaves (N, 2N] never contradict).
+Verdict: to our reading Lemma W is a NEW statement (not a known result, not an easy corollary of DEGS or Z(M)).
+Literature check limited to the above.
+
+### 17.1 Clean reformulation (no hole, Π′ = {0,1})
+Seeds give exactly: every u ∈ V with u > 2N precedes ⌈u/2⌉ ∈ (N, 2N] (u = 2x and u = 2x − 1 for x ∈ (N, 2N]; T ≤ 4N).  So Lemma W
+(no hole, {0,1}) ⟺ "(N, T] has no 3-AP-free order in which every u > 2N precedes ⌈u/2⌉", T ≥ c*N.
+For general {p, q}: u precedes (u + p)/2 and/or (u + q)/2 whenever integral and > N.  By translation x ↦ x − p the
+problem depends only on (N − p, T − p) and q − p (APs are translation invariant): confirmed numerically —
+(T* − p)/(N − p) = 3.07 for p = 100, 200, 300 at N = 1024 (e45 Q3).
+
+### 17.2 Path (a), reduction to Z(M) — blocked
+Kasel's (b) needs a full block E = (s + L/4, s + L/2] before a full window W = (s + L, s + 2L].  e44: on the largest
+windows (N, T] that do NOT yet contradict (T/N = 3.06–3.09 for N = 32, 64, 128) the consistent closure forces only
+56, 239, 568 pairs (≈ 4N) and contains no Z-shaped precedence for any L ≥ 8 (best fraction at L = 16: 0.14, 0, 0).
+The contradiction appears abruptly at T ≈ c*N without passing through any block precedence, so there is no
+sub-block on which Z(M)'s hypothesis is forced, and the hole question does not even arise.  Blocked.
+
+### 17.3 Path (b), residue-halving descent — partial, blocked at odd differences
+Halving lemma (proved).  If p ≡ q ≡ r (mod 2) and Lemma W's instance (N, T, {p, q}, H) has a witness order, then
+restricting it to the values ≡ r (mod 2) and mapping n ↦ (n − r)/2 gives a witness for
+(⌈(N − r)/2⌉, ⌊(T − r)/2⌋, {(p − r)/2, (q − r)/2}, H′): 3-APs inside a residue class map to 3-APs, seeds map to seeds
+(2x − z ≡ r iff z ≡ r when x ≡ r), and the hole is preserved EXACTLY in log-position: λ(n/2) = λ(n), and
+λ((n − r)/2) = λ(n) − 1 + O(1/n), so a lower-half arc of width w stays a lower-half arc of width w + O(1/N).
+Consequences.  (i) UNSAT propagates upward: UNSAT(N/2, {p/2, q/2}) ⇒ UNSAT(N, {p, q}).  (ii) After v₂(q − p) halvings
+the pair has odd difference, and one more restriction keeps only ONE reflector — where the problem becomes SAT
+(single reflectors never contradict: e28, e39; Prop P).  So the descent reduces "all pairs" to "odd-difference
+pairs", but cannot descend an odd-difference pair, and it scales reflectors (needed fixed and small for R23) by 2
+per level.  A self-similar descent W(N, {0,1}) ⇒ W(N/2, {0,1}) would need a different restriction that keeps two
+reflectors in one class; none found.  Blocked here — exactly the obstacle the PM anticipated.
+
+Neither stop criterion of Round 11 is triggered (two reflectors suffice numerically; holes up to 0.3 are
+tolerated, 17.4): the attempts are blocked by method, not by the statement.  Additional structural fact: 1-minimal
+cores of the ℕ-window problem grow like ≈ √N (20, 26, 45, 56, 85, 121, 174 values for N = 2^4..2^10, e43) — no
+constant-size certificate; a proof must be structural, not a fixed pattern.  The cores concentrate on a short
+interval I ⊂ (N, 1.3N] and its images 2I, (3/2)I, 3I (example N = 128: I ≈ [145, 160], 1.5I ≈ [225, 230],
+2I ≈ [288, 320], 3I ≈ [450, 460]) — a lead for a structural proof: the configuration generated by x ↦ 2x, (3/2)x, 3x.
+
+### 17.4 Boundaries of Lemma W (item 2; few cases, h ≤ 11; e45)
+* Critical window length.  Least T with (N, T] contradicting, Π′ ∈ {{0,1},{0,2},{1,2},{0,3},{3,4}},
+  N ∈ {2^h, 1.3·2^h : h = 6, 8, 10, 11}: T*/N → 3.069 (3.0691 at N = 2662 for {0,1}; spread 3.00–3.11 at N ≤ 83,
+  3.066–3.071 at N ≥ 1024).  Translation-invariant form (T* − p)/(N − p) ≈ 3.07 also for p = 100–300.  Larger
+  differences need longer windows ({0,64}: 3.19; {0,128}: 3.375 at N = 1024).  (Numerically close to 2^φ = 3.0695,
+  φ the golden ratio — unverified coincidence.)  So c ∈ [0, 0.93N] is admissible in (N, 4N − c], and N's form
+  (2^h·u) does not matter.
+* Holes, (N, 4N], 20 starts, N = 256 and 1024, Π′ = {0,1} and {0,3}: lower-half hole width ≤ 0.3 → 20/20; 0.4 → 18–19/20;
+  0.5 → 10–17/20.  Upper-half hole width ≤ 0.3 → 20/20; 0.4 → 8–14/20; 0.5 → 5/20.  Two holes of width 0.2 (one per
+  half, or two antipodal in the lower half) → 20/20.
+* Reflector pairs at N = 1024 with a 0.1 lower hole at 20 starts: differences 1, 2, 3, 4, 5, 7, 8, 16, 31, 64, 128,
+  both parities, sizes up to 300 — 20/20 in every case.  Single reflectors: never (17.3).
+Minimal hypotheses suggested: two distinct reflectors with q − p = o(N); window (N, T] with T − p ≥ 3.1(N − p); total
+hole width ≤ 0.3 in log-measure (one or two arcs).  Lemma W as used by R23 (window ≈ (N, 4N], one hole ≤ 1/10)
+has a wide margin on every axis.
+
+### 17.5 Independent checker
+code/lemmaW_check.py: dependency-free implementation of the three rules from scratch (≈ 60 lines), agrees with the
+fast engine on 180 mixed instances (N = 32–128, T/N 2.9–4, three pairs, no/lower/upper holes); N = 256 window in
+0.1 s.  docs/lemmaW.md is the self-contained write-up.
+
+### 17.6 R23 needs only ONE pair: Lemma W₀ ({0,1}), and it is checked on the actual colourings
+In every usable phase there is a reflector pair z₁, z₂ ∈ X ∩ [1,64] in the class r with (z₂ − z₁)/7 = 1 (table in
+docs/lemmaW.md §4: A τ ∈ {1,3,5,7,9,13} mod 14, B every even τ; A τ = 11 has none), so after scaling and translation
+every instance is Lemma W₀: Π′ = {0,1}, V = (N, 4N − 10] minus one arc of width ≤ 1/8 in n ≤ 2N + 6 (the "+6"
+absorbs the translation; "4N − 10" the scaling boundary).  e46: on det34 with ε = 1/10 and 1/12, t = 9–15, every
+class with a pair has (1) all class values outside the own hole in X, (2) a certificate on the scaled set,
+(3) a contained W₀ instance with a certificate.  e47: W₀ exactly — 960 instances (N = 2^h·u, h = 6–11, 40 hole
+starts, width 1/8), 0 failures; 280 re-derived by the dependency-free checker.  R23 is fully written in
+docs/lemmaW.md §4 and needs neither Σε = ∞ nor (R) nor any density bound: it applies to every det34-based alternating
+colouring whose minority blocks lose at most one log-arc of width ≤ 1/10.

@@ -1,0 +1,109 @@
+{"N": 256, "Pi": [0, 1], "hole": "hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "hi", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "hi", "width": 0.4, "contradict_of20": 8, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "hi", "width": 0.5, "contradict_of20": 5, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo", "width": 0.4, "contradict_of20": 18, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo", "width": 0.5, "contradict_of20": 10, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo+hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo+lo (antipodal)", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo+hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 1], "hole": "lo+lo (antipodal)", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "hi", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "hi", "width": 0.4, "contradict_of20": 13, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "hi", "width": 0.5, "contradict_of20": 5, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo", "width": 0.4, "contradict_of20": 19, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo", "width": 0.5, "contradict_of20": 17, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo+hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo+lo (antipodal)", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo+hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 256, "Pi": [0, 3], "hole": "lo+lo (antipodal)", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "hi", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "hi", "width": 0.4, "contradict_of20": 8, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "hi", "width": 0.5, "contradict_of20": 5, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo", "width": 0.4, "contradict_of20": 19, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo", "width": 0.5, "contradict_of20": 10, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo+hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo+lo (antipodal)", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo+hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 1], "hole": "lo+lo (antipodal)", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "hi", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "hi", "width": 0.4, "contradict_of20": 14, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "hi", "width": 0.5, "contradict_of20": 5, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo", "width": 0.3, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo", "width": 0.4, "contradict_of20": 19, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo", "width": 0.5, "contradict_of20": 17, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo+hi", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo+lo (antipodal)", "width": 0.1, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo+hi", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"N": 1024, "Pi": [0, 3], "hole": "lo+lo (antipodal)", "width": 0.2, "contradict_of20": 20, "exp": "e45", "Q": "Q2"}
+{"Pi": [0, 1], "N": 64, "Tstar": 199, "ratio": 3.1094, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 1], "N": 83, "Tstar": 256, "ratio": 3.0843, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 1], "N": 256, "Tstar": 787, "ratio": 3.0742, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 1], "N": 332, "Tstar": 1020, "ratio": 3.0723, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 1], "N": 1024, "Tstar": 3145, "ratio": 3.0713, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 1], "N": 1331, "Tstar": 4086, "ratio": 3.0699, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 1], "N": 2048, "Tstar": 6286, "ratio": 3.0693, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 1], "N": 2662, "Tstar": 8170, "ratio": 3.0691, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 64, "Tstar": 198, "ratio": 3.0938, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 83, "Tstar": 254, "ratio": 3.0602, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 256, "Tstar": 788, "ratio": 3.0781, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 332, "Tstar": 1026, "ratio": 3.0904, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 1024, "Tstar": 3140, "ratio": 3.0664, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 1331, "Tstar": 4082, "ratio": 3.0669, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 2048, "Tstar": 6290, "ratio": 3.0713, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 2], "N": 2662, "Tstar": 8172, "ratio": 3.0699, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 64, "Tstar": 196, "ratio": 3.0625, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 83, "Tstar": 254, "ratio": 3.0602, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 256, "Tstar": 785, "ratio": 3.0664, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 332, "Tstar": 1019, "ratio": 3.0693, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 1024, "Tstar": 3142, "ratio": 3.0684, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 1331, "Tstar": 4082, "ratio": 3.0669, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 2048, "Tstar": 6283, "ratio": 3.0679, "exp": "e45", "Q": "Q1"}
+{"Pi": [1, 2], "N": 2662, "Tstar": 8168, "ratio": 3.0684, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 64, "Tstar": 195, "ratio": 3.0469, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 83, "Tstar": 252, "ratio": 3.0361, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 256, "Tstar": 783, "ratio": 3.0586, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 332, "Tstar": 1017, "ratio": 3.0633, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 1024, "Tstar": 3138, "ratio": 3.0645, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 1331, "Tstar": 4074, "ratio": 3.0609, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 2048, "Tstar": 6282, "ratio": 3.0674, "exp": "e45", "Q": "Q1"}
+{"Pi": [0, 3], "N": 2662, "Tstar": 8163, "ratio": 3.0665, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 64, "Tstar": 192, "ratio": 3.0, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 83, "Tstar": 250, "ratio": 3.012, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 256, "Tstar": 778, "ratio": 3.0391, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 332, "Tstar": 1015, "ratio": 3.0572, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 1024, "Tstar": 3138, "ratio": 3.0645, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 1331, "Tstar": 4078, "ratio": 3.0639, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 2048, "Tstar": 6279, "ratio": 3.0659, "exp": "e45", "Q": "Q1"}
+{"Pi": [3, 4], "N": 2662, "Tstar": 8164, "ratio": 3.0669, "exp": "e45", "Q": "Q1"}
+{"N": 1024, "Pi": [0, 5], "diff": 5, "Tstar_ratio": 3.0664, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [0, 7], "diff": 7, "Tstar_ratio": 3.0596, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [0, 8], "diff": 8, "Tstar_ratio": 3.0781, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [0, 16], "diff": 16, "Tstar_ratio": 3.1094, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [0, 31], "diff": 31, "Tstar_ratio": 3.0264, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [0, 64], "diff": 64, "Tstar_ratio": 3.1875, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [0, 128], "diff": 128, "Tstar_ratio": 3.375, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [2, 4], "diff": 2, "Tstar_ratio": 3.0684, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [1, 3], "diff": 2, "Tstar_ratio": 3.0674, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [5, 9], "diff": 4, "Tstar_ratio": 3.0557, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [100, 101], "diff": 1, "Tstar_ratio": 2.8672, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [200, 203], "diff": 3, "Tstar_ratio": 2.6621, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}
+{"N": 1024, "Pi": [300, 301], "diff": 1, "Tstar_ratio": 2.4639, "hole01_contradict_of20": 20, "exp": "e45", "Q": "Q3"}

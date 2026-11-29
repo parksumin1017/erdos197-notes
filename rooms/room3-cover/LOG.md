@@ -14,3 +14,8 @@
 - 한 일: 4번 방 STATUS R24–R29·§8 읽기 전용 확인; R18 엔진 규칙 명시; 저장된 유도 13개 전 단계 독립 재검사(e41, 실패 0); ε=1/10 코어 6개를 엔진 없이 CP-SAT 위치 모형으로 INFEASIBLE 확인, "Π 먼저"를 빼면 FEASIBLE(e42); NOTES §16.7.
 - 바뀐 등급: 없음. R18 진술에 "순수 순서(단일 사용·WMD·장부 없음)" 명시.
 - 남은 일: Lemma W 사람 증명(§6-1).
+
+## 2026-11-30 03:10 KST — Round 12: 2번 방 검토 반영, Lemma W 선행 결과 대조·증명 시도·경계, docs/lemmaW.md
+- 한 일: 2번 방 REVIEW_room3.md(77f5832) 반영 — Theorem C (a)(b)(c)·Theorem A interior 정정(NOTES §12–§13); Kasel Z(M)·DEGS·Geneson 과 Lemma W 대조(NOTES §17.0); 경로 (a) Z(M) 환원과 (b) 반분 하강 시도(둘 다 방법에서 막힘, 반분 보조정리는 증명); R23 을 쌍 {0,1} 하나짜리 W₀ 으로 축소하고 실제 색칠에서 확인(e46); W₀ 960건·경계 시험(e45, e47); 독립 검사기 lemmaW_check.py; 자기완결 문서 docs/lemmaW.md.
+- 바뀐 등급: R13 진술 범위 축소(정규성 (R) 추가, ε=1/10·1/12 고정 증명 명시); R21 을 W₀ 중심으로 재진술(CONJECTURE 유지); R23 은 W₀ 만 필요하고 Σε·(R)·밀도 불필요로 강화(PROVED-HUMAN, 외부 검토 전); 신규 R24 반분 보조정리(PROVED-HUMAN), R25 W 의 경계(EMPIRICAL).
+- 남은 일: W₀ 구조적 증명(자기상사 배치 I, 2I, 1.5I, 3I), 고정 N 인증 형식, (보류) 일반 기반 확장.

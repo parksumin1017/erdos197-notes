@@ -1,0 +1,28 @@
+{"t": 9, "team": "A", "r": 2, "pair": [23, 30], "scaled_pair": [3, 4], "hole": [0.05, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 69, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 9, "team": "A", "r": 5, "pair": [19, 26], "scaled_pair": [2, 3], "hole": [0.05, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 70, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 10, "team": "B", "r": 3, "pair": [38, 45], "scaled_pair": [5, 6], "hole": [0.6, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 140, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 10, "team": "B", "r": 6, "pair": [34, 41], "scaled_pair": [4, 5], "hole": [0.6, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 141, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 11, "team": "A", "r": 0, "pair": null, "eps": "const:0.1"}
+{"t": 11, "team": "A", "r": 4, "pair": null, "eps": "const:0.1"}
+{"t": 12, "team": "B", "r": 1, "pair": [8, 15], "scaled_pair": [1, 2], "hole": [0.65, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 584, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 12, "team": "B", "r": 5, "pair": null, "eps": "const:0.1"}
+{"t": 13, "team": "A", "r": 2, "pair": [23, 30], "scaled_pair": [3, 4], "hole": [0.15, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 1167, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 13, "team": "A", "r": 6, "pair": [13, 20], "scaled_pair": [1, 2], "hole": [0.15, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 1168, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 14, "team": "B", "r": 0, "pair": [14, 21], "scaled_pair": [2, 3], "hole": [0.7, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 2338, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 14, "team": "B", "r": 3, "pair": [38, 45], "scaled_pair": [5, 6], "hole": [0.7, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 2335, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 15, "team": "A", "r": 1, "pair": [22, 29], "scaled_pair": [3, 4], "hole": [0.2, 0.1], "member_ok": true, "scaled_contradiction": true, "W0_N": 4678, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.1"}
+{"t": 15, "team": "A", "r": 4, "pair": null, "eps": "const:0.1"}
+{"t": 9, "team": "A", "r": 2, "pair": [23, 30], "scaled_pair": [3, 4], "hole": [0.042, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 69, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 9, "team": "A", "r": 5, "pair": [19, 26], "scaled_pair": [2, 3], "hole": [0.042, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 70, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 10, "team": "B", "r": 3, "pair": [38, 45], "scaled_pair": [5, 6], "hole": [0.583, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 140, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 10, "team": "B", "r": 6, "pair": [34, 41], "scaled_pair": [4, 5], "hole": [0.583, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 141, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 11, "team": "A", "r": 0, "pair": null, "eps": "const:0.083333"}
+{"t": 11, "team": "A", "r": 4, "pair": null, "eps": "const:0.083333"}
+{"t": 12, "team": "B", "r": 1, "pair": [8, 15], "scaled_pair": [1, 2], "hole": [0.625, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 584, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 12, "team": "B", "r": 5, "pair": null, "eps": "const:0.083333"}
+{"t": 13, "team": "A", "r": 2, "pair": [23, 30], "scaled_pair": [3, 4], "hole": [0.125, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 1167, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 13, "team": "A", "r": 6, "pair": [13, 20], "scaled_pair": [1, 2], "hole": [0.125, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 1168, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 14, "team": "B", "r": 0, "pair": [14, 21], "scaled_pair": [2, 3], "hole": [0.667, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 2338, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 14, "team": "B", "r": 3, "pair": [38, 45], "scaled_pair": [5, 6], "hole": [0.667, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 2335, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 15, "team": "A", "r": 1, "pair": [22, 29], "scaled_pair": [3, 4], "hole": [0.167, 0.083333], "member_ok": true, "scaled_contradiction": true, "W0_N": 4678, "W0_subset_of_scaled": true, "W0_contradiction": true, "eps": "const:0.083333"}
+{"t": 15, "team": "A", "r": 4, "pair": null, "eps": "const:0.083333"}

@@ -1,0 +1,25 @@
+{"exp": "e47", "N": 64, "n_fail_of40": 0}
+{"exp": "e47", "N": 78, "n_fail_of40": 0}
+{"exp": "e47", "N": 96, "n_fail_of40": 0}
+{"exp": "e47", "N": 113, "n_fail_of40": 0}
+{"exp": "e47", "N": 128, "n_fail_of40": 0}
+{"exp": "e47", "N": 157, "n_fail_of40": 0}
+{"exp": "e47", "N": 192, "n_fail_of40": 0}
+{"exp": "e47", "N": 226, "n_fail_of40": 0}
+{"exp": "e47", "N": 256, "n_fail_of40": 0}
+{"exp": "e47", "N": 314, "n_fail_of40": 0}
+{"exp": "e47", "N": 384, "n_fail_of40": 0}
+{"exp": "e47", "N": 453, "n_fail_of40": 0}
+{"exp": "e47", "N": 512, "n_fail_of40": 0}
+{"exp": "e47", "N": 629, "n_fail_of40": 0}
+{"exp": "e47", "N": 768, "n_fail_of40": 0}
+{"exp": "e47", "N": 906, "n_fail_of40": 0}
+{"exp": "e47", "N": 1024, "n_fail_of40": 0}
+{"exp": "e47", "N": 1259, "n_fail_of40": 0}
+{"exp": "e47", "N": 1536, "n_fail_of40": 0}
+{"exp": "e47", "N": 1812, "n_fail_of40": 0}
+{"exp": "e47", "N": 2048, "n_fail_of40": 0}
+{"exp": "e47", "N": 2519, "n_fail_of40": 0}
+{"exp": "e47", "N": 3072, "n_fail_of40": 0}
+{"exp": "e47", "N": 3624, "n_fail_of40": 0}
+{"exp": "e47", "total": 960, "failures": 0, "independent_checked": 280, "independent_failures": 0}
