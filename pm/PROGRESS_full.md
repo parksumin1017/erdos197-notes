@@ -1,0 +1,53 @@
+# #197 전체 중간 집계 (PM, 내부용) — 2026-11-30 10:20 KST
+
+> main에는 독립 검토 또는 전수 인증을 통과한 것만 올린다(main `PROGRESS.md`). 이 파일은 도전 중인 것까지 모두 담는다.
+> 기준 커밋: room1 7369789 · room2 b8605bd · room3 d6ff8fe · room4 7204edc · main fc6c74f
+
+## 0. 한 줄 상태
+#197은 미해결이다. Kasel의 조건부 NO 증명에서 남은 노드는 **GAP-N6a**(1번 방이 ODD-KILL·H-LAT을 맡음, 나머지 하위 항목은 미배정)와 **GAP-AFFORD′**다. GAP-AFFORD′의 진짜 잔여는 **GAP-AFFORD‴-SPLIT**(비주기·2-adic 분할·간격 ≥3 소수)이다.
+
+## 1. 노드별 현황
+| 노드 | 담당 | 상태 | 등급 | main 공개 |
+|---|---|---|---|---|
+| Case 1 | — | chart lemma로 닫힘 | 자체 검토 (main 기존) | 기존 |
+| ODD-KILL, g=1 선분 | 1번 | L ≥ 101,310, 0.32 ≤ q/L < 0.47 | CERTIFIED (896/896) | ✅ |
+| ODD-KILL, 영역 D | 1번 | 점근 | 증명기, 표본 인증 | ✅ (등급 표시) |
+| ODD-KILL, D 밖 띠 | 1번 | 대각 띠 일부 완료, STALL 모서리·자유 q 열 진행 중 | 증명기 (진행) | ❌ |
+| H-LAT | 1번 | 비율 보존 반분, D 내부에서 성립 | R1·PURE에 조건부 | ❌ |
+| GAP-N6a 나머지 (ThW1′, DICH, SPLIT, LLOP, ASM′ …) | 미배정 | 1번 방이 범위 표 작성 중 | — | ❌ |
+| AFFORD′: 궤도 이론 (ALT-ORBIT, Theorem C/D) | 3번 | 완료 | 사람 증명 + 2번 방 검토 OK(정정 반영) | ✅ |
+| AFFORD′: TC-L5, L5, EP | 4번 | 완료 | 사람 증명 + 2번 방 검토 OK | ✅ |
+| AFFORD′: det34 색칠 순서 사멸 (R28) | 3번 | λ=0을 감싸지 않는 구멍이면 무조건 | 사람 증명 + Lopez Lean, **2번 방 검토 중 (R17)** | 대기 |
+| AFFORD′: 격자·주기 색칠 | — | Kasel ALT-DEAD + main Cor. 3로 이미 죽음 (4번 방 LAT4는 재증명) | 기존 | 기존 |
+| AFFORD′: GAP-AFFORD‴-SPLIT | 3번·4번 | 최전선. 3번: Sturmian·무작위 {3,4} 기반 Theorem C 족. 4번: 준격자 | 유한 자료만 | ❌ |
+| DOUBLING-BRIDGE | 2번 | 음의 판정 (Case 2에서 강제되지 않음, LF′) | 사람 증명, 자체 검토 | ❌ |
+
+## 2. 방별 핵심 (링크는 각 STATUS)
+- **1번 (GAP-RES)**: ODD-KILL on D(점근, PROVED-PROVER), g=1 선분 CERTIFIED(N₀ = 101,310), H-LAT 재정리, D 밖 띠 덮기 진행. 다음: 띠 완료와 정확 덮개 검사, GAP-N6a 범위 표.
+- **2번 (검증 방)**: DOUBLING-BRIDGE 음의 판정. R15·R16 적대적 검증으로 Theorem C 오류 2개와 틈 1개, TC-L5 상수, EP 괄호를 발견(ERRATA E1~E10). R23·Q2 OK. 3번 방 전파 엔진의 "모순 없음"이 정확 판정과 어긋남을 발견. 다음: R28 검증.
+- **3번 (ω 구조)**: 궤도 이론 완결, R18 순수 순서 모순, R27(W₀ = ThFG), R29(W₀(2N+8) = Lopez Theorem I), R28(det34 무조건 사멸). 다음: 비주기 {3,4} 기반 Theorem C 족(SPLIT 시험 족), 자라는 법 chart 분석.
+- **4번 (증거 색칠)**: EP·P5·L5·TC-L5. 공급 고리 = GAP-AFFORD′ (Theorem C 족에서 순환)라는 판정. Lemma OCT, LAT4(재증명). 준격자 R18식 시험. 다음: SPLIT 축을 만족하는 준격자의 정확 MUS 메커니즘.
+
+## 3. 기존 결과와의 관계
+| 우리 결과 | 겹치는 기존 결과 | 판단 |
+|---|---|---|
+| Case 1 chart lemma | Kasel HSPLIT (notes/82) | 관찰 수준 (main에 이미 정정 표기) |
+| R29 W₀(2N+8) | Lopez Theorem I (Lean) | 동일. 번역일 뿐 |
+| R30 차트 따름정리 | main Lemma 1′ = Lopez Corollary I | 동일 |
+| LAT4 (4번) | Kasel ALT-DEAD, main Cor. 3 | 재증명 |
+| R8 Theorem A (3번) | main Cor. 3과 겹침 | 겹침, main 미공개 |
+| R28 | main Cor. 3은 유계 예외만 다룸 | 무계지만 구조가 있는 예외(로그 호 구멍)로 넓힘 (새로움, 검토 대기) |
+| ALT-ORBIT, Theorem C/D | Kasel lem:orbit, ROT4 등 | 3번 방 §20 대조표 작성 중 |
+
+## 4. 철회·정정 목록
+- 2번 방: CEGAR 11~12라운드 해석 철회 (도구 한계).
+- 3번 방: Theorem C (a) 밀도, (b) 1−3ρ, (c) 상수 e^20→e^40과 일반 ε_t → 정정. R13 범위 축소, R19 "주기 전이" 막힘, R25 임계 비 3.069는 엔진 경계일 뿐.
+- 3번 방 전파 엔진의 음성 진술(“모순 없음”) 전반: 정확 판정 아님 (2번 방 E10).
+- PM: W₀*(2N+7) 주장 거짓 (N ≡ 1 mod 8 반례). main 기존 결과(chart lemma Cor. 3)와 Kasel의 ALT 폐기를 확인하지 않고 지시함 → 매 라운드 "§0 선행 확인" 필수화.
+- 4번 방: P5 단독형 존재 보조정리 거짓 (자체 반례), 단일 사용 UNSAT은 모순이 아니라 가격.
+
+## 5. 열린 문제와 현재 배치 (Round: 1번 R3 · 2번 R17 · 3번 R15 · 4번 R5)
+1. GAP-AFFORD‴-SPLIT: 비주기 기반에서 순수 순서 모순이 높이와 함께 지속되는가, 그 메커니즘은? (3번·4번)
+2. R28 독립 검토 → 통과 시 main 공개. (2번)
+3. ODD-KILL 띠 완료, GAP-N6a 범위 표 → 남은 하위 항목 배정. (1번)
+4. 보류: λ=0을 감싸는 구멍, 논문 골격, Lean 진술, 전수 인증 25,352건(공개 직전).
