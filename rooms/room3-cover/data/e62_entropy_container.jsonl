@@ -1,0 +1,78 @@
+{"exp": "r36_seam_sealed", "M": 16, "hole_lo": 31, "seam_drop": [33, 34], "p1": 0.285, "p2": 0.713, "trials": 30, "unsat": 3, "frac": 0.1, "sec": 0.95}
+{"exp": "r36_seam_sealed", "M": 24, "hole_lo": 46, "seam_drop": [49, 50], "p1": 0.285, "p2": 0.713, "trials": 30, "unsat": 13, "frac": 0.4333, "sec": 4.08}
+{"exp": "r36_seam_sealed", "M": 32, "hole_lo": 61, "seam_drop": [65, 66], "p1": 0.285, "p2": 0.713, "trials": 30, "unsat": 22, "frac": 0.7333, "sec": 11.11}
+{"exp": "r36_seam_sealed", "M": 48, "hole_lo": 91, "seam_drop": [97, 98], "p1": 0.285, "p2": 0.713, "trials": 30, "unsat": 28, "frac": 0.9333, "sec": 41.22}
+{"exp": "dp_complete", "n": 4, "count": 10, "log2_per_n": 0.8305, "log2_fact_per_n": 1.1462, "sec": 0.0}
+{"exp": "dp_complete", "n": 6, "count": 48, "log2_per_n": 0.9308, "log2_fact_per_n": 1.582, "sec": 0.0}
+{"exp": "dp_complete", "n": 8, "count": 282, "log2_per_n": 1.0174, "log2_fact_per_n": 1.9124, "sec": 0.0}
+{"exp": "dp_complete", "n": 10, "count": 1066, "log2_per_n": 1.0058, "log2_fact_per_n": 2.1791, "sec": 0.001}
+{"exp": "dp_complete", "n": 12, "count": 6128, "log2_per_n": 1.0484, "log2_fact_per_n": 2.403, "sec": 0.003}
+{"exp": "dp_complete", "n": 14, "count": 29380, "log2_per_n": 1.0602, "log2_fact_per_n": 2.5959, "sec": 0.009}
+{"exp": "dp_complete", "n": 16, "count": 212728, "log2_per_n": 1.1062, "log2_fact_per_n": 2.7656, "sec": 0.02}
+{"exp": "dp_complete", "n": 18, "count": 659296, "log2_per_n": 1.0739, "log2_fact_per_n": 2.9171, "sec": 0.043}
+{"exp": "dp_complete", "n": 20, "count": 2937136, "log2_per_n": 1.0743, "log2_fact_per_n": 3.0539, "sec": 0.089}
+{"exp": "dp_complete", "n": 22, "count": 15616616, "log2_per_n": 1.0862, "log2_fact_per_n": 3.1786, "sec": 0.172}
+{"exp": "dp_complete", "n": 24, "count": 96547832, "log2_per_n": 1.1052, "log2_fact_per_n": 3.2932, "sec": 0.304}
+{"exp": "dp_bern", "p": 1.0, "n": 10, "L": 10, "trials": 1, "avg_log2_per_n": 1.0058, "rates": [1.0058]}
+{"exp": "dp_bern", "p": 1.0, "n": 14, "L": 14, "trials": 1, "avg_log2_per_n": 1.0602, "rates": [1.0602]}
+{"exp": "dp_bern", "p": 1.0, "n": 18, "L": 18, "trials": 1, "avg_log2_per_n": 1.0739, "rates": [1.0739]}
+{"exp": "dp_bern", "p": 0.85, "n": 10, "L": 12, "trials": 5, "avg_log2_per_n": 1.1078, "rates": [1.0655, 1.0058, 1.2894, 1.1725, 1.0058]}
+{"exp": "dp_bern", "p": 0.85, "n": 14, "L": 16, "trials": 5, "avg_log2_per_n": 1.2655, "rates": [1.3336, 1.2051, 1.3076, 1.1477, 1.3336]}
+{"exp": "dp_bern", "p": 0.85, "n": 18, "L": 21, "trials": 5, "avg_log2_per_n": 1.1614, "rates": [1.1651, 1.2273, 1.1208, 1.1133, 1.1805]}
+{"exp": "dp_bern", "p": 0.713, "n": 10, "L": 14, "trials": 5, "avg_log2_per_n": 1.3935, "rates": [1.2186, 1.4417, 1.4078, 1.4129, 1.4863]}
+{"exp": "dp_bern", "p": 0.713, "n": 14, "L": 20, "trials": 5, "avg_log2_per_n": 1.3335, "rates": [1.3819, 1.162, 1.5008, 1.2059, 1.4173]}
+{"exp": "dp_bern", "p": 0.713, "n": 18, "L": 25, "trials": 5, "avg_log2_per_n": 1.351, "rates": [1.426, 1.1844, 1.2201, 1.4745, 1.4501]}
+{"exp": "dp_bern", "p": 0.6, "n": 10, "L": 17, "trials": 5, "avg_log2_per_n": 1.5083, "rates": [1.3546, 1.5059, 1.8144, 1.531, 1.3359]}
+{"exp": "dp_bern", "p": 0.6, "n": 14, "L": 23, "trials": 5, "avg_log2_per_n": 1.497, "rates": [1.4184, 1.4374, 1.6505, 1.42, 1.5588]}
+{"exp": "dp_bern", "p": 0.5, "n": 10, "L": 20, "trials": 5, "avg_log2_per_n": 1.6238, "rates": [1.8114, 1.4828, 1.5389, 1.5827, 1.7031]}
+{"exp": "dp_bern", "p": 0.5, "n": 14, "L": 28, "trials": 5, "avg_log2_per_n": 1.6856, "rates": [1.6306, 1.677, 1.9358, 1.6052, 1.5795]}
+{"exp": "dp_bern", "p": 0.35, "n": 10, "L": 29, "trials": 5, "avg_log2_per_n": 1.7974, "rates": [1.7484, 1.9276, 1.801, 1.9854, 1.5243]}
+{"exp": "dp_bern", "p": 0.35, "n": 14, "L": 40, "trials": 5, "avg_log2_per_n": 1.9483, "rates": [2.1902, 2.0375, 2.0275, 1.6918, 1.7947]}
+{"exp": "dp_anchor_surv", "model": "W_dom", "M": 10, "trial": 0, "n": 20, "a0": 4, "a1": 3, "c_ap": 585355306, "c_sig": 4872, "surv": 8.323149974145788e-06, "naive_2pow": 0.0078125}
+{"exp": "dp_anchor_surv", "model": "W_dom", "M": 10, "trial": 1, "n": 19, "a0": 3, "a1": 3, "c_ap": 1156050318, "c_sig": 9381203, "surv": 0.008114874286985837, "naive_2pow": 0.015625}
+{"exp": "dp_anchor_surv", "model": "W_dom", "M": 10, "trial": 2, "n": 18, "a0": 2, "a1": 2, "c_ap": 10480770, "c_sig": 7074, "surv": 0.0006749504091779516, "naive_2pow": 0.0625}
+{"exp": "dp_anchor_surv", "model": "W_dom", "M": 10, "trial": 3, "n": 16, "a0": 1, "a1": 1, "c_ap": 36283750, "c_sig": 8611894, "surv": 0.23734851000792365, "naive_2pow": 0.25}
+{"exp": "dp_anchor_surv", "model": "W_dom", "M": 10, "trial": 4, "n": 19, "a0": 2, "a1": 3, "c_ap": 23142466, "c_sig": 1925349, "surv": 0.0831954986992311, "naive_2pow": 0.03125}
+{"exp": "dp_anchor_surv", "model": "W_dom", "M": 12, "trial": 0, "n": 19, "a0": 4, "a1": 2, "c_ap": 3765122494, "c_sig": 253457979, "surv": 0.06731732617037134, "naive_2pow": 0.015625}
+{"exp": "dp_anchor_surv", "model": "W_dom", "M": 12, "trial": 3, "n": 20, "a0": 0, "a1": 0, "c_ap": 294853830, "c_sig": 294853830, "surv": 1.0, "naive_2pow": 1.0}
+{"exp": "dp_anchor_surv", "model": "bern50", "M": 10, "trial": 1, "n": 18, "a0": 4, "a1": 5, "c_ap": 990575918, "c_sig": 469837, "surv": 0.0004743069071864919, "naive_2pow": 0.001953125}
+{"exp": "dp_anchor_surv", "model": "bern50", "M": 10, "trial": 2, "n": 13, "a0": 3, "a1": 3, "c_ap": 22724884, "c_sig": 438132, "surv": 0.019279834387713485, "naive_2pow": 0.015625}
+{"exp": "dp_anchor_surv", "model": "bern50", "M": 10, "trial": 3, "n": 16, "a0": 3, "a1": 2, "c_ap": 2381681918, "c_sig": 25203255, "surv": 0.010582124678161997, "naive_2pow": 0.03125}
+{"exp": "dp_anchor_surv", "model": "bern50", "M": 10, "trial": 4, "n": 13, "a0": 3, "a1": 2, "c_ap": 24166520, "c_sig": 1015438, "surv": 0.04201837914602516, "naive_2pow": 0.03125}
+{"exp": "sampled_metrics", "p": 0.713, "M": 16, "avg_n": 13.4, "eo_bias": 0.3762, "cut_exc": 0.1069, "m4_e_exc": 0.2126, "m4_o_exc": 0.1203, "z1": 1.0, "z2e": 0.73, "z2o": 1.0}
+{"exp": "sampled_metrics", "p": 0.713, "M": 24, "avg_n": 14.8, "eo_bias": 0.3167, "cut_exc": 0.187, "m4_e_exc": 0.18, "m4_o_exc": 0.2788, "z1": 1.0, "z2e": 0.9, "z2o": 0.8429}
+{"exp": "sampled_metrics", "p": 0.713, "M": 32, "avg_n": 23.2, "eo_bias": 0.3855, "cut_exc": 0.1005, "m4_e_exc": 0.1333, "m4_o_exc": 0.1524, "z1": 1.0, "z2e": 0.8762, "z2o": 0.9}
+{"exp": "sampled_metrics", "p": 0.713, "M": 48, "avg_n": 35.6, "eo_bias": 0.412, "cut_exc": 0.049, "m4_e_exc": 0.0667, "m4_o_exc": 0.121, "z1": 0.9833, "z2e": 1.0, "z2o": 1.0}
+{"exp": "sampled_metrics", "p": 0.713, "M": 64, "avg_n": 45.6, "eo_bias": 0.4635, "cut_exc": 0.0359, "m4_e_exc": 0.0523, "m4_o_exc": 0.0982, "z1": 1.0, "z2e": 1.0, "z2o": 0.9338}
+{"exp": "sampled_metrics", "p": 0.5, "M": 16, "avg_n": 8.4, "eo_bias": 0.31, "cut_exc": 0.1678, "m4_e_exc": 0.18, "m4_o_exc": 0.1, "z1": 0.8667, "z2e": 0.8333, "z2o": 1.0}
+{"exp": "sampled_metrics", "p": 0.5, "M": 24, "avg_n": 13.6, "eo_bias": 0.2778, "cut_exc": 0.155, "m4_e_exc": 0.2091, "m4_o_exc": 0.1098, "z1": 0.8893, "z2e": 0.9, "z2o": 0.9333}
+{"exp": "sampled_metrics", "p": 0.5, "M": 32, "avg_n": 16.8, "eo_bias": 0.2111, "cut_exc": 0.1946, "m4_e_exc": 0.1738, "m4_o_exc": 0.1905, "z1": 0.897, "z2e": 0.9429, "z2o": 0.7084}
+{"exp": "sampled_metrics", "p": 0.5, "M": 48, "avg_n": 24.4, "eo_bias": 0.2958, "cut_exc": 0.2049, "m4_e_exc": 0.1507, "m4_o_exc": 0.2377, "z1": 0.8546, "z2e": 0.775, "z2o": 0.8731}
+{"exp": "sampled_metrics", "p": 0.5, "M": 64, "avg_n": 29.6, "eo_bias": 0.3007, "cut_exc": 0.1295, "m4_e_exc": 0.1701, "m4_o_exc": 0.1868, "z1": 1.0, "z2e": 0.925, "z2o": 0.835}
+{"exp": "adversarial_mp", "p": 0.713, "L": 32, "p2L": 16.27, "ns": [21, 21, 23], "min_eo_dev": [0.4, 0.4, 0.35], "avg_eo_dev": 0.3833, "cut_exc": [0.0952, 0.0952, 0.1739], "avg_cut_exc": 0.1214, "min_z1": [0.9, 0.7, 0.9], "sec": 0.29}
+{"exp": "adversarial_mp", "p": 0.713, "L": 48, "p2L": 24.4, "ns": [28, 36, 34], "min_eo_dev": [0.4, 0.5, 0.4], "avg_eo_dev": 0.4333, "cut_exc": [0.0714, 0.0, 0.0882], "avg_cut_exc": 0.0532, "min_z1": [0.85, 1.0, 0.95], "sec": 1.23}
+{"exp": "adversarial_mp", "p": 0.713, "L": 64, "p2L": 32.54, "ns": [45, 48, 48], "min_eo_dev": [0.5, 0.5, 0.45], "avg_eo_dev": 0.4833, "cut_exc": [0.0222, 0.0208, 0.0208], "avg_cut_exc": 0.0213, "min_z1": [0.95, 0.95, 0.95], "sec": 3.39}
+{"exp": "adversarial_mp", "p": 0.713, "L": 80, "p2L": 40.67, "ns": [52, 59, 59], "min_eo_dev": [0.45, 0.5, 0.5], "avg_eo_dev": 0.4833, "cut_exc": [0.0577, 0.0169, 0.0169], "avg_cut_exc": 0.0305, "min_z1": [0.95, 1.0, 1.0], "sec": 8.76}
+{"exp": "adversarial_mp", "p": 0.6, "L": 32, "p2L": 11.52, "ns": [12, 21, 18], "min_eo_dev": [0.05, 0.4, 0.05], "avg_eo_dev": 0.1667, "cut_exc": [0.25, 0.1429, 0.3889], "avg_cut_exc": 0.2606, "min_z1": [0.55, 0.95, 0.55], "sec": 0.16}
+{"exp": "adversarial_mp", "p": 0.6, "L": 48, "p2L": 17.28, "ns": [30, 25, 32], "min_eo_dev": [0.35, 0.25, 0.45], "avg_eo_dev": 0.35, "cut_exc": [0.1333, 0.24, 0.0625], "avg_cut_exc": 0.1453, "min_z1": [0.8, 0.55, 0.95], "sec": 0.69}
+{"exp": "adversarial_mp", "p": 0.6, "L": 64, "p2L": 23.04, "ns": [34, 38, 44], "min_eo_dev": [0.05, 0.35, 0.5], "avg_eo_dev": 0.3, "cut_exc": [0.3824, 0.1053, 0.0227], "avg_cut_exc": 0.1701, "min_z1": [0.55, 0.9, 0.95], "sec": 2.11}
+{"exp": "adversarial_mp", "p": 0.6, "L": 80, "p2L": 28.8, "ns": [53, 55, 46], "min_eo_dev": [0.5, 0.5, 0.4], "avg_eo_dev": 0.4667, "cut_exc": [0.0377, 0.0182, 0.087], "avg_cut_exc": 0.0476, "min_z1": [0.95, 0.95, 0.9], "sec": 6.17}
+{"exp": "adversarial_mp", "p": 0.6, "L": 96, "p2L": 34.56, "ns": [61, 63, 52], "min_eo_dev": [0.5, 0.5, 0.45], "avg_eo_dev": 0.4833, "cut_exc": [0.0328, 0.0317, 0.0385], "avg_cut_exc": 0.0343, "min_z1": [0.95, 0.95, 0.9], "sec": 11.3}
+{"exp": "adversarial_mp", "p": 0.5, "L": 32, "p2L": 8.0, "ns": [14, 16, 19], "min_eo_dev": [0.05, 0.05, 0.05], "avg_eo_dev": 0.05, "cut_exc": [0.2143, 0.25, 0.2105], "avg_cut_exc": 0.2249, "min_z1": [0.55, 0.65, 0.55], "sec": 0.1}
+{"exp": "adversarial_mp", "p": 0.5, "L": 48, "p2L": 12.0, "ns": [20, 27, 26], "min_eo_dev": [0.05, 0.35, 0.4], "avg_eo_dev": 0.2667, "cut_exc": [0.3, 0.1481, 0.1154], "avg_cut_exc": 0.1878, "min_z1": [0.55, 0.8, 0.65], "sec": 0.51}
+{"exp": "adversarial_mp", "p": 0.5, "L": 64, "p2L": 16.0, "ns": [25, 30, 28], "min_eo_dev": [0.05, 0.05, 0.05], "avg_eo_dev": 0.05, "cut_exc": [0.24, 0.4, 0.3571], "avg_cut_exc": 0.3324, "min_z1": [0.55, 0.55, 0.55], "sec": 0.48}
+{"exp": "adversarial_mp", "p": 0.5, "L": 80, "p2L": 20.0, "ns": [42, 48, 41], "min_eo_dev": [0.4, 0.45, 0.3], "avg_eo_dev": 0.3833, "cut_exc": [0.0952, 0.0417, 0.1463], "avg_cut_exc": 0.0944, "min_z1": [0.85, 0.9, 0.8], "sec": 2.96}
+{"exp": "adversarial_mp", "p": 0.5, "L": 96, "p2L": 24.0, "ns": [56, 49, 44], "min_eo_dev": [0.5, 0.35, 0.35], "avg_eo_dev": 0.4, "cut_exc": [0.0179, 0.1224, 0.1591], "avg_cut_exc": 0.0998, "min_z1": [0.95, 0.85, 0.8], "sec": 6.85}
+{"exp": "adversarial_mp", "p": 0.5, "L": 112, "p2L": 28.0, "ns": [66, 56, 47], "min_eo_dev": [0.45, 0.4, 0.25], "avg_eo_dev": 0.3667, "cut_exc": [0.0455, 0.1071, 0.2128], "avg_cut_exc": 0.1218, "min_z1": [null, null, null], "sec": 12.49}
+{"exp": "adversarial_mp", "p": 0.4, "L": 64, "p2L": 10.24, "ns": [32, 27, 29], "min_eo_dev": [0.4, 0.05, 0.05], "avg_eo_dev": 0.1667, "cut_exc": [0.1875, 0.3704, 0.4483], "avg_cut_exc": 0.3354, "min_z1": [0.8, 0.55, 0.55], "sec": 0.79}
+{"exp": "adversarial_mp", "p": 0.4, "L": 96, "p2L": 15.36, "ns": [35, 38, 40], "min_eo_dev": [0.05, 0.05, 0.25], "avg_eo_dev": 0.1167, "cut_exc": [0.3714, 0.3158, 0.25], "avg_cut_exc": 0.3124, "min_z1": [0.55, 0.55, 0.65], "sec": 1.82}
+{"exp": "adversarial_mp", "p": 0.4, "L": 128, "p2L": 20.48, "ns": [54, 47, 60], "min_eo_dev": [0.4, 0.25, 0.4], "avg_eo_dev": 0.35, "cut_exc": [0.1481, 0.2979, 0.1], "avg_cut_exc": 0.182, "min_z1": [null, null, null], "sec": 14.76}
+{"exp": "adversarial_mp", "p": 0.35, "L": 96, "p2L": 11.76, "ns": [29, 34, 27], "min_eo_dev": [0.05, 0.05, 0.05], "avg_eo_dev": 0.05, "cut_exc": [0.2069, 0.2647, 0.2222], "avg_cut_exc": 0.2313, "min_z1": [0.55, 0.55, 0.55], "sec": 0.63}
+{"exp": "adversarial_mp", "p": 0.35, "L": 128, "p2L": 15.68, "ns": [40, 46, 38], "min_eo_dev": [0.05, 0.05, 0.05], "avg_eo_dev": 0.05, "cut_exc": [0.375, 0.3478, 0.3421], "avg_cut_exc": 0.355, "min_z1": [null, null, null], "sec": 1.42}
+{"exp": "cut_forbidden", "L": 12, "spatial_half_sat": false, "three_zone_sat": true}
+{"exp": "cut_forbidden", "L": 16, "spatial_half_sat": false, "three_zone_sat": false}
+{"exp": "cut_forbidden", "L": 20, "spatial_half_sat": false, "three_zone_sat": false}
+{"exp": "cut_forbidden", "L": 24, "spatial_half_sat": false, "three_zone_sat": false}
+{"exp": "r39_wdom", "M": 256, "W1_frac": 0.2148, "W2_frac": 1.4102, "stats": {"r0_s0": {"A_star_frac": 0.0312, "min_P_frac": 0.0352}, "r0_s1": {"A_star_frac": 0.043, "min_P_frac": 0.0352}, "r1_s0": {"A_star_frac": 0.0195, "min_P_frac": 0.0352}, "r1_s1": {"A_star_frac": 0.043, "min_P_frac": 0.0273}}}
+{"exp": "r39_wdom", "M": 1024, "W1_frac": 0.251, "W2_frac": 1.4346, "stats": {"r0_s0": {"A_star_frac": 0.0283, "min_P_frac": 0.0352}, "r0_s1": {"A_star_frac": 0.0352, "min_P_frac": 0.0381}, "r1_s0": {"A_star_frac": 0.0391, "min_P_frac": 0.041}, "r1_s1": {"A_star_frac": 0.0391, "min_P_frac": 0.04}}}
+{"exp": "r39_wdom", "M": 4096, "W1_frac": 0.2468, "W2_frac": 1.4268, "stats": {"r0_s0": {"A_star_frac": 0.032, "min_P_frac": 0.0381}, "r0_s1": {"A_star_frac": 0.0361, "min_P_frac": 0.0354}, "r1_s0": {"A_star_frac": 0.0366, "min_P_frac": 0.0364}, "r1_s1": {"A_star_frac": 0.0354, "min_P_frac": 0.0364}}}

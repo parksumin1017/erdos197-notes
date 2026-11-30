@@ -45,3 +45,9 @@
 - 바뀐 등급: 신규 R36 (PROVED-HUMAN 환원 + FINITE 확률 표), R37 (PROVED-HUMAN 장애 + FINITE MUS/강체성, §6-1 중단 기준 기록), R38 (PROVED-HUMAN 특이점 장애 + FINITE 증인/균등분포 표).
 - 남은 일: 교대 베르누이 모형 `dom_mM_hole` 에 대한 전역 무작위-순서 세기/컨테이너 하한(명시적 족 아님), 또는 긴 구간 없는 조밀 집합용 매개변수 증명기 확장. 보류 유지.
 
+## 2026-11-30 23:30 KST — Round 18: R36 틈 봉합, 3-AP-free 엔트로피·거시 홀짝 강성·컨테이너 사멸 정리(R39–R40), sturm34 합류(R41)
+- 한 일: origin/pm·agy-afford-general(`OUTSIDE_CORNER_REPORT` §2.2)·room1-gapres(Lopez `Theorem RS` 구분) 점검; 임무 0 `R36` 미세 틈 2건(주기 48 단일 잔여류 구멍 정렬 + 상단 옥타브 이음매 `{2M+1, 2M+2}` 드롭) 봉합 및 `e62 r36_fix` 재검증(M=48 28/30 UNSAT); 임무 1 정확 비트마스크 DP 로 `[1..n]`(n≤24)·`Bern(p)`(p=0.35..1.0)·`[M,4M]` 앵커 소거비 계측(`e62 dp_entropy`), 표본 및 적대적 최악 SAT 로 `min_eo_dev`/`cut_exc`/`m4_exc`/`z1`/`z2` 및 보편 전이 척도 $p^2 L \approx 18\text{–}25$ 규명(`e62 rigidity`), 합사건 비용 0 인 5줄 컨테이너 사멸 정리 Theorem R39 증명 및 `W_dom` 밀도 검증(`e62 r39_check`), 4점 `ABBA`·7점 공간 분할 금지 패턴과 순수 밀도 반례 $P_5$(밀도 0.80, `eo_bias=0`) 증명(Lemma R40); 임무 2 `sturm34 q=1` 국소 점별 결손 Zigzag 실패(`0/8`, `e63 local_hole`), 전역 `S_comp` 잠김(`L=80,96` `min_eo_dev=0.50`) 및 level-2 의 $4\theta \approx 2/11$ 근접 공명 발견(`e63 global_mp`), Weyl 균등분포 하한으로 `sturm34` 를 동일 $\mathsf{MP}(\delta \le 0.014)$ 로 합류(Theorem R41, `e63 r39_sturm`).
+- 바뀐 등급: `R36` 보강(틈 2건 봉합); 신규 `R39` (PROVED-HUMAN 환원 + FINITE/EMPIRICAL 계측), `R40` (PROVED-HUMAN 컷 패턴 + 밀도 반례; 컨테이너 안정성은 OPEN), `R41` (PROVED-HUMAN `sturm34` 합류 + FINITE 국소 실패/전역 잠김).
+- 남은 일: 의사무작위(`Bern(p)`) 및 무리 회전(`sturm34`) 조밀 집합에 대한 순수 3-AP-free 거시 홀짝 분리 $\mathsf{MP}(\delta)$ ($\delta \le 0.014$) 증명(하이퍼그래프 컨테이너 + 결정적 컷 안정성 또는 해석적/푸리에 경로). 보류 유지.
+
+

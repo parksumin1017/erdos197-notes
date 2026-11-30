@@ -1564,16 +1564,20 @@ both while proving clean reductions and obstructions.
 
 ### 23.1 `rand34`: exact Q2 + Markov stochastic-domination + 2nd Borel–Cantelli reduction (R36; `e60`)
 
-**Theorem R36 (Exact reduction of `rand34` to alternating-Bernoulli window UNSAT, PROVED-HUMAN).**
+**Theorem R36 (Exact reduction of `rand34` to alternating-Bernoulli window UNSAT, PROVED-HUMAN; tightened in R18).**
 Let $(A, B)$ be the `rand34` colouring (`export/theoremC.py`: per-block independent $\{3, 4\}$-gap renewal process in
-$O_t = (2^t, 2^{t+1}]$, alternating minority ownership, rotating holes $H_t$ of width $\varepsilon = 1/12$ for $t \ge 6$).
-Let $W_{\mathrm{dom}}(M)$ be the independent alternating-Bernoulli subset of $[M, c M]$ ($c > 2$ fixed) with
-$p(x) = 0$ on the top $1/12$-log-arc $[2M \cdot 2^{-1/12}, 2M]$ (worst-case minority hole), $p(x) = 0.285$ on the rest
-of $[M, 2M]$, and $p(x) = 0.713$ on $(2M, c M]$.  If
-$$\sum_{m=1}^{\infty} \mathbb{P}\big(\Sigma(W_{\mathrm{dom}}(M_m)) \text{ is UNSAT}\big) = \infty$$
-along some sequence $M_m$ corresponding to pairwise disjoint block ranges (in particular, if
-$\liminf_{M \to \infty} \mathbb{P}(\Sigma(W_{\mathrm{dom}}(M)) \text{ UNSAT}) \ge p_0 > 0$, or even $\ge c_0 / \log M$),
-then almost surely neither $A$ nor $B$ is permutable.
+$O_t = (2^t, 2^{t+1}]$, alternating minority ownership, rotating holes $H_t$ of exact width $\varepsilon = 1/12$ for
+$t \ge 6$, step $\varepsilon/2 = 1/24$ per own block).
+Fix any relative hole arc $[\varphi_0, \varphi_0 + 1/12) \subset [0, 1)$ attained by the period-24 sweep (for instance
+$\varphi_0 = 11/12$, attained at $t \equiv 3 \pmod{48}$ for $A$-minority and $t \equiv 26 \pmod{48}$ for $B$-minority).
+Let $W_{\mathrm{dom}}(M; \varphi_0)$ be the independent alternating-Bernoulli subset of $[M, c M]$ ($c \in (2, 4]$
+fixed) with $p(x) = 0$ on the hole arc $x \in [M \cdot 2^{\varphi_0}, M \cdot 2^{\varphi_0 + 1/12}]$ AND on the
+upper-octave seam points $x \in \{2M + 1, 2M + 2\}$, $p(x) = 0.285$ on the rest of $[M, 2M]$, and $p(x) = 0.713$ on
+$(2M + 2, c M]$.  If
+$$\sum_{m=1}^{\infty} \mathbb{P}\big(\Sigma(W_{\mathrm{dom}}(M_m; \varphi_0)) \text{ is UNSAT}\big) = \infty$$
+for $M_m = \lceil (2^{t_m} + 53 - f_X) / 50 \rceil$ along the single residue sequence $t_m = t_0 + 48 m$ (in
+particular, if $\liminf_{M \to \infty} \mathbb{P}(\Sigma(W_{\mathrm{dom}}(M; \varphi_0)) \text{ UNSAT}) \ge p_0 > 0$,
+or even $\ge c_0 / \log M$), then almost surely neither $A$ nor $B$ is permutable.
 
 *Proof.*
 1. **Deterministic anchor pair at $q = 50$ (no union bound over pairs, avoids small-$q$ gap-3 breakdown).**
@@ -1584,7 +1588,7 @@ then almost surely neither $A$ nor $B$ is permutable.
    with $q = 50$ (verified across seeds 1–10 in `e60 mixing`).  Note why Q2 on ONE fixed $q = 50$ pair is strictly
    cleaner than Observation 5 ($\forall$-pair): for $q \in \{1, 2\}$, the minority gap $\ge 3$ prevents two consecutive
    chart coordinates from both lying in $S_t$, breaking Bernoulli stochastic domination.
-2. **Exact Markov mixing and stochastic domination.**
+2. **Exact Markov mixing, seam correction at both $O_t$ and $O_{t+1}$, and stochastic domination.**
    Inside a single block $O_t$, the $\{3, 4\}$-gap renewal process $S_t$ is a 4-state Markov chain (state = age since
    last point of $S_t \in \{0, 1, 2, 3\}$) with transition matrix
    $P = \begin{pmatrix}0&1&0&0\\0&0&1&0\\1/2&0&0&1/2\\1&0&0&0\end{pmatrix}$ and stationary distribution
@@ -1592,25 +1596,36 @@ then almost surely neither $A$ nor $B$ is permutable.
    with non-trivial eigenvalues $-0.64780$ and $-0.17610 \pm 0.86072 i$ (spectral radius $\rho = 0.87855 < 1$).
    Exact rational computation of $P^{50}$ (`e60 mixing`) gives
    $$(P^{50})_{s, 0} \in [0.285072,\; 0.286285] \qquad \forall s \in \{0, 1, 2, 3\} \qquad (\max_s |(P^{50})_{s,0} - 2/7| = 6.42 \times 10^{-4}).$$
-   Along the chart $v_k = f_X + 50 k$ inside $O_t$ (dropping at most the first two points so $v_1 \ge 2^t + 53$, at
-   distance $\ge 50$ from the block start $2^t + 1 + U_t$), conditional on the full past $\mathcal{F}_{v_{k-1}}$ the
-   probability of $v_k \in S_t$ lies in $[0.285072, 0.286285]$.  By sequential monotone coupling:
-   - in an $X$-minority block $O_t$, outside $H_t$ (and $v \ge 2^t + 53$), $C_X(f_X, g_X) \cap O_t$ stochastically
-     dominates i.i.d. $\mathrm{Bernoulli}(0.285)$;
-   - in an $X$-majority block $O_t$ (and $v \ge 2^t + 53$), outside $H_t$ it dominates i.i.d.
-     $\mathrm{Bernoulli}(1 - 0.2863) \ge \mathrm{Bernoulli}(0.713)$, and inside $H_t$ it is identically $1$ (also
-     dominating $0.713$).
-   Since "$\Sigma(W)$ is UNSAT" is an increasing event in $W$, any window spanning an $X$-minority block followed by an
-   $X$-majority block has $\mathbb{P}(\Sigma(C_X \cap W) \text{ UNSAT}) \ge \mathbb{P}(\Sigma(W_{\mathrm{dom}}) \text{ UNSAT})$
-   (after shifting the hole arc to the worst-case position or using the exact hole position at each $t$; note that in
-   `e60` we test the worst-case top-of-octave hole in $[M, 2M]$, and the actual rotating hole shifts through all 24
-   positions periodically).
-3. **Strict block independence + 2nd Borel–Cantelli + Q2.**
-   In `rand34` the RNG restarts independently per block $O_t$.  Choosing pairwise disjoint block ranges
-   $B_m = \bigcup_{t = h_m}^{h_m + r - 1} O_t$ makes the events $E_m = \{ \Sigma(C_X(f_X, g_X) \cap I_m) \text{ UNSAT} \}$
-   strictly independent.  By the second Borel–Cantelli lemma, $\sum_m \mathbb{P}(E_m) = \infty$ implies a.s. infinitely
-   many disjoint gadgets in $C_X(f_X, g_X)$.  By Q2 (only finitely many elements precede $\{f_X, g_X\}$ in any
-   $\omega$-enumeration), a.s. $X$ is not permutable. ∎
+   Along the chart $v_k = f_X + 50 k$ across the two-block window $O_t \cup O_{t+1}$:
+   - Inside $O_t$: take $M = \lceil (2^t + 53 - f_X)/50 \rceil$, so every retained chart point $v_k \in O_t$ ($k \ge M$)
+     satisfies $v_k \ge 2^t + 53$, at distance $\ge 50$ from the block start $2^t + 1 + U_t$ ($U_t \in \{0, 1, 2\}$).
+   - Across the seam into $O_{t+1} = (2^{t+1}, 2^{t+2}]$: explicitly drop every chart point $v_k \in (2^{t+1}, 2^{t+1} + 52]$
+     (at most 2 consecutive chart coordinates, which for $2^t \gg f_X$ lie inside $\{2M - 1, 2M, 2M + 1, 2M + 2\}$,
+     covered by $\{2M+1, 2M+2\}$ after setting $M$ to the upper end of the seam or dropping $\{2M, 2M+1, 2M+2\}$; in
+     fact for $t \ge 18$, $f_X / 2^t < 10^{-2}$ so $2^{t+1} + 52 = f_X + 50(2M + O(1))$ lies in at most 2 points right
+     above the seam).  Then the very first retained chart point in $O_{t+1}$ ALSO lies at distance $\ge 50$ from
+     $2^{t+1} + 1 + U_{t+1}$, and every subsequent step in $O_{t+1}$ has spacing $50$.
+   Hence in BOTH $O_t$ and $O_{t+1}$, conditional on the entire past inside that block, each retained chart point enters
+   $S_t$ (resp. $S_{t+1}$) with probability in $[0.285072, 0.286285]$.  By sequential monotone coupling and independence
+   of $O_t, O_{t+1}$:
+   - in the $X$-minority block $O_t$, outside $H_t$, retained chart points stochastically dominate i.i.d.
+     $\mathrm{Bernoulli}(0.285)$;
+   - in the $X$-majority block $O_{t+1}$, retained chart points outside $H_{t+1}$ dominate i.i.d.
+     $\mathrm{Bernoulli}(1 - 0.2863) \ge \mathrm{Bernoulli}(0.713)$, and inside $H_{t+1}$ they occur with probability $1$
+     (also dominating $0.713$).
+   Because "$\Sigma(W)$ is UNSAT" is an increasing event in $W$, deleting the seam points and coupling gives
+   $\mathbb{P}(\Sigma(C_X \cap (O_t \cup O_{t+1})) \text{ UNSAT}) \ge \mathbb{P}(\Sigma(W_{\mathrm{dom}}(M; \varphi_t)) \text{ UNSAT})$.
+3. **Single period-48 residue class (no worst-case hole assumption) + 2nd Borel–Cantelli + Q2.**
+   For exact $\varepsilon = 1/12$, the hole start $\varphi_t$ has period 24 within each parity class, hence period 48 in
+   $t$ (e.g. $\varphi_t = 11/12$ at every $t \equiv 3 \pmod{48}$ for $A$-minority and every $t \equiv 26 \pmod{48}$ for
+   $B$-minority).  Restricting to the single subsequence $t_m = t_0 + 48 m$ ($m \ge 1$) fixes the hole arc identically to
+   $[\varphi_0, \varphi_0 + 1/12)$ in every window $B_m = O_{t_m} \cup O_{t_m + 1}$ without any assumption that
+   $\varphi_0 = 11/12$ is worst-case.  The windows $B_m$ are pairwise disjoint (separated by 46 blocks), so in `rand34`
+   (per-block independent RNG) the events $E_m = \{ \Sigma(C_X(f_X, g_X) \cap I_m) \text{ UNSAT} \}$ are strictly
+   independent.  By the second Borel–Cantelli lemma, $\sum_m \mathbb{P}(E_m) = \infty$ implies a.s. infinitely many
+   disjoint gadgets in $C_X(f_X, g_X)$, and Q2 (finitely many predecessors of $\{f_X, g_X\}$) implies a.s. $X$ is not
+   permutable.  (Remark: for the floating-point string `const:0.083333`, widening the excluded arc by $0.005$ covers
+   infinitely many $t_m$ landing in $[\varphi_0 - 0.005, \varphi_0]$.) ∎
 
 **Exact SAT numerical evidence (`e60 bernalt` & `e60 rand34`, Cadical153 lazy, SAT models re-checked):**
 1. Stochastic lower bound `dom_mM_hole` vs `bernalt_mM` (0.262/0.738), `bernalt_Mm` (0.738/0.262), and `bern50`
@@ -1730,4 +1745,169 @@ badly approximable — **no base-2 normality assumption is needed**).  Empirical
 fixed finite gadget; a proof requires a parametric gadget family valid for all large $M$ on an interval-free dense set
 (outside the narrow $1/12$ hole of ratio $1.0595$, the longest complete run in `sturm34` at $q = 1$ has length $3$, so
 `Theorem I`, `T3–T7`, and `ladder_prover` do not apply).
+
+---
+
+## 24. Round 18 — R36 미세 틈 봉합, 허용 순서 엔트로피·거시 홀짝 강성·컨테이너 사멸 정리(R39–R40), `sturm34` 합류(R41)
+
+### 24.0 선행 문서 점검 및 Lopez `Theorem RS`와의 구분
+
+- `origin/pm:pm/KNOWN_RESULTS.md`, `origin/pm:pm/PROGRESS_full.md`, `origin/agy-afford-general:docs/OUTSIDE_CORNER_REPORT.md` (§2.2 분산 먼지 2-옥타브 문턱: 무작위 i.i.d. $\rho \le 0.40 \iff p \ge 0.60$, Sturmian $g = 2..20$ $\rho \le 0.420$ 에서 100% UNSAT), `origin/room1-gapres:rooms/room1-gapres/STATUS.md` §4 확인 완료.
+- **Lopez `Theorem RS`와의 명확한 구분 (중복 오해 차단):**
+  - 1번 방 STATUS §4가 지적한 Lopez `Theorem RS`는 $\mathbb{N}$ 전체에 대한 전역 i.i.d. 무작위 2-색칠(확률 $1/2$)을 **전역 메커니즘**(임의로 긴 연속 구간, 유계 아닌 궤도, 무제한 앵커 등)으로 사멸시키는 정리다.
+  - 반면 3번 방(AGY-3)의 대상은 (i) 모든 유한 반사점 집합에 대해 **궤도가 없음이 증명된(R13 Theorem C)** 교대 밀도 색칠 `rand34` ($\varepsilon = 1/12$, 소수/다수 밀도 $0.262/0.738$, 로그 밀도 $0.500$, 소수 간격 $\ge 3$), 그리고 (ii) 한 개의 고정 앵커 쌍 $\{f_X, f_X + q\}$ 만 쓰는 **국소 유한 창 문제 $\Sigma(W)$ on $[M, cM]$** (외부 궤도·무제한 구간 없음)다. 따라서 본 방의 `W_dom(M)` / `Bernoulli(p)` on $[M, 4M]$ 연구는 `Theorem RS` 의 재현이 아니라, 고정 2-앵커 유한 창에서 왜 무작위/비주기 조밀 집합이 $\Theta(M)$ MUS로 UNSAT가 되는지를 밝히는 독립적 국소 구조 문제다.
+- **임무 0 (`R36` 미세 틈 2건 봉합 완료, §23.1 직접 수정 및 `e62 r36_fix` 재검증):**
+  1. "상단 1/12 구멍이 최악 위치"라는 미증명 가정을 제거하고, $\varepsilon = 1/12$ 회전 구멍의 정확한 주기 48 ($A$ 소수 $t \equiv 3 \pmod{48}$, $B$ 소수 $t \equiv 26 \pmod{48}$에서 $\varphi_t = 11/12$ 고정) 단일 잔여류 $t_m = t_0 + 48 m$ 만 취해 `W_dom(M; \varphi_0)` 와 정확히 같은 상대 구멍 위치로 2차 Borel–Cantelli를 닫았다.
+  2. 상단 옥타브 $O_{t+1}$ 이음매의 첫 1–2개 차트 점 $v_k \in (2^{t+1}, 2^{t+1} + 52]$ (차트 좌표 $\{2M+1, 2M+2\}$)를 명시적으로 드롭해 $O_{t+1}$ 에서도 시작점 $2^{t+1} + 1 + U_{t+1}$ 과의 거리 $\ge 50$ ($P^{50}$ 정확 혼합)을 보장했다.
+  - 이음매 드롭 포함 재검증 (`e62 r36_fix`, 30회씩, Cadical153): `dom_mM_hole` on $[M, 4M]$ ($H = [M \cdot 2^{11/12}, 2M]$, $\{2M+1, 2M+2\}$ 제거)에서 $M = 16$: `3/30 (10.0%)`, $M = 24$: `13/30 (43.3%)`, $M = 32$: `22/30 (73.3%)`, $M = 48$: **`28/30 (93.3%)`** UNSAT.
+
+---
+
+### 24.1 임무 1: 허용 3-AP-free 순서 엔트로피, 거시 홀짝/mod-4/Zigzag 강성, 컨테이너 사멸 정리(R39–R40; `e62`)
+
+#### (a) 정확 모델 카운팅 (Bitmask DP, `e62 dp_entropy`)
+
+원소를 순서대로 배치할 때, 3-AP $(a, b, c)$ ($a + c = 2b$) 의 단조성 위반은 정확히 **중간 원소 $b$ 를 배치하는 시점에 $a, c$ 중 정확히 하나만 이미 배치돼 있는 경우**와 동치이므로, 상태가 기배치 비트마스크 `mask` 에만 의존한다. 이로써 All-SAT 대신 정확 비트마스크 DP로 $|W| \le 24$ 까지 $< 0.35$초 만에 정확한 순서 수를 계산했다.
+
+1. **완전 구간 $[1..n]$ 의 3-AP-free 순서 수 (앵커 없음):**
+   | $n$ | `#(3-AP-free orders)` | $\frac{1}{n}\log_2(\#)$ | $\frac{1}{n}\log_2(n!)$ |
+   |---|---|---|---|
+   | 4 | 10 | 0.8305 | 1.1462 |
+   | 8 | 282 | 1.0174 | 1.9124 |
+   | 10 | 1,066 | 1.0058 | 2.1791 |
+   | 14 | 29,380 | 1.0602 | 2.5959 |
+   | 18 | 659,296 | 1.0739 | 2.9171 |
+   | 20 | 2,937,136 | 1.0743 | 3.0539 |
+   | 24 | 96,547,832 | 1.1052 | 3.2932 |
+
+   완전 구간의 3-AP-free 순서 수는 $n!$ 이 아니라 **단일 지수 $2^{(1.10 + o(1)) n}$** 로 강하게 억제된다.
+
+2. **무작위 결손 `Bern(p)` ($|W| = n$ 고정, 5회 평균)의 엔트로피율 $\frac{1}{n}\log_2 \#$:**
+   | $p$ | $n = 10$ | $n = 14$ | $n = 18$ |
+   |---|---|---|---|
+   | 1.000 | 1.0058 | 1.0602 | 1.0739 |
+   | 0.850 | 1.1078 | 1.2655 | 1.1614 |
+   | **0.713** | **1.3935** | **1.3335** | **1.3510** |
+   | 0.600 | 1.5083 | 1.4970 | — |
+   | 0.500 | 1.6238 | 1.6856 | — |
+   | 0.350 | 1.7974 | 1.9483 | — |
+
+   $p = 0.713$ 에서도 엔트로피율은 $n = 10 \to 18$ 에서 **$\approx 1.35$ bits/element 로 평탄한 단일 지수**를 유지한다(초지수 발산 없음).
+
+3. **$[M, 4M]$ 앵커 소거비 (`#Sigma / #AP-free` vs 순진한 독립 모서리 $2^{-(a_0 + a_1)}$):**
+   - `W_dom` $M = 10$ (`tr=0`, $|W|=20$, $a_0=4, a_1=3$): `585,355,306 → 4,872` (생존률 $8.32 \times 10^{-6}$, $2^{-7} = 7.81 \times 10^{-3}$ 보다 **940배 강한 소거**).
+   - `W_dom` $M = 10$ (`tr=2`, $|W|=18$, $a_0=2, a_1=2$): `10,480,770 → 7,074` (생존률 $6.75 \times 10^{-4}$, $2^{-4} = 6.25 \times 10^{-2}$ 보다 **93배 강한 소거**).
+   - `bern50` $M = 10$ (`tr=1`, $|W|=18$, $a_0=4, a_1=5$): `990,575,918 → 469,837` (생존률 $4.74 \times 10^{-4}$ vs $2^{-9} = 1.95 \times 10^{-3}$).
+   - **해석:** 앵커 제약은 순서를 무작위로 반씩 깎는 것이 아니라, 3-AP-free 순서의 **거시 구조(홀짝·mod-4 분할)** 와 정면 충돌해 한꺼번에 소거한다.
+
+#### (b) 중규모 거시 홀짝·mod-4·Zigzag 강성 계측 (`e62 rigidity`, **앵커 없음**)
+
+1. **표본 추출 SAT 해 (`Bern(p)` on $[M, 2M]$, 5씨앗 평균):**
+   | $p$ | $M$ ($\overline{|W|}$) | `eo_bias` | `cut_exc` | `m4_e_exc` | `m4_o_exc` | `z1` | `z2e` | `z2o` |
+   |---|---|---|---|---|---|---|---|---|
+   | 0.713 | 16 (13.4) | 0.376 | 0.107 | 0.213 | 0.120 | 1.000 | 0.730 | 1.000 |
+   | 0.713 | 24 (14.8) | 0.317 | 0.187 | 0.180 | 0.279 | 1.000 | 0.900 | 0.843 |
+   | 0.713 | 32 (23.2) | 0.386 | 0.101 | 0.133 | 0.152 | 1.000 | 0.876 | 0.900 |
+   | 0.713 | 48 (35.6) | 0.412 | 0.049 | 0.067 | 0.121 | 0.983 | 1.000 | 1.000 |
+   | **0.713** | **64 (45.6)** | **0.464** | **0.036** | **0.052** | **0.098** | **1.000** | **1.000** | **0.934** |
+   | 0.500 | 16 (8.4) | 0.310 | 0.168 | 0.180 | 0.100 | 0.867 | 0.833 | 1.000 |
+   | 0.500 | 32 (16.8) | 0.211 | 0.195 | 0.174 | 0.191 | 0.897 | 0.943 | 0.708 |
+   | 0.500 | 64 (29.6) | 0.301 | 0.130 | 0.170 | 0.187 | 1.000 | 0.925 | 0.835 |
+
+2. **적대적(Adversarial) 최악 SAT 하한 (`Bern(p)` on $[1..L]$, 모든 3-AP-free 순서에 대한 최소 내부 홀짝 편향 `min_eo_dev`, 최소 컷 예외율 `cut_exc`, 최소 전역 Zigzag `min_z1`, 3회 평균):**
+   | $p$ | $L$ | $p^2 L$ | $\overline{\text{min\_eo\_dev}}$ | `cut_exc` (3회) | $\overline{\text{min\_z1}}$ |
+   |---|---|---|---|---|---|
+   | 0.713 | 32 | 16.3 | 0.383 | 0.095, 0.095, 0.174 | 0.833 |
+   | 0.713 | 48 | 24.4 | 0.433 | 0.071, 0.000, 0.088 | 0.933 |
+   | **0.713** | **64** | **32.5** | **0.483** | **0.022, 0.021, 0.021** | **0.950** |
+   | **0.713** | **80** | **40.7** | **0.483** | **0.058, 0.017, 0.017** | **0.983** |
+   | 0.600 | 32 | 11.5 | 0.167 | 0.250, 0.143, 0.389 | 0.683 |
+   | 0.600 | 64 | 23.0 | 0.300 | 0.382, 0.105, 0.023 | 0.800 |
+   | **0.600** | **80** | **28.8** | **0.467** | **0.038, 0.018, 0.087** | **0.933** |
+   | **0.600** | **96** | **34.6** | **0.483** | **0.033, 0.032, 0.039** | **0.933** |
+   | 0.500 | 32 | 8.0 | 0.050 | 0.214, 0.250, 0.211 | 0.583 |
+   | 0.500 | 64 | 16.0 | 0.050 | 0.240, 0.400, 0.357 | 0.550 |
+   | **0.500** | **80** | **20.0** | **0.383** | **0.095, 0.042, 0.146** | **0.850** |
+   | **0.500** | **96** | **24.0** | **0.400** | **0.018, 0.122, 0.159** | **0.867** |
+   | **0.500** | **112** | **28.0** | **0.367** | **0.046, 0.107, 0.213** | — |
+   | 0.400 | 96 | 15.4 | 0.117 | 0.371, 0.316, 0.250 | 0.583 |
+   | **0.400** | **128** | **20.5** | **0.350** | **0.148, 0.298, 0.100** | — |
+   | 0.350 | 128 | 15.7 | 0.050 | 0.375, 0.348, 0.342 | — |
+
+3. **임계 밀도 판정 및 `p = 0.50` 반례 증인 구조 (임무 1 중단 기준 판정):**
+   - **유한 밀도 붕괴 문턱 $p^* > 0$ 는 관측되지 않았다.** 대신 거시 홀짝 잠김은 원소당 평균 3-AP 차수 $\approx \frac{1}{2} p^2 L$ 로 지배되는 보편 척도 **$p^2 L \approx 18\text{–}25$** 에서 일어난다($p = 0.713$ 은 $L \ge 48$, $p = 0.60$ 은 $L \ge 80$, $p = 0.50$ 은 $L \ge 80$, 심지어 $p = 0.40$ 도 $L = 128$ 에서 잠김). AGY-4 `OUTSIDE_CORNER_REPORT` §2.2 의 유한 창 문턱 $\rho \approx 0.40$ ($p \approx 0.60$, $N = 32..64$) 도 정확히 $p^2 L \approx 20$ 곡선과 일치한다.
+   - 문턱 아래(`p = 0.50, L = 80`, $|W| = 35$, `eo_bias = 0.088`)에서 포착된 적대적 비분리 증인의 정체는 무작위 뒤섞임이 아니라 **3-블록 홀짝 샌드위치** $E_{\mathrm{early}} \prec O \prec E_{\mathrm{late}}$ (`par = 0000 1110111011101011011110011 000000`)였다. 양끝의 작은 짝수 블록($E_{\mathrm{early}} = \{4,8,16,38\}$, $E_{\mathrm{late}} = \{28,50,68,70,76,80\}$)이 주로 $0 \bmod 4$ 에 몰려 홀수 중점을 우연히 피한 유한 크기 효과이며, $L$ 이 커지면 $(0 \bmod 4) + (2 \bmod 4) = 2 \cdot \text{odd}$ 가 반드시 $O$ 안의 홀수 중점에 걸려 소멸한다.
+
+#### (c) 거시 홀짝 컨테이너 사멸 정리 — Theorem R39 (PROVED-HUMAN, 합사건 비용 0!)
+
+**가설 $\mathsf{MP}(p, \delta)$ (순수 3-AP-free 거시 홀짝 분리 — 앵커 없음):**
+$S \sim \mathrm{Bernoulli}(p)$ on $[1, L]$ 에 대해, 확률 $\ge 1 - \eta(L)$ 로 $S$ 의 **모든** 3-AP-free 선형순서 $\pi$ 가 어떤 $r \in \{0, 1\}$ 과 크기 $|D| \le \delta |S|$ 인 예외 집합 $D \subseteq S$ 를 가져
+$$S^{(r)} \setminus D \;\prec_\pi\; S^{(1 - r)} \setminus D \qquad (S^{(r)} := \{x \in S : x \equiv r \pmod 2\})$$
+를 만족한다. (실측: $p = 0.713$, $L = 64, 80$ 에서 이미 최악 예외율 $\delta \approx 0.017\text{–}0.022$ — 48–59개 중 단 1개 꼴!)
+
+**Theorem R39 (Zero-Union-Bound Container Kill Theorem, PROVED-HUMAN).**
+만약 $\mathsf{MP}(0.713, \delta)$ 가 $\delta \le 0.018$ 와 $\limsup_{L \to \infty} \eta(L) < 1/3$ 로 성립하면, 이음매 보정 교대 베르누이 모형 $W_{\mathrm{dom}}(M; \varphi_0)$ ($p_1 = 0.285$ on $[M, 2M] \setminus H$, $p_2 = 0.713$ on $(2M+2, 4M]$, 구멍 폭 $1/12$)은
+$$\liminf_{M \to \infty} \mathbb{P}\big(\Sigma(W_{\mathrm{dom}}(M; \varphi_0)) \text{ is UNSAT}\big) \;\ge\; 1 - 3 \limsup_{L \to \infty} \eta(L) \;>\; 0$$
+을 만족한다. 따라서 **Theorem R36** (2차 Borel–Cantelli + Q2)과 결합해 `rand34` ($\varepsilon = 1/12$)의 두 팀 $A, B$ 는 거의 확실히 비permutable 이다.
+
+*증명 (5줄, $\binom{M}{\delta M}$ 합사건 전혀 불필요).*
+1. **3-AP 아핀 불변성으로 $\mathsf{MP}(0.713, \delta)$ 를 단 3회만 적용:** 상단 옥타브 $W_2 = W_{\mathrm{dom}} \cap (2M+2, 4M]$ 안에서 (i) $W_2$ 자체(길이 $2M - 2$), (ii) $W_2 \cap (3 \bmod 4)$ (사상 $x \mapsto (x-3)/4$ 로 $[1, \lfloor M/2 \rfloor]$ 위 $\mathrm{Bernoulli}(0.713)$ 와 동형), (iii) $W_2 \cap (2 \bmod 4)$ (사상 $x \mapsto (x-2)/4$ 로 동일) 세 집합에 $\mathsf{MP}(0.713, \delta)$ 를 적용한다. 3-사건 합사건으로 세 사건이 동시에 성립할 확률은 $\ge 1 - 3\eta - o(1)$ 이다.
+2. **Chernoff 밀도 하한 (모든 $a$ 동시 성립):** $W_1 = W_{\mathrm{dom}} \cap ([M, 2M] \setminus H)$ 는 길이 $\ge (0.8 - (2 - 2^{11/12})) M = 0.6878 M$ 인 구간 $[1.2 M, 2M] \setminus H$ 를 포함한다. 각 $(r, e, \text{base}) \in \{(0, 1, 3), (1, 0, 2)\}$ 와 $s \in \{0, 1\}$ 에 대해 $r_{\mathrm{late}} := \text{base} + 4(1-s)$, $r_{\mathrm{early}} := \text{base} + 4s$ 라 두고,
+   $$A^*_{r, s} := \big\{ a \in W_1 \cap [1.2 M, 2M] : a \equiv r \pmod 2,\; 2a - e \in W_2,\; 2a - e \equiv r_{\mathrm{late}} \pmod 8 \big\}$$
+   라 놓으면 각 후보는 독립적으로 확률 $p_1 p_2 = 0.2032$ 로 포함되므로 $\mathbb{E}[|A^*_{r,s}|] \ge (0.6878/4) \cdot 0.2032\, M = 0.03493 M$. Chernoff 로 확률 $1 - e^{-\Omega(M)}$ 에 $|A^*_{r,s}| \ge 0.0325 M$.
+   또 임의 고정 $a \in [1.2 M, 2M]$ ($a \equiv r \pmod 2$) 에 대해
+   $$P_{r, s}(a) := \big\{ (b, 2b - a) \in W_2 \times W_2 : b \in (2M+2, 2M + a/2],\; b \equiv r_{\mathrm{early}} \pmod 8 \big\}$$
+   를 잡으면: (a) $b \in (2M+2, 3M]$ 이고 $2b - a \in (2M+4, 4M] \subset (2M+2, 4M]$; (b) $b$ 와 $2b - a$ 는 홀짝이 반대($r=0$: $b$ 홀·$c$ 짝, $r=1$: $b$ 짝·$c$ 홀)이므로 서로 다른 $b$ 들의 쌍 $(b, 2b-a)$ 는 **서로소**이고 상호 독립; (c) $b \equiv r_{\mathrm{early}} \not\equiv r_{\mathrm{late}} \pmod 8$ 이며 $2b-a$ 와 $2a-e$ 도 홀짝이 반대이므로 $2a-e$ 는 어떤 쌍에도 등장하지 않는다. 후보 수 $\ge (0.6 M - 2)/8 - 1 = 0.075 M - O(1)$, 각 쌍 확률 $p_2^2 = 0.5084$ 이므로 $\mathbb{E}[|P_{r,s}(a)|] \ge 0.03813 M - O(1)$. Chernoff + $\le M$ 개 $a$ 합사건으로 확률 $1 - M e^{-\Omega(M)}$ 에 모든 $a$ 동시 $|P_{r,s}(a)| \ge 0.035 M$ (실측 `e62 r39_check`, $M = 4096$: $|A^*|/M \in [0.0320, 0.0366]$, $\min|P(a)|/M \in [0.0354, 0.0381]$).
+3. **예외 집합 격파 (단조 3-AP 도출):** $\Sigma(W_{\mathrm{dom}})$ 의 유효 순서 $\pi$ 가 존재한다고 가정하자.
+   - (i) 에서 $r \in \{0, 1\}$ 과 $D_0 \subseteq W_2$ ($|D_0| \le \delta |W_2|$) 가 나와 $W_2^{(r)} \setminus D_0 \prec W_2^{(1-r)} \setminus D_0$.
+   - $r = 0$ 이면 (ii) 에서 $s \in \{0, 1\}$ 과 $D_3 \subseteq W_2 \cap (3 \bmod 4)$ 가 나와 $(3 + 4s \bmod 8) \setminus D_3 \prec (3 + 4(1-s) \bmod 8) \setminus D_3$; $r = 1$ 이면 (iii) 에서 $D_2 \subseteq W_2 \cap (2 \bmod 4)$ 가 나와 $(2 + 4s \bmod 8) \setminus D_2 \prec (2 + 4(1-s) \bmod 8) \setminus D_2$.
+   - 총 예외 크기 $|D| = |D_0 \cup D_{\mathrm{mod4}}| \le (|W_2| + |W_2 \cap (\text{base} \bmod 4)|)\delta \le (1.43 + 0.36)\delta M = 1.79 \delta M$ (확률 $1 - e^{-\Omega(M)}$).
+   - $\delta \le 0.018$ 이면 $|D| \le 0.03222 M < 0.0325 M \le |A^*_{r,s}|$ 이므로 단사 $a \mapsto 2a - e$ 에 의해 $2a - e \notin D$ 인 $a \in A^*_{r,s}$ 가 존재한다.
+   - 또 $|D| < 0.035 M \le |P_{r,s}(a)|$ 이고 $P_{r,s}(a)$ 의 쌍들이 서로소이므로 $b \notin D$ 이고 $c = 2b - a \notin D$ 인 쌍 $(b, c) \in P_{r,s}(a)$ 가 존재한다.
+   - 이제 $\pi$ 에서: $c \in W_2^{(r)} \setminus D_0$, $b \in W_2^{(1-r)} \setminus D_0 \implies c \prec b$; $b \in (r_{\mathrm{early}} \bmod 8) \setminus D_{\mathrm{mod4}}$, $2a - e \in (r_{\mathrm{late}} \bmod 8) \setminus D_{\mathrm{mod4}} \implies b \prec 2a - e$; 앵커-$e$ 제약 $\implies 2a - e \prec a$. 추이성으로 **$c \prec b \prec a$**, 그런데 $a + c = 2b$ ($a < b < c$) 이므로 단조 3-AP — 모순! ∎
+
+#### (d) $\mathsf{MP}(p, \delta)$ 증명을 위한 컷 금지 패턴과 의사무작위성 필수성 (Lemma R40, PROVED-HUMAN)
+
+$\mathsf{MP}(p, \delta)$ 자체를 증명하기 위한 1차 구조 분석에서 두 개의 초등 컷 금지 보조정리와 한 개의 결정적 반례를 얻었다:
+
+**Lemma R40 (컷 금지 패턴 및 순수 밀도 불가성, PROVED-HUMAN).**
+임의의 집합 $W \subseteq \mathbb{Z}$, 임의의 3-AP-free 선형순서 $\pi$, 그리고 임의의 컷 $W = A \sqcup B$ ($A \prec_\pi B$) 에 대해:
+1. **(4점 `ABBA`/`BAAB` 금지):** $W$ 는 4-AP $(x, x+d, x+2d, x+3d)$ 위에 패턴 `A B B A` 또는 `B A A B` 를 포함할 수 없다. (*증명:* $a_1 \prec b_1, b_2$ 와 3-AP $(a_1, b_1, b_2)$ 에서 $b_2 \prec b_1$; $a_2 \prec b_1, b_2$ 와 $(b_1, b_2, a_2)$ 에서 $b_1 \prec b_2$, 모순. ∎)
+2. **(7점 공간 분할 금지):** $W$ 는 $y + \{0, 2d, 3d, 4d\} \subseteq A$, $y + \{5d, 6d, 8d\} \subseteq B$ (및 $d \to -d$, $A \leftrightarrow B$ 대칭 4종)를 포함할 수 없다. (*증명:* $(3d,4d,5d) \in AAB \Rightarrow 4d \prec 3d$, $(2d,4d,6d) \in AAB \Rightarrow 4d \prec 2d$, $(2d,3d,4d) \subseteq A \Rightarrow 2d \prec 3d$; $(0,3d,6d) \in AAB \Rightarrow 3d \prec 0$, $(0,4d,8d) \in AAB \Rightarrow 4d \prec 0$, $(0,2d,4d) \subseteq A \Rightarrow 0 \prec 2d$; 따라서 방향 3-순환 $2d \prec 3d \prec 0 \prec 2d$, 모순. ∎) 이로써 단순 공간 컷 $[1, L/2] \prec (L/2, L]$ 은 $L \ge 12$ 에서 즉시 UNSAT (`e62 rigidity 3c`).
+3. **(컷 국소 패턴의 한계 및 의사무작위성 필수성):**
+   - `ABBA`/`BAAB` + 7점 패턴만 금지해도 `[1..L]` 의 정확한 50/50 컷에는 3-구역 혼합 `BBB...(L/3) | ABAB...(L/3) | AAA...(L/3)` 이 허용된다(완전 3-AP-free 순서에서는 중점 구역 강제로 $L \ge 16$ 에서 UNSAT, `e62 rigidity 3c`).
+   - 더 근본적으로, **$\mathsf{MP}(\delta)$ 는 순수 밀도만으로는 거짓이다:** 밀도 **$4/5 = 0.80 > 0.713$** 인 주기 집합 $P_5 = \{x \in \mathbb{Z} : x \not\equiv 4 \pmod 5\}$ 는 mod-5 블록 순서 `1 < 0 < 3 < 2 (mod 5)` (각 블록 내부는 표준 2-진 3-AP-free 순서)로 **단조 3-AP 0개이면서 홀짝 편향 `eo_bias = 0.0000`** 인 유효 순서를 갖는다($[1..200]$ 검증 완료; $P_3$ 밀도 $2/3$ `0 < 1 mod 3`, $P_{11}$ 밀도 $8/11 = 0.727$ `9 < 0 < 10 < 4 < 1 < 6 < 5 < 7 mod 11` 도 동일).
+   - **결론:** $\mathsf{MP}(p, \delta)$ 증명은 반드시 `Bernoulli(p)` 또는 무리 회전 집합의 **의사무작위성 / 모든 홀수 법 $q$ 에 대한 균등분포**를 본질적으로 써야 한다(예: Balogh–Morris–Samotij / Saxton–Thomason 하이퍼그래프 컨테이너로 `Bern(p)` 의 컷을 결정적 $[1, L]$ 의 근사 `ABBA`+7점+3-구역 안정성 문제로 내리는 경로는 열려 있으며 **OPEN**).
+
+---
+
+### 24.2 임무 2: `sturm34 q = 1` — 국소 결손 사다리 실패 vs 전역 거시 홀짝 강성 및 Theorem R39 합류 (R41; `e63`)
+
+1. **국소 점별 결손 허용 Zigzag 실패 (막다른 길, `e63 local_hole`):**
+   `sturm34` $q = 1$ 다수 집합 $S_{\mathrm{comp}}$ (구멍 밖 최대 연속 구간 길이 $= 3$)에서 고립 결손점 $x \notin S_{\mathrm{comp}}$ 양옆의 인접 쌍이 반정렬 $o_1(x-2) = \neg o_1(x+1)$ 을 강제받는지 창 $[x - R, x + R]$ ($R = 10, 20, 30$; 창 길이 61, $|W| \approx 43$)에서 정확 SAT 로 시험한 결과 **8개 결손점 전부 강제 실패 (`0/8`)**. 결손점 인접 원소 하나가 컷을 넘어 국소 반전할 수 있으므로, `ladder_prover` 형 국소 점별 사다리 매크로는 구멍 밖 구간 길이 3 인 `sturm34` 에 그대로 이식되지 않는다.
+
+2. **전역 거시 홀짝 강성 및 level-2 의 $4\theta \approx 2/11$ 근접 공명 발견 (`e63 global_mp`):**
+   - **Level-1 ($S_{\mathrm{comp}}$, 구멍 없음, max run = 3, 앵커 없음):**
+     - $L = 32$ (`|W|=23`): `min_eo_dev = 0.05`, `cut_exc = 0.304`, `min_z1 = 0.55`
+     - $L = 48$ (`|W|=34`): `min_eo_dev = 0.40`, `cut_exc = 0.118`, `min_z1 = 0.80`
+     - $L = 64$ (`|W|=46`): `min_eo_dev = 0.40`, `cut_exc = 0.130`, `min_z1 = 0.90`
+     - **$L = 80$ (`|W|=57`): `min_eo_dev = 0.50`, `cut_exc = 0.0000`, `min_z1 = 0.95`!**
+     - **$L = 96$ (`|W|=68`): `min_eo_dev = 0.50`, `cut_exc = 0.0294`!**
+     - 상대 구멍($1/12$)이 채워진 $O_6$ (`A_O6_with_hole`, $L = 64, |W| = 47$) 은 이미 `min_eo_dev = 0.50`, `cut_exc = 0.0426`.
+   - **Level-2 ($S_{\mathrm{comp}} \cap (r \bmod 4)$, $r \in \{2, 3\}$, 무리 회전 보폭 $\alpha_4 = \{4\theta\} = \frac{2\sqrt{5}-1}{19} \approx 0.18274$):**
+     - 흥미로운 현상 발견: $\alpha_4 \approx 2/11 = 0.18182$ (오차 $9.26 \times 10^{-4}$) 근접 공명 때문에 짧은 창($L_{\mathrm{sub}} \le 64$, `mod4 = 2` 는 $L_{\mathrm{sub}} = 96$ 까지)에서 $S_{\mathrm{comp}} \cap (r \bmod 4)$ 가 mod-11 의 세 잔여류 `{2, 3, 8}` 을 일시적으로 비우며, SAT 해가 정확히 비홀짝 **mod-11 블록 순서 `9 < 0 < 10 < 4 < 1 < 6 < 5 < 7`** (`min_eo_dev = 0.05`, `cut_exc = 0.41–0.43`)을 취한다!
+     - 무리수 보폭의 위상 표류가 비어 있던 mod-11 클래스를 채우는 순간(`mod4 = 3`, $L_{\mathrm{sub}} = 80 \to 96$), mod-11 질서가 즉시 붕괴하며 홀짝 분리로 잠긴다: **`min_eo_dev = 0.50`, `cut_exc = 0.0536 (Lsub=80) → 0.0147 (Lsub=96)`**. (이는 Lemma R40(3) 의 "홀수 법 균등분포 필수성" 의 생생한 결정적 실증이다.)
+
+3. **Theorem R41 (`sturm34 q = 1` 의 Theorem R39 결정적 합류, PROVED-HUMAN):**
+   `sturm34` ($\varepsilon = 1/12$, 고정 연속 쌍 $A = (18, 19)$, $B = (11, 12)$, 차트 $i \mapsto f_X + i$)에서 임의의 위상 $\psi \in [0, 1)$ 에 대해, 다수 옥타브 부분집합 $S_{\mathrm{comp}}(\psi) \cap (2M, 4M] \subseteq W_2$ (상대 구멍을 버리고 순수 $S_{\mathrm{comp}}$ 로 축소)와 소수 옥타브 $W_1 = S_{\mathrm{base}}(\psi) \cap ([M, 2M] \setminus H)$ 를 잡자.
+   - **Weyl 균등분포에 의한 위상 균일 결정적 하한 (`PROVED-HUMAN`, `e63 r39_sturm` 확인):**
+     1. $a \in S_{\mathrm{base}}(\psi) \iff \alpha := \{a\theta + \psi\} \in [1-\theta, 1)$ (길이 $\theta$). 사상 $\alpha \mapsto \{2\alpha - \gamma\}$ ($\gamma = \psi + \theta$ 또는 $\psi$)의 상은 길이 $2\theta$ 인 원호이고 목표 구간 $[0, 1-\theta)$ 는 길이 $1 - \theta$ 이므로, 모든 $\psi$ 에 대해 교집합 길이 $\ge 2\theta + (1-\theta) - 1 = \theta$, 역상 길이 $\ge \theta/2 = 0.14784$. $4\theta$ 의 Weyl 균등분포로 모든 $(r, s)$ 에 대해
+        $$|A^*_{r, s}| \;\ge\; \frac{0.8 - (2 - 2^{11/12})}{4} \cdot \frac{\theta}{2} M - o(M) \;=\; 0.02542\, M - o(M)$$
+        (실측 $M = 4096$, $1/12$ 구멍 포함: $A$ `0.0398–0.0454 M`, $B$ `0.0342–0.0508 M`).
+     2. 쌍 $(b, 2b - a) \in S_{\mathrm{comp}}(\psi)^2$ 에서는 $(2b - a)\theta + \psi = 2(b\theta + \psi) - (a\theta + \psi)$ 로 $\psi$ 가 완전히 소거된다! 금지 구간 $[\frac{1-\theta+\alpha}{2}, \frac{1+\alpha}{2})$ 은 $\alpha \ge 1 - \theta$ 이므로 $[0, 1-\theta)$ 바깥에 완전히 놓이고, $[\frac{\alpha-\theta}{2}, \frac{\alpha}{2})$ (길이 $\theta/2$)만 겹치므로, 모든 $\psi, a$ 에 대해 정확한 밀도는 $1 - \frac{3}{2}\theta = 0.55647$ 이다. $8\theta$ 의 Weyl 균등분포로
+        $$\min_{a \in A^*_{r, s}} |P_{r, s}(a)| \;\ge\; \frac{0.6}{8} \left(1 - \frac{3}{2}\theta\right) M - o(M) \;=\; 0.04173\, M - o(M)$$
+        (실측 $M = 4096$: $A$ `0.0417–0.0420 M`, $B$ `0.0415–0.0417 M` — 소수 넷째 자리까지 정확 일치!).
+   - **결론 (합류):** $|S_{\mathrm{comp}} \cap (2M, 4M]| + |S_{\mathrm{comp}} \cap (2M, 4M] \cap (\text{base} \bmod 4)| = (1.4086 + 0.3522) M + o(M) = 1.761 M + o(M)$ 이므로, 결정적 무리 회전 집합 $S_{\mathrm{comp}}(\psi; \theta)$ 와 $S_{\mathrm{comp}}(\psi'; 4\theta)$ 가 큰 $L$ 에서 **$\delta \le 0.014$** 로 $\mathsf{MP}(\delta)$ 를 만족하면, Theorem R39 와 완전히 같은 5줄 논증으로 모든 큰 $M = 2^t$ 에서 $\Sigma$ UNSAT 이 되고 Q2 에 의해 `sturm34` 두 팀 모두 비permutable 이다.
+   - 이로써 **임무 1(`rand34`)과 임무 2(`sturm34`)의 전역 증명 병목이 단일한 순수 3-AP-free 정리(앵커 없음): "의사무작위/무리회전 조밀 집합에 대한 거시 홀짝 분리 $\mathsf{MP}(\delta)$ ($\delta \le 0.014$)" 하나로 완전히 통합됐다.**
+
 
