@@ -1554,3 +1554,180 @@ equally in unstructured random sets of the same block densities — the same phe
 * For sturm34 the analogue must be deterministic: equidistribution of the Sturmian phase along chart windows, plus a
   gadget family robust to the Sturmian pattern — the same type of statement as case2_frontier §4's parametric plan.
 * Neither route is a chart lemma, R28, T3 or interval chain.
+
+## 23. Round 17 (2026-11-30): `rand34` probabilistic reduction & explicit-family barrier; `sturm34` rational-step singularities & equidistribution
+
+Reference checked: `origin/pm` (`2b81b9f`, `pm/KNOWN_RESULTS.md` §A′–E).  Scope reminder: `rand34` and `sturm34` are
+inside the alternating sub-case of GAP-AFFORD‴-SPLIT (itself a corner of GAP-AFFORD′), outside fixed-modulus Cor. 3 /
+Lemma OCT / T3–T7 towers / Prop W.  Round 17 attacks §6 items 1 and 2 directly and hits sharp structural barriers on
+both while proving clean reductions and obstructions.
+
+### 23.1 `rand34`: exact Q2 + Markov stochastic-domination + 2nd Borel–Cantelli reduction (R36; `e60`)
+
+**Theorem R36 (Exact reduction of `rand34` to alternating-Bernoulli window UNSAT, PROVED-HUMAN).**
+Let $(A, B)$ be the `rand34` colouring (`export/theoremC.py`: per-block independent $\{3, 4\}$-gap renewal process in
+$O_t = (2^t, 2^{t+1}]$, alternating minority ownership, rotating holes $H_t$ of width $\varepsilon = 1/12$ for $t \ge 6$).
+Let $W_{\mathrm{dom}}(M)$ be the independent alternating-Bernoulli subset of $[M, c M]$ ($c > 2$ fixed) with
+$p(x) = 0$ on the top $1/12$-log-arc $[2M \cdot 2^{-1/12}, 2M]$ (worst-case minority hole), $p(x) = 0.285$ on the rest
+of $[M, 2M]$, and $p(x) = 0.713$ on $(2M, c M]$.  If
+$$\sum_{m=1}^{\infty} \mathbb{P}\big(\Sigma(W_{\mathrm{dom}}(M_m)) \text{ is UNSAT}\big) = \infty$$
+along some sequence $M_m$ corresponding to pairwise disjoint block ranges (in particular, if
+$\liminf_{M \to \infty} \mathbb{P}(\Sigma(W_{\mathrm{dom}}(M)) \text{ UNSAT}) \ge p_0 > 0$, or even $\ge c_0 / \log M$),
+then almost surely neither $A$ nor $B$ is permutable.
+
+*Proof.*
+1. **Deterministic anchor pair at $q = 50$ (no union bound over pairs, avoids small-$q$ gap-3 breakdown).**
+   In an $X$-majority block $O_t$, every integer with $\lambda(v) \in H_t$ is removed from the opponent's minority and
+   therefore belongs to $X$ deterministically (probability $1$, independent of the random seed).  In $O_{10}$ ($A$
+   majority), $|H_{10} \cap O_{10}| = 91$, giving the deterministic pair $(f_A, g_A) = (1535, 1585) \subseteq A$ with
+   $q = 50$; in $O_{11}$ ($B$ majority), $|H_{11} \cap O_{11}| = 129$, giving $(f_B, g_B) = (2170, 2220) \subseteq B$
+   with $q = 50$ (verified across seeds 1–10 in `e60 mixing`).  Note why Q2 on ONE fixed $q = 50$ pair is strictly
+   cleaner than Observation 5 ($\forall$-pair): for $q \in \{1, 2\}$, the minority gap $\ge 3$ prevents two consecutive
+   chart coordinates from both lying in $S_t$, breaking Bernoulli stochastic domination.
+2. **Exact Markov mixing and stochastic domination.**
+   Inside a single block $O_t$, the $\{3, 4\}$-gap renewal process $S_t$ is a 4-state Markov chain (state = age since
+   last point of $S_t \in \{0, 1, 2, 3\}$) with transition matrix
+   $P = \begin{pmatrix}0&1&0&0\\0&0&1&0\\1/2&0&0&1/2\\1&0&0&0\end{pmatrix}$ and stationary distribution
+   $\pi = (2/7, 2/7, 2/7, 1/7)$.  Its characteristic polynomial is $(\lambda - 1)(\lambda^3 + \lambda^2 + \lambda + 1/2)$,
+   with non-trivial eigenvalues $-0.64780$ and $-0.17610 \pm 0.86072 i$ (spectral radius $\rho = 0.87855 < 1$).
+   Exact rational computation of $P^{50}$ (`e60 mixing`) gives
+   $$(P^{50})_{s, 0} \in [0.285072,\; 0.286285] \qquad \forall s \in \{0, 1, 2, 3\} \qquad (\max_s |(P^{50})_{s,0} - 2/7| = 6.42 \times 10^{-4}).$$
+   Along the chart $v_k = f_X + 50 k$ inside $O_t$ (dropping at most the first two points so $v_1 \ge 2^t + 53$, at
+   distance $\ge 50$ from the block start $2^t + 1 + U_t$), conditional on the full past $\mathcal{F}_{v_{k-1}}$ the
+   probability of $v_k \in S_t$ lies in $[0.285072, 0.286285]$.  By sequential monotone coupling:
+   - in an $X$-minority block $O_t$, outside $H_t$ (and $v \ge 2^t + 53$), $C_X(f_X, g_X) \cap O_t$ stochastically
+     dominates i.i.d. $\mathrm{Bernoulli}(0.285)$;
+   - in an $X$-majority block $O_t$ (and $v \ge 2^t + 53$), outside $H_t$ it dominates i.i.d.
+     $\mathrm{Bernoulli}(1 - 0.2863) \ge \mathrm{Bernoulli}(0.713)$, and inside $H_t$ it is identically $1$ (also
+     dominating $0.713$).
+   Since "$\Sigma(W)$ is UNSAT" is an increasing event in $W$, any window spanning an $X$-minority block followed by an
+   $X$-majority block has $\mathbb{P}(\Sigma(C_X \cap W) \text{ UNSAT}) \ge \mathbb{P}(\Sigma(W_{\mathrm{dom}}) \text{ UNSAT})$
+   (after shifting the hole arc to the worst-case position or using the exact hole position at each $t$; note that in
+   `e60` we test the worst-case top-of-octave hole in $[M, 2M]$, and the actual rotating hole shifts through all 24
+   positions periodically).
+3. **Strict block independence + 2nd Borel–Cantelli + Q2.**
+   In `rand34` the RNG restarts independently per block $O_t$.  Choosing pairwise disjoint block ranges
+   $B_m = \bigcup_{t = h_m}^{h_m + r - 1} O_t$ makes the events $E_m = \{ \Sigma(C_X(f_X, g_X) \cap I_m) \text{ UNSAT} \}$
+   strictly independent.  By the second Borel–Cantelli lemma, $\sum_m \mathbb{P}(E_m) = \infty$ implies a.s. infinitely
+   many disjoint gadgets in $C_X(f_X, g_X)$.  By Q2 (only finitely many elements precede $\{f_X, g_X\}$ in any
+   $\omega$-enumeration), a.s. $X$ is not permutable. ∎
+
+**Exact SAT numerical evidence (`e60 bernalt` & `e60 rand34`, Cadical153 lazy, SAT models re-checked):**
+1. Stochastic lower bound `dom_mM_hole` vs `bernalt_mM` (0.262/0.738), `bernalt_Mm` (0.738/0.262), and `bern50`
+   (30 trials each):
+   | window | M | `dom_mM_hole` | `bernalt_mM` | `bernalt_Mm` | `bern50` |
+   |---|---|---|---|---|---|
+   | $[M, 3M]$ | 16, 24, 32, 48 | 0, 0, 0, 5 / 30 (17%) | 1, 1, 1, 7 / 30 (23%) | 0, 0, 3, 15 / 30 (50%) | 0, 3, 6, 9 / 30 (30%) |
+   | $[M, 4M]$ | 16, 24, 32, 48 | 8 (27%), 15 (50%), 24 (80%), **30/30 (100%)** | 12, 16, 26, **30/30 (100%)** | 5, 9, 7, 20/30 (67%) | 7, 16, 26, 28/30 (93%) |
+2. Actual `rand34` ($\varepsilon = 1/12$, 20 independent seeds) on the deterministic hole pairs $(1535, 1585) \subseteq A$
+   and $(2170, 2220) \subseteq B$ ($q = 50$):
+   - Team $A$: $h=11$ $(2^{11}, 3 \cdot 2^{11}]$ ($i \in [11, 92]$, avg $n=39.0$): 10/20 (50%); $h=11$ $(2^{11}, 4 \cdot 2^{11}]$
+     ($i \in [11, 133]$, avg $n=70.3$): **20/20 (100%)**; $h=12$ $(2^{12}, 3 \cdot 2^{12}]$ ($i \in [52, 215]$, avg $n=78.7$):
+     **20/20 (100%)**.
+   - Team $B$: $h=12$ $(2^{12}, 3 \cdot 2^{12}]$ ($i \in [39, 202]$, avg $n=84.2$): **19/20 (95%)**; $h=12$ $(2^{12}, 3.5 \cdot 2^{12}]$
+     ($i \in [39, 243]$, avg $n=113.6$): **20/20 (100%)**.
+
+### 23.2 Explicit-family barrier for proving the missing probability lemma (R37; hits §6-1 stop criterion)
+
+Despite empirical $\mathbb{P}(\Sigma(W_{\mathrm{dom}}(M)) \text{ UNSAT}) \to 1$, **every known explicit gadget family
+has expected hit count $\to 0$ as $M \to \infty$**:
+1. **Linear-size parametric families** (Theorem I intervals $[M, 2M+6]$, Theorem T3–T7 towers $T(A, \ell, d)$, interval
+   chains): size $\Omega(M)$ with $\mathrm{poly}(M)$ placements $\implies \mathbb{E}[\#\text{hits}] \le \mathrm{poly}(M) p^{\Omega(M)} \to 0$.
+2. **Rigid $O(\log M)$-size minimal gadgets (Theorem 4 + exact rank check, `e60 mus`)**:
+   Minimal gadgets found in $[M, 4M]$ at $M = 4, 8, 12, 16, 24, 32, 48$ have sizes $6, 8, 9, 11, 12, 15, 17$
+   ($|g|/\log_2 M \approx 2.51\text{–}3.04$, well above Theorem 4's $0.7737$) and **every single one has exact rational
+   kernel dimension $\ker(A) = 0$** (full column rank, 0 free parameters: each fixed combinatorial type has at most ONE
+   placement in $\mathbb{N}$).  More generally, any $r$-parameter explicit family ($|\mathcal{F}_M| = O(M^r)$) of gadgets
+   of size $k = \alpha \log_2 M$ has $\mathbb{E}[\#\mathcal{F}_M] \le O(M^{r - \alpha \log_2(1/p_{\mathrm{eff}})}) \to 0$
+   whenever $\alpha \log_2(1/p_{\mathrm{eff}}) > r$; for `rand34` ($p_{\mathrm{eff}} \approx 0.50$, $\log_2(1/p_{\mathrm{eff}}) \approx 1$),
+   every 1-parameter family ($r=1$) with $\alpha > 1$ decays polynomially to $0$.
+3. **Growing-ratio explicit family (new construction: pure anchor-0 refuter + binary anchor chain on $[M, M^3]$)**:
+   Even though 2nd Borel–Cantelli allows growing-ratio disjoint block ranges $[M_m, M_m^3]$, explicit scaled-refuter
+   constructions still decay in `rand34`.  Specifically, we found the 7-line pure anchor-0 refuter
+   $B_0 = \{4,5,6,8,10,12,15,16\}$ (and generalized $B_N = \{4, 8, \dots, 2N, N-2, N+2, 2N-4, N/2+1, 3N/2+3\}$ for
+   $N = 2^{m+1}$, $|B_N| = \log_2 N + 5$, where pure anchor-0 relations $2x \prec x$ + 3-APs + single edge $(3N/2+3) \prec 4$
+   is UNSAT; proof: AP $(N/2+1, N+2, 3N/2+3)$ gives $N+2 \prec 4$, AP $(4, N+2, 2N)$ gives $N+2 \prec 2N \prec N$, AP
+   $(N-2, N, N+2)$ gives $N-2 \prec N$, hence $2N-4 \prec N \prec 4$ contradicts AP $(4, N, 2N-4)$; verified for
+   $N = 8, 16, 32, 64$), plus the pure anchor-0 "$3/2$-pump" $\{u, \frac{3}{2}u, 2u, 3u\} \implies u \prec \frac{3}{2}u$.
+   Joining $4s$ to $(2^k - 1) s$ by a $(k-2)$-step anchor chain ($2^{k-2} > s$, so $k \ge \log_2 s + 3$) gives an
+   explicit gadget of size $(k-2) + |R_k|$ ($|R_k| = 8, 17, 24$ for $k = 4, 5, 6$), hence $\ge 2 \log_2 s$.  Across
+   alternating blocks of `rand34`, the geometric-mean density per octave is $\sqrt{(5/7)(2/7)} = \sqrt{10}/7 \approx 0.4518 < 1/2$
+   (with $1/12$ holes: $0.4397 < 1/2$), so even a branching binary tree of anchor steps is subcritical
+   ($4 \cdot \frac{5}{7} \cdot \frac{2}{7} = \frac{40}{49} \approx 0.816 < 1$; with holes $0.773 < 1$).
+4. **Why random windows still hit 100% UNSAT (`e60 mus`)**:
+   All 13 extracted MUSes of random UNSAT windows (`bern50` and `bernalt_mM` on $[M, 3M]$, $M = 24, 32, 48$) have
+   $\ker(A) = 0$ and use **59%–86% of the entire random window** (`n_MUS` = 24–26 at $M=24$, 25–30 at $M=32$, 35–47 at
+   $M=48$, i.e. $|G_{\mathrm{MUS}}| = \Theta(M)$, NOT $O(\log M)$).  Thus the empirical UNSAT transition is a global
+   random-CSP / dense-hypergraph phenomenon (overwhelming the structured AP-free orderings), not the occurrence of a
+   small explicit gadget.  **§6-1 stop criterion met and recorded**: proving the missing probability lower bound requires
+   a random-ordering counting / second-moment / container argument on $\Sigma(W_{\mathrm{dom}}(M))$, not a union bound
+   over an explicit gadget family.
+
+### 23.3 `sturm34`: exact phase parametrization, rational-step singularities, and equidistribution (R38; `e61`)
+
+**Exact Sturmian equivalence (`e61 equiv`):**
+With $\alpha = 3 + \beta = \frac{9 - \sqrt{5}}{2}$ and $\theta = 1/\alpha = \frac{9 + \sqrt{5}}{38} \approx 0.2956859994$
+(irrational, so $\theta(x \pm 1/2) \notin \mathbb{Z}$ for all $x \in \mathbb{Z}$),
+$$x \in S_{\mathrm{base}} \iff \left\{ \theta\big(x + \tfrac{1}{2}\big) \right\} \in (0, \theta)$$
+holds for every integer $x \ge 1$ (0 mismatches against `export/theoremC.py` on $[9, 2^{16}]$).  Along any chart
+$x_i = f + q i$ ($q = g - f$), $x_i \in S_{\mathrm{base}} \iff \{ \psi_0 + i \gamma \} \in (0, \theta)$ with
+$\psi_0 = \theta(f + 1/2) \bmod 1$ and $\gamma = q \theta \bmod 1$.  For a fixed coordinate cap $X$, the chart set
+$C_X(f, g) \cap [2, X]$ is determined by the finite-dimensional parameter tuple
+$$(\psi_0,\; \gamma,\; \tau_0,\; s,\; k) \in \mathbb{T} \times \mathbb{T} \times [0, 2) \times (0, \infty) \times \mathbb{Z}/24\mathbb{Z}$$
+($\tau_0 = \log_2 q \bmod 2$, $s = f/q$, $k$ = discrete hole phase).
+
+**Theorem R38a (Rational-step singularities obstruct $\forall$-pair finite parameter covering, PROVED-HUMAN; `e61 singularities`).**
+In the majority-block $s \to \infty$ limit, $C_X(f, g)$ (outside the $1/12$-hole) converges to the Sturmian complement
+$S_{\mathrm{comp}}(\psi_0, \gamma) = \{ i \ge 2 : \{ \psi_0 + i \gamma \} \in [\theta, 1) \}$ (density $1 - \theta \approx 0.7043$).
+At the rational steps $\gamma \in \{1/3, 2/3, 1/4, 3/4, 1/5, 2/5, 3/5, 4/5\}$, ALL SEVEN arising periodic patterns below
+admit **explicit infinite valid orders of $\Sigma(P)$** (hence contain NO gadget of ANY finite coordinate bound $X$):
+1. `mod3_01` ($\gamma \in \{1/3, 2/3\}$, $i \bmod 3 \in \{0, 1\}$), `mod4_01` ($\gamma \in \{1/4, 3/4\}$, $i \bmod 4 \in \{0, 1\}$),
+   `mod5_014` ($\gamma \in \{1/5, 4/5\}$, $i \bmod 5 \in \{0, 1, 4\}$), `mod5_013` ($\gamma \in \{2/5, 3/5\}$, $i \bmod 5 \in \{0, 1, 3\}$):
+   exact strictly positive kernel vectors $u(x) > 0$ on ALL $x \ge 2$ (`x//3`, `x//4`, `(x+1)//5`, and
+   `2*(x//5) + [x%5==3]`, respectively) satisfy $A u = 0$ on every anchor-0/1 edge and every 3-AP (no-carry mod $m$, or
+   direct case check on $\{0, 1, 3\}^3 \bmod 5$), so Lemma 4a gives an infinite valid order.
+2. `mod5_012` ($\gamma \in \{1/5, 4/5\}$, $i \bmod 5 \in \{0, 1, 2\}$): $u(x) = \lfloor x/5 \rfloor > 0$ on $x \ge 5$,
+   and the single $k=0$ point $x = 2$ has no anchor edges ($3, 4 \notin P$) and is placed first ($v_2(0) = +\infty$):
+   in any AP $(2, 5k_2+r_2, 5k_3+r_3)$ no-carry forces $2k_2 = k_3$, so $v_2(k_2) = v_2(k_3) - 1$ puts the midpoint last.
+3. `mod4_012` ($i \not\equiv 3 \pmod 4$, density **$3/4$**) and its anchor-symmetry image ($x \mapsto 1 - x$) `mod4_013`
+   ($i \not\equiv 2 \pmod 4$, density **$3/4$**), covering **every** valid $\psi_0$ at $\gamma \in \{1/4, 3/4\}$!
+   *Proof for `mod4_012` (4 lines):* place all even integers ($0, 2 \bmod 4$) before all $1 \bmod 4$; order evens by
+   $v_2(x)$ decreasing (AP-free tiebreak) and $1 \bmod 4$ ($x \ge 5$) by $v_2(x - 1)$ decreasing (AP-free tiebreak).
+   Anchor-0 ($2x \prec x$): holds within evens and from evens to $1 \bmod 4$.  Anchor-1 ($2x - 1 \prec x$): vacuous on
+   evens ($2x - 1 \equiv 3 \bmod 4 \notin P$); on $1 \bmod 4$, $2x - 1 \equiv 1 \bmod 4$ and
+   $v_2((2x-1)-1) = v_2(x-1) + 1$.  3-AP $(a, b, c)$: if $a, c$ even and $b$ odd then $b$ is last; if all even,
+   $v_2(x)$-order is AP-free; if $a, c \equiv 1 \pmod 4$, then $b = (a+c)/2$ is odd hence $b \equiv 1 \pmod 4$ (as
+   $3 \bmod 4 \notin P$), and $v_2(x-1)$-order is AP-free.  (`mod4_013` is identical with odds before $0 \bmod 4$.) ∎
+(Additional singularities appear at higher denominators, e.g. `mod7_0123` at $\gamma = 1/7, 6/7$ since $2/7 < \theta$.)
+
+**Corollary (no uniform finite cap $X_0$ on `sturm34`, PROVED-HUMAN + verified in `e61`).**
+Because $\theta$ is irrational, $\{q \theta \bmod 1 : q \ge 1\}$ is dense in $[0, 1)$.  For every $X_0 \ge 2$, taking
+$q$ with $|q \theta \bmod 1 - 1/4| < 0.03 / X_0$ and $f$ in an $A$-majority block $O_t$ ($2^t > 4 X_0 q$, outside $B$'s
+$1/12$-hole) with $\theta(f + 1/2) \bmod 1 \approx 0.35$ produces infinitely many actual pairs $(f, f+q) \subseteq A$ in
+`sturm34` whose chart $C_A(f, f+q) \cap [2, X_0]$ equals `mod4_012` and is therefore SAT.  Concrete verified witnesses
+in `sturm34` ($\varepsilon = 1/12$, `e61 singularities`):
+- $\gamma \approx 1/4$: $q = 197$ (err $1.42 \times 10^{-4}$), $f = 281015$ ($t = 18$, $s = 1426.5$) — $C_A \cap [2, 200]$
+  (149 elements) is SAT (explicit 2-layer order verified; $X_0 = 50, 100$ double-checked by Cadical153).
+- $\gamma \approx 1/5$: $q = 2828$ (err $6.3 \times 10^{-6}$), $f = 4762702$ ($t = 22$, $s = 1684.1$) — $C_A \cap [2, 200]$
+  (119 elements) is SAT ($q = 765, X_0 = 50, 100$ double-checked by Cadical153).
+Blow-up curve (`e61 scomp_grid`): at $\gamma = 1/5 + \varepsilon$, $X_{\min}(\varepsilon) = 16, 24, 24, 48, 64, 128$ for
+$\varepsilon = 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005$; at $\gamma = 1/4 + \varepsilon$,
+$X_{\min}(\varepsilon) = 32, 48, 48, 128, 250, >250$.  Meanwhile, in the minority-block $s \to \infty$ limit
+(`e61 sbase_grid`), $S_{\mathrm{base}}(\psi_0, \theta)$ (density $0.296$) stays SAT up to $X = 300$ ($|P| = 88$) for all
+tested phases, pushing any gadget to $i = \Theta(s) \to \infty$.  Thus the `case2_frontier` §4 plan (compact parameter
+covering by fixed-coordinate gadgets + interval-chain limit) **does not transfer to `sturm34`**.
+
+**$\exists$-pair + Sturmian equidistribution (`e61 equidist`):**
+Fixing ONE consecutive pair with $q = 1$ — $(18, 19) \subseteq A$ in $O_4$ and $(11, 12) \subseteq B$ in $O_3$ — fixes
+$\gamma = \theta$ (eliminating all rational-step singularities).  For any target log-alignment arc $[\tau, \tau + \delta]$
+in $O_t$, sliding $M$ over an integer interval of length $L = \Theta(\delta 2^t)$ sweeps $\psi_M = (\psi_0 + M \theta) \bmod 1$
+through an $O(1/L)$-dense net of $\mathbb{T}$ (since $\theta = \frac{9+\sqrt{5}}{38}$ is a quadratic irrational, hence
+badly approximable — **no base-2 normality assumption is needed**).  Empirically (`e61 equidist`):
+- On $[M, 4M]$: $A$ `(18, 19)` gives 6/8 (75%) on $M \in [16, 31]$, **16/16 (100%)** on $[32, 63]$, **8/8 (100%)** on
+  $[64, 79]$; $B$ `(11, 12)` gives 1/8 (12.5%) on $[16, 31]$, 15/16 (93.8%) on $[32, 63]$, **8/8 (100%)** on $[64, 79]$.
+- On $[M, 3M]$: 100% UNSAT whenever the upper octave is majority ($A$: 16/16 on $[32, 63]$; $B$: 16/16 on $[64, 95]$).
+**Remaining barrier (same core bottleneck as `rand34`)**: because $M \to \infty$ is unbounded, Theorem 4 forbids any
+fixed finite gadget; a proof requires a parametric gadget family valid for all large $M$ on an interval-free dense set
+(outside the narrow $1/12$ hole of ratio $1.0595$, the longest complete run in `sturm34` at $q = 1$ has length $3$, so
+`Theorem I`, `T3–T7`, and `ladder_prover` do not apply).
+

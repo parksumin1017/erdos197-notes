@@ -39,3 +39,9 @@
 - 한 일: pm/KNOWN_RESULTS.md(4ee8263) §C′, main case2_frontier.md 전체, ladder_prover.md(T3, Prop W) 읽기; NOTES §22 첫머리에 분류; 앵커 두 개 고정 차트(q 47–50)로 h = 10–14 정확 판정(e58 persist), 쌍 ≤ 64 ∀-쌍 시험(e58 forall), 차트 안 탑 폭과 로그 밀도(e59), 비구조 무작위 대조(bernalt, bern50).
 - 바뀐 등급: 신규 R34 (FINITE, 구조 무관한 전환), R35 (계산); ROT4 대조군 철회; R32 신호를 "밀도 일반 현상" 으로 재해석.
 - 남은 일: rand34 확률적 사멸 환원, sturm34 결정적 판본. 보류 유지.
+
+## 2026-11-30 21:00 KST — Round 17: rand34 확률 환원·명시적 가젯 족 장애(R36–R37), sturm34 유리 보폭 특이점·균등분포(R38)
+- 한 일: origin/pm(2b81b9f) KNOWN_RESULTS 확인; rand34 의 결정적 구멍 앵커 쌍(q=50, A=(1535,1585), B=(2170,2220)) + {3,4} 갱신 마르코프 혼합(ρ=0.87855, P^50 오차 6.42×10⁻⁴) + 확률적 지배 + 2차 Borel–Cantelli 환원 증명(e60 mixing); 지배 모형 dom_mM_hole·bernalt·bern50(각 30회) 및 실제 rand34(20씨앗) 정확 SAT UNSAT 확률 측정(e60 bernalt, rand34); 최소 가젯(M=4..48)과 무작위 창 MUS 13건의 정확 유리수 ker_dim=0 및 비율 59–86% 확인(e60 mus); 순수 앵커-0 반증자 B_N·3/2 펌프 분석으로 성장비 이진 사슬 족도 rand34 에서 임계 이하(40/49<1)임을 증명; sturm34 의 정확 동치식(불일치 0) + 유리 보폭 γ ∈ {1/3,1/4,1/5,2/5,3/5,2/3,3/4,4/5} 7개 패턴의 명시적 무한 유효 순서 증명 및 실제 sturm34 SAT 증인 쌍(X₀=200) 구성(e61 singularities); γ→1/5, 1/4 발산 곡선·S_base(X=300 전부 SAT)·q=1 균등분포 슬라이딩 창 시험(e61).
+- 바뀐 등급: 신규 R36 (PROVED-HUMAN 환원 + FINITE 확률 표), R37 (PROVED-HUMAN 장애 + FINITE MUS/강체성, §6-1 중단 기준 기록), R38 (PROVED-HUMAN 특이점 장애 + FINITE 증인/균등분포 표).
+- 남은 일: 교대 베르누이 모형 `dom_mM_hole` 에 대한 전역 무작위-순서 세기/컨테이너 하한(명시적 족 아님), 또는 긴 구간 없는 조밀 집합용 매개변수 증명기 확장. 보류 유지.
+
