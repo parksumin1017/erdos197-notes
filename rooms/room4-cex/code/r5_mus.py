@@ -34,7 +34,7 @@ def build(W, Pi):
                 a, b, c = X[(i, j)], X[(j, k)], X[(i, k)]; s.add_clause([-a, -b, c]); s.add_clause([a, b, -c])
     groups = {}; S = set(vals)
     for b in vals:
-        for d in range(1, b):
+        for d in range(1, b + 1):          # d = b allowed: endpoint 0 (chart reflector 0) [fixed round 6]
             if b - d < vals[0] or b + d > vals[-1]: break
             if b - d in S and b + d in S:
                 top += 1; g = top; groups[g] = ('ap', (b - d, b, b + d))

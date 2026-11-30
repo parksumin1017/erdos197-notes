@@ -1,12 +1,11 @@
 # room4-cex STATUS
-- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-11-30 KST (PM 5회차) / 기준 main 커밋: fc6c74f
+- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-11-30 KST (PM 6회차) / 기준 main 커밋: fc6c74f
 
 ## 1. 한 줄 요약
-GAP-AFFORD‴-SPLIT의 축 (a)~(d)를 실제로 만족하는 비주기 준격자 rot8irr(황금비 회전 8칸)를 만들었다. 결과는 셋이다.
-- R18 방식(Π 먼저, 정확 SAT) 창에서 h=9~11에 UNSAT이 나오고, ROT4는 같은 창 72개가 전부 SAT이다.
-- 정확 MUS로 읽은 메커니즘은 "다수팀 한 잔여류의 차트 = 구멍 뚫린 dyadic 블록 + 같은 클래스 Π 반사점 3~7개", 즉 구멍 뚫린 W₀이다.
-- 증명서가 블록 전체에 걸치고 차트 길이에 비례해 커지므로, 높이와 무관한 증명서는 없다. 모든 높이로 가려면 구멍 있는 Lopez형 정리(Conjecture W-H)가 필요하다.
-- 4회차의 rotlin/rotlog는 축 (b)를 매 옥타브 어겨서 축 밖이었다. Kasel e187(F=12)은 TIMEOUT으로 미결이다.
+이번 라운드의 결론은 다음과 같다.
+- h=12에서 UNSAT이 없던 것은 같은 종류 창의 SAT 전환이 아니라 도구의 인공물이다. Π ⊆ [1,64]에서는 q가 커질수록 차트 반사점이 4 이하로 줄어든다. 앵커를 z ≥ 8로 고정하면 h=12에서도 UNSAT이 돌아온다.
+- 차트 수준 W-H 지형에서 UNSAT을 정하는 것은 반사점 수가 아니라 **구멍 위치**다. 구멍이 λ≡0(창 바닥·2N 위 초과분)에 닿으면 SAT이고, 반사점 위치 z가 창 길이 z를 대신한다(Lopez 경계 T ≥ 2N − z + c, c ≤ 8). 구멍끼리 간격 ≥ 0.36이라는 조건과 함께 후보 진술 W-H(8, 20, 0.03, 0.13, 0.36)를 ThFG 형태로 정리했다(무작위 42/42 UNSAT).
+- rot8irr에서 t=14에 예외 1개짜리 클래스 구간이 생기는 결함을 찾았다(Cor. 3 범위 가능). 이를 고친 rot8b(축 준수, Cor. 3 밖)에 대해 **W-H ⇒ rot8b 무효(모든 위상, 두 팀)**를 칸 개수 세기 + 비둘기집으로 증명했다.
 
 ## 2. 결과 표
 경로는 `rooms/room4-cex/` 기준. 재현 명령은 `rooms/room4-cex/`에서 `python3 code/...`로 실행한다. 스크립트는 자기 위치 기준 경로를 쓴다(데이터는 `../data/`, 없으면 스크립트 폴더). 필요 패키지는 python-sat. 기호는 §3.
@@ -49,7 +48,12 @@ GAP-AFFORD‴-SPLIT의 축 (a)~(d)를 실제로 만족하는 비주기 준격자
 | R39 | Kasel GAP-AFFORD‴-SPLIT 축 점검(notes/83 §0의 (a)~(d), [1,2^13]): rotlin·rotlog는 (b) 위반(2^t 바로 위에서 매번 −1~−1.25, 17·20회) → 4회차 R38의 준격자 결과는 축 밖. rot8irr(로그 8칸, 블록마다 frac(t·황금비) 회전, 소수는 칸 안 4걸음·칸 경계 3걸음)는 (a)~(d) 모두 만족(최악 (b) 여유 +2), m=3,5,6,7 ASPLIT도 t ≥ 7에서 만족, d ≤ 16 클래스 연속 구간 비 ≤ 1.825(Lemma OCT·Cor. 3 밖). (e)는 미부과. | FINITE (기계 점검) | REPORT.md §16.2; code/split_axes.py, r4_alt.py | `python3 -c "import r4_alt,split_axes; print(split_axes.report(r4_alt.make('rot8irr',13),13)['ok'])"` (code/에서) |
 | R40 | rot8irr의 R18 방식 정확 시험(Π = X∩[1,64] 먼저): UNSAT 창 h=9 (A seam, B sub2 r0·r1), h=10 (A sub4 r0·r2·r3), h=11 (B sub8 r3), h=12 없음. 고정 법 창 q=4: h=9 2/8, h=10 3/8, h=11 0/4(다수팀 창은 300값 초과로 미시험), q=8: 0/16, 0/16, 1/16. ROT4는 같은 고정 법 창 72개 전부 SAT. | FINITE-UNSAT / SAT (각 창) | REPORT.md §16.3; data/logs/r4_alt.jsonl, r5_fixedq.jsonl; code/r5_fixedq.py | `python3 code/r5_fixedq.py rot8irr 4 9 11 mus` |
 | R41 | rot8irr UNSAT 창의 정확 MUS(전이성 고정, AP·Π 원소 군 삭제법): 다수팀 잔여류 창은 AP 96~351개, 점 45~115개(블록 전체), 같은 클래스 Π 원소 3~7개만 사용(예: h=11 B sub8 r3 → Π {11,35,51,59} ≡ 3 mod 8, 차트 {1,4,6,7}). 같은 q=4에서 차트 길이 128 → 256일 때 점 45 → 93~111로 선형 증가. 소수팀 seam 창 1개는 AP 473, Π 14개. 메커니즘 = 구멍 뚫린 W₀(구멍 = 그 클래스의 소수 칸, 로그 측도 약 1/4). 높이 무관 증명서 없음(중단 기준 충족, R22식 강체성 비적용). | FINITE (정확 MUS) | REPORT.md §16.3; lemma_drafts.md Addendum 6 §2; data/logs/r5_mus.jsonl, r5_fixedq.jsonl; code/r5_mus.py | `python3 code/r5_mus.py rot8irr 11 B sub8r3` |
-| R42 | Conjecture W-H: 반사점 집합 R(\|R\| ≥ 3)을 먼저 두고 창 (N,2N]에서 로그 측도 ≤ δ의 구멍을 뺀 집합에는 (큰 N, 적절한 구멍 위치에서) 3-AP 없는 순서가 없다. δ ≈ 1/4에서 성립하면 rot8irr 다수팀이 모든 높이에서 죽는다. "적절한 위치"는 필요하다: 구멍 비율 0.13~0.30인 다수팀 창 여럿이 SAT. | CONJECTURE | lemma_drafts.md Addendum 6 §3 | — |
+| R42 | (R46으로 대체) Conjecture W-H: 반사점 집합 R(\|R\| ≥ 3)을 먼저 두고 창 (N,2N]에서 로그 측도 ≤ δ의 구멍을 뺀 집합에는 (큰 N, 적절한 구멍 위치에서) 3-AP 없는 순서가 없다. δ ≈ 1/4에서 성립하면 rot8irr 다수팀이 모든 높이에서 죽는다. "적절한 위치"는 필요하다: 구멍 비율 0.13~0.30인 다수팀 창 여럿이 SAT. | CONJECTURE | lemma_drafts.md Addendum 6 §3 | — |
+| R43 | h=12 UNSAT 부재의 원인: 같은 종류 창의 SAT 전환이 아니라 Π ⊆ [1,64]에서 q = 2^{h−8}이 커져 같은 클래스 차트 반사점이 ≤ 4로 줄어든 탓. q=8 h=12 다수팀 창(316~424값): Π ⊆ [1,64]면 0/8, Π ⊆ [1,128]이면 r=0 UNSAT, 고정 앵커 쌍(차트 z ≥ 8)이면 rot8irr 4/8·rot8b 6/8 UNSAT. | FINITE-UNSAT / SAT (각 창) | REPORT.md §17.0; data/logs/r5_fixedq.jsonl, r6_pimax128.out, r6_anchor.jsonl; code/r5_fixedq.py, r6_anchor.py | `LIMIT=500 TEAM=A python3 code/r5_fixedq.py rot8irr 8 12 12`; `python3 code/r6_anchor.py rot8b 8 11 12` |
+| R44 | rot8irr 결함: 클래스가 한 칸 경계에서 두 번 내려갈 수 있어 t=14에서 다수팀이 mod 8 클래스 구간을 예외 1개로 가짐(무한히 자주면 main Cor. 3 범위). 교체 족 rot8b(칸 경계마다 정확히 한 번 감소): [1,2^17]에서 축 (a)~(d)·m=3,5,6,7 ASPLIT 성립, 블록당 간격 3 정확히 8개, 클래스 구간 최소 예외 수 14, 29, 59, …, 116824(h=9…22)로 Cor. 3 밖. R40·R41(t ≤ 13, 예외 ≥ 14)은 유한 결과로 유효. | FINITE (기계 점검) | REPORT.md §17.1; lemma_drafts.md Addendum 6 §3.0; data/logs/r6_cor3check.jsonl; code/r6_cor3check.py | `python3 code/r6_cor3check.py rot8b 9 16` |
+| R45 | W-H 유한 지형(차트, 정확 SAT): (i) 구멍 없을 때 (z,z+1) 쌍은 T ≥ 2N − z + c(N−z), c ∈ {5,6,7}(N=128, z=0..12)에서 UNSAT. (ii) N=256에서 \|R\|=2와 4의 32위상 지형 동일, 짝수 차 {0,2}는 늘 SAT. (iii) 구멍 1개(1/8, 1/4)·2개(1/8, 1/2 간격): SAT ⟺ 어떤 구멍이 λ≡0에 닿음. 바닥 값 N+1 또는 N+2 하나만 빠져도 SAT. (iv) 무작위 3구멍 21/24 UNSAT(실패는 합친 폭 > 1/4 또는 위쪽 여유 0.07). (v) 실제 rot8irr 구멍의 차트 이전 23/24 일치. (vi) 후보 W-H 가정을 만족하는 무작위 42/42 UNSAT(N=256, 512). | FINITE-UNSAT / SAT (각 사례) | REPORT.md §17.2; lemma_drafts.md Addendum 6 §3.2; data/logs/chart_wh.jsonl, chart_wh2.out, chart_wh3_*.out; code/chart_wh.py, chart_wh2.py, chart_wh3.py, chart_transfer.py, chart_wh_table.py | `python3 code/chart_wh.py shift 128`; `python3 code/chart_wh3.py 256 30` |
+| R46 | Conjecture W-H(z0,z1,δ,w,g) 후보 진술(R42 대체): N ≥ N0, 반사점 쌍 (z,z+1), z0 ≤ z ≤ z1, ThFG(N−z−1, N−z; L=N)(창 (N,2N])에서 a-구간 [N(2^{α_i}−1), N(2^{α_i+w_i}−1)) 최대 2개(w_i ≤ w, α_1 ≥ δ, α_2 ≥ α_1+w_1+g, α_k+w_k ≤ 1−δ)를 빼면 3-AP 없는 순서 없음. 자료가 지지하는 값: (8, 20, 0.03, 0.13, 0.36), N0=256. | CONJECTURE (유한 근거 R45) | lemma_drafts.md Addendum 6 §3.3 | — |
+| R47 | **Theorem (W-H 조건부): rot8b는 무효 쌍이다(두 팀, 회전 위상 수열 무관).** 블록마다 다수팀 구멍이 λ≡0을 δ=1/32만큼 비켜 가는 클래스(mod 4)가 ≥ 2개(칸 K=8 또는 9, 클래스가 칸마다 1씩 감소, 양 끝 부분 칸이 동시에 δ보다 짧을 수 없음). 비둘기집으로 한 클래스가 무한히 자주 깨끗하고, z ∈ [8,20]인 앵커 쌍이 두 팀 네 클래스 모두에 존재하므로 W-H(8,20,0.03,0.13,0.36) 적용. 기계 확인 h=9~24(깨끗한 클래스 ≥ 2, 구멍 ≤ 2개, 폭 ≤ 0.13, 간격 ≥ 0.371, 여유 ≥ 0.034). 실제 창 정확 SAT 52/52가 "깨끗 ⟺ UNSAT"과 일치. | PROVED-HUMAN (W-H 조건부) + FINITE 확인 | lemma_drafts.md Addendum 6 §3.4; REPORT.md §17.3; data/logs/r6_clear_rot8b_9_24_0.03125.json, r6_anchor.jsonl; code/r6_clear.py | `KIND=rot8b python3 code/r6_clear.py 9 24 0.03125`; `python3 code/r6_anchor.py rot8b 4 9 11` |
 | R18 | 다수팀도 창마다 Θ(M) 지불 | RETRACTED | REPORT.md §2.1 | `python3 code/majority.py 16 3 1 --asplit 4` |
 | R19 | 블록 2 비둘기집(Adv_B(1)+D_B(2) > \|B∩B2\|)으로 5블록 충돌 폐쇄 | RETRACTED | REPORT.md §3.2 | — |
 | R20 | COVER-2(다수 블록 전원 역할) | RETRACTED | REPORT.md §4.1 | — |
@@ -100,6 +104,8 @@ GAP-AFFORD‴-SPLIT의 축 (a)~(d)를 실제로 만족하는 비주기 준격자
 - 막다른 길(논리): "큰 창마다 double duty 1개(또는 몇 개)"를 뒤집힘 수로 세어 GAP-AFFORD′와 모순을 내는 길. 가격이 선형(|O_m∩T|+1)인데 가능한 쌍 수는 제곱이고, NG4에 따라 수요 하한만으로는 닫히지 않는다. 다시 시도하려면 공급 상한이 먼저 있어야 한다.
 - 막다른 길(계산): Theorem C M=16 앵커 2(윗블록 128값 포함) 최솟값은 RC2 2400초, totalizer 이분 탐색 45분 넘게 미판정.
 - 막다른 길(방법): 앞 블록의 최적 순서를 얼려 다음 블록을 붙이는 증분 판정은 ROT4 대조에서도 실패하므로 구별력이 없다. 반복 금지.
+- 정정: rot8irr는 t=14에서 예외 1개짜리 클래스 구간이 생기는 결함이 있어 ω-족으로는 rot8b로 교체(R44).
+- 정정(버그): `r5_mus.build`가 끝점 0인 AP를 빠뜨렸다(차트 반사점 0일 때만 영향, 5회차 결과 무관). 정정 전 차트 결과는 data/logs/chart_wh_BUGGY_d_lt_b.jsonl로 격리.
 - 축 밖으로 판정: rotlin/rotlog(4회차 R38)는 축 (b)를 매 옥타브 위반하므로 최전선 근거로 쓰지 않는다.
 - 내려놓음(PM 4회차 지시): GAP-AFFORD′_F 목표와 3회차 제안 1~3(R18 재현, F의 장부, R32 성장). 3번 방 R28이 det34 족을 무조건 처리.
 - 막다른 길(중복): GAP-AFFORD″-ALT의 격자 항목은 Kasel ALT-DEAD와 main chart_lemma Cor. 3이 이미 끝냈다. 이번 분류(R36)는 재증명이다.
@@ -111,20 +117,21 @@ GAP-AFFORD‴-SPLIT의 축 (a)~(d)를 실제로 만족하는 비주기 준격자
 없음. M=16 앵커 2 측정은 중단했다(§4). TC-L5 일반화와 덧셈적 가격은 PM 지시로 보류.
 
 ## 6. 다음 태스크 제안 (우선순위순, 최대 3개)
-1. **Conjecture W-H의 유한 지형**
-   - 목표: 차트 수준에서 직접 잰다. 반사점 집합 R(크기 2~7), 창 (N,2N], 구멍 개수·폭·위치를 바꿔 UNSAT 영역을 찾는다(N = 64~256, 값 ≤ 300).
-   - 이유: rot8irr의 UNSAT/SAT 차이가 구멍 위치에서 오는지 반사점에서 오는지 가르면, 모든 높이용 진술(구멍 회피 조건)의 형태가 정해진다. 3번 방 R21·R26의 "구멍이 λ=0을 감싸지 않으면" 조건과 비교한다.
-   - 중단 기준: 판정 1시간.
-2. **rot8irr 족의 모든 높이 판정 가능성**
-   - 목표: 회전 위상 frac(t·황금비)이 1번에서 찾은 "UNSAT 구멍 배치"를 무한히 자주 만드는지 손으로 판정한다(R26형 무한 재귀 논증). 성립하면 W-H 하나에 조건부로 rot8irr 사멸.
-   - 중단 기준: 1번에서 구멍 배치 법칙이 나오지 않으면 보류.
-3. **X-CAP과 Π 먼저 도구의 결합 점검**(notes/97의 살아남은 단서): X-CAP의 H-free 중심 집합을 rot8irr 순서 모형에서 측정할지 PM 판단 요청.
+1. **W-H(8,20,0.03,0.13,0.36)를 1번 방 매개변수 증명기에 넘기기**
+   - 넘길 것: Addendum 6 §3.3의 ThFG 형태(팬 오프셋 N−z−1, N−z; 빼는 a-구간을 비율로 지정).
+   - 이 방에서는 N=1024 근방 몇 사례의 정확 SAT(값 ≤ 800, 메모리 허용 범위)로 경계 N0를 보강한다.
+   - 중단 기준: N=1024에서 반례(SAT)가 나오면 진술의 매개변수를 줄인다.
+2. **W-H의 구멍 간격 조건 g의 최소값과 위쪽 여유의 정밀 측정**
+   - 목표: 17.2에서 실패한 3구멍 사례들을 기준으로 g·δ_top 경계를 N=256·512에서 잰다. 그러면 rot8b 밖의 다른 칸 준격자(칸 6·10·12개)까지 같은 정리로 덮이는지 판단할 수 있다.
+3. **rot8b형 일반화**: "블록마다 깨끗한 클래스가 하나 이상"이라는 조건만으로 W-H ⇒ 무효가 나오므로, 칸 준격자 족 전체(칸 수 k, 임의 위상)를 한 정리로 묶는 진술 초안.
 
 ## 7. 다른 방과의 접점
 - 받아야 할 것:
   - 3번 방: Theorem D의 덮개 조건 수식(R17 일반화에 필요). Theorem C 생성 논리는 room3-cover 브랜치에서 읽어 받았다.
   - DOUBLING-BRIDGE 방: 가젯 6,408개의 정의(다리의 블록 배치, 반사점 위치)와 데이터.
 - 줄 수 있는 것:
+  - 1번 방에: R46(W-H 후보 진술, ThFG 형태와 팬 오프셋 명시) — 매개변수 증명기 입력.
+  - 2번 방에: 재검사용 명령은 README의 "재현" 절(R39~R47)에 있다. rot8irr 대신 rot8b를 쓰는 것이 ω-족으로 맞다(R44).
   - 3번 방에: R41(rot8irr를 죽이는 것은 구멍 뚫린 W₀, 반사점 3~7개, 증명서 크기 선형) — 3번 방 R21(구멍 있는 W₀, CONJECTURE)의 새 사례와 다반사점 판.
   - 3번 방에: R35(W₀ 경계가 앵커 위치에 따라 T−2N=8에서 정확히 바뀜), R36(같은 잔여류 교대 격자도 Lemma OCT로 죽음), R38(4분 칸 준격자 시험 자료).
   - 3번 방에: R33(얼린 순서 연장과 인접 초기 구간 비용은 ROT4와 구별되지 않음) — R18의 구별력이 "창보다 훨씬 아래의 Π"에서 온다는 대조 자료.
@@ -135,6 +142,18 @@ GAP-AFFORD‴-SPLIT의 축 (a)~(d)를 실제로 만족하는 비주기 준격자
   - P5/P6 회피 색칠(data/witness/p5avoid_*.json): 단일 패턴 존재 논증의 반례.
 
 ## 8. PM 질문 답변
+**[6회차] 과제별 상태**
+- 0(h=12): 도구의 인공물로 판정(R43). 같은 종류 창의 SAT 전환이 아니므로 STATUS 맨 위에는 올리지 않았다. 표는 REPORT §17.0에 있다.
+- 1(W-H 지형): R45, R46.
+  - 구멍 하나 대 여러 칸: rot8irr 실제 배치 이전 23/24 일치, 2구멍 규칙 동일.
+  - |R|=2 대 ≥ 3: N=256에서 차이 없음.
+  - 2N 대 2N+8: Lopez 경계 이동식 T ≥ 2N − z + c로 정리됨.
+  - 후보 진술은 Addendum 6 §3.3에 팬 오프셋까지 적었다.
+- 2(rot8irr 모든 높이): rot8irr 결함을 발견해 rot8b로 교체했고, W-H 조건부 정리를 세웠다(R44, R47). 황금비 위상은 필요 없었다(R26형 재귀 대신 블록마다 깨끗한 클래스 ≥ 2 + 비둘기집).
+- 3(X-CAP): 보류.
+- 4(재현성): README에 "재현" 절을 추가했다. 저장소 사본에서 R39~R47의 대표 명령을 실행해 확인했다(의존성: python3, python-sat).
+
+**[5회차 답변 — 유지]**
 **[5회차] Q9. 순수 순서 논증(3-AP 금지 + 고정 Π 먼저)이 GAP-AFFORD‴-SPLIT 족을 죽일 가능성**
 - 현재 판단: **가능성은 있으나 증명 경로는 아직 없다. 일반 잔여를 죽일 확신은 낮음~중간.**
 - 근거(긍정):

@@ -11,6 +11,7 @@ Colourings (owner of the minority alternates: A minority in O_t iff t odd; every
   rot8irr     Round 5 axis-compliant aperiodic near-lattice: 8 log-cells per octave, grid rotated by frac(t*golden)
               each block; the minority steps by 4 inside a cell and by 3 across a cell boundary (class c -> c-1), so
               every minority gap is 3 or 4 (mostly 4) and each class mod 4 is minority in two cells per block.
+  rot8b       round-6 corrected rot8irr (exactly one class decrement per cell boundary).
   rot4        Kasel/room-3 ROT4 (position cells, no minority) — room 3's passing control.
 Windows per team X and height h ('--sub': only the subclass windows): 'sub{q}r{r}' = X cap (r mod q) cap O_h,
 q = 2^{h-8} (about 256 values; r = 0..3 mod q); 'class' = X cap (class c) cap O_h for each class c with that section inside X
@@ -36,6 +37,19 @@ def make(kind, H):
     for t in range(3, H):
         lo, hi = 2 ** t + 1, 2 ** (t + 1); mino = 'A' if t % 2 else 'B'; maj = 'B' if mino == 'A' else 'A'
         S = set(); last = -10
+        if kind == 'rot8b':
+            # round-6 fix of rot8irr: the class decrements EXACTLY once per cell boundary crossed (rot8irr could
+            # decrement twice when x+3 still lay in the old cell, giving a 3-cycle of classes and a full class
+            # section at t = 14 -- an axis (d) violation found in round 6)
+            th = (t * ALPHA) % 1.0
+            cell = lambda v: int(8 * (math.log2(v) - t) + 8 * th)
+            x = next(v for v in range(lo, lo + 4) if v % 4 == (-(J0[t])) % 4); cur = cell(x)
+            while x <= hi:
+                S.add(x); nx = x + 4
+                if nx <= hi and cell(nx) > cur: nx = x + 3; cur += 1
+                x = nx
+            for v in range(lo, hi + 1): col[v] = mino if v in S else maj
+            continue
         if kind == 'rot8irr':
             # step rule: from the last minority value step 4 inside a cell, step 3 when the next step crosses a cell
             # boundary (so the class moves c -> c-1); gaps are 3 or 4, density >= 1/4 in every stretch

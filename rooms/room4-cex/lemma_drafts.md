@@ -416,9 +416,68 @@ reflectors from Π (3–7 of them, e.g. {11, 35, 51, 59} ≡ 3 mod 8 → chart {
   proposal 1 met; the R22 rigidity test is not applicable.
 * The one minority window (h = 9, A, seam, mixed classes) has 473 APs on 160 points, 14 reflectors.
 
-## 3. Conjecture W-H (holed W₀ with several reflectors) [CONJECTURE — what a proof along this line would need]
-For a reflector set R ⊆ [0, K] with |R| ≥ 3 (gcd 1) placed first and a window (N, 2N] minus holes of total
-log-measure ≤ δ, there is no 3-AP-free order — for all large N and suitable hole positions. With δ ≈ 1/4 this would kill
-the majority team of rot8irr at every height (both teams: ownership alternates). The data say "suitable" is needed:
-several rot8irr majority windows with hole fraction 0.13–0.30 are SAT (e.g. q = 4, r = 1, h = 10, fraction 0.867). Room 3's
-R21 (holed W₀, one hole ≤ 1/8, two reflectors) is the closest existing statement; it is itself only FINITE-UNSAT.
+## 3. Conjecture W-H — round-6 version (supersedes the round-5 wording) [CONJECTURE, finite landscape below]
+### 3.0 Correction to the family
+rot8irr's step rule could decrement the class twice at one cell boundary (when x+3 still lay in the old cell); at
+t = 14 this produced a 3-cycle of classes and a class section mod 8 with only ONE exception (r6_cor3check.py), i.e. a
+configuration inside main Cor. 3's reach if it recurs. All round-5 data (t ≤ 13) have ≥ 14 exceptions per section,
+but the ω-family is replaced by **rot8b** (exactly one class decrement per cell boundary): axes (a)–(d) and ASPLIT
+m = 3, 5, 6, 7 hold on [1, 2^17] (worst (b) slack +1.25); minority gaps 4 except exactly 8 gaps of 3 per block; the
+fewest exceptions in any class section mod 4 or 8 grows like 2^h/70 (14, 29, 59, …, 116824 at h = 9 … 22): Cor. 3
+does not reach it.
+
+### 3.1 Chart instance and ThFG form
+Reflector pair z < z + 1 (same class, chart values; placed first), window x ∈ (N, T], holes = log-arcs
+H_i = {x : α_i ≤ log2(x/N) < α_i + w_i} (taken mod 1, so an arc near 1 also removes the overshoot above 2N).
+In a = x − N ∈ [1, L], L = T − N, reflector z gives the fan unit (2a + (N − z)) ≺ a (room 3 R27), so the pair gives
+the two offsets r1 = N − z − 1, r2 = N − z: the instance is ThFG(r1, r2; L) minus the a-intervals
+[N(2^{α_i} − 1), N(2^{α_i + w_i} − 1)), plus all 3-APs inside the window.
+
+### 3.2 Finite landscape (chart_wh*.py, chart_transfer.py; exact SAT; endpoint-0 bug fixed before these runs)
+* Window end (no holes; shift scan, N = 128, pairs (z, z+1), z = 0..12): UNSAT exactly when T ≥ 2N − z + c(N − z)
+  with c ∈ {5, 6, 7} observed (Lopez's c(n) ≤ 8): the reflector position z is worth z units of window length. With
+  z = 0 the window (N, 2N] is SAT for every R tested (e = 0 row: all SAT); with e = 8 it is UNSAT.
+* Reflector count: at N = 256 the 32-phase landscapes of R = {0,1} and R = {0,3,5,6} are IDENTICAL (one hole 1/8, two
+  holes 1/8 apart 1/2, one hole 1/4). |R| ≥ 3 helps only at N = 128 for width-1/4 middle holes (finite size).
+  Parity matters: R = {0, 2} (even difference) is SAT everywhere; {0, 3} behaves like {0, 1}.
+* Hole position decides: at N = 256, e = 8, one hole of width 1/8 is SAT exactly at the 4 phases whose arc meets
+  λ ≡ 0 (k/32 = 0, 29, 30, 31); two holes 1/8 apart 1/2 are SAT exactly when one of them meets λ ≡ 0 (k = 0, 13–16,
+  29–31); one hole 1/4 likewise (k/16 = 0, 13, 14, 15). The bottom matters down to single values: with the pair (8, 9)
+  and T = 2N, removing x = N+1 or N+2 alone gives SAT, removing N+3 … N+20 or a top value keeps UNSAT.
+* Not sufficient on its own: random 3-hole configurations (width 1/8, clear of λ ≡ 0) are UNSAT in 21/24 (R = {0,1},
+  e = 8); the 3 SAT cases have holes merging into an arc wider than 1/4 (#7, #13) or a hole ending at 0.93 with T = 2N
+  (#10). Hence the separation and top-clearance hypotheses below.
+* Transfer: the actual rot8irr hole sets, put at chart N = 128, 256, 512 with the pair (8, 9), T = 2N, reproduce the
+  colouring's own verdict in 23/24 runs (exception: one 3-hole set SAT at N = 128, UNSAT at 256 and 512).
+* Candidate check: 42 random configurations satisfying the hypotheses of 3.3 (pair z ∈ {8, 12, 16}, T = 2N, two holes
+  of width 0.06–0.13, gap ≥ 0.36, clearance ≥ 0.03), N = 256 (30) and 512 (12): 42/42 UNSAT.
+
+### 3.3 Candidate statement W-H(z0, z1, δ, w, g) — for room 1's parametric prover
+For N ≥ N0 and a reflector pair (z, z+1) with z0 ≤ z ≤ z1, the instance ThFG(N − z − 1, N − z; L = N) (window
+x ∈ (N, 2N]) minus at most two a-intervals [N(2^{α_i} − 1), N(2^{α_i + w_i} − 1)) with
+  w_i ≤ w,  α_1 ≥ δ,  α_2 ≥ α_1 + w_1 + g,  α_k + w_k ≤ 1 − δ
+has no 3-AP-free order with the reflectors first.
+Parameters supported by the data: z0 = 8, z1 = 20, δ = 0.03, w = 0.13, g = 0.36, N0 = 256 (one N = 128 failure).
+Equivalently in x: the window must contain (N, N·2^{δ}) and (2N·2^{−δ}, 2N] in full; the fan offsets are N − z − 1 and
+N − z; the reflector slack z ≥ 8 replaces Lopez's "+8" overshoot.
+
+### 3.4 rot8b at every height, conditional on W-H [PROVED-HUMAN modulo W-H; geometry checked h = 9..24]
+Claim: in every block O_h of rot8b, at least two of the four classes r mod 4 have their majority-section holes clear of
+λ ≡ 0 by δ = 1/32. Proof: the block is cut into K = 8 or 9 cells (first and last partial, total log length 1); the
+minority class of cell j is c0 − j (mod 4) (one decrement per boundary). A class is spoiled only through a cell meeting
+[0, δ) or (1 − δ, 1]: cell 0 (and cell 1 if cell 0 is shorter than δ) and cell K−1 (and K−2 if it is shorter than δ).
+The two partial cells have lengths summing to 1/8 (K = 9) or are both full (K = 8), so not both are shorter than
+δ < 1/16. Classes: K = 9 gives c0, c0 − 8 ≡ c0, and at most one of c0 − 1, c0 − 7 ≡ c0 + 1; K = 8 gives c0 and c0 + 1.
+The single gap-3 values sit at cell boundaries and belong to the next cell's class, so they add nothing. Hence ≤ 2
+spoiled classes. ∎ (Machine: min #clear classes = 2 for h = 9..24; clear sections have ≤ 2 arcs of width ≤ 0.13,
+gaps ≥ 0.371, clearance ≥ 0.034.)
+Theorem (conditional). If W-H(8, 20, 0.03, 0.13, 0.36) holds, rot8b is not a valid pair.
+Proof: fix a team X; X is the majority of O_h for every h of one parity. By the claim and pigeonhole some class r is
+clear for infinitely many of those h. Fix p ≡ r (mod 4) with p, p+4 ∈ X and z = (p − r)/4 ∈ [8, 20] (X owns all but
+two or three cells of the class in each of its majority blocks; checked directly: for both teams and all four
+classes there are pairs with z ∈ [8, 20], e.g. A r1: z ∈ {17, 18, 19}, B r3: z ∈ {8, 11, 12, 13, 17}). In the chart x ↦ (x − r)/4 the class section
+of O_h is (N, 2N] with N ≈ 2^h/4 (up to the boundary values), minus the clear holes; W-H applies for every such h with
+N ≥ N0, and since an ω-order has {p, p+4} before all large values, X has no valid order. Both teams. ∎
+The golden rotation plays no role: the argument works for any sequence of cell phases. Exact SAT on the actual
+windows agrees with "UNSAT iff clear" in 52/52 anchor tests (rot8irr q = 4, h = 9, 10; rot8irr and rot8b q = 8,
+h = 11, 12; rot8b q = 4, h = 9–11).

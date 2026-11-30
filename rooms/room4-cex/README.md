@@ -37,3 +37,13 @@ seam (stronger "no-skip" model). Not equivalent to cex.Model — see results.
 * `validate.py` (s4core reproduction), `payment.py` (minimise #displaced),
   `chain.py` / `chain2.py` (single decision runs), `inspect_w.py`
 * `REPORT.md` — findings
+
+## 재현 (rounds 5–6; run from `rooms/room4-cex/`, needs python3 + python-sat)
+- R39 axes of rot8irr / rot8b: `cd code && python3 -c "import r4_alt,split_axes; print(split_axes.report(r4_alt.make('rot8b',13),13)['ok'])"`
+- R40 R18-style windows: `python3 code/r4_alt.py rot8irr 9 11 --sub`; fixed modulus: `python3 code/r5_fixedq.py rot8irr 4 9 10 mus`
+- R41 exact MUS: `python3 code/r5_mus.py rot8irr 11 B sub8r3`
+- R43 h = 12: `LIMIT=500 TEAM=A python3 code/r5_fixedq.py rot8irr 8 12 12`; anchors: `python3 code/r6_anchor.py rot8b 8 11 12`
+- R44 Cor. 3 reach: `python3 code/r6_cor3check.py rot8b 9 16`
+- R45 chart landscape: `python3 code/chart_wh.py shift 128`; `python3 code/chart_wh.py fine 256 A2`; `python3 code/chart_wh2.py`; `python3 code/chart_wh3.py 256 30`; table: `python3 code/chart_wh_table.py 128`
+- R47 clear classes: `KIND=rot8b python3 code/r6_clear.py 9 24 0.03125`
+Outputs append to `data/logs/*.jsonl`.
