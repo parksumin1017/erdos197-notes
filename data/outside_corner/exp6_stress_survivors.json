@@ -1,0 +1,306 @@
+{
+  "q1_sturm23_stat": {
+    "A": {
+      "w2_big": "0/3",
+      "w3_oct": "0/4",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "q1_beatty_sqrt5": {
+    "A": {
+      "w2_big": "0/3",
+      "w3_oct": "0/4",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "q1_clump2_bal": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "q1_clump3_bal": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "q2_sturm45_stat": {
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "q2_sturm910_stat": {
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "SKIP(229)",
+      "pi128_q4h10": "0/0"
+    }
+  },
+  "q2_rand_sparse10": {
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "SKIP(231)",
+      "pi128_q4h10": "0/0"
+    }
+  },
+  "q3_clump2_sparse": {
+    "A": {
+      "w2_big": "0/3",
+      "w3_oct": "0/4",
+      "pi128_raw": "SAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "q3_log_sturm_skew": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "SAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "q3_shrink_arc_skew": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "SAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "d50_clump4_bal": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "d50_clump8_bal": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "d50_clump16_bal": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "SAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "kron_invphi": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "kron_sqrt2": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "kron_021": {
+    "A": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "q1_rudin_shapiro": {
+    "A": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "3/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "1/4"
+    }
+  },
+  "q1_thue_morse": {
+    "A": {
+      "w2_big": "3/6",
+      "w3_oct": "4/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    },
+    "B": {
+      "w2_big": "0/6",
+      "w3_oct": "0/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "q1_shrink_arc_bal": {
+    "A": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "q1_log_sturm_bal": {
+    "A": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "d50_bernoulli": {
+    "A": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    }
+  },
+  "ctrl_sturm34_tc": {
+    "A": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "4/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  },
+  "ctrl_theta_ph0": {
+    "A": {
+      "w2_big": "4/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "SAT",
+      "pi128_q4h10": "0/4"
+    },
+    "B": {
+      "w2_big": "6/6",
+      "w3_oct": "8/8",
+      "pi128_raw": "UNSAT",
+      "pi128_q4h10": "0/4"
+    }
+  }
+}

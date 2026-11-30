@@ -1,0 +1,5799 @@
+[
+  {
+    "name": "ctrl_sturm34_tc",
+    "expected_quad": "IN (b\u2713,c\u2713)",
+    "description": "Room 3/2 baseline inside corner (gap {3,4}, rot hole 1/12)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 0,
+      "min_window_density": 0.25,
+      "min_block_density": 0.25,
+      "min_minority_gap": 3
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.2742,
+        "B": 1.3184
+      },
+      "max_ratio_d32": {
+        "A": 1.9597,
+        "B": 2.0679
+      },
+      "top_block_min_exc": {
+        "d1": 36094,
+        "d2": 18046,
+        "d3": 12029,
+        "d4": 9021,
+        "d5": 7215,
+        "d7": 5154,
+        "d8": 4510
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 2,
+        "c": 1,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 2,
+        "c": 1,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.72
+  },
+  {
+    "name": "ctrl_rot4",
+    "expected_quad": "OUT (b\u2717,c\u2717)",
+    "description": "ROT4 control (4 log-arcs/octave, T2 hit)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 23280,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -4096,
+      "min_window_density": 0.1667,
+      "min_block_density": 0.5,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.7143,
+        "B": 1.7142
+      },
+      "max_ratio_d32": {
+        "A": 1.7143,
+        "B": 1.7142
+      },
+      "top_block_min_exc": {
+        "d1": 65536,
+        "d2": 32768,
+        "d3": 21844,
+        "d4": 16384,
+        "d5": 13106,
+        "d7": 9362,
+        "d8": 8192
+      },
+      "total_hits_ge10_all_T1_T5": 13,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {
+        "A_T2": [
+          11,
+          12,
+          14,
+          15,
+          16
+        ],
+        "A_T3": [
+          11,
+          15
+        ],
+        "B_T2": [
+          9,
+          12,
+          13,
+          14,
+          16
+        ],
+        "B_T3": [
+          9,
+          10,
+          13
+        ]
+      }
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 5,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [
+          11,
+          12,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 5
+      },
+      "A_T3": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [
+          11,
+          15
+        ],
+        "hit_gt9": 2
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 383,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 5,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9,
+          12,
+          13,
+          14,
+          16
+        ],
+        "hit_gt9": 4
+      },
+      "B_T3": {
+        "blocks_hit": 3,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9,
+          10,
+          13
+        ],
+        "hit_gt9": 2
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.74
+  },
+  {
+    "name": "ctrl_theta_ph0",
+    "expected_quad": "OUT (b\u2717,c\u2717)",
+    "description": "Lopez A3 theta (8-arc log-periodic, phase 0)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 15437,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -9344,
+      "min_window_density": 0.1764,
+      "min_block_density": 0.1787,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.3065,
+        "B": 1.4979
+      },
+      "max_ratio_d32": {
+        "A": 1.3555,
+        "B": 1.5345
+      },
+      "top_block_min_exc": {
+        "d1": 23424,
+        "d2": 11711,
+        "d3": 7808,
+        "d4": 5855,
+        "d5": 4684,
+        "d7": 3346,
+        "d8": 2926
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 16,
+        "c": 3,
+        "anchor": 451,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.69
+  },
+  {
+    "name": "q1_sturm23_stat",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Stationary Sturmian {2,3} Beatty (gamma=2+beta, d~0.42)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 6,
+      "min_window_density": 0.4,
+      "min_block_density": 0.4141,
+      "min_minority_gap": 2
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.2383,
+        "B": 1.325
+      },
+      "max_ratio_d32": {
+        "A": 2.5668,
+        "B": 3.2342
+      },
+      "top_block_min_exc": {
+        "d1": 55027,
+        "d2": 27513,
+        "d3": 18339,
+        "d4": 13756,
+        "d5": 11004,
+        "d7": 7856,
+        "d8": 6877
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 502,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 12.44
+  },
+  {
+    "name": "q1_beatty_sqrt5",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Stationary Beatty sqrt(5) (gap {2,3}, d~0.447)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 6,
+      "min_window_density": 0.4242,
+      "min_block_density": 0.4375,
+      "min_minority_gap": 2
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.2892,
+        "B": 1.3566
+      },
+      "max_ratio_d32": {
+        "A": 1.7793,
+        "B": 1.9481
+      },
+      "top_block_min_exc": {
+        "d1": 58617,
+        "d2": 29307,
+        "d3": 19537,
+        "d4": 14653,
+        "d5": 11722,
+        "d7": 8373,
+        "d8": 7326
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 498,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 12.82
+  },
+  {
+    "name": "q1_sturm23_alt",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Alternating Sturmian {2,3} + rot hole 1/12",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 5,
+      "min_window_density": 0.379,
+      "min_block_density": 0.379,
+      "min_minority_gap": 2
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.2116,
+        "B": 1.3835
+      },
+      "max_ratio_d32": {
+        "A": 2.1616,
+        "B": 2.5243
+      },
+      "top_block_min_exc": {
+        "d1": 51247,
+        "d2": 25622,
+        "d3": 17079,
+        "d4": 12810,
+        "d5": 10244,
+        "d7": 7317,
+        "d8": 6404
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 508,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 249,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 249,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 508,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 249,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 249,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 249,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 249,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 249,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.77
+  },
+  {
+    "name": "q1_rand23_stat",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Stationary i.i.d. random {2,3} gaps (d~0.40)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 4,
+      "min_window_density": 0.3393,
+      "min_block_density": 0.3594,
+      "min_minority_gap": 2
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.1591,
+        "B": 1.3699
+      },
+      "max_ratio_d32": {
+        "A": 1.3182,
+        "B": 1.5549
+      },
+      "top_block_min_exc": {
+        "d1": 52431,
+        "d2": 26168,
+        "d3": 17376,
+        "d4": 13035,
+        "d5": 10448,
+        "d7": 7439,
+        "d8": 6503
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 2,
+        "c": 0,
+        "anchor": 504,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.65
+  },
+  {
+    "name": "q1_clump2_bal",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Balanced Sturmian micro-clumps len {2,3} (gap 1, d~0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 7,
+      "min_window_density": 0.4524,
+      "min_block_density": 0.4688,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.1914,
+        "B": 1.2137
+      },
+      "max_ratio_d32": {
+        "A": 2.4844,
+        "B": 2.5229
+      },
+      "top_block_min_exc": {
+        "d1": 65535,
+        "d2": 32767,
+        "d3": 21840,
+        "d4": 16383,
+        "d5": 13107,
+        "d7": 9357,
+        "d8": 8189
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.52
+  },
+  {
+    "name": "q1_clump3_bal",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Balanced Sturmian micro-clumps len {3,4} (gap 1, d~0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 7,
+      "min_window_density": 0.4576,
+      "min_block_density": 0.4688,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.1747,
+        "B": 1.1846
+      },
+      "max_ratio_d32": {
+        "A": 3.937,
+        "B": 4.0992
+      },
+      "top_block_min_exc": {
+        "d1": 65535,
+        "d2": 32767,
+        "d3": 21845,
+        "d4": 16383,
+        "d5": 13106,
+        "d7": 9357,
+        "d8": 8190
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.55
+  },
+  {
+    "name": "q1_thue_morse",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Thue-Morse automatic sequence (gap 1, d=0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 8,
+      "min_window_density": 0.4848,
+      "min_block_density": 0.5,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.3785,
+        "B": 1.5273
+      },
+      "max_ratio_d32": {
+        "A": 1.9942,
+        "B": 1.9961
+      },
+      "top_block_min_exc": {
+        "d1": 65536,
+        "d2": 32768,
+        "d3": 18565,
+        "d4": 16384,
+        "d5": 12795,
+        "d7": 9288,
+        "d8": 8192
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.98
+  },
+  {
+    "name": "q1_rudin_shapiro",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Rudin-Shapiro automatic sequence (gap 1, d=0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 8,
+      "min_window_density": 0.4118,
+      "min_block_density": 0.4375,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.245,
+        "B": 1.2172
+      },
+      "max_ratio_d32": {
+        "A": 1.5619,
+        "B": 1.4428
+      },
+      "top_block_min_exc": {
+        "d1": 65536,
+        "d2": 32640,
+        "d3": 21759,
+        "d4": 16256,
+        "d5": 12969,
+        "d7": 9328,
+        "d8": 8128
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 19.34
+  },
+  {
+    "name": "q1_paperfolding",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Paperfolding automatic sequence (gap 1, d=0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 96,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 8,
+      "min_window_density": 0.4848,
+      "min_block_density": 0.5,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 510.9961,
+        "B": 509.0155
+      },
+      "max_ratio_d32": {
+        "A": 510.9961,
+        "B": 509.0155
+      },
+      "top_block_min_exc": {
+        "d1": 65536,
+        "d2": 32768,
+        "d3": 21837,
+        "d4": 0,
+        "d5": 13103,
+        "d7": 9357,
+        "d8": 0
+      },
+      "total_hits_ge10_all_T1_T5": 82,
+      "total_hits_ge10_proved_T1_T4_T5": 54,
+      "hit_detail_ge10": {
+        "A_T1": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "A_T2": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "A_T3": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "A_T5": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "A_T4_3": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "A_T4_4": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "A_T4_5": [
+          15,
+          16
+        ],
+        "B_T1": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "B_T2": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "B_T3": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "B_T5": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "B_T4_3": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "B_T4_4": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "B_T4_5": [
+          15,
+          16
+        ]
+      }
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 1,
+        "anchor": 509,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "A_T2": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 1,
+        "anchor": 509,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "A_T3": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 1,
+        "anchor": 509,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "A_T5": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 1,
+        "anchor": 509,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "A_T4_3": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 1,
+        "anchor": 509,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "A_T4_4": {
+        "blocks_hit": 4,
+        "of": 8,
+        "d": 4,
+        "c": 1,
+        "anchor": 509,
+        "heights": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 4
+      },
+      "A_T4_5": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 4,
+        "c": 1,
+        "anchor": 509,
+        "heights": [
+          15,
+          16
+        ],
+        "hit_gt9": 2
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 505,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 3,
+        "anchor": 511,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "B_T2": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 3,
+        "anchor": 511,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "B_T3": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 3,
+        "anchor": 511,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "B_T5": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 3,
+        "anchor": 511,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "B_T4_3": {
+        "blocks_hit": 8,
+        "of": 8,
+        "d": 4,
+        "c": 3,
+        "anchor": 511,
+        "heights": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 7
+      },
+      "B_T4_4": {
+        "blocks_hit": 4,
+        "of": 8,
+        "d": 4,
+        "c": 3,
+        "anchor": 511,
+        "heights": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "hit_gt9": 4
+      },
+      "B_T4_5": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 4,
+        "c": 3,
+        "anchor": 511,
+        "heights": [
+          15,
+          16
+        ],
+        "hit_gt9": 2
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 18.37
+  },
+  {
+    "name": "q1_log12_bal",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Balanced 12-arc log-periodic (macro intervals, d~0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 6,
+      "min_window_density": 0.3996,
+      "min_block_density": 0.4078,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.095,
+        "B": 1.1027
+      },
+      "max_ratio_d32": {
+        "A": 1.095,
+        "B": 1.1027
+      },
+      "top_block_min_exc": {
+        "d1": 64182,
+        "d2": 32090,
+        "d3": 21394,
+        "d4": 16044,
+        "d5": 12836,
+        "d7": 9167,
+        "d8": 8021
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 500,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 22.29
+  },
+  {
+    "name": "q1_log_sturm_bal",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Aperiodic log-Sturmian intervals (w=0.08/0.13, d~0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 7,
+      "min_window_density": 0.4239,
+      "min_block_density": 0.4377,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.0943,
+        "B": 1.0943
+      },
+      "max_ratio_d32": {
+        "A": 1.0943,
+        "B": 1.0943
+      },
+      "top_block_min_exc": {
+        "d1": 59730,
+        "d2": 29864,
+        "d3": 19909,
+        "d4": 14931,
+        "d5": 11945,
+        "d7": 8530,
+        "d8": 7465
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 503,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 22.3
+  },
+  {
+    "name": "q1_shrink_arc_bal",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Shrinking-arc intervals (m(t)=t cycles/octave, rho=0.50)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 7,
+      "min_window_density": 0.4231,
+      "min_block_density": 0.4688,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.0469,
+        "B": 1.0561
+      },
+      "max_ratio_d32": {
+        "A": 1.0806,
+        "B": 1.125
+      },
+      "top_block_min_exc": {
+        "d1": 65170,
+        "d2": 32584,
+        "d3": 21723,
+        "d4": 16290,
+        "d5": 13031,
+        "d7": 9307,
+        "d8": 8144
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 22.62
+  },
+  {
+    "name": "q1_hybrid_rot4_dust",
+    "expected_quad": "OUT (b\u2713,c\u2717)",
+    "description": "Two-sided hybrid: ROT4 arcs punctured by sparse Beatty dust",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 4,
+      "min_window_density": 0.3611,
+      "min_block_density": 0.4639,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.2466,
+        "B": 1.2244
+      },
+      "max_ratio_d32": {
+        "A": 1.2979,
+        "B": 1.5829
+      },
+      "top_block_min_exc": {
+        "d1": 64885,
+        "d2": 32429,
+        "d3": 21612,
+        "d4": 16206,
+        "d5": 12971,
+        "d7": 9265,
+        "d8": 8088
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 429,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 7,
+        "c": 0,
+        "anchor": 504,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 5,
+        "c": 1,
+        "anchor": 506,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 23.04
+  },
+  {
+    "name": "q2_sturm45_stat",
+    "expected_quad": "OUT (b\u2717,c\u2713)",
+    "description": "Stationary Sturmian {4,5} Beatty (d~0.228 < 1/4)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 131028,
+        "c": 0,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -2857,
+      "min_window_density": 0.2093,
+      "min_block_density": 0.2188,
+      "min_minority_gap": 4
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.1509,
+        "B": 1.5625
+      },
+      "max_ratio_d32": {
+        "A": 1.4089,
+        "B": 2.5102
+      },
+      "top_block_min_exc": {
+        "d1": 29912,
+        "d2": 14955,
+        "d3": 9969,
+        "d4": 7476,
+        "d5": 5979,
+        "d7": 4272,
+        "d8": 3738
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 508,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 11,
+        "c": 9,
+        "anchor": 504,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 11,
+        "c": 9,
+        "anchor": 504,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 16.91
+  },
+  {
+    "name": "q2_sturm56_alt",
+    "expected_quad": "OUT (b\u2717,c\u2713)",
+    "description": "Alternating Sturmian {5,6} + rot hole 1/12 (d~0.186)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 38516,
+        "c": 0,
+        "d": 5,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -10087,
+      "min_window_density": 0.1678,
+      "min_block_density": 0.1678,
+      "min_minority_gap": 5
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.5079,
+        "B": 1.9006
+      },
+      "max_ratio_d32": {
+        "A": 2.7705,
+        "B": 2.5204
+      },
+      "top_block_min_exc": {
+        "d1": 22681,
+        "d2": 11340,
+        "d3": 7559,
+        "d4": 5669,
+        "d5": 4535,
+        "d7": 3237,
+        "d8": 2833
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 510,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 5,
+        "c": 4,
+        "anchor": 474,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 5,
+        "c": 4,
+        "anchor": 474,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 27.87
+  },
+  {
+    "name": "q2_sturm910_stat",
+    "expected_quad": "OUT (b\u2717,c\u2713)",
+    "description": "Stationary sparse Sturmian {9,10} (d~0.107 << 1/4)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 131041,
+        "c": 0,
+        "d": 3,
+        "asplit_odd": 4
+      },
+      "worst_b_slack": -18797,
+      "min_window_density": 0.0811,
+      "min_block_density": 0.0938,
+      "min_minority_gap": 9
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.0349,
+        "B": 3.3592
+      },
+      "max_ratio_d32": {
+        "A": 1.3256,
+        "B": 6.5825
+      },
+      "top_block_min_exc": {
+        "d1": 13971,
+        "d2": 6984,
+        "d3": 4656,
+        "d4": 3491,
+        "d5": 2792,
+        "d7": 1992,
+        "d8": 1744
+      },
+      "total_hits_ge10_all_T1_T5": 6,
+      "total_hits_ge10_proved_T1_T4_T5": 4,
+      "hit_detail_ge10": {
+        "B_T1": [
+          9,
+          10
+        ],
+        "B_T2": [
+          9,
+          10
+        ],
+        "B_T3": [
+          10
+        ],
+        "B_T5": [
+          9,
+          10
+        ],
+        "B_T4_3": [
+          10,
+          11
+        ]
+      }
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 450,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 14,
+        "c": 0,
+        "anchor": 504,
+        "heights": [
+          9,
+          10
+        ],
+        "hit_gt9": 1
+      },
+      "B_T2": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 14,
+        "c": 6,
+        "anchor": 510,
+        "heights": [
+          9,
+          10
+        ],
+        "hit_gt9": 1
+      },
+      "B_T3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 15,
+        "c": 0,
+        "anchor": 495,
+        "heights": [
+          10
+        ],
+        "hit_gt9": 1
+      },
+      "B_T5": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 14,
+        "c": 0,
+        "anchor": 504,
+        "heights": [
+          9,
+          10
+        ],
+        "hit_gt9": 1
+      },
+      "B_T4_3": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 14,
+        "c": 6,
+        "anchor": 510,
+        "heights": [
+          10,
+          11
+        ],
+        "hit_gt9": 2
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.74
+  },
+  {
+    "name": "q2_rand_sparse10",
+    "expected_quad": "OUT (b\u2717,c\u2713)",
+    "description": "Stationary random {9,10,11} gaps (d~0.10)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 131041,
+        "c": 0,
+        "d": 4,
+        "asplit_odd": 1
+      },
+      "worst_b_slack": -19649,
+      "min_window_density": 0.0806,
+      "min_block_density": 0.0938,
+      "min_minority_gap": 9
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.0701,
+        "B": 2.4935
+      },
+      "max_ratio_d32": {
+        "A": 1.2178,
+        "B": 3.9423
+      },
+      "top_block_min_exc": {
+        "d1": 13119,
+        "d2": 6508,
+        "d3": 4272,
+        "d4": 3205,
+        "d5": 2537,
+        "d7": 1812,
+        "d8": 1580
+      },
+      "total_hits_ge10_all_T1_T5": 8,
+      "total_hits_ge10_proved_T1_T4_T5": 4,
+      "hit_detail_ge10": {
+        "B_T1": [
+          9,
+          10
+        ],
+        "B_T2": [
+          9,
+          10,
+          11
+        ],
+        "B_T3": [
+          10,
+          11
+        ],
+        "B_T5": [
+          9,
+          10
+        ],
+        "B_T4_3": [
+          10,
+          11
+        ]
+      }
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 9,
+        "c": 0,
+        "anchor": 216,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 10,
+        "c": 0,
+        "anchor": 510,
+        "heights": [
+          9,
+          10
+        ],
+        "hit_gt9": 1
+      },
+      "B_T2": {
+        "blocks_hit": 3,
+        "of": 8,
+        "d": 10,
+        "c": 1,
+        "anchor": 511,
+        "heights": [
+          9,
+          10,
+          11
+        ],
+        "hit_gt9": 2
+      },
+      "B_T3": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 10,
+        "c": 1,
+        "anchor": 511,
+        "heights": [
+          10,
+          11
+        ],
+        "hit_gt9": 2
+      },
+      "B_T5": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 10,
+        "c": 0,
+        "anchor": 510,
+        "heights": [
+          9,
+          10
+        ],
+        "hit_gt9": 1
+      },
+      "B_T4_3": {
+        "blocks_hit": 2,
+        "of": 8,
+        "d": 10,
+        "c": 2,
+        "anchor": 502,
+        "heights": [
+          10,
+          11
+        ],
+        "hit_gt9": 2
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 8.74
+  },
+  {
+    "name": "q2_decay_sparse",
+    "expected_quad": "OUT (b\u2717,c\u2713)",
+    "description": "Decaying zero-density minority (16t jittered pts/block, rho->0)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 69798,
+        "c": 0,
+        "d": 13,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -32496,
+      "min_window_density": 0.0021,
+      "min_block_density": 0.0021,
+      "min_minority_gap": 3
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.4148,
+        "B": 1.9999
+      },
+      "max_ratio_d32": {
+        "A": 2.4129,
+        "B": 2.0853
+      },
+      "top_block_min_exc": {
+        "d1": 272,
+        "d2": 136,
+        "d3": 89,
+        "d4": 64,
+        "d5": 53,
+        "d7": 36,
+        "d8": 31
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 252,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 252,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 4,
+        "c": 0,
+        "anchor": 252,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 256,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.76
+  },
+  {
+    "name": "q2_sturm34_widehole",
+    "expected_quad": "OUT (b\u2717,c\u2713)",
+    "description": "Sturmian {3,4} with wide rotating hole eps=0.40",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 34849,
+        "c": 0,
+        "d": 1,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -6395,
+      "min_window_density": 0.1406,
+      "min_block_density": 0.1406,
+      "min_minority_gap": 3
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.3658,
+        "B": 1.7211
+      },
+      "max_ratio_d32": {
+        "A": 2.6311,
+        "B": 1.9868
+      },
+      "top_block_min_exc": {
+        "d1": 26373,
+        "d2": 13186,
+        "d3": 8789,
+        "d4": 6591,
+        "d5": 5271,
+        "d7": 3763,
+        "d8": 3295
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 3,
+        "c": 1,
+        "anchor": 406,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 3,
+        "c": 0,
+        "anchor": 399,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 3,
+        "c": 1,
+        "anchor": 406,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 255,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 20.47
+  },
+  {
+    "name": "q3_clump2_sparse",
+    "expected_quad": "OUT (b\u2717,c\u2717)",
+    "description": "Sparse micro-clumps len 2, Sturmian {11,12} gap (d~0.15)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 131041,
+        "c": 13,
+        "d": 2,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -13179,
+      "min_window_density": 0.1212,
+      "min_block_density": 0.125,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.1152,
+        "B": 1.7707
+      },
+      "max_ratio_d32": {
+        "A": 1.4138,
+        "B": 3.4218
+      },
+      "top_block_min_exc": {
+        "d1": 19590,
+        "d2": 9795,
+        "d3": 6528,
+        "d4": 4896,
+        "d5": 3915,
+        "d7": 2796,
+        "d8": 2445
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 509,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 7,
+        "c": 4,
+        "anchor": 508,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 10,
+        "c": 2,
+        "anchor": 502,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 7,
+        "c": 4,
+        "anchor": 508,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 9.8
+  },
+  {
+    "name": "q3_log_sturm_skew",
+    "expected_quad": "OUT (b\u2717,c\u2717)",
+    "description": "Skewed aperiodic log-Sturmian intervals (rho=0.18)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 131037,
+        "c": 13,
+        "d": 2,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -7961,
+      "min_window_density": 0.1274,
+      "min_block_density": 0.1599,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.033,
+        "B": 1.2285
+      },
+      "max_ratio_d32": {
+        "A": 1.033,
+        "B": 1.9568
+      },
+      "top_block_min_exc": {
+        "d1": 29312,
+        "d2": 14656,
+        "d3": 9769,
+        "d4": 7327,
+        "d5": 5862,
+        "d7": 4187,
+        "d8": 3662
+      },
+      "total_hits_ge10_all_T1_T5": 2,
+      "total_hits_ge10_proved_T1_T4_T5": 2,
+      "hit_detail_ge10": {
+        "B_T4_6": [
+          16
+        ],
+        "B_T4_7": [
+          16
+        ]
+      }
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 486,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          16
+        ],
+        "hit_gt9": 1
+      },
+      "B_T4_7": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          16
+        ],
+        "hit_gt9": 1
+      }
+    },
+    "elapsed_s": 12.4
+  },
+  {
+    "name": "q3_shrink_arc_skew",
+    "expected_quad": "OUT (b\u2717,c\u2717)",
+    "description": "Skewed shrinking-arc intervals (m(t)=t, rho=0.15)",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 131041,
+        "c": 12,
+        "d": 1,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": -13138,
+      "min_window_density": 0.1277,
+      "min_block_density": 0.1445,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.0156,
+        "B": 1.521
+      },
+      "max_ratio_d32": {
+        "A": 1.0275,
+        "B": 2.2802
+      },
+      "top_block_min_exc": {
+        "d1": 19630,
+        "d2": 9814,
+        "d3": 6542,
+        "d4": 4906,
+        "d5": 3925,
+        "d7": 2802,
+        "d8": 2449
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 493,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 10.78
+  },
+  {
+    "name": "q3_hybrid_theta_dust",
+    "expected_quad": "OUT (b\u2717,c\u2717)",
+    "description": "Hybrid: theta arcs + sparse Beatty A-dust inside B-arcs",
+    "H": 18,
+    "axes": {
+      "fails": {
+        "a": 0,
+        "b": 0,
+        "c": 13,
+        "d": 0,
+        "asplit_odd": 0
+      },
+      "worst_b_slack": 0,
+      "min_window_density": 0.241,
+      "min_block_density": 0.2663,
+      "min_minority_gap": 1
+    },
+    "tools_summary": {
+      "max_ratio_d16": {
+        "A": 1.3502,
+        "B": 1.3168
+      },
+      "max_ratio_d32": {
+        "A": 1.5856,
+        "B": 1.5114
+      },
+      "top_block_min_exc": {
+        "d1": 34899,
+        "d2": 17447,
+        "d3": 11632,
+        "d4": 8720,
+        "d5": 6979,
+        "d7": 4978,
+        "d8": 4357
+      },
+      "total_hits_ge10_all_T1_T5": 0,
+      "total_hits_ge10_proved_T1_T4_T5": 0,
+      "hit_detail_ge10": {}
+    },
+    "tools_full": {
+      "A_T1": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T2": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T3": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T5": {
+        "blocks_hit": 1,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [
+          9
+        ],
+        "hit_gt9": 0
+      },
+      "A_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "A_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 511,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T1": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T2": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_3": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_4": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_5": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_6": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      },
+      "B_T4_7": {
+        "blocks_hit": 0,
+        "of": 8,
+        "d": 1,
+        "c": 0,
+        "anchor": 473,
+        "heights": [],
+        "hit_gt9": 0
+      }
+    },
+    "elapsed_s": 13.54
+  }
+]

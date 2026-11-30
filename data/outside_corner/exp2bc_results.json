@@ -1,0 +1,857 @@
+{
+  "two_octave_2B": {
+    "N64": {
+      "sturm": [
+        {
+          "g": 2,
+          "rho": 0.4198,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 3,
+          "rho": 0.2957,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 4,
+          "rho": 0.2282,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 5,
+          "rho": 0.1858,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 6,
+          "rho": 0.1567,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 8,
+          "rho": 0.1193,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 10,
+          "rho": 0.0963,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 14,
+          "rho": 0.0695,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "g": 20,
+          "rho": 0.0491,
+          "unsat": 8,
+          "trials": 8
+        }
+      ],
+      "rand": [
+        {
+          "rho": 0.05,
+          "unsat": 10,
+          "trials": 10
+        },
+        {
+          "rho": 0.1,
+          "unsat": 10,
+          "trials": 10
+        },
+        {
+          "rho": 0.15,
+          "unsat": 10,
+          "trials": 10
+        },
+        {
+          "rho": 0.2,
+          "unsat": 10,
+          "trials": 10
+        },
+        {
+          "rho": 0.25,
+          "unsat": 10,
+          "trials": 10
+        },
+        {
+          "rho": 0.3,
+          "unsat": 10,
+          "trials": 10
+        },
+        {
+          "rho": 0.35,
+          "unsat": 10,
+          "trials": 10
+        },
+        {
+          "rho": 0.4,
+          "unsat": 10,
+          "trials": 10
+        }
+      ],
+      "clump2": [
+        {
+          "k": 2,
+          "rho": 0.1,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 2,
+          "rho": 0.15,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 2,
+          "rho": 0.2,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 2,
+          "rho": 0.25,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 2,
+          "rho": 0.3,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 2,
+          "rho": 0.35,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 2,
+          "rho": 0.4,
+          "unsat": 3,
+          "trials": 8
+        }
+      ],
+      "clump4": [
+        {
+          "k": 4,
+          "rho": 0.1,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 4,
+          "rho": 0.15,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 4,
+          "rho": 0.2,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 4,
+          "rho": 0.25,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 4,
+          "rho": 0.3,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 4,
+          "rho": 0.35,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "k": 4,
+          "rho": 0.4,
+          "unsat": 8,
+          "trials": 8
+        }
+      ]
+    },
+    "N80": {
+      "sturm": [
+        {
+          "g": 2,
+          "rho": 0.4198,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 3,
+          "rho": 0.2957,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 4,
+          "rho": 0.2282,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 5,
+          "rho": 0.1858,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 6,
+          "rho": 0.1567,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 8,
+          "rho": 0.1193,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 10,
+          "rho": 0.0963,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 14,
+          "rho": 0.0695,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "g": 20,
+          "rho": 0.0491,
+          "unsat": 6,
+          "trials": 6
+        }
+      ],
+      "rand": [
+        {
+          "rho": 0.05,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "rho": 0.1,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "rho": 0.15,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "rho": 0.2,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "rho": 0.25,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "rho": 0.3,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "rho": 0.35,
+          "unsat": 8,
+          "trials": 8
+        },
+        {
+          "rho": 0.4,
+          "unsat": 8,
+          "trials": 8
+        }
+      ],
+      "clump2": [
+        {
+          "k": 2,
+          "rho": 0.1,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 2,
+          "rho": 0.15,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 2,
+          "rho": 0.2,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 2,
+          "rho": 0.25,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 2,
+          "rho": 0.3,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 2,
+          "rho": 0.35,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 2,
+          "rho": 0.4,
+          "unsat": 2,
+          "trials": 6
+        }
+      ],
+      "clump4": [
+        {
+          "k": 4,
+          "rho": 0.1,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 4,
+          "rho": 0.15,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 4,
+          "rho": 0.2,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 4,
+          "rho": 0.25,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 4,
+          "rho": 0.3,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 4,
+          "rho": 0.35,
+          "unsat": 6,
+          "trials": 6
+        },
+        {
+          "k": 4,
+          "rho": 0.4,
+          "unsat": 5,
+          "trials": 6
+        }
+      ]
+    }
+  },
+  "macro_holes_2C": {
+    "WH_N128_a89": {
+      "1hole_mid": [
+        {
+          "w": 0.05,
+          "lin_rem": 0.0547,
+          "sat": false
+        },
+        {
+          "w": 0.1,
+          "lin_rem": 0.1016,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1484,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.2031,
+          "sat": true
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.25,
+          "sat": true
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2891,
+          "sat": true
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3438,
+          "sat": true
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3906,
+          "sat": true
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4453,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4922,
+          "sat": true
+        },
+        {
+          "w": 0.55,
+          "lin_rem": 0.5469,
+          "sat": true
+        }
+      ],
+      "2holes_sep": [
+        {
+          "w": 0.1,
+          "lin_rem": 0.1016,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1484,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.1953,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.2578,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2969,
+          "sat": false
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3516,
+          "sat": true
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3906,
+          "sat": true
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4453,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4922,
+          "sat": true
+        },
+        {
+          "w": 0.55,
+          "lin_rem": 0.5391,
+          "sat": true
+        }
+      ],
+      "4holes_sep": [
+        {
+          "w": 0.1,
+          "lin_rem": 0.1016,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1406,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.2031,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.2578,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2891,
+          "sat": false
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3516,
+          "sat": false
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3984,
+          "sat": true
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4453,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.5,
+          "sat": true
+        }
+      ]
+    },
+    "WH_N256_a89": {
+      "1hole_mid": [
+        {
+          "w": 0.05,
+          "lin_rem": 0.0508,
+          "sat": false
+        },
+        {
+          "w": 0.1,
+          "lin_rem": 0.0977,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1484,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.1992,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.2461,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.293,
+          "sat": true
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3438,
+          "sat": true
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3906,
+          "sat": true
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4453,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4922,
+          "sat": true
+        },
+        {
+          "w": 0.55,
+          "lin_rem": 0.543,
+          "sat": true
+        }
+      ],
+      "2holes_sep": [
+        {
+          "w": 0.1,
+          "lin_rem": 0.1016,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1523,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.1953,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.25,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2969,
+          "sat": false
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3516,
+          "sat": false
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3945,
+          "sat": true
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4453,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4922,
+          "sat": true
+        },
+        {
+          "w": 0.55,
+          "lin_rem": 0.543,
+          "sat": true
+        }
+      ],
+      "4holes_sep": [
+        {
+          "w": 0.1,
+          "lin_rem": 0.0977,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1484,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.1992,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.25,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2969,
+          "sat": false
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3477,
+          "sat": false
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3984,
+          "sat": false
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4492,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4961,
+          "sat": true
+        }
+      ]
+    },
+    "LOPEZ_N256_a01": {
+      "1hole_mid": [
+        {
+          "w": 0.05,
+          "lin_rem": 0.0492,
+          "sat": false
+        },
+        {
+          "w": 0.1,
+          "lin_rem": 0.0947,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1439,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.1932,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.2386,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2841,
+          "sat": true
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3333,
+          "sat": true
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3788,
+          "sat": true
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4318,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4773,
+          "sat": true
+        },
+        {
+          "w": 0.55,
+          "lin_rem": 0.5265,
+          "sat": true
+        }
+      ],
+      "2holes_sep": [
+        {
+          "w": 0.1,
+          "lin_rem": 0.0985,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1477,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.1894,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.2424,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2879,
+          "sat": false
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3409,
+          "sat": false
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3826,
+          "sat": true
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4318,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4773,
+          "sat": true
+        },
+        {
+          "w": 0.55,
+          "lin_rem": 0.5265,
+          "sat": true
+        }
+      ],
+      "4holes_sep": [
+        {
+          "w": 0.1,
+          "lin_rem": 0.0947,
+          "sat": false
+        },
+        {
+          "w": 0.15,
+          "lin_rem": 0.1439,
+          "sat": false
+        },
+        {
+          "w": 0.2,
+          "lin_rem": 0.1932,
+          "sat": false
+        },
+        {
+          "w": 0.25,
+          "lin_rem": 0.2424,
+          "sat": false
+        },
+        {
+          "w": 0.3,
+          "lin_rem": 0.2879,
+          "sat": false
+        },
+        {
+          "w": 0.35,
+          "lin_rem": 0.3371,
+          "sat": false
+        },
+        {
+          "w": 0.4,
+          "lin_rem": 0.3864,
+          "sat": false
+        },
+        {
+          "w": 0.45,
+          "lin_rem": 0.4356,
+          "sat": true
+        },
+        {
+          "w": 0.5,
+          "lin_rem": 0.4811,
+          "sat": true
+        }
+      ]
+    }
+  },
+  "elapsed_s": 214.2
+}

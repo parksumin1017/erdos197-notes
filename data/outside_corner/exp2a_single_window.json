@@ -1,0 +1,343 @@
+{
+  "N128": {
+    "sturm": [
+      {
+        "g": 2,
+        "rho": 0.4198,
+        "unsat_unprot": 0,
+        "unsat_prot": 0,
+        "trials": 12
+      },
+      {
+        "g": 3,
+        "rho": 0.2957,
+        "unsat_unprot": 1,
+        "unsat_prot": 9,
+        "trials": 12
+      },
+      {
+        "g": 4,
+        "rho": 0.2282,
+        "unsat_unprot": 1,
+        "unsat_prot": 9,
+        "trials": 12
+      },
+      {
+        "g": 5,
+        "rho": 0.1858,
+        "unsat_unprot": 4,
+        "unsat_prot": 10,
+        "trials": 12
+      },
+      {
+        "g": 6,
+        "rho": 0.1567,
+        "unsat_unprot": 8,
+        "unsat_prot": 11,
+        "trials": 12
+      },
+      {
+        "g": 8,
+        "rho": 0.1193,
+        "unsat_unprot": 8,
+        "unsat_prot": 11,
+        "trials": 12
+      },
+      {
+        "g": 10,
+        "rho": 0.0963,
+        "unsat_unprot": 9,
+        "unsat_prot": 11,
+        "trials": 12
+      },
+      {
+        "g": 12,
+        "rho": 0.0808,
+        "unsat_unprot": 11,
+        "unsat_prot": 12,
+        "trials": 12
+      },
+      {
+        "g": 16,
+        "rho": 0.061,
+        "unsat_unprot": 11,
+        "unsat_prot": 12,
+        "trials": 12
+      },
+      {
+        "g": 24,
+        "rho": 0.041,
+        "unsat_unprot": 11,
+        "unsat_prot": 12,
+        "trials": 12
+      },
+      {
+        "g": 40,
+        "rho": 0.0248,
+        "unsat_unprot": 12,
+        "unsat_prot": 12,
+        "trials": 12
+      }
+    ],
+    "rand": [
+      {
+        "rho": 0.01,
+        "unsat_unprot": 16,
+        "unsat_prot": 16,
+        "trials": 16
+      },
+      {
+        "rho": 0.03,
+        "unsat_unprot": 16,
+        "unsat_prot": 16,
+        "trials": 16
+      },
+      {
+        "rho": 0.05,
+        "unsat_unprot": 16,
+        "unsat_prot": 16,
+        "trials": 16
+      },
+      {
+        "rho": 0.08,
+        "unsat_unprot": 13,
+        "unsat_prot": 16,
+        "trials": 16
+      },
+      {
+        "rho": 0.12,
+        "unsat_unprot": 7,
+        "unsat_prot": 16,
+        "trials": 16
+      },
+      {
+        "rho": 0.16,
+        "unsat_unprot": 8,
+        "unsat_prot": 15,
+        "trials": 16
+      },
+      {
+        "rho": 0.2,
+        "unsat_unprot": 5,
+        "unsat_prot": 13,
+        "trials": 16
+      },
+      {
+        "rho": 0.25,
+        "unsat_unprot": 4,
+        "unsat_prot": 14,
+        "trials": 16
+      },
+      {
+        "rho": 0.3,
+        "unsat_unprot": 4,
+        "unsat_prot": 12,
+        "trials": 16
+      },
+      {
+        "rho": 0.35,
+        "unsat_unprot": 1,
+        "unsat_prot": 10,
+        "trials": 16
+      }
+    ],
+    "clump2": [
+      {
+        "k": 2,
+        "rho": 0.04,
+        "unsat_unprot": 11,
+        "unsat_prot": 12,
+        "trials": 12
+      },
+      {
+        "k": 2,
+        "rho": 0.08,
+        "unsat_unprot": 9,
+        "unsat_prot": 11,
+        "trials": 12
+      },
+      {
+        "k": 2,
+        "rho": 0.12,
+        "unsat_unprot": 8,
+        "unsat_prot": 12,
+        "trials": 12
+      },
+      {
+        "k": 2,
+        "rho": 0.16,
+        "unsat_unprot": 5,
+        "unsat_prot": 10,
+        "trials": 12
+      },
+      {
+        "k": 2,
+        "rho": 0.2,
+        "unsat_unprot": 0,
+        "unsat_prot": 7,
+        "trials": 12
+      },
+      {
+        "k": 2,
+        "rho": 0.25,
+        "unsat_unprot": 0,
+        "unsat_prot": 6,
+        "trials": 12
+      },
+      {
+        "k": 2,
+        "rho": 0.3,
+        "unsat_unprot": 2,
+        "unsat_prot": 6,
+        "trials": 12
+      },
+      {
+        "k": 2,
+        "rho": 0.35,
+        "unsat_unprot": 0,
+        "unsat_prot": 7,
+        "trials": 12
+      }
+    ],
+    "clump4": [
+      {
+        "k": 4,
+        "rho": 0.04,
+        "unsat_unprot": 11,
+        "unsat_prot": 12,
+        "trials": 12
+      },
+      {
+        "k": 4,
+        "rho": 0.08,
+        "unsat_unprot": 10,
+        "unsat_prot": 12,
+        "trials": 12
+      },
+      {
+        "k": 4,
+        "rho": 0.12,
+        "unsat_unprot": 9,
+        "unsat_prot": 11,
+        "trials": 12
+      },
+      {
+        "k": 4,
+        "rho": 0.16,
+        "unsat_unprot": 7,
+        "unsat_prot": 10,
+        "trials": 12
+      },
+      {
+        "k": 4,
+        "rho": 0.2,
+        "unsat_unprot": 3,
+        "unsat_prot": 9,
+        "trials": 12
+      },
+      {
+        "k": 4,
+        "rho": 0.25,
+        "unsat_unprot": 5,
+        "unsat_prot": 9,
+        "trials": 12
+      },
+      {
+        "k": 4,
+        "rho": 0.3,
+        "unsat_unprot": 3,
+        "unsat_prot": 8,
+        "trials": 12
+      },
+      {
+        "k": 4,
+        "rho": 0.35,
+        "unsat_unprot": 0,
+        "unsat_prot": 8,
+        "trials": 12
+      }
+    ]
+  },
+  "N256": {
+    "sturm": [
+      {
+        "g": 2,
+        "rho": 0.4198,
+        "unsat_unprot": 0,
+        "unsat_prot": 2,
+        "trials": 6
+      },
+      {
+        "g": 3,
+        "rho": 0.2957,
+        "unsat_unprot": 0,
+        "unsat_prot": 5,
+        "trials": 6
+      },
+      {
+        "g": 4,
+        "rho": 0.2282,
+        "unsat_unprot": 1,
+        "unsat_prot": 5,
+        "trials": 6
+      },
+      {
+        "g": 5,
+        "rho": 0.1858,
+        "unsat_unprot": 4,
+        "unsat_prot": 6,
+        "trials": 6
+      },
+      {
+        "g": 6,
+        "rho": 0.1567,
+        "unsat_unprot": 3,
+        "unsat_prot": 6,
+        "trials": 6
+      },
+      {
+        "g": 8,
+        "rho": 0.1193,
+        "unsat_unprot": 3,
+        "unsat_prot": 6,
+        "trials": 6
+      },
+      {
+        "g": 10,
+        "rho": 0.0963,
+        "unsat_unprot": 5,
+        "unsat_prot": 6,
+        "trials": 6
+      },
+      {
+        "g": 12,
+        "rho": 0.0808,
+        "unsat_unprot": 6,
+        "unsat_prot": 6,
+        "trials": 6
+      },
+      {
+        "g": 16,
+        "rho": 0.061,
+        "unsat_unprot": 6,
+        "unsat_prot": 6,
+        "trials": 6
+      },
+      {
+        "g": 24,
+        "rho": 0.041,
+        "unsat_unprot": 6,
+        "unsat_prot": 6,
+        "trials": 6
+      },
+      {
+        "g": 40,
+        "rho": 0.0248,
+        "unsat_unprot": 6,
+        "unsat_prot": 6,
+        "trials": 6
+      }
+    ]
+  },
+  "elapsed_s": 434.93
+}

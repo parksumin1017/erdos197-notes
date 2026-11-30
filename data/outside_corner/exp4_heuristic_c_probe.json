@@ -1,0 +1,1382 @@
+[
+  {
+    "name": "d30_sturm34_IN",
+    "rho": 0.3,
+    "desc": "gap {3,4} stationary Sturmian (INSIDE c\u2713)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 4,
+        "kill_sat": 0,
+        "total_unsat": 4,
+        "sat_surv": 11
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 6,
+        "by_d": {
+          "d1": "no_anchor",
+          "d2": "no_anchor",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 1,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 0,
+        "kill_sat": 15,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 3,
+        "tested": 17,
+        "detail": {
+          "q4_h9": "3/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/5"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_gap2_mix",
+    "rho": 0.3,
+    "desc": "gap {2,4,4} random (gap 2 only, c\u2717)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 4,
+        "kill_sat": 11,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 5,
+        "tested": 6,
+        "by_d": {
+          "d1": "no_anchor",
+          "d2": "2/3",
+          "d3": "no_anchor",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 1,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 1,
+        "tested": 10,
+        "detail": {
+          "q4_h9": "1/2",
+          "q8_h10": "0/4",
+          "q8_h11": "0/4"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 9,
+        "kill_sat": 6,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 6,
+        "tested": 16,
+        "detail": {
+          "q4_h9": "2/4",
+          "q8_h10": "4/8",
+          "q8_h11": "0/4"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_bernoulli",
+    "rho": 0.3,
+    "desc": "i.i.d. Bernoulli(0.30) (gap 1, c\u2717)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 0,
+        "kill_sat": 14,
+        "total_unsat": 14,
+        "sat_surv": 1
+      },
+      "far_win": {
+        "unsat": 1,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "1/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 16,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/6",
+          "q8_h11": "0/6"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 3,
+        "kill_sat": 12,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 4,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "3/4",
+          "q8_h10": "0/8",
+          "q8_h11": "1/6"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_clump2",
+    "rho": 0.3,
+    "desc": "clumps k=2, Sturmian gaps (gap 1, c\u2717)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 0,
+        "total_unsat": 1,
+        "sat_surv": 14
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 3,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "no_anchor",
+          "d3": "no_anchor",
+          "d4": "no_anchor"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "0/7"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 13,
+        "total_unsat": 14,
+        "sat_surv": 1
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 2,
+        "tested": 16,
+        "detail": {
+          "q4_h9": "2/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/4"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_clump4",
+    "rho": 0.3,
+    "desc": "clumps k=4, Sturmian gaps (gap 1, c\u2717)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 2,
+        "kill_sat": 0,
+        "total_unsat": 2,
+        "sat_surv": 13
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 9,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "no_anchor"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "0/7"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 6,
+        "kill_sat": 9,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 3,
+        "tested": 16,
+        "detail": {
+          "q4_h9": "3/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/4"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_clump8",
+    "rho": 0.3,
+    "desc": "clumps k=8, Sturmian gaps (gap 1, c\u2717)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 4,
+        "kill_sat": 0,
+        "total_unsat": 4,
+        "sat_surv": 11
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 7,
+        "kill_sat": 8,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 4,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "4/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_clump16",
+    "rho": 0.3,
+    "desc": "clumps k=16, Sturmian gaps (gap 1, c\u2717)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 6,
+        "kill_sat": 0,
+        "total_unsat": 6,
+        "sat_surv": 9
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 7,
+        "kill_sat": 8,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 4,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "4/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_shrink_t",
+    "rho": 0.3,
+    "desc": "shrinking arcs m(t)=t, rho=0.30 (macro \u0398(2^t/t))",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 0,
+        "kill_sat": 15,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "0/7"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 6,
+        "kill_sat": 9,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 7,
+        "tested": 17,
+        "detail": {
+          "q4_h9": "2/4",
+          "q8_h10": "3/8",
+          "q8_h11": "2/5"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_macro_w006",
+    "rho": 0.3,
+    "desc": "log-Sturmian arcs w~0.06, rho=0.30",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 0,
+        "kill_sat": 14,
+        "total_unsat": 14,
+        "sat_surv": 1
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 0,
+        "kill_sat": 15,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 3,
+        "tested": 12,
+        "detail": {
+          "q4_h9": "3/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/0"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_macro_w012",
+    "rho": 0.3,
+    "desc": "log-Sturmian arcs w~0.12, rho=0.30",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 2,
+        "kill_sat": 11,
+        "total_unsat": 13,
+        "sat_surv": 2
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 6,
+        "kill_sat": 9,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 4,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "4/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d30_macro_w022",
+    "rho": 0.3,
+    "desc": "log-Sturmian arcs w~0.22, rho=0.30",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 10,
+        "total_unsat": 11,
+        "sat_surv": 4
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 6,
+        "kill_sat": 9,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_bernoulli",
+    "rho": 0.5,
+    "desc": "i.i.d. Bernoulli(0.50) (gap 1, c\u2717)",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 14,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 11,
+        "tested": 12,
+        "by_d": {
+          "d1": "2/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "0/7"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 14,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 11,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "2/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "0/7"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_clump2",
+    "rho": 0.5,
+    "desc": "balanced Sturmian clumps k={2,3}",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 3,
+        "kill_sat": 0,
+        "total_unsat": 3,
+        "sat_surv": 12
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 2,
+        "kill_sat": 0,
+        "total_unsat": 2,
+        "sat_surv": 13
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 2,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_clump4",
+    "rho": 0.5,
+    "desc": "balanced Sturmian clumps k={4,5}",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 2,
+        "kill_sat": 0,
+        "total_unsat": 2,
+        "sat_surv": 13
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 0,
+        "kill_sat": 0,
+        "total_unsat": 0,
+        "sat_surv": 15
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 2,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_clump8",
+    "rho": 0.5,
+    "desc": "balanced Sturmian clumps k={8,9}",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 2,
+        "kill_sat": 0,
+        "total_unsat": 2,
+        "sat_surv": 13
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 3,
+        "kill_sat": 0,
+        "total_unsat": 3,
+        "sat_surv": 12
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_clump16",
+    "rho": 0.5,
+    "desc": "balanced Sturmian clumps k={16,17}",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 6,
+        "kill_sat": 0,
+        "total_unsat": 6,
+        "sat_surv": 9
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 7,
+        "kill_sat": 0,
+        "total_unsat": 7,
+        "sat_surv": 8
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 0,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_shrink_t",
+    "rho": 0.5,
+    "desc": "shrinking arcs m(t)=t, rho=0.50",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 14,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 2,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "0/7"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 14,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 2,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_macro_w005",
+    "rho": 0.5,
+    "desc": "log-Sturmian arcs w~0.05, rho=0.50",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 1,
+        "kill_sat": 14,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 1,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "1/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 2,
+        "kill_sat": 13,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 10,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "2/3",
+          "d4": "2/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 3,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_macro_w010",
+    "rho": 0.5,
+    "desc": "log-Sturmian arcs w~0.10, rho=0.50",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 3,
+        "kill_sat": 12,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 12,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "3/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 2,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 20,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/8",
+          "q8_h11": "0/8"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 5,
+        "kill_sat": 10,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 11,
+        "tested": 12,
+        "by_d": {
+          "d1": "3/3",
+          "d2": "3/3",
+          "d3": "2/3",
+          "d4": "3/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 2,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 2,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "2/7"
+        }
+      }
+    }
+  },
+  {
+    "name": "d50_macro_w020",
+    "rho": 0.5,
+    "desc": "log-Sturmian arcs w~0.20, rho=0.50",
+    "A": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 5,
+        "kill_sat": 10,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 0,
+        "tested": 12,
+        "by_d": {
+          "d1": "0/3",
+          "d2": "0/3",
+          "d3": "0/3",
+          "d4": "0/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 1,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 18,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/7",
+          "q8_h11": "0/7"
+        }
+      }
+    },
+    "B": {
+      "forall_pair": {
+        "tested": 15,
+        "kill_2346": 2,
+        "kill_sat": 13,
+        "total_unsat": 15,
+        "sat_surv": 0
+      },
+      "far_win": {
+        "unsat": 4,
+        "tested": 12,
+        "by_d": {
+          "d1": "1/3",
+          "d2": "0/3",
+          "d3": "1/3",
+          "d4": "2/3"
+        }
+      },
+      "pi_raw": {
+        "unsat": 2,
+        "tested": 3
+      },
+      "wh_res": {
+        "unsat": 0,
+        "tested": 16,
+        "detail": {
+          "q4_h9": "0/4",
+          "q8_h10": "0/6",
+          "q8_h11": "0/6"
+        }
+      }
+    }
+  }
+]
