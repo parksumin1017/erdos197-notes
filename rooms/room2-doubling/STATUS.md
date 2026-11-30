@@ -1,5 +1,5 @@
 # room2-doubling STATUS
-- 방/세션: 2번 방 (GAP-AFFORD′ #2 DOUBLING-BRIDGE → R15부터 적대적 검증 방) / 갱신: 2026-11-30 11:05 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
+- 방/세션: 2번 방 (GAP-AFFORD′ #2 DOUBLING-BRIDGE → R15부터 적대적 검증 방) / 갱신: 2026-11-30 16:30 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
 
 ## 1. 한 줄 요약
 **역할 전환(R15):** 원래 과제인 DOUBLING-BRIDGE는 음의 결론으로 닫았습니다(`docs/bridge_verdict_ko.md`: Case 2의 숲 사멸 조건은 2배 다리를 강제하지 않음). 이제 이 방은 **다른 방의 사람 증명을 적대적으로 검증하는 방**입니다.
@@ -31,6 +31,19 @@ R18 검증 결과:
   - rot8irr는 Cor. 3 밖이지만 **Gadget F 사정권일 정황이 강합니다.**
   - Sturmian / 무작위 {3,4} 기반 Theorem C는 알려진 도구 모두 밖입니다(진짜 후보).
 - `review/REVIEW_room4_SPLIT.md`: rot8irr 생성기와 축은 OK, R40 UNSAT 창 7개와 ROT4 SAT 6개를 독립 재현했습니다. R41의 최소 반사점은 {35,51,59}입니다.
+
+R19 검증 결과:
+- `review/REVIEW_room1_TAIL.md`: 1번 방 "GAP-RES는 꼬리로 충분" 판독은 **결론 OK, 근거·범위 정정 필요**입니다.
+  - 소비처는 T-TEL″(notes/72 §6)입니다. 가정 [D1+D2]가 "cofinitely many anchors"이고 결론은 "for all large j"이므로 **꼬리(유한 개 예외)면 충분**합니다.
+  - **무한히 많은 척도로는 안 됩니다.** GAP-AFFORD′가 두 옥타브당 1의 밀도를 소비합니다.
+  - 1번 방 근거 1·2(N4, N1/T-PIN)는 무관합니다. 균일 N₀는 D 밖과 짝수 g까지 덮어야 하고, α 조립은 기본 창 N/8에서 소비되므로 실효 문턱은 약 8N₀입니다.
+- 출처 확인: Gadget P/F는 Lopez erdos-195-197-paper 9faf749 **README 진술뿐**(Lean 저장소 비공개)입니다. SCOPE_COR3의 T2·T3와 ROT4 사망(R2-35)을 "출처 미확인 전제"로 낮췄습니다(E17).
+- `review/SCOPE_COR3.md` 확장: T4(main Theorem T3 탑과 깊이 4~7), T5(Proposition W)를 추가했습니다.
+  - T4·T5는 **새로 죽이는 색칠이 없습니다**(det34만 맞고, 나머지는 t = 9 앵커 이점뿐).
+  - 3번 방 sturm34·rand34(seed 1, 2)를 2번 방이 독립 재구현해 **값 단위로 일치**(2^18, 차이 0)함을 확인했습니다. 두 족 모두 축 (a)~(d)를 만족하고 **T1~T5 모두 밖**입니다.
+- `review/SCOPE_LOPEZ_A3.md`: Lopez A3의 8칸 로그 주기 후보는 **(ii) 조건부 제외**입니다.
+  - Case 2에 속하지만, 증명된 Case 2 보조정리로는 죽지 않습니다. 조립 가정 (iii)+(iv)(일반 GAP-AFFORD′)로만 제외됩니다.
+  - 모서리 축 (b)·(c)를 위반하므로 ‴-SPLIT의 정의역 밖입니다. notes/50의 "residue = ‴-SPLIT"은 모서리 위의 잔여입니다(E19).
 
 ## 2. 결과 표
 재현 명령은 `rooms/room2-doubling/code/`에서 실행합니다(python3, `python-sat`, numpy). 결과는 `../data/*.jsonl`에 추가됩니다.
@@ -71,10 +84,15 @@ R18 검증 결과:
 | R2-32 | [검증·오류] 3번 방 R28 "Not covered(감싸는 구멍)"는 거짓: 창 값 비율 2+(42−a)/(a+7M) < 2 (a ≥ 56), X-다수 블록 하나에 늘 창(s=8..200 산술 실패 0; 감싸는 구멍 실제 색칠 496창 위반 0). ⇒ det34 기반 색칠 전부 사멸 = main Corollary 3(q=7, C=0). | PROVED-HUMAN(산술) + 검사 | review/REVIEW_room3_R28.md ③′, K4 | 같음 |
 | R2-33 | [검증] 4번 방 Lemma OCT: OK(M′−2M 항등식 실패 0). Theorem LAT4: OK, main Corollary 3(q=4, C=0)의 재증명이며 그보다 넓지 않음. Addendum 5 §4는 det34 범위를 좁게 적음(틈). | PROVED-HUMAN(대조) | review/REVIEW_room4_OCT.md, K5 | 같음 |
 | R2-34 | SCOPE: Cor. 3 밖 조건(모든 d·고정 앵커에서 a+d[M,2M+6] ⊄ X가 결국 성립) + T2(Gadget P)·T3(Gadget F) 차트 판정표. det34·Theorem C / mod-4 격자 / alt3z 사망(Cor. 3, 증명), rotlin·rotlog 축 (b) 밖. | PROVED-HUMAN(사망 판정) + 계산 | review/SCOPE_COR3.md, data/r18_scope*.json | `python3 r18_scope.py <room4/code> 20 rot8irr,rot4` |
-| R2-35 | ROT4는 두 팀 모두 비permutable(Lopez Corollary P, q=1): t≡0 (mod 4) A, t≡2 B에서 앵커 (46,47)/(57,58)로 Gadget P 배치가 모든 그런 t에 존재(산술 t≤40 실패 0), 실제 배치 정확 SAT UNSAT(A t=8, B t=10). | PROVED-HUMAN (Gadget P [Lean, 'not audited'] 전제) | review/SCOPE_COR3.md §2, data/r18_rot4_gadgetP.json | – |
+| R2-35 | [R19: Gadget P 출처 미확인(README뿐) → 조건부] ROT4는 두 팀 모두 비permutable(Lopez Corollary P, q=1): t≡0 (mod 4) A, t≡2 B에서 앵커 (46,47)/(57,58)로 Gadget P 배치가 모든 그런 t에 존재(산술 t≤40 실패 0), 실제 배치 정확 SAT UNSAT(A t=8, B t=10). | PROVED-HUMAN (Gadget P 전제; R19: 출처 미확인, README 진술뿐) | review/SCOPE_COR3.md §2, data/r18_rot4_gadgetP.json | – |
 | R2-36 | Gadget P(c=8..30,40,60)·Gadget F(c=40..80)를 앵커 먼저 두고 정확 SAT로 독립 확인: 모두 UNSAT, 꼬리 없는 대조는 SAT. | FINITE-UNSAT (정확 판정) | data/r18_gadget_sanity.json | – |
-| R2-37 | rot8irr: 2번 방 재구현 = 4번 방 생성기(2^13까지 차이 0); 축 (a)~(d) 2^20까지 위반 0. 클래스 구간 비 ≤ 1.825는 2^13까지만(블록 14: 비 2.0, ASPLIT m=12,16 위반 1회). Gadget F 배치 A t=10..20 전 다수 블록, B 11,13,17,21; 위상 공간 A 83%·B 44%. | EMPIRICAL (Gadget F 사정권 정황) | review/REVIEW_room4_SPLIT.md ①, data/r18_rot8_*.json | `python3 r18_rot8_phase.py 21 24` |
+| R2-37 | rot8irr: 2번 방 재구현 = 4번 방 생성기(2^13까지 차이 0); 축 (a)~(d) 2^20까지 위반 0. 클래스 구간 비 ≤ 1.825는 2^13까지만(블록 14: 비 2.0, ASPLIT m=12,16 위반 1회). Gadget F 배치 A t=10..20 전 다수 블록, B 11,13,17,21; 위상 공간 A 83%·B 44%. | EMPIRICAL (Gadget F 사정권 정황; R19: Gadget F 출처 미확인) | review/REVIEW_room4_SPLIT.md ①, data/r18_rot8_*.json | `python3 r18_rot8_phase.py 21 24` |
 | R2-38 | 4번 방 R40 UNSAT 창 7개(h=9 A seam, B sub2 r0·r1; h=10 A sub4 r0·r2·r3; h=11 B sub8 r3) 독립 재판정 UNSAT, 대비 3개와 ROT4 대조 6개 SAT. R41: Π {11,35,51,59} UNSAT, 최소 반사점 {35,51,59}(차트 {4,6,7}). | FINITE-UNSAT / SAT (독립 인코더) | review/REVIEW_room4_SPLIT.md ②③, data/r18_split_windows.jsonl | `python3 r18_split_windows.py <room4/code> all` |
+| R2-39 | 1번 방 꼬리 판독: 조립은 CI(m)/GAP-RES를 cofinite 척도에서만 소비(T-TEL″ notes/72 §6, notes/50 §5 "every large anchor"). 무한히 많은 척도로는 불충분(AFFORD′의 밀도). 균일 N₀는 GAP-RES 전체(D 밖·짝수 g·sub-pool)를 덮어야 하고 α 조립 실효 문턱 ≈ 8N₀(기본 창 N/8). | PROVED-HUMAN(원문 판독) | review/REVIEW_room1_TAIL.md | – |
+| R2-40 | Gadget P/Cor P/Gadget F 출처 = Lopez erdos-195-197-paper 9faf749 README Addendum 2·3(mission 7), Lean 저장소 erdos-197-gadget-p 비공개. T2·T3 → "출처 미확인", R2-35(ROT4 사망) → 출처 미확인 정리 전제. | 출처 확인 | review/SCOPE_COR3.md §0, ERRATA E17 | – |
+| R2-41 | SCOPE T4(Theorem T3 탑 + 깊이 4~7)·T5(Prop W) 판정(2^18, 15개 색칠): 새 사살 없음(det34만 지속, 그 밖은 t = 9 앵커 이점). | 계산(유한 범위) | review/SCOPE_COR3.md §2, data/r19_scope_H18.json | `python3 code/r19_scope.py <room4/code> <room3/export> 18` |
+| R2-42 | 3번 방 sturm34·rand34(s1, s2) 독립 재구현이 3번 방 colour()와 2^18까지 값 차이 0. 세 색칠 모두 축 (a)~(d) 충족(s2는 (d) 1회), T1~T5 모두 밖 → 모서리 안의 진짜 후보. | 계산(값 단위 일치) | data/r19_room3_identity.json, data/r19_scope_H18.json | `python3 code/r19_room3_identity.py <room3/export> <room4/code> 18` |
+| R2-43 | Lopez A3 8칸 로그 주기(θ): Case 2(두 팀 모든 블록 Θ(2^t)), 증명된 Case 2 보조정리·T1~T5로 안 죽음, 축 (b)·(c) 구조적 위반 → ‴-SPLIT 정의역 밖, 일반 GAP-AFFORD′로만 조건부 제외(판정 (ii)). notes/50 "residue = ‴-SPLIT"은 모서리 위 잔여(E19). | PROVED-HUMAN(원문 판독) + 계산 | review/SCOPE_LOPEZ_A3.md | – |
 
 제외한 파일:
 - 5MB 초과: 없음. data/ 전체가 4.1MB이고 가장 큰 파일은 cegar20.err(902532 B)입니다.
@@ -109,22 +127,24 @@ R18 검증 결과:
 - 그 밖에 9차까지의 기각 목록(유한 창 장부, NG4 예산 사각형, 주기 W, mod-3 비율만으로 (B) 판정 등): docs/NO_RETRY_ko.md
 
 ## 5. 지금 실행 중인 작업
-없음. R18 계산은 모두 끝났습니다.
+없음. R19 계산은 모두 끝났습니다.
 
-## 6. 다음 태스크 제안 (우선순위순, 최대 3개) — R18 결과에 따라
-1. **rot8irr의 Gadget F 사정권 증명(또는 반증)**
-   - 목표: 블록 모양이 (θ, t mod 4)로 정해지는 큰 척도 극한에서, Gadget F(차트 mod 8, 앵커 1, 2) 배치가 존재하는 θ 집합이 열린 구간을 포함함을 보입니다(칸 배치의 조합 계산). 그러면 등분포로 두 팀 모두 사망입니다.
+## 6. 다음 태스크 제안 (우선순위순, 최대 3개) — R19 결과에 따라
+1. **rot8irr의 Gadget F 손 증명(또는 반증)** (R19 지시로 R20에 진행)
+   - 목표: 큰 척도 극한에서 Gadget F 배치가 존재하는 위상 집합이 열린 구간을 포함함을 보입니다. 그러면 등분포로 사망입니다. T3 출처가 README뿐이므로, 가능하면 Gadget F의 UNSAT을 앵커 먼저 두는 정확 SAT로 매개변수 c 전체에 대해 보강(증명기 형태)합니다.
    - 산출물: 손 증명 또는 반례 위상.
-   - 중단 기준: 극한 모델에서 맞는 θ가 측도 0이면 중단하고, 그 경우 rot8irr를 "알려진 도구 밖"으로 확정합니다.
-   - 자기 평가: 모든 높이에 대한 진술(최전선 후보의 생사)입니다.
-2. **3번 방 Sturmian·무작위 {3,4} 족이 커밋되면 SCOPE 판정과 축 검사**
-   - 목표: §1 조건으로 Cor. 3 / P / F 밖인지 확인합니다. 밖이면 그 족에서 4번 방 R40식 창 시험을 이 방 정확 판정기로 다시 돌립니다.
-   - 산출물: SCOPE 표 갱신, 창 재판정.
-   - 중단 기준: 족마다 판정이 나오면 끝입니다.
-   - 자기 평가: 진짜 후보 족에 대한 첫 정확 자료입니다(유한 사례지만 정보가 있는 쪽).
+   - 중단 기준: 극한 모델에서 맞는 위상이 측도 0이면 중단하고 rot8irr를 "알려진 도구 밖"으로 확정합니다.
+   - 자기 평가: 최전선 후보의 생사에 관한, 모든 높이 진술입니다.
+2. **3번 방 sturm34·rand34에서 창 시험의 정확 재판정**
+   - 목표: T1~T5 밖으로 확정된 두 족에서 4번 방 R40식 창 시험을 이 방 정확 판정기(`r18_decide.py`)로 돌립니다.
+   - 산출물: 창별 SAT/UNSAT 표.
+   - 중단 기준: 족마다 대표 높이 3개씩 판정되면 끝입니다.
+   - 자기 평가: 유한 사례지만 정보가 있는 쪽의 첫 정확 자료입니다.
 3. **보류 검증(4번 방 LB / GP / VC-long, 3번 방 Prop N / P)** — 대상 색칠이 SCOPE 표의 어느 칸인지부터 확인한 뒤 진행합니다.
 
 ## 7. 다른 방과의 접점
+- 1번 방에 줄 것 (R19): 꼬리 판독 정정 조건(E20, REVIEW_room1_TAIL §5).
+- 3·4번 방에 줄 것 (R19): Gadget P/F 출처 미확인 표기, "residue = ‴-SPLIT"의 범위(E17·E19); 3번 방 sturm34·rand34 값 일치와 T1~T5 밖 판정.
 - 4번 방에 줄 것 (R17 추가): LAT4는 Cor. 3 재증명, §4의 det34 범위 정정(E12).
 - 3번 방에 줄 것 (R17 추가): R28 'Not covered' 오류와 det34 전부 사멸(E11).
 - 4번 방에 줄 것:
@@ -140,6 +160,7 @@ R18 검증 결과:
   - 정정에 대한 각 방의 수용 여부.
 
 ## 8. PM 질문 답변
+(R19 지시: 0 → pm/KNOWN_RESULTS §C′ 확인(main Theorem T3·Prop W를 T4·T5로 사용, Gadget P/F 출처 질문에 답함), 1 → review/REVIEW_room1_TAIL.md, 2 → SCOPE_COR3 §0 + ERRATA E17, 3 → SCOPE_COR3 §2 + R2-41·42, 4 → review/SCOPE_LOPEZ_A3.md, 5 보류 → §6-1·3.)
 (R18 지시: 1 → review/SCOPE_COR3.md, 2 → review/REVIEW_room4_SPLIT.md, 3 보류 → §6-3.)
 (R17 지시: 0 → REVIEW_room3_R28.md §0(W2 = Cor. 3 사례, 제안 1 취소), 1 → REVIEW_room3_R28.md, 2 → REVIEW_room4_OCT.md(LAT4 = Cor. 3 재증명), 3 보류 → §6-2.)
 (R16 지시: 1 → review/ERRATA.md, 2 → review/REVIEW_room3_R23.md, 3 보류 → §6-3, 4 → §6.)

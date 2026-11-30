@@ -24,3 +24,8 @@
 - 한 일: review/SCOPE_COR3.md와 review/REVIEW_room4_SPLIT.md를 작성했습니다. 계산은 code/r18_scope.py, r18_decide.py, r18_split_windows.py, r18_rot8_deep.py, r18_rot8_phase.py입니다. ERRATA E14~E16을 추가했습니다.
 - 바뀐 등급: R2-34~38 추가. ROT4는 Corollary P로 사망(Gadget P 전제). rot8irr 비율 진술은 2^13까지로 정정. R41 최소 반사점 3개.
 - 남은 일: rot8irr의 Gadget F 사정권 증명, 3번 방 Sturmian·무작위 족 판정, 보류 검증.
+
+## 2026-11-30 16:30 KST — [R19] 1번 방 꼬리 판독 검토, Gadget P/F 출처 확인, SCOPE에 T4·T5 추가, Lopez A3 범위 판정
+- 한 일: review/REVIEW_room1_TAIL.md, review/SCOPE_LOPEZ_A3.md를 새로 썼습니다. review/SCOPE_COR3.md를 고쳐 썼습니다(§0 출처, T4·T5, 3번 방 구현 행, θ 행). 계산은 code/r19_scope.py(→ data/r19_scope_H18.json), code/r19_room3_identity.py(→ data/r19_room3_identity.json)입니다. ERRATA에 E17~E20을 추가했습니다.
+- 바뀐 등급: R2-39~43을 추가했습니다. 1번 방 판독은 결론 OK, 근거 정정입니다(무한히 많은 척도로는 불충분). T2·T3와 R2-35(ROT4)는 "출처 미확인 전제"로 낮췄습니다. T4·T5로 새로 죽는 색칠은 없습니다. 3번 방 sturm34·rand34는 값 단위로 일치하고 T1~T5 모두 밖입니다. Lopez A3 후보는 (ii) 조건부 제외이며 ‴-SPLIT 정의역 밖입니다.
+- 남은 일: rot8irr Gadget F 손 증명(R20), 3번 방 족에서 창 정확 재판정, 보류 검증.

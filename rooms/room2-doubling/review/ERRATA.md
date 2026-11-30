@@ -21,6 +21,10 @@
 | E14 | 대조군 ROT4의 해석 — 3번 방(e26 이후 대조), 4번 방 R38·R40("ROT4 전부 통과"), Kasel notes/74 L1′ | ROT4는 Lopez Corollary P(q=1)로 두 팀 모두 죽습니다. t≡0 (mod 4)에서 A가 [2^t+1, 1.5·2^t]와 O_{t−1}의 첫 4분 구간을 가지므로 앵커 (46, 47)로 Gadget P 배치가 모든 그런 t에 들어갑니다. B는 t≡2, 앵커 (57, 58). 실제 배치 정확 SAT UNSAT. | "ROT4는 '살아 있는 대조'가 아니라 창 도구가 놓치는 죽은 색칠(Gadget P 전제)" | 3·4번 방의 대조 해석 전반 | 미반영 (R18 신규) |
 | E15 | 4번 방 R39 "d ≤ 16 클래스 구간 비 ≤ 1.825(차트 밖)", R40·R41 "최전선 첫 후보" | 비율 진술은 2^13까지만 맞습니다(2^20: 블록 14에서 비율 2.0, ASPLIT m=12,16 위반). rot8irr는 Gadget F 배치를 자주 가집니다(위상 공간 A 83%, B 44%). | "R39: '2^13까지'; R40·R41: Gadget F 사정권 판정 전까지 '후보' 해석 보류" | 4번 방 STATUS §1, §8 | 미반영 (R18 신규) |
 | E16 | 4번 방 R41 h=11 B sub8 r3의 "쓰인 Π {11,35,51,59}" | 모든 AP를 쓸 때 반사점 최소 집합은 {35,51,59}(차트 {4,6,7})입니다. MUS가 유일하지 않습니다. | "최소 반사점 3개 {35,51,59}" | 4번 방 Conjecture W-H(\|R\| ≥ 3) 근거 | 미반영 (R18 신규) |
+| E17 | 2번 방 자기 정정 — SCOPE_COR3(R18) §1 T2·T3 등급, STATUS R2-35·R2-37 | Gadget P / Corollary P, Gadget F의 출처는 Lopez erdos-195-197-paper @ 9faf749 README(Addendum 2 행 342–348, Addendum 3 mission 7 행 354–359)의 진술뿐입니다. Lean 저장소(erdos-197-gadget-p)는 비공개라 정리 이름·코드를 확인할 수 없습니다. R18은 "Lean"으로 적었습니다. | "T2·T3: 출처 미확인(README 진술, Lean 비공개), 2번 방 정확 SAT로 작은 c만 확인. ROT4 사망은 이 전제의 조건부" | 2번 방 SCOPE_COR3·REVIEW_room4_SPLIT, E14(ROT4 문구), pm/KNOWN_RESULTS §C′ | **반영됨** (R19) |
+| E18 | 2번 방 자기 정정 — SCOPE_COR3(R18) "Sturmian / 무작위 {3,4} 기반" 두 행 | 그 두 행은 2번 방 변형(ε = 1/10, 위상 B 0.3, 다른 시작점·난수열)이었고 3번 방 구현(d40ff66)과 값이 29.6% / 38.7% 다릅니다. 판정(알려진 도구 밖)은 3번 방 구현에서도 같습니다(T1~T5, 값 단위 재구현 차이 0). | "R18 행을 '2번 방 변형'으로 표기하고 3번 방 sturm34·rand34(seed 1, 2) 행을 따로 둠" | 없음(판정 불변) | **반영됨** (R19) |
+| E19 | Kasel notes/50 §6 행 356 GAP-AFFORD′ "residue = GAP-AFFORD‴-SPLIT"(그리고 notes/82 §5 "Proposed rename") | 잔여는 SPLIT **모서리 위의** 잔여입니다. 모서리의 축 (c)는 notes/46 §5 Dodger shape **휴리스틱**의 (iii)이며 증명된 환원이 아닙니다. 모서리 밖 Case 2 색칠(예: Lopez A3 8칸 로그 주기, 축 (b)·(c) 위반)은 여전히 일반 GAP-AFFORD′에 걸립니다. | "residue on the dodger corner = ‴-SPLIT; 조립 가정 (iv)는 일반 GAP-AFFORD′" | 1·3·4번 방이 '‴-SPLIT만 닫으면 된다'로 읽는 곳 전부; 2번 방 SCOPE_LOPEZ_A3 | 외부 저장소(수정 불가) — 방들에 해석 주의로 전달 |
+| E20 | 1번 방 STATUS §8 Q2(44f241f) 근거 1·2 | 결론(꼬리로 충분)은 맞지만 근거 1(N4)·2(N1/T-PIN, Case 1의 원리)는 무관하고, 2를 따르면 "무한히 많은 척도면 된다"는 틀린 결론이 나옵니다. 또 균일 N₀는 D 밖과 짝수 g까지 덮어야 하며 α 조립의 실효 문턱은 약 8N₀입니다. | REVIEW_room1_TAIL §5의 한 줄 문구 | 1번 방 §4 "N ∈ [141, 400) 중단"(중간 구간 중단은 OK, 영역 문제는 중단 대상 아님) | 미반영 (R19 신규) |
 
 ## 각 방에 보낼 한 줄 수정 문구 (PM이 그대로 붙임)
 - **3번 방:**
@@ -30,3 +34,7 @@
 - **[R18] 4번 방 추가 문구:** review/REVIEW_room4_SPLIT.md 끝의 문구 그대로(ROT4 사망, rot8irr의 Gadget F 정황, R39 범위, R41 최소 반사점).
 - **[R18] 3번 방 추가 문구:** "대조군 ROT4는 Lopez Corollary P(q=1)로 두 팀 모두 죽는 색칠이다(2번 방 review/SCOPE_COR3.md: t≡0/2 mod 4, 앵커 46/57, 정확 SAT 확인). 대조 해석을 '창 도구가 놓치는 죽은 색칠'로 고칠 것. 이번 라운드의 Sturmian·무작위 {3,4} 기반 족은 SCOPE_COR3 §1 기준(다수 블록 클래스 단면의 분할, 모든 d ≤ 16 클래스 구간 비 < 4/3)으로 먼저 판정할 것."
 - **2번 방(자기 정정):** bridge_verdict §4의 "ε ≤ 0.093"은 3번 방 정정(ε ≤ 1/12)과 같은 뜻이므로 그대로 둡니다. 판정 R2-15는 국소 밀도(ε 무관)에 근거하므로 영향이 없습니다.
+- **[R19] 1번 방:**
+  > 꼬리 판독 OK. 단 근거는 notes/72 §6(T-TEL″: "cofinitely many anchors", "for all large j")로 바꾸고, N1/T-PIN 근거는 빼 주세요(무한히 많은 척도로는 안 됨: AFFORD′가 두 옥타브당 1의 밀도를 소비). 균일 N₀는 D 밖(q < 0.001N, p ≥ 0.47N, high wing, 정체 모서리)과 짝수 g까지 덮어야 하고, α 조립은 기본 창 N/8에서 소비되므로 실효 문턱은 약 8N₀입니다(review/REVIEW_room1_TAIL.md).
+- **[R19] 3·4번 방 공통:** "Lopez Gadget P/F는 README 진술뿐(Lean 비공개)이므로 그것에 기댄 사망·정황(ROT4, rot8irr)은 '출처 미확인 정리 전제'로 표기. notes/50의 'residue = ‴-SPLIT'은 SPLIT 모서리 위의 잔여이며 조립 가정은 일반 GAP-AFFORD′(review/SCOPE_LOPEZ_A3.md)."
+- **[R19] 3번 방 추가:** "sturm34·rand34(seed 1, 2)는 2번 방 독립 재구현과 값 단위로 일치(2^18, 차이 0)하고, 축 (a)~(d)와 T1~T5(main Theorem T3 탑·Proposition W 포함) 모두 밖입니다."
