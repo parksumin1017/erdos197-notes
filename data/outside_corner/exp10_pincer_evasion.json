@@ -1,0 +1,937 @@
+{
+  "controls": {
+    "ctrl_S1_perm": {
+      "anchor_a": 4,
+      "anchor_d": 1,
+      "w2_unsat": "0/5",
+      "w2_detail": {
+        "48": "SAT",
+        "64": "SAT",
+        "80": "SAT",
+        "100": "SAT",
+        "128": "SAT"
+      },
+      "w3_unsat": "0/4",
+      "w3_detail": {
+        "24": "SAT",
+        "32": "SAT",
+        "48": "SAT",
+        "64": "SAT"
+      },
+      "pi128_O8": "SAT",
+      "pi128_O9": "SKIP",
+      "pi256_O9": "SKIP",
+      "comb_Pi64_128_512": "SAT",
+      "comb_Pi32_160_640": "SAT",
+      "comb_Pi128_256_768": "SAT"
+    },
+    "ctrl_S2_perm": {
+      "anchor_a": 10,
+      "anchor_d": 1,
+      "w2_unsat": "0/5",
+      "w2_detail": {
+        "48": "SAT",
+        "64": "SAT",
+        "80": "SAT",
+        "100": "SAT",
+        "128": "SAT"
+      },
+      "w3_unsat": "0/4",
+      "w3_detail": {
+        "24": "SAT",
+        "32": "SAT",
+        "48": "SAT",
+        "64": "SAT"
+      },
+      "pi128_O8": "SAT",
+      "pi128_O9": "SAT",
+      "pi256_O9": "SAT",
+      "comb_Pi64_128_512": "SAT",
+      "comb_Pi32_160_640": "SAT",
+      "comb_Pi128_256_768": "SAT"
+    }
+  },
+  "results": [
+    {
+      "name": "meso_stair_L3",
+      "desc": "Staircase clumps constant for L=3 octaves then *2^{1.5}",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 7,
+        "min_window_density": 0.4286,
+        "min_block_density": 0.4902,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.0299,
+        "B": 1.0289
+      },
+      "maxR32": {
+        "A": 2.2973,
+        "B": 2.1985
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8191,
+      "sat": {
+        "A": {
+          "anchor_a": 9,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 11,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "2/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 21.7
+    },
+    {
+      "name": "meso_stair_L4",
+      "desc": "Staircase clumps constant for L=4 octaves then *4",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 8,
+        "min_window_density": 0.44,
+        "min_block_density": 0.4844,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.3107,
+        "B": 1.3059
+      },
+      "maxR32": {
+        "A": 2.0706,
+        "B": 2.0865
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8189,
+      "sat": {
+        "A": {
+          "anchor_a": 9,
+          "anchor_d": 1,
+          "w2_unsat": "4/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 11,
+          "anchor_d": 1,
+          "w2_unsat": "4/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 19.2
+    },
+    {
+      "name": "kron_chirp_0005",
+      "desc": "Ultra-slow chirp {x*0.21 + 0.005*log2(x)} < 0.5",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 7,
+        "min_window_density": 0.4444,
+        "min_block_density": 0.4688,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.2036,
+        "B": 1.2158
+      },
+      "maxR32": {
+        "A": 2.4509,
+        "B": 2.5376
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8190,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 3,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 19.6
+    },
+    {
+      "name": "kron_chirp_001",
+      "desc": "Slow chirp {x*0.21 + 0.01*log2(x)} < 0.5",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 7,
+        "min_window_density": 0.451,
+        "min_block_density": 0.4688,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.2055,
+        "B": 1.1907
+      },
+      "maxR32": {
+        "A": 2.4991,
+        "B": 2.5525
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8189,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 3,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 19.4
+    },
+    {
+      "name": "kron_chirp_002",
+      "desc": "Slow chirp {x*0.21 + 0.02*log2(x)} < 0.5",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 7,
+        "min_window_density": 0.4286,
+        "min_block_density": 0.4844,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.2171,
+        "B": 1.1979
+      },
+      "maxR32": {
+        "A": 2.6202,
+        "B": 2.4895
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8188,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "1/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 3,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 18.1
+    },
+    {
+      "name": "kron_chirp_005",
+      "desc": "Chirp {x*0.21 + 0.05*log2(x)} < 0.5",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 8,
+        "min_window_density": 0.4493,
+        "min_block_density": 0.4688,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.2117,
+        "B": 1.1934
+      },
+      "maxR32": {
+        "A": 2.724,
+        "B": 2.6905
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8185,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 3,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 18.5
+    },
+    {
+      "name": "kron_2freq_sum",
+      "desc": "2-frequency quasicrystal ({x/phi}+{x*(sqrt2-1)}) mod 1 < 0.5",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 4,
+        "min_window_density": 0.3261,
+        "min_block_density": 0.4707,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.0265,
+        "B": 1.0304
+      },
+      "maxR32": {
+        "A": 84.9059,
+        "B": 90.2353
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8190,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 16,
+          "anchor_d": 1,
+          "w2_unsat": "0/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "128": "SAT"
+          },
+          "w3_unsat": "0/4",
+          "w3_detail": {
+            "24": "SAT",
+            "32": "SAT",
+            "48": "SAT",
+            "64": "SAT"
+          },
+          "pi128_O8": "SAT",
+          "pi128_O9": "SKIP(271)",
+          "pi256_O9": "SKIP(271)",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "SAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 19.2
+    },
+    {
+      "name": "kron_torus_sin",
+      "desc": "2D torus half-area sin(2pi*x/phi)+sin(2pi*x*(sqrt2-1)) > 0",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 5,
+        "min_window_density": 0.3939,
+        "min_block_density": 0.4062,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.2177,
+        "B": 1.2335
+      },
+      "maxR32": {
+        "A": 1.8146,
+        "B": 1.913
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8188,
+      "sat": {
+        "A": {
+          "anchor_a": 2,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 26,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "UNSAT",
+          "pi128_O9": "UNSAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 18.5
+    },
+    {
+      "name": "meso_pow04_cont",
+      "desc": "Continuous clumps k(t)=floor(2^{0.4t}), no seam flip",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 7,
+        "min_window_density": 0.4407,
+        "min_block_density": 0.4688,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.0317,
+        "B": 1.0303
+      },
+      "maxR32": {
+        "A": 2.0742,
+        "B": 2.0456
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8188,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "SAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 3,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "SAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 18.2
+    },
+    {
+      "name": "meso_t2_cont",
+      "desc": "Continuous clumps k(t)=floor(t^2/4), no seam flip",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 5,
+        "min_window_density": 0.3939,
+        "min_block_density": 0.4375,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.0355,
+        "B": 1.0389
+      },
+      "maxR32": {
+        "A": 1.125,
+        "B": 1.1203
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8189,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "4/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "SAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 3,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "SAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "UNSAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 21.7
+    },
+    {
+      "name": "meso_noflip_sqrt",
+      "desc": "Continuous clumps k(t)=round(2^{t/2}), no seam flip",
+      "axes": {
+        "fails": {
+          "a": 0,
+          "b": 0,
+          "c": 13,
+          "d": 0,
+          "asplit_odd": 0
+        },
+        "worst_b_slack": 6,
+        "min_window_density": 0.4054,
+        "min_block_density": 0.4375,
+        "min_minority_gap": 1
+      },
+      "maxR16": {
+        "A": 1.0422,
+        "B": 1.0404
+      },
+      "maxR32": {
+        "A": 1.0618,
+        "B": 1.0625
+      },
+      "T1_5_ge10": 0,
+      "top_exc_d8": 8184,
+      "sat": {
+        "A": {
+          "anchor_a": 1,
+          "anchor_d": 1,
+          "w2_unsat": "5/5",
+          "w2_detail": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "SAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "SAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        },
+        "B": {
+          "anchor_a": 3,
+          "anchor_d": 1,
+          "w2_unsat": "4/5",
+          "w2_detail": {
+            "48": "SAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "128": "UNSAT"
+          },
+          "w3_unsat": "4/4",
+          "w3_detail": {
+            "24": "UNSAT",
+            "32": "UNSAT",
+            "48": "UNSAT",
+            "64": "UNSAT"
+          },
+          "pi128_O8": "SAT",
+          "pi128_O9": "SAT",
+          "pi256_O9": "SAT",
+          "comb_Pi64_128_512": "UNSAT",
+          "comb_Pi32_160_640": "UNSAT",
+          "comb_Pi128_256_768": "UNSAT"
+        }
+      },
+      "elapsed_s": 19.3
+    }
+  ],
+  "elapsed_s": 242.36
+}

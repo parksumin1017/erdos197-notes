@@ -1,51 +1,61 @@
-# AGY-4 STATUS — 모서리 밖 일반 GAP-AFFORD′ 및 구조적 반례 탐색
+# AGY-4 STATUS — 모서리 밖 일반 GAP-AFFORD′ 및 '집게(Pincer)' 장벽 공략
 
-- **브랜치:** `agy-afford-general` (`main` fc6c74f 기반 새 분기; `main` 직접 푸시 금지, 타 방 폴더 읽기 전용)
-- **갱신일:** 2026-11-30
-- **선행 확인 완료:** `origin/pm:pm/KNOWN_RESULTS.md`(§A′), `origin/room2-doubling:review/SCOPE_LOPEZ_A3.md`·`SCOPE_COR3.md`, `origin/room4-cex:STATUS.md`·`REPORT.md` §17.
-- **상세 보고서:** [`docs/OUTSIDE_CORNER_REPORT.md`](docs/OUTSIDE_CORNER_REPORT.md)
-
----
-
-## 1. 한 줄 요약
-`GAP-AFFORD‴-SPLIT` 모서리 축 `(b)`(창 확산 ≥ 1/4)·`(c)`(소수 간격 ≥ 3)을 의도적으로 위반하는 **33개 모서리 밖 후보**를 체계적으로 구성·검증했다.
-1. `T1~T5`와 `Corollary 3`만으로는 모서리 밖 세 사분면 모두에 **무조건 회피 족**(무리수 Beatty/Sturmian, 수축 호 `shrink_arc`, 0-밀도 수렴 소수 `decay_sparse`)이 존재한다(`PROVED-HUMAN` 명제 1~3 + `H=18, 20` 검증).
-2. **`notes/46 §5` 휴리스틱 판정 (`MACHINE-EXACT`):**
-   - **축 `(b)` (≥ 1/4):** `T1~T5`로 강제되지는 않으나, 2-옥타브 SAT 동역학 기준으로는 방향이 맞고 오히려 느슨하다(분산 먼지 $\rho \le 0.42$ 전 구간 100% UNSAT, 거시 다중 구멍도 총 폭 $0.35\text{--}0.40$까지 UNSAT).
-   - **축 `(c)` (간격 ≥ 3):** **구조적으로 반증(역효과).** 간격 ≥ 3은 다수 밀도를 $\ge 2/3$로 강제해 회피자를 자멸시키며, `(c)`를 깬 균형 50/50 **반원 크로네커·미세 덩어리 족(`kron_*`, `clump2~16`)**은 `T1~T5`, Room 4 `Π-WH`(`q4h10 = 0/4`), 2-앵커 2·3-옥타브(`[M,4M] 0/6`, `[M,8M] 0/8`)를 **양 팀 모두 100% 통과**해 모서리 안 `sturm34`·`rot8b`와 Lopez $\theta$보다 2-앵커 기준으로 더 강하다.
-3. **반례는 미발견 — '집게(Pincer)' 장벽 발견:** 고정 주기 반원 크로네커($\gamma=0$)는 **단일 옥타브 다중 반사점 `Π = X ∩ [1, B]`**($B \gtrsim 4P$, 정확 MUS: 38~42점, **고유 반사점 10개**)에 깨지며($\theta$ 클래스 0과 정확 쌍대), 반대로 `Π128`을 피하는 중간 척도 덩어리 `meso_sqrt`($k(t)\sim 2^{t/2}$)·`meso_2t`는 **2-앵커 `[M, 4M]`/`[M, 8M]`**에 양 팀 전멸한다.
+- **브랜치:** `agy-afford-general` (`main` fc6c74f 기반; `main`·타 방 브랜치 직접 푸시 금지, 타 방 폴더 읽기 전용)
+- **갱신일:** 2026-11-30 (Round 2 완료)
+- **역할 분리 확인:** 분산 먼지 `Bernoulli(p)`·`W_dom(M)`·`sturm34`($q=1$) 확률/엔트로피 경로는 AGY-3 전담; 이 방(AGY-4)은 모서리 밖 균형 50/50 체제와 '집게(Pincer)' 장벽 양축 공략 전담.
+- **선행 확인 완료:** `origin/pm:pm/KNOWN_RESULTS.md`·`PROGRESS_full.md`, `origin/main:case2_frontier.md`, `origin/agy-lopez-audit:review/AUDIT_LOPEZ_HOLE.md`, `origin/room3-cover:rooms/room3-cover/STATUS.md` §6, `origin/room2-doubling:review/SCOPE_LOPEZ_A3.md`·`SCOPE_COR3.md`, `origin/room4-cex:STATUS.md`·`REPORT.md` §17.
+- **보고서:**
+  - Round 1: [`docs/OUTSIDE_CORNER_REPORT.md`](docs/OUTSIDE_CORNER_REPORT.md) (모서리 밖 33족 탐색, `notes/46 §5` 휴리스틱 (b)(c) 경계)
+  - Round 2: [`docs/PINCER_ANALYSIS_REPORT.md`](docs/PINCER_ANALYSIS_REPORT.md) (집게 양축 해부, 공선 감김수 핵 정리, `meso_sqrt` MUS, 적대적 틈새 탐색)
 
 ---
 
-## 2. 핵심 결과 요약표
+## 1. 한 줄 요약 (Round 1 + Round 2 통합)
+
+1. **Round 1 요약:** 모서리 축 `(b)`(≥ 1/4)·`(c)`(간격 ≥ 3) 밖에서 `T1~T5`와 `Corollary 3`을 무조건 회피하는 족들(명제 1~3)을 제시하고, `notes/46 §5` 휴리스틱 `(b)`는 동역학적으로 느슨하며 `(c)`는 오히려 회피자에게 역효과임을 밝혔다. 균형 50/50 모서리 밖 최전선이 **1축(`Π_B`)**과 **2축(2-앵커 `[M,4M]`/`[M,8M]`)**의 집게에 걸려 있음을 발견했다.
+2. **Round 2 핵심 돌파구 — 공선 감김수 핵 정리 (`PROVED-HUMAN` + 비-SAT 4-옥타브 직접 검증):**
+   - 임의의 무리수 $\alpha \in (0,1)$의 반원 크로네커 집합 $S(\alpha) = \{x \in \mathbb{Z}^+ : \{x\alpha\} < 1/2\}$(및 여집합 $B$)와 임의의 유한 반사점 집합 $R \subset S(\alpha)$에 대해, 점집합 $\{(r, N(r)) : r \in R\} \subset \mathbb{Z}^2$ ($N(x) = \lfloor x\alpha \rfloor$)가 **공선(collinear)**이면(특히 **모든 $|R| \le 2$** 및 공선 3-점 `{1,3,5}` in `kron_sqrt2`, 단일 덩어리 `{1..15}` in `kron_0032`), `Lemma 4a`의 양의 정수 핵 $w(x) = px + qN(x) + c > 0$이 존재해 **$R$을 먼저 둔 어떤 큰 유한 창 $P \subset S(\alpha) \cap [X_0(R), \infty)$도 무조건 SAT**임을 8줄 손 증명으로 증명했다.
+   - **결정적 함의:** **어떤 2-앵커 고정 차트 도구(`T1~T5`, `W-H`, `Theorem T3`, `Conjecture T∞`, `case2_frontier §6` 구간-사슬 포함)도 $S(\alpha)$를 영원히 죽일 수 없다.** 일반 `GAP-AFFORD′`의 해법은 **본질적으로 $\ge 3$개의 비공선 반사점**을 필요로 한다.
+3. **Round 2 집게 양축 판정 (`MACHINE-EXACT`, 음성 대조군 $S_1, S_2$ 오탐 0건):**
+   - **집게 1축 ($M$-스케일링, 임무 1):**
+     - **단일 옥타브 $(M, 2M]$:** 임계 반사점 상한 $B^*(\alpha)$ 이상(`kron_invphi`·`kron_sqrt2` $B \ge 64$, `kron_021` $B \ge 96$)에서는 **Branch (A) 성립** — 고정 $B$로 $M = 512$ ($M/B = 8\text{--}10.7$)까지 양 팀 **100% UNSAT 유지** (`n_refs`는 7~11개 상수로 포화, 위상 $\{-r\alpha \bmod 1\}$이 $(1/2, 1]$을 촘촘히 덮어 바닥 띠 $(M, M+B/2]$ 전 위상을 역행 강제).
+     - **2-옥타브 $(M, 4M]$ (더 날카로운 판본):** **단 $B = 8$ (또는 최초의 비공선 3-반사점 `|R|=3`!)만으로 $M = 32 \dots 160$ ($M/B = 20$) 전 구간 `252/252` UNSAT!** (`kron_invphi` `{2,4,5}`, `kron_021` `{1,2,5}`, `kron_sqrt2` `{1,3,5}` SAT → `{1,3,5,6}` UNSAT로 공선성 판정과 100% 일치!)
+   - **집게 2축 (`meso_sqrt`·`meso_2t` 정확 MUS, 임무 2):** **가설 (ii)(옥타브 경계 위상 불일치 코어) 확정.** MUS는 6~12개 짧은 덩어리(`maxR = 1.07~1.17`, 교차-덩어리 AP 75~96%)에 걸쳐 **100% 옥타브 경계 $2^t$를 가로지르며**, 5-모드 통제 절제에서 **같은 $k$를 유지한 채 경계 위상만 리셋(`seam_reset_same_k`)해도 `0/4 SAT` → `4/4 UNSAT`로 즉시 붕괴**함을 증명.
+   - **적대적 틈새 탐색 (임무 3):** 계단형(`meso_stair_L3/L4`), 초저속 표류(`kron_chirp` $c=0.005\dots 0.05$), 2-주파수(`kron_2freq_sum`, `kron_torus_sin`), 비반전 연속 중간척도(`meso_pow04_cont`, `meso_t2_cont`, `meso_noflip_sqrt`) 등 **11개 적대적 균형 50/50 족 전부 `T1~T5=0`이나, 결합 집게(`Π_B + [M, 4M]`)에서 생존자 0건** (`meso_noflip_sqrt`만 단일 옥타브 `Π128`/`Π256`을 양 팀 통과했으나 2-앵커 및 결합 집게에서 전멸).
+
+---
+
+## 2. 누적 핵심 결과표 (Round 1: A1~A7, Round 2: B1~B6)
 
 | 번호 | 항목 | 등급 | 핵심 수치 / 결론 | 근거 파일 |
 |---|---|---|---|---|
-| A1 | 무리수 Beatty·Sturmian·반원 크로네커의 `Cor.3`·`T1~T5` 회피 | `PROVED-HUMAN` + `MACHINE-EXACT` ($H=18,20$) | 고정 $d$ 런 길이 $O_d(1)$ → 비율 $\to 1$; $H=20$에서 `maxR32_hi ≤ 1.019` | `exp0`, `exp1`, `exp5` |
-| A2 | 수축 호 `shrink_arc`($m(t)=t$)의 `Cor.3`·`T1~T5`·전 고정깊이 탑 회피 | `PROVED-HUMAN` + `MACHINE-EXACT` ($H=18,20$) | 간격 1 런 $\Theta(2^t/t) \to \infty$, 최대 비율 $\le 2^{2\max(\rho,1-\rho)/t} \to 1$ (`T1~T5 = 0`) | `exp0`, `exp1`, `exp5` |
-| A3 | 0-밀도 수렴 소수 `decay_sparse`의 `Cor.3`·`T1~T5` 회피 | `PROVED-HUMAN` + `MACHINE-EXACT` ($H=18$) | `min_w = 0.0021`, `T1~T5 = 0` (`T1~T5`는 양의 밀도조차 강제 불가; 단 SAT에서는 다수팀 즉시 사살) | `exp1`, `exp3` |
-| A4 | 휴리스틱 `(b)` 정밀 경계 (단일 창 2A / 2-옥타브 2B / `W-H` 2C) | `MACHINE-EXACT` | 2B $(N,4N]$: Sturmian $\rho\le 0.42$·무작위 $\rho\le 0.40$ **100% UNSAT**; 2C `N=256` 구멍 문턱 1-구멍 0.25 → 2-구멍 0.35 → 4-구멍 0.40 | `exp2a`, `exp2bc` |
-| A5 | 휴리스틱 `(c)` 밀도 통제 절제 ($\rho=0.30, 0.50$) | `MACHINE-EXACT` | $\rho=0.30$에서 `d30_clump2`(간격 1)가 `d30_sturm34_IN`(간격 3)보다 SAT 내성 우세; $\rho=0.50$ 균형 `clump2~16`이 2-앵커 0/12 생존 | `exp4` |
-| A6 | 반원 크로네커·균형 미세 덩어리(`kron_*`, `clump2~16`) vs `Π128` | `MACHINE-EXACT` + MUS | 양 팀 2-앵커 `[M,4M]` 0/6·`[M,8M]` 0/8·`q4h10` 0/4 통과, 단 원시 `Π128`에서 양 팀 UNSAT (MUS 38~42점, **고유 반사점 10개**) | `exp5`, `exp6` |
-| A7 | 중간 척도 덩어리(`meso_sqrt`, `meso_2t`)의 `Π128` 회피 및 2-앵커 사살 | `MACHINE-EXACT` | `T1~T5=0`, `Π128`($O_8, O_9$) 양 팀 SAT, `q4h10=0/4`, 단 2-앵커 `[M,4M]` 6/6·`[M,8M]` 7~8/8 UNSAT | `exp7` |
+| A1~A3 | 모서리 밖 `T1~T5`·`Cor.3` 무조건 회피 족 (Beatty/Kronecker, `shrink_arc`, `decay_sparse`) | `PROVED-HUMAN` + `MACHINE-EXACT` ($H=18,20$) | 21/26 + 추가 18족 `T1~T5(t≥10)=0`; $H=20$ `maxR32_hi ≤ 1.049` | `exp0`, `exp1`, `exp5` |
+| A4~A5 | `notes/46 §5` 휴리스틱 `(b)`·`(c)` 정밀 경계 | `MACHINE-EXACT` | `(b)`는 2-옥타브 기준 느슨($\rho \le 0.42$ 100% UNSAT); `(c)`는 반증(간격 1 균형 50/50이 더 강함) | `exp2a`, `exp2bc`, `exp4` |
+| A6~A7 | Round 1 집게 발견 (크로네커 vs `meso_sqrt`) | `MACHINE-EXACT` + MUS | 반원 크로네커 2-앵커 `[M,8M]` 0/8 vs `Π128` UNSAT; `meso_sqrt` `Π128` SAT vs 2-앵커 8/8 UNSAT | `exp5`, `exp6`, `exp7` |
+| **B1** | **공선 감김수 핵 정리 (반원 크로네커 $S(\alpha)$ 2-앵커 절대 면역)** | **`PROVED-HUMAN` + 비-SAT 검증** | $\{(r, N(r))\}$ 공선 $\implies$ `Lemma 4a` 양의 핵 존재 $\implies$ $\Sigma(P, R)$ 무조건 SAT; 6개 사례 4-옥타브(`[64,1024]`, 28,681 AP) 비-SAT 구성 순서 `verify_order=OK` | `exp8b` |
+| **B2** | 단일 옥타브 `Π_B` $M$-스케일링 (Branch A 확정) | `MACHINE-EXACT` + MUS | $B \ge B^*(\alpha)$ (`invphi`/`sqrt2` 64, `021` 96)에서 $M \le 512$ 전 구간 양 팀 UNSAT; `n_refs` 7~11개 포화, 위상 산란 간격 $\le 0.086$ | `exp8` (8A) |
+| **B3** | **2-옥타브 `Π_B` 및 비공선 3-반사점 전이** | `MACHINE-EXACT` + MUS | `kron_invphi/sqrt2/021` 2-옥타브 `(M,4M]`에서 $B=8$ `252/252` UNSAT($M/B \le 20$); 최초 비공선 3-점(`{2,4,5}`, `{1,2,5}`, `{1,3,5,6}`)에서 즉시 `7/7 SAT → 7/7 UNSAT` | `exp8` (8B), `exp8b` |
+| **B4** | 공명 차트 $\{q\alpha\}\approx 0$ 및 큰 $M$ 2-앵커 확인 | `MACHINE-EXACT` | 공명 $q=13\dots 169$에서도 `[64,256]` 100% SAT(B1과 일치); `[256,1024]`(`|P|=384`)도 SAT | `exp8` (8C, 8D) |
+| **B5** | `meso_sqrt`·`meso_2t` 2-앵커 `[M,4M]` 정확 MUS & 5-모드 경계 절제 | `MACHINE-EXACT` + MUS | 6~12개 짧은 덩어리(`maxR ≤ 1.17`), 100% 경계 가로지름; 같은 $k$ 위상 리셋(`seam_reset_same_k`)만으로 `0/4 SAT → 4/4 UNSAT` | `exp9` |
+| **B6** | 적대적 틈새 탐색 11족 + 음성 대조군 $S_1, S_2$ | `MACHINE-EXACT` | $S_1, S_2$ 전 하네스 0 오탐; 11개 적대적 균형 50/50 족 모두 `T1~T5=0`이나 결합 집게(`Π_B + [M,4M]`) 생존자 **0건** | `exp10` |
 
 ---
 
-## 3. 대조군·정합성 검증
-- **SAT 인코더 검증 (`validate_sat_solver`):** `{2,3,4,6}` UNSAT, `[8,22]` UNSAT / `[8,21]` SAT, Room 4 끝점-0 기준 $N=121$ `(121, 249]` SAT / `(121, 250]` UNSAT, 순열 가능 대조군 $S_1 = \bigcup [4^k, 1.26\cdot 4^k]$ SAT — 전부 통과. 모든 SAT 증인은 `verify_order()`로 독립 재검증.
-- **Room 2 `SCOPE_COR3` / `SCOPE_LOPEZ_A3` 일치 검증:** `ctrl_theta_ph0`(`worst_b_slack = -9344`, `maxR16 = 1.31/1.50`, `T1~T5=0`), `ctrl_rot4`(`maxR16 = 1.7143/1.7142`, `A_T2=[11,12,14,15,16]`, `B_T2=[9,12,13,14,16]`), `ctrl_sturm34_tc`(`min_w = 0.2500`, `T1~T5=0`) 모두 100% 일치.
-- **5MB 초과 파일 없음 / 비밀정보 없음.**
+## 3. 대조군·정합성·제약 점검
+- **SAT 인코더 검증:** `validate_sat_solver()` 통과 (`{2,3,4,6}`, `[8,22]`/`[8,21]`, $N=121$ 끝점-0, $S_1$); 모든 SAT 증인 `verify_order()` 독립 검증 완료.
+- **음성 대조군 ($S_1, S_2$):** `exp10`의 모든 신규 하네스(`2-anchor [M,4M]/[M,8M]`, `Π128 O8/O9`, `Π256 O9`, 결합 집게 `Π64/Π32/Π128`)에서 **100% SAT (오탐 0건)**. *(참고: `exp8` 첫 실행의 `control_S1` 11/12 중 1건 UNSAT는 $B=128 > M=64$ 창 겹침 버그로 확인되어 `M >= B` 가드를 추가함; 비겹침 11/11 및 2-옥타브 12/12 전부 SAT.)*
+- **5MB 초과 파일 없음 / 비밀정보 없음 / 타 방 폴더 미수정.**
 
 ---
 
 ## 4. 막다른 길·주의 사항
-- **단일 2-반사점(`|R|=2`) 도구(`T1~T5`, `W-H`, 2-앵커 `[M, 8M]`)만으로는 일반 `GAP-AFFORD′`의 균형 50/50 반원 크로네커 족을 닫을 수 없다**(실험 6: 전 족 `0/6, 0/8, 0/4` SAT).
-- **단일 옥타브 다중 반사점 `Π`만으로도 `meso_sqrt`($k(t)\sim 2^{t/2}$)나 Lopez $\theta$ 클래스 0을 닫을 수 없다**(실험 6·7: `Π128` SAT).
-- **모든 SAT 결과는 유한 척도($|P|\le 260$) 판정**이며, $\omega$-비순열성 증명(예: `kron_021`이나 `meso_sqrt`의 엄밀한 전-높이 증명)은 아직 열려 있다.
+- **모든 2-앵커 고정 차트 접근법은 $S(\alpha)$에서 원리적으로 막혀 있다 (`PROVED-HUMAN`, B1).** 2-앵커 도구(`T1~T5`, `W-H`, 탑, 구간-사슬)를 아무리 정교하게 확장해도 반원 크로네커 족을 닫을 수 없다.
+- **단일 옥타브 `Π_B`($B \le 256$)만으로는 `meso_noflip_sqrt`($k(t) \sim 2^{t/2}$, 비반전)를 닫을 수 없다**(실험 10: $O_8, O_9$ 양 팀 `Π128`·`Π256` 모두 SAT).
+- **유한 척도 한계:** B2·B3·B5·B6의 UNSAT 판정은 유한 척도($M \le 512$, $|P| \le 265$)의 `MACHINE-EXACT`이며, 3-반사점 2-옥타브 사살의 $M \to \infty$ 매개변수 증명은 아직 미완이다.
 
 ---
 
-## 5. 다음 태스크 제안 (우선순위순)
-1. **반원 크로네커 족 $S(\alpha)=\{x:\{x\alpha\}<1/2\}$의 다중 반사점 사살 정리 시도** (고유 반사점 $O(1)$개 위상 산란 또는 공명 차트 $\{q\alpha\}\approx 1/2$ 분석).
-2. **분산 먼지 허용 2-옥타브 정리 정식화** (실험 2B의 $\rho\le 0.40$ 100% UNSAT 현상을 매개변수화해 제2·3사분면과 모서리 안 `sturm34`·`rot8b` 일괄 처리).
-3. **`meso_sqrt`의 2-앵커 `[M, 4M]` 정확 MUS 구조 해부** (`case2_frontier.md §6` 구간-사슬 추측의 비주기·중간척도 확장 가능성 점검).
+## 5. 다음 라운드 제안 (우선순위순)
+1. **비공선 3-반사점 2-옥타브 사살 정리 (`Conjecture K3`) 매개변수 증명 시도:** 반원 크로네커 $S(\alpha)$ 위에서 비공선 3-반사점 $R = \{r_0, r_1, r_2\}$($\det \ne 0$)이 $(M, 4M]$에서 $M \to \infty$ UNSAT를 강제하는 이유(B3에서 `M/B = 20`까지 100% UNSAT)를 기호/사다리 추상화 또는 감김수 차분 불변량으로 증명 시도.
+2. **위상 단절 2-옥타브 보조정리 (`Seam-Break Lemma`) 정식화:** 임무 2(`seam_reset_same_k`)가 보인 "동일 주기 $k$라도 옥타브 경계 $2^t$에서 위상이 어긋나면 2-앵커 `[M, 4M]`이 즉시 UNSAT" 현상의 최소 매개변수 조건을 추출해, 계단형(`meso_stair`)·중간척도(`meso_sqrt`, `meso_noflip_sqrt`)를 일괄 사살하는 정리로 정식화.
+3. **척도 전이 이분법(Scale-Transition Dichotomy) 조립 초안:** (i) 어떤 $L$개 옥타브에서도 위상 단절/성장 없음 $\implies$ 반원 크로네커 근사 $\implies$ 비공선 3-반사점 2-옥타브 사살(1번), (ii) 무한히 자주 위상 단절/성장 발생 $\implies$ 2-앵커 경계-불일치 사살(2번)으로 균형 50/50 모서리 밖 전체를 가르는 논리 골격 점검.

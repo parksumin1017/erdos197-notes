@@ -1,0 +1,2045 @@
+{
+  "mus_records": [
+    {
+      "fam": "meso_sqrt",
+      "team": "A",
+      "M": 32,
+      "a": 12,
+      "nP": 41,
+      "status": "SAT"
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "A",
+      "M": 48,
+      "a": 12,
+      "nP": 68,
+      "status": "SAT"
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "A",
+      "M": 64,
+      "a": 12,
+      "nP": 97,
+      "status": "UNSAT",
+      "n_pts": 67,
+      "n_ap": 143,
+      "n_anc": 16,
+      "n_anc_e0": 6,
+      "n_anc_e1": 10,
+      "geometry": {
+        "orig_range": [
+          81,
+          268
+        ],
+        "chart_range": [
+          69,
+          256
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 9,
+        "max_clump_len": 19,
+        "max_clump_ratio": 1.0988,
+        "min_clump_ratio": 1.0431,
+        "ap_same_clump": 32,
+        "ap_cross_clump": 111,
+        "ap_cross_block": 56,
+        "anc_cross_block": 16,
+        "clumps": [
+          {
+            "start": 81,
+            "end": 89,
+            "length": 9,
+            "ratio": 1.0988,
+            "mus_pts": 4,
+            "fill": 0.444,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 98,
+            "end": 105,
+            "length": 8,
+            "ratio": 1.0714,
+            "mus_pts": 6,
+            "fill": 0.75,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 115,
+            "end": 122,
+            "length": 8,
+            "ratio": 1.0609,
+            "mus_pts": 4,
+            "fill": 0.5,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 141,
+            "end": 151,
+            "length": 11,
+            "ratio": 1.0709,
+            "mus_pts": 11,
+            "fill": 1.0,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 163,
+            "end": 174,
+            "length": 12,
+            "ratio": 1.0675,
+            "mus_pts": 7,
+            "fill": 0.583,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 186,
+            "end": 197,
+            "length": 12,
+            "ratio": 1.0591,
+            "mus_pts": 11,
+            "fill": 0.917,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 209,
+            "end": 219,
+            "length": 11,
+            "ratio": 1.0478,
+            "mus_pts": 8,
+            "fill": 0.727,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 232,
+            "end": 242,
+            "length": 11,
+            "ratio": 1.0431,
+            "mus_pts": 9,
+            "fill": 0.818,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 254,
+            "end": 272,
+            "length": 19,
+            "ratio": 1.0709,
+            "mus_pts": 7,
+            "fill": 0.368,
+            "block_lo": 7,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "A",
+      "M": 80,
+      "a": 12,
+      "nP": 119,
+      "status": "UNSAT",
+      "n_pts": 53,
+      "n_ap": 71,
+      "n_anc": 14,
+      "n_anc_e0": 7,
+      "n_anc_e1": 7,
+      "geometry": {
+        "orig_range": [
+          102,
+          325
+        ],
+        "chart_range": [
+          90,
+          313
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 10,
+        "max_clump_len": 19,
+        "max_clump_ratio": 1.0714,
+        "min_clump_ratio": 1.0431,
+        "ap_same_clump": 13,
+        "ap_cross_clump": 58,
+        "ap_cross_block": 42,
+        "anc_cross_block": 14,
+        "clumps": [
+          {
+            "start": 98,
+            "end": 105,
+            "length": 8,
+            "ratio": 1.0714,
+            "mus_pts": 3,
+            "fill": 0.375,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 115,
+            "end": 122,
+            "length": 8,
+            "ratio": 1.0609,
+            "mus_pts": 4,
+            "fill": 0.5,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 141,
+            "end": 151,
+            "length": 11,
+            "ratio": 1.0709,
+            "mus_pts": 3,
+            "fill": 0.273,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 163,
+            "end": 174,
+            "length": 12,
+            "ratio": 1.0675,
+            "mus_pts": 8,
+            "fill": 0.667,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 186,
+            "end": 197,
+            "length": 12,
+            "ratio": 1.0591,
+            "mus_pts": 6,
+            "fill": 0.5,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 209,
+            "end": 219,
+            "length": 11,
+            "ratio": 1.0478,
+            "mus_pts": 9,
+            "fill": 0.818,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 232,
+            "end": 242,
+            "length": 11,
+            "ratio": 1.0431,
+            "mus_pts": 5,
+            "fill": 0.455,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 254,
+            "end": 272,
+            "length": 19,
+            "ratio": 1.0709,
+            "mus_pts": 7,
+            "fill": 0.368,
+            "block_lo": 7,
+            "block_hi": 8
+          },
+          {
+            "start": 290,
+            "end": 305,
+            "length": 16,
+            "ratio": 1.0517,
+            "mus_pts": 5,
+            "fill": 0.312,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 322,
+            "end": 338,
+            "length": 17,
+            "ratio": 1.0497,
+            "mus_pts": 3,
+            "fill": 0.176,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "A",
+      "M": 100,
+      "a": 12,
+      "nP": 150,
+      "status": "UNSAT",
+      "n_pts": 119,
+      "n_ap": 292,
+      "n_anc": 19,
+      "n_anc_e0": 6,
+      "n_anc_e1": 13,
+      "geometry": {
+        "orig_range": [
+          115,
+          403
+        ],
+        "chart_range": [
+          103,
+          391
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 11,
+        "max_clump_len": 19,
+        "max_clump_ratio": 1.0709,
+        "min_clump_ratio": 1.0387,
+        "ap_same_clump": 68,
+        "ap_cross_clump": 224,
+        "ap_cross_block": 146,
+        "anc_cross_block": 19,
+        "clumps": [
+          {
+            "start": 115,
+            "end": 122,
+            "length": 8,
+            "ratio": 1.0609,
+            "mus_pts": 4,
+            "fill": 0.5,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 141,
+            "end": 151,
+            "length": 11,
+            "ratio": 1.0709,
+            "mus_pts": 9,
+            "fill": 0.818,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 163,
+            "end": 174,
+            "length": 12,
+            "ratio": 1.0675,
+            "mus_pts": 9,
+            "fill": 0.75,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 186,
+            "end": 197,
+            "length": 12,
+            "ratio": 1.0591,
+            "mus_pts": 7,
+            "fill": 0.583,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 209,
+            "end": 219,
+            "length": 11,
+            "ratio": 1.0478,
+            "mus_pts": 10,
+            "fill": 0.909,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 232,
+            "end": 242,
+            "length": 11,
+            "ratio": 1.0431,
+            "mus_pts": 4,
+            "fill": 0.364,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 254,
+            "end": 272,
+            "length": 19,
+            "ratio": 1.0709,
+            "mus_pts": 19,
+            "fill": 1.0,
+            "block_lo": 7,
+            "block_hi": 8
+          },
+          {
+            "start": 290,
+            "end": 305,
+            "length": 16,
+            "ratio": 1.0517,
+            "mus_pts": 12,
+            "fill": 0.75,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 322,
+            "end": 338,
+            "length": 17,
+            "ratio": 1.0497,
+            "mus_pts": 16,
+            "fill": 0.941,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 355,
+            "end": 371,
+            "length": 17,
+            "ratio": 1.0451,
+            "mus_pts": 13,
+            "fill": 0.765,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 388,
+            "end": 403,
+            "length": 16,
+            "ratio": 1.0387,
+            "mus_pts": 16,
+            "fill": 1.0,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "B",
+      "M": 32,
+      "a": 8,
+      "nP": 52,
+      "status": "SAT"
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "B",
+      "M": 48,
+      "a": 8,
+      "nP": 75,
+      "status": "UNSAT",
+      "n_pts": 62,
+      "n_ap": 137,
+      "n_anc": 8,
+      "n_anc_e0": 2,
+      "n_anc_e1": 6,
+      "geometry": {
+        "orig_range": [
+          58,
+          200
+        ],
+        "chart_range": [
+          50,
+          192
+        ],
+        "blocks_spanned": [
+          5,
+          6,
+          7
+        ],
+        "n_clumps_touched": 8,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1382,
+        "min_clump_ratio": 1.0505,
+        "ap_same_clump": 41,
+        "ap_cross_clump": 96,
+        "ap_cross_block": 77,
+        "anc_cross_block": 8,
+        "clumps": [
+          {
+            "start": 58,
+            "end": 64,
+            "length": 7,
+            "ratio": 1.1034,
+            "mus_pts": 6,
+            "fill": 0.857,
+            "block_lo": 5,
+            "block_hi": 5
+          },
+          {
+            "start": 73,
+            "end": 80,
+            "length": 8,
+            "ratio": 1.0959,
+            "mus_pts": 3,
+            "fill": 0.375,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 90,
+            "end": 97,
+            "length": 8,
+            "ratio": 1.0778,
+            "mus_pts": 7,
+            "fill": 0.875,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 106,
+            "end": 114,
+            "length": 9,
+            "ratio": 1.0755,
+            "mus_pts": 9,
+            "fill": 1.0,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 123,
+            "end": 140,
+            "length": 18,
+            "ratio": 1.1382,
+            "mus_pts": 17,
+            "fill": 0.944,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 152,
+            "end": 162,
+            "length": 11,
+            "ratio": 1.0658,
+            "mus_pts": 9,
+            "fill": 0.818,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 175,
+            "end": 185,
+            "length": 11,
+            "ratio": 1.0571,
+            "mus_pts": 9,
+            "fill": 0.818,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 198,
+            "end": 208,
+            "length": 11,
+            "ratio": 1.0505,
+            "mus_pts": 2,
+            "fill": 0.182,
+            "block_lo": 7,
+            "block_hi": 7
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "B",
+      "M": 64,
+      "a": 8,
+      "nP": 99,
+      "status": "UNSAT",
+      "n_pts": 61,
+      "n_ap": 93,
+      "n_anc": 18,
+      "n_anc_e0": 10,
+      "n_anc_e1": 8,
+      "geometry": {
+        "orig_range": [
+          73,
+          253
+        ],
+        "chart_range": [
+          65,
+          245
+        ],
+        "blocks_spanned": [
+          6,
+          7
+        ],
+        "n_clumps_touched": 9,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1382,
+        "min_clump_ratio": 1.0412,
+        "ap_same_clump": 9,
+        "ap_cross_clump": 84,
+        "ap_cross_block": 36,
+        "anc_cross_block": 16,
+        "clumps": [
+          {
+            "start": 73,
+            "end": 80,
+            "length": 8,
+            "ratio": 1.0959,
+            "mus_pts": 3,
+            "fill": 0.375,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 90,
+            "end": 97,
+            "length": 8,
+            "ratio": 1.0778,
+            "mus_pts": 5,
+            "fill": 0.625,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 106,
+            "end": 114,
+            "length": 9,
+            "ratio": 1.0755,
+            "mus_pts": 4,
+            "fill": 0.444,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 123,
+            "end": 140,
+            "length": 18,
+            "ratio": 1.1382,
+            "mus_pts": 11,
+            "fill": 0.611,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 152,
+            "end": 162,
+            "length": 11,
+            "ratio": 1.0658,
+            "mus_pts": 7,
+            "fill": 0.636,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 175,
+            "end": 185,
+            "length": 11,
+            "ratio": 1.0571,
+            "mus_pts": 10,
+            "fill": 0.909,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 198,
+            "end": 208,
+            "length": 11,
+            "ratio": 1.0505,
+            "mus_pts": 6,
+            "fill": 0.545,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 220,
+            "end": 231,
+            "length": 12,
+            "ratio": 1.05,
+            "mus_pts": 10,
+            "fill": 0.833,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 243,
+            "end": 253,
+            "length": 11,
+            "ratio": 1.0412,
+            "mus_pts": 5,
+            "fill": 0.455,
+            "block_lo": 7,
+            "block_hi": 7
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "B",
+      "M": 80,
+      "a": 8,
+      "nP": 124,
+      "status": "UNSAT",
+      "n_pts": 64,
+      "n_ap": 77,
+      "n_anc": 23,
+      "n_anc_e0": 10,
+      "n_anc_e1": 13,
+      "geometry": {
+        "orig_range": [
+          93,
+          321
+        ],
+        "chart_range": [
+          85,
+          313
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 10,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1382,
+        "min_clump_ratio": 1.0412,
+        "ap_same_clump": 15,
+        "ap_cross_clump": 62,
+        "ap_cross_block": 36,
+        "anc_cross_block": 20,
+        "clumps": [
+          {
+            "start": 90,
+            "end": 97,
+            "length": 8,
+            "ratio": 1.0778,
+            "mus_pts": 3,
+            "fill": 0.375,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 106,
+            "end": 114,
+            "length": 9,
+            "ratio": 1.0755,
+            "mus_pts": 6,
+            "fill": 0.667,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 123,
+            "end": 140,
+            "length": 18,
+            "ratio": 1.1382,
+            "mus_pts": 6,
+            "fill": 0.333,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 152,
+            "end": 162,
+            "length": 11,
+            "ratio": 1.0658,
+            "mus_pts": 6,
+            "fill": 0.545,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 175,
+            "end": 185,
+            "length": 11,
+            "ratio": 1.0571,
+            "mus_pts": 7,
+            "fill": 0.636,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 198,
+            "end": 208,
+            "length": 11,
+            "ratio": 1.0505,
+            "mus_pts": 7,
+            "fill": 0.636,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 220,
+            "end": 231,
+            "length": 12,
+            "ratio": 1.05,
+            "mus_pts": 4,
+            "fill": 0.333,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 243,
+            "end": 253,
+            "length": 11,
+            "ratio": 1.0412,
+            "mus_pts": 5,
+            "fill": 0.455,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 273,
+            "end": 289,
+            "length": 17,
+            "ratio": 1.0586,
+            "mus_pts": 8,
+            "fill": 0.471,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 306,
+            "end": 321,
+            "length": 16,
+            "ratio": 1.049,
+            "mus_pts": 12,
+            "fill": 0.75,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_sqrt",
+      "team": "B",
+      "M": 100,
+      "a": 8,
+      "nP": 151,
+      "status": "UNSAT",
+      "n_pts": 54,
+      "n_ap": 66,
+      "n_anc": 19,
+      "n_anc_e0": 11,
+      "n_anc_e1": 8,
+      "geometry": {
+        "orig_range": [
+          108,
+          408
+        ],
+        "chart_range": [
+          100,
+          400
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 12,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1382,
+        "min_clump_ratio": 1.0396,
+        "ap_same_clump": 14,
+        "ap_cross_clump": 52,
+        "ap_cross_block": 27,
+        "anc_cross_block": 17,
+        "clumps": [
+          {
+            "start": 106,
+            "end": 114,
+            "length": 9,
+            "ratio": 1.0755,
+            "mus_pts": 2,
+            "fill": 0.222,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 123,
+            "end": 140,
+            "length": 18,
+            "ratio": 1.1382,
+            "mus_pts": 5,
+            "fill": 0.278,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 152,
+            "end": 162,
+            "length": 11,
+            "ratio": 1.0658,
+            "mus_pts": 8,
+            "fill": 0.727,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 175,
+            "end": 185,
+            "length": 11,
+            "ratio": 1.0571,
+            "mus_pts": 5,
+            "fill": 0.455,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 198,
+            "end": 208,
+            "length": 11,
+            "ratio": 1.0505,
+            "mus_pts": 7,
+            "fill": 0.636,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 220,
+            "end": 231,
+            "length": 12,
+            "ratio": 1.05,
+            "mus_pts": 1,
+            "fill": 0.083,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 243,
+            "end": 253,
+            "length": 11,
+            "ratio": 1.0412,
+            "mus_pts": 2,
+            "fill": 0.182,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 273,
+            "end": 289,
+            "length": 17,
+            "ratio": 1.0586,
+            "mus_pts": 4,
+            "fill": 0.235,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 306,
+            "end": 321,
+            "length": 16,
+            "ratio": 1.049,
+            "mus_pts": 8,
+            "fill": 0.5,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 339,
+            "end": 354,
+            "length": 16,
+            "ratio": 1.0442,
+            "mus_pts": 5,
+            "fill": 0.312,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 372,
+            "end": 387,
+            "length": 16,
+            "ratio": 1.0403,
+            "mus_pts": 2,
+            "fill": 0.125,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 404,
+            "end": 420,
+            "length": 17,
+            "ratio": 1.0396,
+            "mus_pts": 5,
+            "fill": 0.294,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_2t",
+      "team": "A",
+      "M": 32,
+      "a": 15,
+      "nP": 45,
+      "status": "SAT"
+    },
+    {
+      "fam": "meso_2t",
+      "team": "A",
+      "M": 48,
+      "a": 15,
+      "nP": 74,
+      "status": "SAT"
+    },
+    {
+      "fam": "meso_2t",
+      "team": "A",
+      "M": 64,
+      "a": 15,
+      "nP": 98,
+      "status": "SAT"
+    },
+    {
+      "fam": "meso_2t",
+      "team": "A",
+      "M": 80,
+      "a": 15,
+      "nP": 123,
+      "status": "UNSAT",
+      "n_pts": 80,
+      "n_ap": 148,
+      "n_anc": 21,
+      "n_anc_e0": 9,
+      "n_anc_e1": 12,
+      "geometry": {
+        "orig_range": [
+          96,
+          335
+        ],
+        "chart_range": [
+          81,
+          320
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 9,
+        "max_clump_len": 17,
+        "max_clump_ratio": 1.1348,
+        "min_clump_ratio": 1.0497,
+        "ap_same_clump": 45,
+        "ap_cross_clump": 103,
+        "ap_cross_block": 74,
+        "anc_cross_block": 21,
+        "clumps": [
+          {
+            "start": 89,
+            "end": 101,
+            "length": 13,
+            "ratio": 1.1348,
+            "mus_pts": 5,
+            "fill": 0.385,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 114,
+            "end": 125,
+            "length": 12,
+            "ratio": 1.0965,
+            "mus_pts": 3,
+            "fill": 0.25,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 144,
+            "end": 157,
+            "length": 14,
+            "ratio": 1.0903,
+            "mus_pts": 8,
+            "fill": 0.571,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 172,
+            "end": 186,
+            "length": 15,
+            "ratio": 1.0814,
+            "mus_pts": 14,
+            "fill": 0.933,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 201,
+            "end": 215,
+            "length": 15,
+            "ratio": 1.0697,
+            "mus_pts": 14,
+            "fill": 0.933,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 230,
+            "end": 243,
+            "length": 14,
+            "ratio": 1.0565,
+            "mus_pts": 11,
+            "fill": 0.786,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 257,
+            "end": 272,
+            "length": 16,
+            "ratio": 1.0584,
+            "mus_pts": 9,
+            "fill": 0.562,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 290,
+            "end": 305,
+            "length": 16,
+            "ratio": 1.0517,
+            "mus_pts": 12,
+            "fill": 0.75,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 322,
+            "end": 338,
+            "length": 17,
+            "ratio": 1.0497,
+            "mus_pts": 4,
+            "fill": 0.235,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_2t",
+      "team": "A",
+      "M": 100,
+      "a": 15,
+      "nP": 151,
+      "status": "UNSAT",
+      "n_pts": 69,
+      "n_ap": 111,
+      "n_anc": 21,
+      "n_anc_e0": 9,
+      "n_anc_e1": 12,
+      "geometry": {
+        "orig_range": [
+          115,
+          403
+        ],
+        "chart_range": [
+          100,
+          388
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 10,
+        "max_clump_len": 17,
+        "max_clump_ratio": 1.0965,
+        "min_clump_ratio": 1.0387,
+        "ap_same_clump": 21,
+        "ap_cross_clump": 90,
+        "ap_cross_block": 59,
+        "anc_cross_block": 21,
+        "clumps": [
+          {
+            "start": 114,
+            "end": 125,
+            "length": 12,
+            "ratio": 1.0965,
+            "mus_pts": 7,
+            "fill": 0.583,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 144,
+            "end": 157,
+            "length": 14,
+            "ratio": 1.0903,
+            "mus_pts": 7,
+            "fill": 0.5,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 172,
+            "end": 186,
+            "length": 15,
+            "ratio": 1.0814,
+            "mus_pts": 4,
+            "fill": 0.267,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 201,
+            "end": 215,
+            "length": 15,
+            "ratio": 1.0697,
+            "mus_pts": 9,
+            "fill": 0.6,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 230,
+            "end": 243,
+            "length": 14,
+            "ratio": 1.0565,
+            "mus_pts": 7,
+            "fill": 0.5,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 257,
+            "end": 272,
+            "length": 16,
+            "ratio": 1.0584,
+            "mus_pts": 7,
+            "fill": 0.438,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 290,
+            "end": 305,
+            "length": 16,
+            "ratio": 1.0517,
+            "mus_pts": 7,
+            "fill": 0.438,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 322,
+            "end": 338,
+            "length": 17,
+            "ratio": 1.0497,
+            "mus_pts": 6,
+            "fill": 0.353,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 355,
+            "end": 371,
+            "length": 17,
+            "ratio": 1.0451,
+            "mus_pts": 3,
+            "fill": 0.176,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 388,
+            "end": 403,
+            "length": 16,
+            "ratio": 1.0387,
+            "mus_pts": 12,
+            "fill": 0.75,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_2t",
+      "team": "B",
+      "M": 32,
+      "a": 8,
+      "nP": 48,
+      "status": "SAT"
+    },
+    {
+      "fam": "meso_2t",
+      "team": "B",
+      "M": 48,
+      "a": 8,
+      "nP": 78,
+      "status": "UNSAT",
+      "n_pts": 49,
+      "n_ap": 86,
+      "n_anc": 16,
+      "n_anc_e0": 7,
+      "n_anc_e1": 9,
+      "geometry": {
+        "orig_range": [
+          56,
+          199
+        ],
+        "chart_range": [
+          48,
+          191
+        ],
+        "blocks_spanned": [
+          5,
+          6,
+          7
+        ],
+        "n_clumps_touched": 6,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1667,
+        "min_clump_ratio": 1.0695,
+        "ap_same_clump": 26,
+        "ap_cross_clump": 60,
+        "ap_cross_block": 69,
+        "anc_cross_block": 16,
+        "clumps": [
+          {
+            "start": 54,
+            "end": 63,
+            "length": 10,
+            "ratio": 1.1667,
+            "mus_pts": 6,
+            "fill": 0.6,
+            "block_lo": 5,
+            "block_hi": 5
+          },
+          {
+            "start": 77,
+            "end": 88,
+            "length": 12,
+            "ratio": 1.1429,
+            "mus_pts": 7,
+            "fill": 0.583,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 102,
+            "end": 113,
+            "length": 12,
+            "ratio": 1.1078,
+            "mus_pts": 11,
+            "fill": 0.917,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 126,
+            "end": 143,
+            "length": 18,
+            "ratio": 1.1349,
+            "mus_pts": 18,
+            "fill": 1.0,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 158,
+            "end": 171,
+            "length": 14,
+            "ratio": 1.0823,
+            "mus_pts": 6,
+            "fill": 0.429,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 187,
+            "end": 200,
+            "length": 14,
+            "ratio": 1.0695,
+            "mus_pts": 1,
+            "fill": 0.071,
+            "block_lo": 7,
+            "block_hi": 7
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_2t",
+      "team": "B",
+      "M": 64,
+      "a": 8,
+      "nP": 97,
+      "status": "UNSAT",
+      "n_pts": 76,
+      "n_ap": 158,
+      "n_anc": 20,
+      "n_anc_e0": 10,
+      "n_anc_e1": 10,
+      "geometry": {
+        "orig_range": [
+          81,
+          256
+        ],
+        "chart_range": [
+          73,
+          248
+        ],
+        "blocks_spanned": [
+          6,
+          7
+        ],
+        "n_clumps_touched": 7,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1429,
+        "min_clump_ratio": 1.0492,
+        "ap_same_clump": 44,
+        "ap_cross_clump": 114,
+        "ap_cross_block": 68,
+        "anc_cross_block": 17,
+        "clumps": [
+          {
+            "start": 77,
+            "end": 88,
+            "length": 12,
+            "ratio": 1.1429,
+            "mus_pts": 8,
+            "fill": 0.667,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 102,
+            "end": 113,
+            "length": 12,
+            "ratio": 1.1078,
+            "mus_pts": 9,
+            "fill": 0.75,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 126,
+            "end": 143,
+            "length": 18,
+            "ratio": 1.1349,
+            "mus_pts": 18,
+            "fill": 1.0,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 158,
+            "end": 171,
+            "length": 14,
+            "ratio": 1.0823,
+            "mus_pts": 14,
+            "fill": 1.0,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 187,
+            "end": 200,
+            "length": 14,
+            "ratio": 1.0695,
+            "mus_pts": 10,
+            "fill": 0.714,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 216,
+            "end": 229,
+            "length": 14,
+            "ratio": 1.0602,
+            "mus_pts": 8,
+            "fill": 0.571,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 244,
+            "end": 256,
+            "length": 13,
+            "ratio": 1.0492,
+            "mus_pts": 9,
+            "fill": 0.692,
+            "block_lo": 7,
+            "block_hi": 7
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_2t",
+      "team": "B",
+      "M": 80,
+      "a": 8,
+      "nP": 119,
+      "status": "UNSAT",
+      "n_pts": 70,
+      "n_ap": 119,
+      "n_anc": 19,
+      "n_anc_e0": 11,
+      "n_anc_e1": 8,
+      "geometry": {
+        "orig_range": [
+          88,
+          321
+        ],
+        "chart_range": [
+          80,
+          313
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 9,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1429,
+        "min_clump_ratio": 1.049,
+        "ap_same_clump": 43,
+        "ap_cross_clump": 76,
+        "ap_cross_block": 53,
+        "anc_cross_block": 17,
+        "clumps": [
+          {
+            "start": 77,
+            "end": 88,
+            "length": 12,
+            "ratio": 1.1429,
+            "mus_pts": 1,
+            "fill": 0.083,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 102,
+            "end": 113,
+            "length": 12,
+            "ratio": 1.1078,
+            "mus_pts": 9,
+            "fill": 0.75,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 126,
+            "end": 143,
+            "length": 18,
+            "ratio": 1.1349,
+            "mus_pts": 7,
+            "fill": 0.389,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 158,
+            "end": 171,
+            "length": 14,
+            "ratio": 1.0823,
+            "mus_pts": 14,
+            "fill": 1.0,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 187,
+            "end": 200,
+            "length": 14,
+            "ratio": 1.0695,
+            "mus_pts": 8,
+            "fill": 0.571,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 216,
+            "end": 229,
+            "length": 14,
+            "ratio": 1.0602,
+            "mus_pts": 11,
+            "fill": 0.786,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 244,
+            "end": 256,
+            "length": 13,
+            "ratio": 1.0492,
+            "mus_pts": 6,
+            "fill": 0.462,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 273,
+            "end": 289,
+            "length": 17,
+            "ratio": 1.0586,
+            "mus_pts": 3,
+            "fill": 0.176,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 306,
+            "end": 321,
+            "length": 16,
+            "ratio": 1.049,
+            "mus_pts": 11,
+            "fill": 0.688,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    },
+    {
+      "fam": "meso_2t",
+      "team": "B",
+      "M": 100,
+      "a": 8,
+      "nP": 149,
+      "status": "UNSAT",
+      "n_pts": 69,
+      "n_ap": 87,
+      "n_anc": 29,
+      "n_anc_e0": 14,
+      "n_anc_e1": 15,
+      "geometry": {
+        "orig_range": [
+          111,
+          382
+        ],
+        "chart_range": [
+          103,
+          374
+        ],
+        "blocks_spanned": [
+          6,
+          7,
+          8
+        ],
+        "n_clumps_touched": 10,
+        "max_clump_len": 18,
+        "max_clump_ratio": 1.1349,
+        "min_clump_ratio": 1.0403,
+        "ap_same_clump": 3,
+        "ap_cross_clump": 84,
+        "ap_cross_block": 45,
+        "anc_cross_block": 21,
+        "clumps": [
+          {
+            "start": 102,
+            "end": 113,
+            "length": 12,
+            "ratio": 1.1078,
+            "mus_pts": 3,
+            "fill": 0.25,
+            "block_lo": 6,
+            "block_hi": 6
+          },
+          {
+            "start": 126,
+            "end": 143,
+            "length": 18,
+            "ratio": 1.1349,
+            "mus_pts": 9,
+            "fill": 0.5,
+            "block_lo": 6,
+            "block_hi": 7
+          },
+          {
+            "start": 158,
+            "end": 171,
+            "length": 14,
+            "ratio": 1.0823,
+            "mus_pts": 8,
+            "fill": 0.571,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 187,
+            "end": 200,
+            "length": 14,
+            "ratio": 1.0695,
+            "mus_pts": 8,
+            "fill": 0.571,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 216,
+            "end": 229,
+            "length": 14,
+            "ratio": 1.0602,
+            "mus_pts": 7,
+            "fill": 0.5,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 244,
+            "end": 256,
+            "length": 13,
+            "ratio": 1.0492,
+            "mus_pts": 11,
+            "fill": 0.846,
+            "block_lo": 7,
+            "block_hi": 7
+          },
+          {
+            "start": 273,
+            "end": 289,
+            "length": 17,
+            "ratio": 1.0586,
+            "mus_pts": 7,
+            "fill": 0.412,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 306,
+            "end": 321,
+            "length": 16,
+            "ratio": 1.049,
+            "mus_pts": 7,
+            "fill": 0.438,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 339,
+            "end": 354,
+            "length": 16,
+            "ratio": 1.0442,
+            "mus_pts": 3,
+            "fill": 0.188,
+            "block_lo": 8,
+            "block_hi": 8
+          },
+          {
+            "start": 372,
+            "end": 387,
+            "length": 16,
+            "ratio": 1.0403,
+            "mus_pts": 6,
+            "fill": 0.375,
+            "block_lo": 8,
+            "block_hi": 8
+          }
+        ]
+      }
+    }
+  ],
+  "ablation": [
+    {
+      "seam_S": 128,
+      "k_lo": 8,
+      "mode": "const_k",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 0,
+          "tested": 4,
+          "per_M": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT"
+          }
+        },
+        "B": {
+          "a": 9,
+          "unsat": 0,
+          "tested": 4,
+          "per_M": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 128,
+      "k_lo": 8,
+      "mode": "seam_shift_half",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 2,
+          "tested": 4,
+          "per_M": {
+            "48": "SAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "SAT"
+          }
+        },
+        "B": {
+          "a": 9,
+          "unsat": 1,
+          "tested": 4,
+          "per_M": {
+            "48": "SAT",
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "SAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 128,
+      "k_lo": 8,
+      "mode": "seam_reset_same_k",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 4,
+          "tested": 4,
+          "per_M": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT"
+          }
+        },
+        "B": {
+          "a": 9,
+          "unsat": 4,
+          "tested": 4,
+          "per_M": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 128,
+      "k_lo": 8,
+      "mode": "meso_sqrt_jump",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 4,
+          "tested": 4,
+          "per_M": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT"
+          }
+        },
+        "B": {
+          "a": 9,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "48": "SAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 128,
+      "k_lo": 8,
+      "mode": "double_2k",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 4,
+          "tested": 4,
+          "per_M": {
+            "48": "UNSAT",
+            "64": "UNSAT",
+            "80": "UNSAT",
+            "100": "UNSAT"
+          }
+        },
+        "B": {
+          "a": 9,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "48": "UNSAT",
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 256,
+      "k_lo": 12,
+      "mode": "const_k",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 0,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "120": "SAT"
+          }
+        },
+        "B": {
+          "a": 13,
+          "unsat": 0,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "120": "SAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 256,
+      "k_lo": 12,
+      "mode": "seam_shift_half",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "120": "UNSAT"
+          }
+        },
+        "B": {
+          "a": 13,
+          "unsat": 0,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "SAT",
+            "100": "SAT",
+            "120": "SAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 256,
+      "k_lo": 12,
+      "mode": "seam_reset_same_k",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "120": "UNSAT"
+          }
+        },
+        "B": {
+          "a": 13,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "120": "UNSAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 256,
+      "k_lo": 12,
+      "mode": "meso_sqrt_jump",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "120": "UNSAT"
+          }
+        },
+        "B": {
+          "a": 13,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "120": "UNSAT"
+          }
+        }
+      }
+    },
+    {
+      "seam_S": 256,
+      "k_lo": 12,
+      "mode": "double_2k",
+      "results": {
+        "A": {
+          "a": 1,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "120": "UNSAT"
+          }
+        },
+        "B": {
+          "a": 13,
+          "unsat": 3,
+          "tested": 4,
+          "per_M": {
+            "64": "SAT",
+            "80": "UNSAT",
+            "100": "UNSAT",
+            "120": "UNSAT"
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_s": 62.46
+}
