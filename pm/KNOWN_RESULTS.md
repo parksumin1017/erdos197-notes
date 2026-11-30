@@ -1,4 +1,4 @@
-# 알려진 결과 색인 (PM, 2026-11-30)
+# 알려진 결과 색인 (PM, 2026-11-30, 15:50 보강)
 
 새 작업이나 지시 전에 이 표와 먼저 대조한다. 각 줄은 PM이 원문을 직접 읽었거나(✔), 2번 방이 원문과 대조해 확인한 것(②)이다. 확인하지 않은 항목은 넣지 않는다.
 
@@ -27,10 +27,20 @@
 - **Geneson 2026** (arXiv 2608.12604): α_N(3) ≥ 2/3, α_Z(3) ≥ 2/3 (permutable 집합의 상밀도 상한 sup). 이전 결과 β_Z(3) ≥ 3/10. → 밀도만으로는 팀을 죽일 수 없다. ✔
 - **Kasel L-DOUBLE-DUTY** (notes/79 §1): double duty는 금지가 아니라 가격(Inv ≥ |O_m∩T|+1). 수요 하한만으로는 모순 없음(NG4). (4번 방 원문 인용, PM 미확인)
 
+## C′. 우리 main에 이미 있는 Case 2 최전선 작업 (2026-11-28, 자체 검토) ✔ — **방들이 다시 하지 말 것**
+- **case2_frontier.md §1 Theorem 4** (증명): 반사점 {0,1}에서 거리 ≥ M인 가젯은 ≥ 약 0.77·log₂M개 점이 필요. 유계 크기 가젯 족은 없다 → 정확 MUS가 높이와 함께 커지는 건 예상된 일.
+- **§2 Observation 5 (∀-쌍 판정법)**: 열거의 첫 두 원소 f < g가 나머지 전체의 반사점. 모든 쌍 f < g에서 차트 집합 C(f, g)가 가젯을 포함하면 K는 permutable 아님. 최소 가젯 {2,3,4,6}. (고정 Π 방식보다 강한 틀)
+- **§3~5 8칸 로그 주기 색칠** (Lopez 등 Addendum 3의 "예" 생존 후보): 일반 고정 앵커 가젯이 시험한 모든 색칠의 두 클래스를 죽이는 SAT 증거(θ 클래스 0 포함). 증명 아님. 큰 s 꼭대기 영역에는 **매개변수 구간 사슬 가젯**이 필요.
+- **§6 구간 사슬 가젯 추측**: 반사점 0, 1과 구간 I_j = [α_j s, β_j s] (j = 1,2,3), 2I₁∩I₂와 2I₂∩I₃의 길이 ≥ γs이면 큰 s에서 UNSAT. (4번 방 Conjecture W-H와 같은 계열)
+- **§7 배가 탑 법칙** (경험): T(A, ℓ, d)는 ℓ/A ≳ 2^{1−d}이면 가젯. 휴리스틱으로 로그 밀도 1/2에서 임계. **Conjecture T**.
+- **ladder_prover.md Theorem T3** (증명기, 자체 검토): 모든 A ≥ 8, ℓ ≥ A/4 + 3에서 T(A, ℓ, 3) = [A, A+ℓ] ∪ [2A−1, 2A+2ℓ] ∪ [4A−3, 4A+4ℓ] (반사점 0, 1)은 불가능. **Proposition W**: [M, 2M+5]는 M ≢ 2 mod 8에서 불가능(8, 16, 24 제외).
+- **§8**: 다섯 UNSAT 사례를 DRUP 인증(θ 클래스 0 한 쌍 포함).
+- **Lopez Gadget P / Corollary P, Gadget F** (2번 방 SCOPE_COR3 인용: Lean, P는 "not audited", F는 독립 감사 없음; main chart_lemma §2c도 언급). 출처는 Lopez 초안 erdos-195-197로 보이며, **PM은 Alex-lop/erdos-197-interval-gadget(abd9764)에서 찾지 못했다 → 출처 확인 필요.** 진술(차트형): P = 고정 앵커 + {c, c+1} ∪ [2c−1, 3c+20], F = 앵커 1, 2 + [c, c+3] ∪ [⌊3c/2⌋−13, 2c+20].
+
 ## D. 우리 쪽 확인된 결과 (2번 방 검토 통과, 정정 반영)
 - 3번 방: ALT-ORBIT, 궤도 구속, Theorem D, Theorem C(상수 ε ≤ 1/10에서 궤도 없음; 밀도 1/4은 ε ≤ 0.093), CASE34-SWITCH. **Theorem C 색칠 중 주기 기반은 Corollary 3으로 죽는다** → 궤도 방법의 한계를 보이는 진술로만 의미가 있다. 비주기 기반에서는 Corollary 3 밖.
 - 4번 방: Lemma L5, Lemma EP(g ≥ 3), TC-L5(det34 족 = Corollary 3로 이미 죽은 족에 대한 수요 진술).
 - 1번 방: ODD-KILL g = 1 선분 CERTIFIED(L ≥ 101,310, 0.32 ≤ q/L < 0.47). D 전체는 증명기, 표본 인증.
 
 ## E. 시험 족을 만들 때의 관문
-새 시험 색칠은 (1) SPLIT 축 (a)~(d)를 만족하고 (2) Corollary 3·Lemma OCT 밖(모든 고정 q에서 클래스 단면이 큰 블록마다 비유계로 쪼개짐)이어야 최전선 정보가 된다. 2번 방 review/SCOPE_COR3.md가 판정표.
+새 시험 색칠은 (1) SPLIT 축 (a)~(d)를 만족하고 (2) Corollary 3·Lemma OCT 밖(모든 고정 q에서 클래스 단면이 큰 블록마다 비유계로 쪼개짐)이어야 최전선 정보가 된다. 2번 방 review/SCOPE_COR3.md가 판정표(T1 Cor. 3, T2 Gadget P, T3 Gadget F). 여기에 main의 Theorem T3 탑, Prop W, 구간 사슬도 대조할 것. 현재 판정: ROT4는 Corollary P로 사망, rot8irr는 Gadget F 사정권 정황(판정 보류), sturm34·rand34 Theorem C 족은 알려진 도구 밖.
