@@ -4,8 +4,11 @@ import sys, time
 from fractions import Fraction as Fr
 from ladder3 import Region, prove3, add, sub, smul
 SEEDCFG={'al':8,'be':[-1,-0.5,0,0.5,1],'ga':[-1,0,1,2]}
-def run(rM,rq,rg,a,b,c,d,span=2,scale=100,freeg=False,evenN=False,freeq=False):
-    if freeq:   # q in [0, b*N): non-free rays with q-direction 0, free rays add q up to b*N; g/N in [c,d]
+def run(rM,rq,rg,a,b,c,d,span=2,scale=100,freeg=False,evenN=False,freeq=False,gconst=False):
+    if gconst:  # g = rg exactly (w = 0): 2-ray cone in the (u, v) plane, q/N in [a, b]; c, d ignored
+        rays=[(scale,round(2*scale*x),0) for x in (a,b)]
+        reg=Region(rays)
+    elif freeq:   # q in [0, b*N): non-free rays with q-direction 0, free rays add q up to b*N; g/N in [c,d]
         rays=[(scale,0,round(2*scale*y)) for y in (c,d)]+[(scale,round(2*scale*b),round(2*scale*y)) for y in (c,d)]
         reg=Region(rays,free=(2,3))
     elif freeg:   # q/N in [a,b] large rays with g=0 direction; free rays add g up to d*N

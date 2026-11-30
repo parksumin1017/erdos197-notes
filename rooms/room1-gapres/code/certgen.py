@@ -4,7 +4,7 @@ points, variable naming, rule justifications, transitivity instances, DRUP proof
 import sys, json, gzip, time
 import fanprove3, cert3
 
-def make_cert(rM, rq, rg, a, b, c, d, freeg=False, evenN=False, scale=100, freeq=False):
+def make_cert(rM, rq, rg, a, b, c, d, freeg=False, evenN=False, scale=100, freeq=False, gconst=False):
     rec = {'just': [], 'trans': []}
     box = {}
     def patched(reg, W, anchors, pts, max_iter=20000):
@@ -12,12 +12,12 @@ def make_cert(rM, rq, rg, a, b, c, d, freeg=False, evenN=False, scale=100, freeq
         return cert3.prove3(reg, W, anchors, pts, max_iter=max_iter, record=rec)
     old = fanprove3.prove3; fanprove3.prove3 = patched
     try:
-        ok, S, n, st, t = fanprove3.run(rM, rq, rg, a, b, c, d, freeg=freeg, evenN=evenN, scale=scale, freeq=freeq)
+        ok, S, n, st, t = fanprove3.run(rM, rq, rg, a, b, c, d, freeg=freeg, evenN=evenN, scale=scale, freeq=freeq, gconst=gconst)
     finally:
         fanprove3.prove3 = old
     if not ok: return None
     reg = box['reg']
-    return {'params': {'rM': rM, 'rq': rq, 'rg': rg, 'cone': [a, b, c, d], 'freeg': freeg, 'freeq': freeq, 'evenN': evenN, 'scale': scale},
+    return {'params': {'rM': rM, 'rq': rq, 'rg': rg, 'cone': [a, b, c, d], 'freeg': freeg, 'freeq': freeq, 'gconst': gconst, 'evenN': evenN, 'scale': scale},
             'rays': reg.rays, 'free': sorted(reg.free), 'W': box['W'], 'anchors': box['anchors'],
             'pts': rec['pts'], 'V': rec['V'], 'just': rec['just'], 'trans': rec['trans'],
             'proof': rec['proof'], 'S': str(rec['S']),

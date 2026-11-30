@@ -1,6 +1,7 @@
+import os
 import json, collections, sys
 sys.argv=['x','0.01']
-src=open('/home/claude/ca/e197/fancover.py').read().split("tot_unc = 0")[0]
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("tot_unc = 0")[0]
 def load(prefix):
     g={}; sys.argv=['x','0.01',prefix]; exec(src,g); return g
 G1=load('fanstate'); G2=load('fanstate_even')

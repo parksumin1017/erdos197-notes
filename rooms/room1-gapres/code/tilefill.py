@@ -1,6 +1,7 @@
 """Tile a box with W x W cells (step W-0.005); for each tile containing uncovered grid points, run the union of
 their uncovered residues with the smart prover (priority point selection + half-integer g seeds). Residues
 failing on a tile are retried on its four half-size subtiles. Output: holefill_<prefix>_t<k>.jsonl (holemerge format)."""
+import os
 import sys, json, time, signal
 import fanprove3, ladder3
 fanprove3.SEEDCFG.update({'al':8,'be':[-1,-0.5,0,0.5,1],'ga':[-1,-0.5,0,0.5,1,1.5,2]})
@@ -9,7 +10,7 @@ prefix, k, K = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); box = json.loads
 W = float(sys.argv[5]) if len(sys.argv) > 5 else 0.04
 even = 'even' in prefix
 sys.argv = ['x', '0.005', prefix]
-g = {}; exec(open('/home/claude/ca/e197/fancover.py').read().split("tot_unc = 0")[0], g)
+g = {}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("tot_unc = 0")[0], g)
 cov = g['covered']; cb = g['cells_by_res']; RES = g['RES_ALL']
 x0, x1, y0, y1 = box; h = 0.005
 holes = []

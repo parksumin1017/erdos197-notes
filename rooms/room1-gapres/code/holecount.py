@@ -1,7 +1,8 @@
+import os
 import sys
 prefix=sys.argv[1]; box=[float(v) for v in sys.argv[2].split(',')]
 sys.argv=['x','0.005',prefix]
-g={}; exec(open('/home/claude/ca/e197/fancover.py').read().split("tot_unc = 0")[0], g)
+g={}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("tot_unc = 0")[0], g)
 cov=g['covered']; cb=g['cells_by_res']; RES=g['RES_ALL']
 x0,x1,y0,y1=box; h=0.005; holes=[]; x=x0+h/2
 while x<x1:

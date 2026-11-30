@@ -1,5 +1,6 @@
+import os
 import json, collections
-exec(open('/home/claude/ca/e197/fancover.py').read().split("tot_unc = 0")[0].replace("h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.004","h=0.01"))
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("tot_unc = 0")[0].replace("h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.004","h=0.01"))
 # ascii map: rows y (g/N) top->bottom, cols x (q/N); char = fraction of residues covered
 rows=[]
 for yi in range(46,-1,-1):

@@ -3,13 +3,14 @@ Domain D: x = q/N in [0.001, 0.47], y = g/N in [0, 0.47 - x], minus Kasel's COR 
 A point is covered for residue r if some proved cell for r contains it strictly inside in x, and strictly
 inside in y (or 0 <= y < d for a free cell). Grid check at step h (a necessary-condition check; cells are
 rectangles, so a fine grid with the overlap margins is a faithful picture)."""
+import os
 import json, sys, collections
 from fanadapt import RES_ALL
 h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.004
 done = []
 PREFIX = sys.argv[2] if len(sys.argv) > 2 else 'fanstate'
 for k in (0, 1):
-    s = json.load(open(f'/home/claude/ca/e197/{PREFIX}.{k}'))
+    s = json.load(open(f'{PREFIX}.{k}'))
     done += s['done']
 cells_by_res = collections.defaultdict(list)
 # earlier fully proved cones (256/256, same prover): f3a/f3b and grid runs

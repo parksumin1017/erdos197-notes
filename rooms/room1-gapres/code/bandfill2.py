@@ -1,7 +1,8 @@
+import os
 import sys, json, time
 from fanadapt import attempt, RES_ALL
 sys.argv=['x','0.005','fanstate']
-g={}; exec(open('/home/claude/ca/e197/fancover.py').read().split("tot_unc = 0")[0], g)
+g={}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("tot_unc = 0")[0], g)
 cov=g['covered']; cb=g['cells_by_res']
 res=sorted({r for p in ((0.4325,0.0025),(0.4375,0.0025)) for r in RES_ALL if not cov(p,cb.get(r,[]))})
 print('residues to do:',len(res),flush=True)

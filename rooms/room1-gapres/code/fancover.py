@@ -9,7 +9,7 @@ h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.004
 done = []
 PREFIX = sys.argv[2] if len(sys.argv) > 2 else 'fanstate'
 for k in (0, 1):
-    s = json.load(open(f'/home/claude/ca/e197/{PREFIX}.{k}'))
+    s = json.load(open(f'{PREFIX}.{k}'))
     done += s['done']
 cells_by_res = collections.defaultdict(list)
 # earlier fully proved cones (256/256, same prover): f3a/f3b and grid runs

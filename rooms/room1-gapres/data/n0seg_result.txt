@@ -1,0 +1,6 @@
+certificates: {'OK': 896}
+N* = 2000: eps too large, not covered at ((False, 0, 0), 0.309533231861999)
+try N* = 4000: eps = 0.005195, required 16U + c_M = 101309.0 (worst ((False, 7, 0), 0.3604976303317535, 6330.0))
+try N* = 101310: eps = 0.000204, required 16U + c_M = 101309.0 (worst ((False, 7, 0), 0.3604976303317535, 6330.0))
+ACCEPT: uniform N0 for the g = 1 segment = 101310 (sufficient), sharp requirement 101309.0
+residues without any certified cell: 0

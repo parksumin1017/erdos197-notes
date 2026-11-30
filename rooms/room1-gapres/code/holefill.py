@@ -1,13 +1,14 @@
 """Generic hole filler: for the given state prefix (odd 'fanstate' / even 'fanstate_even') and a box in (x,y),
 find grid points not fully covered, build narrow cells around them (free cells for y<0.011), run the failing
 residues with a 90 s per-run limit, and append results to <prefix>.0 done list. Worker index k of K."""
+import os
 import sys, json, time, signal
 import fanprove3, ladder3
 fanprove3.SEEDCFG.update({'al':8,'be':[-1,-0.5,0,0.5,1],'ga':[-1,-0.5,0,0.5,1,1.5,2]})
 prefix, k, K = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); box = json.loads(sys.argv[4])
 even = 'even' in prefix
 sys.argv = ['x', '0.005', prefix]
-g = {}; exec(open('/home/claude/ca/e197/fancover.py').read().split("tot_unc = 0")[0], g)
+g = {}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("tot_unc = 0")[0], g)
 cov = g['covered']; cb = g['cells_by_res']; RES = g['RES_ALL']
 x0, x1, y0, y1 = box; h = 0.005
 holes = []

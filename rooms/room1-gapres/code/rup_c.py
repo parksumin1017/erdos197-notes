@@ -9,6 +9,6 @@ def check(cnf, proof_lines):
         f.write('proof\n')
         for ln in proof_lines: f.write(ln.strip() + '\n')
     try:
-        out = subprocess.run(['/home/claude/ca/e197/rupc', path], capture_output=True, text=True).stdout.strip()
+        out = subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rupc'), path], capture_output=True, text=True).stdout.strip()
     finally: os.unlink(path)
     return out == 'OK'

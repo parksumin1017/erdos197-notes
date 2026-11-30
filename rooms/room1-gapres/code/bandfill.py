@@ -1,9 +1,10 @@
+import os
 import sys, json, time, signal
 sys.argv_saved=sys.argv[:]
 from fanadapt import attempt, RES_ALL
 import fanadapt
 sys.argv=['x','0.005','fanstate']
-g={}; exec(open('/home/claude/ca/e197/fancover.py').read().split("tot_unc = 0")[0], g)
+g={}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("tot_unc = 0")[0], g)
 cov=g['covered']; cb=g['cells_by_res']
 targets=[(0.3775,0.3875),(0.4125,0.4375)]
 part=int(sys.argv_saved[1])
