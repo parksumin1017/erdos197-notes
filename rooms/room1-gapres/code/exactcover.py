@@ -9,8 +9,8 @@ import sys, collections
 import numpy as np
 sys.argv = ['x', '0.005', sys.argv[1] if len(sys.argv) > 1 else 'fanstate']
 import os
-STAR = os.environ.get('DOMAIN') == 'star'
-XMIN, CAP = (0.0, 0.54) if STAR else (0.001, 0.47)
+STAR = os.environ.get('DOMAIN') in ('star', 'asym')   # x >= 0 inclusive
+XMIN, CAP = {'star': (0.0, 0.54), 'asym': (0.0, 0.505)}.get(os.environ.get('DOMAIN'), (0.001, 0.47))
 g = {}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fancover.py')).read().split("import os\nSTAR")[0], g)
 cb = g['cells_by_res']; RES = g['RES_ALL']
 PIECES = []; tot_bad = 0; bad_where = collections.Counter()

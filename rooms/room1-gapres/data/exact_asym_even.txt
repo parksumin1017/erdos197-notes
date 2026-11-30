@@ -1,0 +1,2 @@
+fanstate_even: residues 256, uncovered elementary pieces: 444
+where (x,y): residues [(('LL', 0.5, 0.0), 111), (('LA', 0.5, 0.0), 111), (('LL', 0.0, 0.5), 64), (('AL', 0.5, 0.0), 63), (('AA', 0.5, 0.0), 63), (('LA', 0.0, 0.5), 32)]

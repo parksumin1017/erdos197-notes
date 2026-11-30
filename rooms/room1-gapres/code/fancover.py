@@ -23,9 +23,15 @@ if PREFIX == 'fanstate':
     for r in RES_ALL: cells_by_res[r].append(c)
 for cell, proved, S in done:
     for r in proved: cells_by_res[tuple(r)].append(cell)
+import os as _os, json as _json
+for _f in [x for x in _os.environ.get('ADD_CELLS', '').split(',') if x]:   # extra cell files: {'cell','proved'} lines
+    for _l in open(_f):
+        _d = _json.loads(_l)
+        if 'cell' in _d:
+            for r in _d['proved']: cells_by_res[tuple(r)].append(_d['cell'])
 import os
-STAR = os.environ.get('DOMAIN') == 'star'
-XMIN, CAP = (0.0, 0.54) if STAR else (0.001, 0.47)
+STAR = os.environ.get('DOMAIN') in ('star', 'asym')   # x >= 0 inclusive
+XMIN, CAP = {'star': (0.0, 0.54), 'asym': (0.0, 0.505)}.get(os.environ.get('DOMAIN'), (0.001, 0.47))
 pts = []
 x = XMIN + h / 2
 while x < CAP:

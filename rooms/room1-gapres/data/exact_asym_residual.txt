@@ -1,0 +1,6 @@
+fanstate Q0-corner x [0.0, 0.0] y [0.5, 0.5005] #res 32 rg [1, 3, 5, 7]
+fanstate STALL x [0.4999, 0.505] y [0.0, 0.006] #res 24 rg [1]
+  STALL per-residue min x: [0.4999, 0.5005] residues with min x < 0.4999: []
+fanstate_even Q0-corner x [0.0, 0.0] y [0.5, 0.5005] #res 32 rg [1, 3, 5, 7]
+fanstate_even STALL x [0.5005, 0.505] y [0.0, 0.005] #res 21 rg [1]
+  STALL per-residue min x: [0.5005] residues with min x < 0.4999: []
