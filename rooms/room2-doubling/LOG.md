@@ -19,3 +19,8 @@
 - 한 일: main chart_lemma.md와 Lopez Challenge.lean을 대조했습니다. review/REVIEW_room3_R28.md, review/REVIEW_room4_OCT.md를 작성하고, code/r17_checks.py(K1~K5)와 정확 SAT 대조(Theorem I, [M,2M+5])를 돌렸습니다. ERRATA에 E11~E13을 추가하고 bridge_verdict §4에 맥락을 더했습니다.
 - 바뀐 등급: R2-29~33 추가. R2-27(W2)은 Cor. 3 사례로 재표기. R28 'Not covered'는 오류 → det34 기반 색칠은 구멍과 무관하게 모두 사멸. LAT4는 Cor. 3(q=4) 재증명.
 - 남은 일: Cor. 3 밖 색칠의 범위표(SCOPE_COR3), 보류 검증, rotlin/rotlog 정확 재판정.
+
+## 2026-11-30 11:05 KST — [R18] SCOPE_COR3 판정표와 4번 방 SPLIT 최전선 독립 재검사; ROT4 사망(Corollary P), rot8irr는 Gadget F 정황
+- 한 일: review/SCOPE_COR3.md와 review/REVIEW_room4_SPLIT.md를 작성했습니다. 계산은 code/r18_scope.py, r18_decide.py, r18_split_windows.py, r18_rot8_deep.py, r18_rot8_phase.py입니다. ERRATA E14~E16을 추가했습니다.
+- 바뀐 등급: R2-34~38 추가. ROT4는 Corollary P로 사망(Gadget P 전제). rot8irr 비율 진술은 2^13까지로 정정. R41 최소 반사점 3개.
+- 남은 일: rot8irr의 Gadget F 사정권 증명, 3번 방 Sturmian·무작위 족 판정, 보류 검증.

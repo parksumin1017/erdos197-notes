@@ -1,0 +1,22 @@
+{"tag": "r40", "colouring": "rot8irr", "h": 9, "team": "A", "window": "seam", "n_window": 280, "n_pi": 27, "lo": 500, "hi": 1211, "verdict": "UNSAT", "naps": 9023, "secs": 53.9}
+{"tag": "r40", "colouring": "rot8irr", "h": 9, "team": "B", "window": "sub2r0", "n_window": 187, "n_pi": 37, "lo": 516, "hi": 1024, "verdict": "UNSAT", "naps": 6386, "secs": 6.8}
+{"tag": "r40", "colouring": "rot8irr", "h": 9, "team": "B", "window": "sub2r1", "n_window": 194, "n_pi": 37, "lo": 513, "hi": 1021, "verdict": "UNSAT", "naps": 7750, "secs": 2.9}
+{"tag": "r40", "colouring": "rot8irr", "h": 10, "team": "A", "window": "sub4r0", "n_window": 166, "n_pi": 27, "lo": 1028, "hi": 2048, "verdict": "UNSAT", "naps": 4282, "secs": 10.4}
+{"tag": "r40", "colouring": "rot8irr", "h": 10, "team": "A", "window": "sub4r2", "n_window": 155, "n_pi": 27, "lo": 1026, "hi": 2046, "verdict": "UNSAT", "naps": 3522, "secs": 5.2}
+{"tag": "r40", "colouring": "rot8irr", "h": 10, "team": "A", "window": "sub4r3", "n_window": 222, "n_pi": 27, "lo": 1027, "hi": 2047, "verdict": "UNSAT", "naps": 9583, "secs": 6.3}
+{"tag": "r40", "colouring": "rot8irr", "h": 11, "team": "B", "window": "sub8r3", "n_window": 186, "n_pi": 37, "lo": 2051, "hi": 4091, "verdict": "UNSAT", "naps": 6644, "secs": 3.4}
+{"tag": "r40", "colouring": "rot8irr", "h": 10, "team": "A", "window": "sub4r1", "n_window": 222, "n_pi": 27, "lo": 1077, "hi": 1969, "verdict": "SAT", "naps": 12160, "secs": 0.7, "order_check": true}
+{"tag": "r40", "colouring": "rot8irr", "h": 9, "team": "A", "window": "sub2r0", "n_window": 69, "n_pi": 27, "lo": 514, "hi": 980, "verdict": "SAT", "naps": 551, "secs": 0.1, "order_check": true}
+{"tag": "r40", "colouring": "rot8irr", "h": 11, "team": "B", "window": "sub8r0", "n_window": 204, "n_pi": 37, "lo": 2160, "hi": 4096, "verdict": "SAT", "naps": 8582, "secs": 0.8, "order_check": true}
+{"tag": "rot4ctrl", "colouring": "rot4", "h": 9, "team": "A", "window": "sub2r0", "n_window": 128, "n_pi": 32, "lo": 642, "hi": 896, "verdict": "SAT", "naps": 4131, "secs": 0.3, "order_check": true}
+{"tag": "rot4ctrl", "colouring": "rot4", "h": 9, "team": "B", "window": "sub2r1", "n_window": 128, "n_pi": 32, "lo": 513, "hi": 1023, "verdict": "SAT", "naps": 2229, "secs": 0.3, "order_check": true}
+{"tag": "rot4ctrl", "colouring": "rot4", "h": 10, "team": "A", "window": "sub4r0", "n_window": 128, "n_pi": 32, "lo": 1540, "hi": 2048, "verdict": "SAT", "naps": 4131, "secs": 0.3, "order_check": true}
+{"tag": "rot4ctrl", "colouring": "rot4", "h": 10, "team": "B", "window": "sub4r2", "n_window": 128, "n_pi": 32, "lo": 1026, "hi": 1534, "verdict": "SAT", "naps": 4145, "secs": 0.2, "order_check": true}
+{"tag": "rot4ctrl", "colouring": "rot4", "h": 9, "team": "A", "window": "seam", "n_window": 229, "n_pi": 32, "lo": 756, "hi": 1624, "verdict": "SAT", "naps": 8299, "secs": 1.0, "order_check": true}
+{"tag": "rot4ctrl", "colouring": "rot4", "h": 11, "team": "B", "window": "sub8r3", "n_window": 128, "n_pi": 32, "lo": 2563, "hi": 3579, "verdict": "SAT", "naps": 4145, "secs": 0.2, "order_check": true}
+{"tag": "core_pi4", "colouring": "rot8irr", "h": 11, "team": "B", "window": "sub8r3", "n_window": 186, "n_pi": 4, "lo": 2051, "hi": 4091, "verdict": "UNSAT", "naps": 6471, "secs": 2.7}
+{"tag": "core_minus_11", "colouring": "rot8irr", "h": 11, "team": "B", "window": "sub8r3", "n_window": 186, "n_pi": 3, "lo": 2051, "hi": 4091, "verdict": "UNSAT", "naps": 6469, "secs": 3.2}
+{"tag": "core_minus_35", "colouring": "rot8irr", "h": 11, "team": "B", "window": "sub8r3", "n_window": 186, "n_pi": 3, "lo": 2051, "hi": 4091, "verdict": "SAT", "naps": 6468, "secs": 3.4, "order_check": true}
+{"tag": "core_minus_51", "colouring": "rot8irr", "h": 11, "team": "B", "window": "sub8r3", "n_window": 186, "n_pi": 3, "lo": 2051, "hi": 4091, "verdict": "SAT", "naps": 6468, "secs": 3.5, "order_check": true}
+{"tag": "core_minus_59", "colouring": "rot8irr", "h": 11, "team": "B", "window": "sub8r3", "n_window": 186, "n_pi": 3, "lo": 2051, "hi": 4091, "verdict": "SAT", "naps": 6466, "secs": 3.3, "order_check": true}
+{"tag": "core_chart", "colouring": "rot8irr_chart", "h": 11, "team": "B", "window": "sub8r3_chart", "n_window": 186, "n_pi": 4, "lo": 256, "hi": 511, "verdict": "UNSAT", "naps": 6471, "secs": 2.7}

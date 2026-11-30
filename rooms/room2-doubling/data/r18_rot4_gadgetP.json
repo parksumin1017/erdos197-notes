@@ -1,0 +1,1 @@
+{"A": {"anchor": 46}, "B": {"anchor": 57}, "analytic": {"checked": 17, "failures": 0}, "exact_A_t8": {"c": 152, "n": 132, "verdict": "UNSAT", "secs": 0.5}, "exact_B_t10": {"c": 542, "n": 511, "verdict": "UNSAT", "secs": 48.5}}
