@@ -1,7 +1,7 @@
-# #197 전체 중간 집계 (PM, 내부용) — 2026-11-30 10:20 KST
+# #197 전체 중간 집계 (PM, 내부용) — 2026-11-30 10:50 KST
 
 > main에는 독립 검토 또는 전수 인증을 통과한 것만 올린다(main `PROGRESS.md`). 이 파일은 도전 중인 것까지 모두 담는다.
-> 기준 커밋: room1 7369789 · room2 b8605bd · room3 d6ff8fe · room4 7204edc · main fc6c74f
+> 기준 커밋: room1 7369789 · room2 f388aa3 · room3 d6ff8fe · room4 c29888c · main fc6c74f
 
 ## 0. 한 줄 상태
 #197은 미해결이다. Kasel의 조건부 NO 증명에서 남은 노드는 **GAP-N6a**(1번 방이 ODD-KILL·H-LAT을 맡음, 나머지 하위 항목은 미배정)와 **GAP-AFFORD′**다. GAP-AFFORD′의 진짜 잔여는 **GAP-AFFORD‴-SPLIT**(비주기·2-adic 분할·간격 ≥3 소수)이다.
@@ -17,9 +17,9 @@
 | GAP-N6a 나머지 (ThW1′, DICH, SPLIT, LLOP, ASM′ …) | 미배정 | 1번 방이 범위 표 작성 중 | — | ❌ |
 | AFFORD′: 궤도 이론 (ALT-ORBIT, Theorem C/D) | 3번 | 완료 | 사람 증명 + 2번 방 검토 OK(정정 반영) | ✅ |
 | AFFORD′: TC-L5, L5, EP | 4번 | 완료 | 사람 증명 + 2번 방 검토 OK | ✅ |
-| AFFORD′: det34 색칠 순서 사멸 (R28) | 3번 | λ=0을 감싸지 않는 구멍이면 무조건 | 사람 증명 + Lopez Lean, **2번 방 검토 중 (R17)** | 대기 |
+| AFFORD′: det34 색칠 (R19/R23/R26/R28) | 3번 | **구멍과 무관하게 모두 main Cor. 3(q=7)의 사례** (2번 방 R17: X-다수 블록 안 Lemma 1′ 창). 새 결과 아님 | 기존 | ❌ (중복) |
 | AFFORD′: 격자·주기 색칠 | — | Kasel ALT-DEAD + main Cor. 3로 이미 죽음 (4번 방 LAT4는 재증명) | 기존 | 기존 |
-| AFFORD′: GAP-AFFORD‴-SPLIT | 3번·4번 | 최전선. 3번: Sturmian·무작위 {3,4} 기반 Theorem C 족. 4번: 준격자 | 유한 자료만 | ❌ |
+| AFFORD′: GAP-AFFORD‴-SPLIT | 3번·4번·1번 | 최전선. 4번: 축 (a)~(d) 준수·Cor. 3 밖 비주기 족 **rot8irr**에서 Π 먼저 정확 SAT가 h=9~11 UNSAT(ROT4는 72/72 SAT), 정확 MUS = 구멍 뚫린 W₀ → **Conjecture W-H**(구멍 있는 Lopez Theorem I). h=12 UNSAT 없음(원인 조사 중). 3번: Sturmian·무작위 {3,4} 기반 Theorem C 족. 1번: W-H 증명기 공략 가능성 판단 | 유한 자료 + 추측 | ❌ |
 | DOUBLING-BRIDGE | 2번 | 음의 판정 (Case 2에서 강제되지 않음, LF′) | 사람 증명, 자체 검토 | ❌ |
 
 ## 2. 방별 핵심 (링크는 각 STATUS)
@@ -43,11 +43,14 @@
 - 2번 방: CEGAR 11~12라운드 해석 철회 (도구 한계).
 - 3번 방: Theorem C (a) 밀도, (b) 1−3ρ, (c) 상수 e^20→e^40과 일반 ε_t → 정정. R13 범위 축소, R19 "주기 전이" 막힘, R25 임계 비 3.069는 엔진 경계일 뿐.
 - 3번 방 전파 엔진의 음성 진술(“모순 없음”) 전반: 정확 판정 아님 (2번 방 E10).
+- 3번 방 R28 "감싸는 구멍 미포함" 오류, det34 계열 전체가 main Cor. 3의 사례 (2번 방 R17). PM이 밀었던 W₀ = ThFG / R26 경로는 중복이었음.
+- 4번 방 rotlin/rotlog는 SPLIT 축 (b) 위반(축 밖) — R38 해석 정정.
 - PM: W₀*(2N+7) 주장 거짓 (N ≡ 1 mod 8 반례). main 기존 결과(chart lemma Cor. 3)와 Kasel의 ALT 폐기를 확인하지 않고 지시함 → 매 라운드 "§0 선행 확인" 필수화.
 - 4번 방: P5 단독형 존재 보조정리 거짓 (자체 반례), 단일 사용 UNSAT은 모순이 아니라 가격.
 
-## 5. 열린 문제와 현재 배치 (Round: 1번 R3 · 2번 R17 · 3번 R15 · 4번 R5)
+## 5. 열린 문제와 현재 배치 (Round: 1번 R3+보충 · 2번 R18 · 3번 R15 · 4번 R6)
 1. GAP-AFFORD‴-SPLIT: 비주기 기반에서 순수 순서 모순이 높이와 함께 지속되는가, 그 메커니즘은? (3번·4번)
-2. R28 독립 검토 → 통과 시 main 공개. (2번)
+2. Cor. 3 밖 색칠 범위표(SCOPE_COR3), rot8irr 최전선 주장 독립 재검사. (2번)
+2′. Conjecture W-H의 유한 지형과 정확 진술(4번) → 증명기 공략(1번).
 3. ODD-KILL 띠 완료, GAP-N6a 범위 표 → 남은 하위 항목 배정. (1번)
 4. 보류: λ=0을 감싸는 구멍, 논문 골격, Lean 진술, 전수 인증 25,352건(공개 직전).
