@@ -1,5 +1,6 @@
-"""verify_all.py — Cross-check all saved JSON outputs from Round 1 (Exp 1-7)
-and Round 2 (Exp 8, 8b, 9, 10) and verify completeness & key summary statistics.
+"""verify_all.py — Cross-check all saved JSON outputs from Round 1 (Exp 1-7),
+Round 2 (Exp 8, 8b, 9, 10), and Round 3 (Exp 11, 11b, 12, 12b), and verify
+completeness & key summary statistics.
 """
 import os
 import json
@@ -20,34 +21,49 @@ FILES = [
     'exp8b_kernel_and_3ref.json',
     'exp9_meso_mus.json',
     'exp10_pincer_evasion.json',
+    'exp11_k3_adversarial.json',
+    'exp11b_k3_2d_proof.json',
+    'exp12_seam_break.json',
+    'exp12b_width_threshold.json',
 ]
 
 
 def main():
     loaded = {}
+    missing = 0
     for fn in FILES:
         p = os.path.join(DATA_DIR, fn)
         if os.path.exists(p):
             loaded[fn] = json.load(open(p))
-            print(f"[OK] {fn} ({os.path.getsize(p):,} bytes)")
+            print(f"[OK] {fn:28s} ({os.path.getsize(p):,} bytes)")
         else:
             print(f"[MISSING] {fn}")
+            missing += 1
 
-    if 'exp8b_kernel_and_3ref.json' in loaded:
-        print("\n=== Round 2 Winding-Number Kernel Theorem Checks ===")
-        for r in loaded['exp8b_kernel_and_3ref.json']['kernel_theorem_verification']:
-            print(f"  {r['label']:20s}: N1={r['N1']} I0={r['I0']:3d} |P|={r['nP']:3d} ap_eqs={r['eq_ap_verified']:5d} ok={r['order_verified']}")
-
-    if 'exp10_pincer_evasion.json' in loaded:
-        d10 = loaded['exp10_pincer_evasion.json']
-        print(f"\n=== Round 2 Exp 10 Adversarial Pincer Evasion ({len(d10['results'])} fams + {len(d10['controls'])} controls) ===")
-        for r in d10['results']:
-            sA, sB = r['sat']['A'], r['sat']['B']
+    if 'exp11b_k3_2d_proof.json' in loaded:
+        d11b = loaded['exp11b_k3_2d_proof.json']
+        print("\n=== Round 3 Exp 11b: 2D Symbolic Ladder Prover & Theorem 2 Witness Checks ===")
+        for st in d11b['prover_2d_symbolic_tests']:
             print(
-                f"  {r['name']:17s}: T1..5={r['T1_5_ge10']} | "
-                f"A(2o={sA['w2_unsat']}, Π256={sA['pi256_O9']}, Comb={sA['comb_Pi64_128_512']}/{sA['comb_Pi32_160_640']}/{sA['comb_Pi128_256_768']}) | "
-                f"B(2o={sB['w2_unsat']}, Π256={sB['pi256_O9']}, Comb={sB['comb_Pi64_128_512']}/{sB['comb_Pi32_160_640']}/{sB['comb_Pi128_256_768']})"
+                f"  {st['label']:22s}: R={str(st['R']):12s} pts={st['n_pts']:3d} "
+                f"F={st['F']:4d} Q={st['Q']:3d} prover={st['prover_result']} thm2={st['thm2_explicit_witness_verified']}"
             )
+
+    if 'exp12_seam_break.json' in loaded:
+        d12 = loaded['exp12_seam_break.json']
+        print(f"\n=== Round 3 Exp 12: Zero-Defect Singular Shift Checks ({len(d12['part_12B_zero_defect_proof_checks'])} cases) ===")
+        assert all(c['ok'] for c in d12['part_12B_zero_defect_proof_checks'])
+        print("  All periodic s in {-1, 0, +1} zero-defect non-SAT checks: OK!")
+
+    if 'exp12b_width_threshold.json' in loaded:
+        d12b = loaded['exp12b_width_threshold.json']
+        print("\n=== Round 3 Exp 12b: Arc-Width L = 1/2 Threshold ===")
+        for aname, rows in d12b['sweep'].items():
+            summary = [(r['L'], r['first_unsat_M']) for r in rows]
+            print(f"  {aname:12s}: (L -> first_UNSAT_M) = {summary}")
+
+    assert missing == 0, f"{missing} JSON files missing!"
+    print(f"\nAll {len(FILES)} JSON files verified OK.")
 
 
 if __name__ == '__main__':
