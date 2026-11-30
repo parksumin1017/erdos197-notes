@@ -24,6 +24,7 @@ def rot4_colour(thi):
     return col
 
 EAGER_MAX = int(os.environ.get('EAGER_MAX', '200'))
+LAZY_BATCH = int(os.environ.get('LAZY_BATCH', '4000'))
 
 def decide(P, W, tl=3600):
     E = sorted(P) + sorted(W); n = len(E); idx = {e: i for i, e in enumerate(E)}
@@ -73,7 +74,7 @@ def decide(P, W, tl=3600):
             return 'SAT', dict(n=n, n_ap=n_ap, rounds=rounds, trans_added=added, secs=round(time.time() - t0, 1))
         rounds += 1
         rng = np.random.default_rng(rounds)
-        sel = bad[rng.permutation(len(bad))[:4000]]
+        sel = bad[rng.permutation(len(bad))[:LAZY_BATCH]]
         for i, k in sel:
             js = np.nonzero(M[i] & M[:, k])[0]
             j = int(js[0]); a, b, c = E[i], E[j], E[k]

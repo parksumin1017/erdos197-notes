@@ -34,3 +34,8 @@
 - 한 일: main chart_lemma (Cor. 3), Kasel notes/82 §5·83 §0·89 Cor. 3·97 §4, pm/KNOWN_RESULTS.md(db3e111) 대조; NOTES §20 신규성 표와 범위(교대는 SPLIT 축 아님) 명시; theoremC.py 에 sturm34·rand34 기반; SPLIT 축·Cor. 3 노출 점검(e53); 정확 SAT R18 형 창(e54, Glucose + 즉시 추이성, 대조 det34·ROT4); 정확 MUS(e56); Theorem I 차트 설명 여부(e57); 자라는 법 분석(e55, NOTES §21.4).
 - 바뀐 등급: R28 을 "main Cor. 3 의 사례" 로 정정(감싸는 구멍 미포함 진술 철회); 신규 R31 (FINITE + 궤도 없음), R32 (FINITE-UNSAT, h ≤ 12), R33 (장애 논증).
 - 남은 일: R32 의 q 고정·높이 증가 지속성, MUS 구조 분해와 무작위 대조. 보류: 감싸는 구멍(사실상 해소), 논문 골격, Lean.
+
+## 2026-11-30 18:30 KST — Round 16: R32 을 main case2_frontier·T3 와 대조, 고정 차트 지속성, 탑·로그 밀도, 무작위 대조
+- 한 일: pm/KNOWN_RESULTS.md(4ee8263) §C′, main case2_frontier.md 전체, ladder_prover.md(T3, Prop W) 읽기; NOTES §22 첫머리에 분류; 앵커 두 개 고정 차트(q 47–50)로 h = 10–14 정확 판정(e58 persist), 쌍 ≤ 64 ∀-쌍 시험(e58 forall), 차트 안 탑 폭과 로그 밀도(e59), 비구조 무작위 대조(bernalt, bern50).
+- 바뀐 등급: 신규 R34 (FINITE, 구조 무관한 전환), R35 (계산); ROT4 대조군 철회; R32 신호를 "밀도 일반 현상" 으로 재해석.
+- 남은 일: rand34 확률적 사멸 환원, sturm34 결정적 판본. 보류 유지.

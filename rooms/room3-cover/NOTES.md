@@ -1482,3 +1482,75 @@ chart window's class mod d_t must come from the same pair).  Exact failure point
 many M the window comes after both anchors" in the proof of chart Lemma 1′ — with anchors depending on M it is
 false in general.  The alternative that does not need growing anchors is what 21.2 tests: a fixed Π (here ⊆ [1,64])
 and windows whose internal structure is arbitrary — an R18-type statement, which is neither a chart lemma nor R28.
+
+## 22. Round 16 (2026-11-30): R32 against main's case2_frontier / ladder_prover; persistence; towers; controls
+
+### 22.0 Which known mechanism is R32? (read first: pm/KNOWN_RESULTS.md 4ee8263 §C′, main case2_frontier.md §1–8,
+ladder_prover.md Theorem T3 / Prop W)
+* Theorem 4 (gadgets at distance M need ≥ 0.77·log₂M points): our MUS sizes (195–380 groups, 84–109 values) grow,
+  as Theorem 4 predicts — size growth is not a signal by itself.
+* Observation 5 (∀-pair criterion) is the right frame: R32 used a fixed Π of 3–21 reflectors (a stronger assumption
+  than "the first two elements"); 22.2 redoes the persistence test with TWO anchors (one chart).
+* §7 towers / T3: NOT the mechanism — 22.4: the largest chart towers inside X have d = 3 relative width ≤ 0.21
+  (falling with h), T3's hypothesis ℓ ≥ A/4 + 3 is never met (h = 9–12, every pair ≤ 64, both families).
+* §6 interval chains: NOT the mechanism — the families have no long chart intervals (the other team's minority
+  points cut every class run after ≈ 4 values on average; longest complete chart runs ≈ 20).
+* §3–5 (eight-arc colourings: general fixed-anchor gadgets kill classes with no long intervals; control S
+  permutable stays SAT) is the closest analogue: dense, interval-free chart sets that nevertheless contain gadgets.
+* Lopez Corollary P kills ROT4 (pm §C′; room 2 SCOPE_COR3) → ROT4 is NOT a valid "alive" control; withdrawn.
+
+### 22.1 Persistence with a fixed modulus: two anchors, one chart (e58 persist)
+Chart (f, g), q = g − f ∈ {47, 48, 49, 50} fixed, window W_h = {x ∈ X : x ≡ f (q), 7/8·2^h < x ≤ 9/4·2^h},
+h = 10–14 (|W| up to 299), exact (eager transitivity up to 320 elements):
+| colouring | team, chart | h = 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|
+| sturm34 | A (1,51) | SAT | SAT | SAT | SAT | **UNSAT** (275 values, 25 s) |
+| sturm34 | B (2,49) | SAT | SAT | SAT | **UNSAT** | **UNSAT** |
+| rand34 | A (1,48) | SAT | SAT | **UNSAT** | **UNSAT** | **UNSAT** |
+| rand34 | B (2,49) | SAT | SAT | SAT | **UNSAT** | **UNSAT** |
+| det34 (dies by Cor. 3) | A (1,50) | SAT | SAT | SAT | SAT | (416 values, stopped) |
+| det34 | B (2,49) | SAT | SAT | SAT | UNSAT | UNSAT |
+| bernalt:0.262 (unstructured, same alternating block densities) | A (1,48) | SAT | SAT | SAT | SAT | UNSAT |
+| bernalt:0.262 | B (2,49) | SAT | SAT | SAT | UNSAT | UNSAT |
+| bern50 (i.i.d. ½, no alternation) | A (1,48) | SAT | SAT | SAT | UNSAT | UNSAT |
+| bern50 | B (2,49) | SAT | SAT | SAT | UNSAT | UNSAT |
+So with a FIXED chart the windows become UNSAT once they hold ≈ 100–150 chart values and stay UNSAT up to h = 14 —
+but the unstructured random controls do exactly the same at the same heights.  The SAT→UNSAT transition is a
+function of window size, not of the Sturmian / random-{3,4} structure.
+
+### 22.2 ∀-pair test on pairs ≤ 64 (e58 forall; chart C(f,g) ∩ [2, X] grown to ≤ 120 values)
+sturm34 A: 351/351 pairs have a gadget; B: 665/666 (one pair (4,48) SAT at the cap); rand34 A 378/378, B 630/630;
+control bernalt A 300/300, B 741/741.  Uninformative as a discriminator: small-coordinate gadgets (e.g. {2,3,4,6})
+are present in any dense set; it only shows no pair ≤ 64 is a cheap escape.
+
+### 22.3 Logarithmic density (e59)
+Per-block log share Σ_{x ∈ O_t ∩ X} 1/x / ln 2 ≈ 0.27 in X's minority blocks and ≈ 0.73 in its majority blocks
+(sturm34: 0.268/0.728, 0.271/0.729; rand34: 0.263/0.738, 0.261/0.737), so the log density of each team tends to
+(0.27 + 0.73)/2 = 0.500 (the running values at N = 2^{10…13} are 0.50–0.59 because of the parity colouring of
+1–8 and the first blocks).  Exactly the critical value 1/2 of the tower heuristic (§7) — consistent with towers
+being absent here while other gadgets are present.
+
+### 22.4 Towers inside the charts (e59)
+Largest T(A, ℓ, d) ⊆ chart set over all pairs ≤ 64 and bases at height h (ℓ, ℓ/A):
+| family, team | h | d = 2 | d = 3 | d = 4 |
+|---|---|---|---|---|
+| sturm34 A | 9, 10, 11, 12 | (16, .76) (7, .18) (13, .15) (13, .09) | (2, .09) (6, .14) (3, .02) (11, .07) | ≤ (3, .02) |
+| sturm34 B | 9, 10, 11, 12 | (7, .35) (10, .26) (13, .24) (20, .16) | (4, .21) (5, .18) (9, .15) (6, .05) | ≤ (6, .08) |
+| rand34 A/B | 9–12 | ≤ (7, .07) | ≤ (3, .05) | ≤ (1, .003) |
+T3 needs ℓ/A ≥ 1/4 + 3/A at d = 3: never met; the relative widths fall with h.  So the families are not killed by
+T3 (nor by Conjecture T at any d with fixed c_d).
+
+### 22.5 Verdict and what a proof would need
+The R32/e58 contradictions are mechanism (iii): generic dense-set gadgets of growing size (Theorem 4), present
+equally in unstructured random sets of the same block densities — the same phenomenon as the eight-arc evidence
+(case2_frontier §3–5), not a tower and not an interval chain.  Consequences:
+* For rand34 (and bernalt) the natural route is probabilistic: by Observation 5 it suffices that, for every fixed
+  pair (f, g), the chart set contains a gadget almost surely.  If a window of chart scale M contains a gadget with
+  probability ≥ p > 0 for infinitely many scales whose windows are independent (disjoint value ranges), Borel–Cantelli
+  gives a.s. a gadget for that pair, hence (countably many pairs) a.s. non-permutability of both teams.  The missing
+  lemma is a uniform positive lower bound on P(window contains a gadget) — empirically ≈ 1 once the window has ≥ 150
+  values (22.1); a proof needs an explicit gadget family whose probability does not decay (Theorem 4 forces size
+  ≈ 0.77 log₂M, so the family must grow and the count of placements must beat the size cost).
+* For sturm34 the analogue must be deterministic: equidistribution of the Sturmian phase along chart windows, plus a
+  gadget family robust to the Sturmian pattern — the same type of statement as case2_frontier §4's parametric plan.
+* Neither route is a chart lemma, R28, T3 or interval chain.
