@@ -427,3 +427,11 @@
 {"tag": "rep", "N": 512, "c": 0, "alpha": 0.0, "w": 0.1, "refl": [1, 2], "topx": 0, "holeup": false, "verdict": "TIMEOUT", "secs": 600.1}
 {"tag": "maj_big", "N": 777, "c": 1554, "alpha": 0.0, "w": 0.0, "refl": [0, 2, 3, 4, 5, 6, 7, 8], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 777, "nhole": 0, "naps": 150572, "lazy": 1800000, "secs": 337.1}
 {"tag": "rep", "N": 512, "c": 0, "alpha": 0.6, "w": 0.1, "refl": [1, 2], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 1481, "nhole": 55, "naps": 534751, "lazy": 810000, "secs": 486.2}
+{"tag": "r17_thmI", "N": 8, "c": 8, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 16, "nhole": 0, "naps": 64, "lazy": 337, "secs": 0.8}
+{"tag": "r17_thmI_2M5", "N": 8, "c": 9, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 15, "nhole": 0, "naps": 56, "lazy": 351, "secs": 0.0}
+{"tag": "r17_thmI", "N": 36, "c": 64, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 44, "nhole": 0, "naps": 470, "lazy": 3331, "secs": 0.0}
+{"tag": "r17_thmI_2M5", "N": 36, "c": 65, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 43, "nhole": 0, "naps": 448, "lazy": 3810, "secs": 0.0}
+{"tag": "r17_thmI", "N": 64, "c": 120, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 72, "nhole": 0, "naps": 1268, "lazy": 8687, "secs": 0.1}
+{"tag": "r17_thmI_2M5", "N": 64, "c": 121, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "UNSAT", "nV": 71, "nhole": 0, "naps": 1232, "lazy": 8866, "secs": 0.1}
+{"tag": "r17_2M5_ctrl", "N": 9, "c": 11, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "SAT", "nV": 16, "nhole": 0, "naps": 63, "lazy": 339, "secs": 0.0, "order_check": true, "why": ""}
+{"tag": "r17_2M5_ctrl", "N": 33, "c": 59, "alpha": 0.0, "w": 0.0, "refl": [0, 1], "topx": 0, "holeup": false, "verdict": "SAT", "nV": 40, "nhole": 0, "naps": 387, "lazy": 2858, "secs": 0.0, "order_check": true, "why": ""}

@@ -1,5 +1,5 @@
 # room2-doubling STATUS
-- 방/세션: 2번 방 (GAP-AFFORD′ #2 DOUBLING-BRIDGE → R15부터 적대적 검증 방) / 갱신: 2026-11-30 01:59 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
+- 방/세션: 2번 방 (GAP-AFFORD′ #2 DOUBLING-BRIDGE → R15부터 적대적 검증 방) / 갱신: 2026-11-30 10:25 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
 
 ## 1. 한 줄 요약
 **역할 전환(R15):** 원래 과제인 DOUBLING-BRIDGE는 음의 결론으로 닫았습니다(`docs/bridge_verdict_ko.md`: Case 2의 숲 사멸 조건은 2배 다리를 강제하지 않음). 이제 이 방은 **다른 방의 사람 증명을 적대적으로 검증하는 방**입니다.
@@ -17,6 +17,12 @@ R16 검증 결과(3번 방 핵심 사슬, `review/REVIEW_room3_R23.md`):
 - 부수 발견 2: X-다수 블록 통째 클래스로 **구멍과 무관한** 2배 창 모순 경로(Lemma W2)가 있습니다.
 - Theorem C (c)는 ε=1/10 상수에서 **증명됨**입니다.
 - 정정 모음은 `review/ERRATA.md`(E1~E10)에 있습니다.
+
+R17 검증 결과:
+- 3번 방 R28·R29·R30(`review/REVIEW_room3_R28.md`): R29(W₀(N,2N+8) = Lopez Theorem I)는 Lean 원문과 글자 단위로 **OK**, 클래스 run 3옥타브는 **OK**, δ_t 상수는 **OK**입니다.
+- 다만 R28의 **"Not covered: λ=0을 감싸는 구멍"은 오류**입니다. 고정 앵커 a ≥ 56이면 X-다수 블록 하나에 창이 늘 들어가므로, **det34 기반 색칠은 구멍과 무관하게 모두 main Corollary 3(q=7, C=0)으로 죽습니다.** R19·R23·R26·R28은 그 특수 경우입니다.
+- 4번 방 Lemma OCT는 **OK**이고, LAT4는 **main Corollary 3(q=4)의 재증명**입니다(`review/REVIEW_room4_OCT.md`).
+- 2번 방 Lemma W2(R16)도 Corollary 3의 사례이므로 추가 작업은 없습니다.
 
 ## 2. 결과 표
 재현 명령은 `rooms/room2-doubling/code/`에서 실행합니다(python3, `python-sat`, numpy). 결과는 `../data/*.jsonl`에 추가됩니다.
@@ -49,8 +55,13 @@ R16 검증 결과(3번 방 핵심 사슬, `review/REVIEW_room3_R23.md`):
 | R2-24 | [검증] 3번 방 Q2(고정 유한 Π, 무한히 많은 높이에서 모순 ⇒ 비permutable): OK. | PROVED-HUMAN(손 점검) | review/REVIEW_room3_R23.md ② | – |
 | R2-25 | Lemma W 정확 판정(새 SAT 판정기, 지연 이행성, SAT 순서 재검사). 재현 h=6..8(96건)과 h=9 일부: UNSAT. 반례 탐색(큰 차이 쌍 35, 경계 구멍 60, 2N+1 경계 45, 2^h·u가 아닌 N 50, 넓은 구멍 0.2~0.8 48, 위 절반 구멍 12): 전부 UNSAT, 반례 0. 대조(반사점 하나) 6건 SAT. | FINITE-UNSAT (정확 판정, DRUP 미인증) | review/REVIEW_room3_R23.md ③, data/r16_lemmaW.jsonl | `python3 r16_lemmaW.py 128 0 0.3 0.1 0,1 600 rep` |
 | R2-26 | 3번 방 엔진 음성 진술 반증: (N,2N] + Π=[1,8] 먼저는 UNSAT(N=16..128, Glucose4 완전 인코딩으로 교차 확인). det34 클래스 B r3, Π′={5,6,7,8}의 2배 창은 UNSAT(N=64..777). | FINITE-UNSAT (두 솔버) | review/REVIEW_room3_R23.md ③′, data/r16_lemmaW.jsonl (fac2*, f2min, maj*) | `python3 r16_crosscheck.py 32 64 1,2,3,4,5,6,7,8` |
-| R2-27 | 구멍과 무관한 경로(Lemma W2 후보): X-다수 블록의 통째 클래스(A r1, r5; B r0, r2, r3, r4, r6)를 축소한 구멍 없는 2배 창에 Π′를 먼저 두면 UNSAT(N=128..777). A는 s≡5 (mod 7)을 빼고, B는 모든 위상에서 쓸 수 있다. | FINITE-UNSAT / CONJECTURE (모든 N) | review/REVIEW_room3_R23.md ③″ | `python3 r16_lemmaW.py 256 512 0.0 0 5,6,7,8 600 maj` |
+| R2-27 | **[R17 재표기: main chart_lemma.md Corollary 3(q=7, C=0)의 사례 — 재발견, 추가 작업 없음]** 구멍과 무관한 경로(Lemma W2 후보): X-다수 블록의 통째 클래스(A r1, r5; B r0, r2, r3, r4, r6)를 축소한 구멍 없는 2배 창에 Π′를 먼저 두면 UNSAT(N=128..777). A는 s≡5 (mod 7)을 빼고, B는 모든 위상에서 쓸 수 있다. | FINITE-UNSAT / CONJECTURE (모든 N) | review/REVIEW_room3_R23.md ③″ | `python3 r16_lemmaW.py 256 512 0.0 0 5,6,7,8 600 maj` |
 | R2-28 | [검증] 3번 방 Theorem C (c)는 ε=1/10 상수(및 1/12 상수)에서 증명됨: 호 사슬의 겹침 1/20 ≥ Δ(t₀), 40블록마다 한 바퀴. R15의 일반 ε_t 틈은 상수 폭에서 생기지 않는다. | PROVED-HUMAN(손 점검) | review/REVIEW_room3_R23.md ④ | – |
+| R2-29 | [검증] 3번 방 R29: W₀(N, 2N+8)(Π′={0,1} 먼저)는 Lopez `Erdos197Interval.gadget`(abd9764)과 판정이 동치(M=N+1, 창 Icc M (2M+6), 여덟 관계 σ(2(M+j)−a)<σ(M+j)). N=7..200 강제 관계 일치. 정확 SAT로 [M,2M+6] UNSAT(M=9,37,65), [M,2M+5]는 M=10,34에서 SAT·M=9,37,65에서 UNSAT로 Lopez 표와 일치. | PROVED-HUMAN(대조) + 정확 SAT | review/REVIEW_room3_R28.md ①, data/r17_checks.json K2, data/r16_lemmaW.jsonl (r17_*) | `python3 r17_checks.py` |
+| R2-30 | [검증] 3번 방 클래스 run 3옥타브: r∈{t,t+3}는 O_{t−1}∪O_t∪O_{t+1}에서 X 자신의 구멍만 빼고 X, O_{t±2}에서 끊김. 47,162,880건 위반 0. | PROVED-HUMAN + 산술 전수 검사 | review/REVIEW_room3_R28.md ②, K1 | 같음 |
+| R2-31 | [검증] 3번 방 R28 δ_t: φ≥δ_t 또는 φ+ε≤1−δ_{t+1}이면 M≥8 창이 존재(80자리 정확 산술, t=8..60, 36,981건 실패 0). 위상 제한 소멸 OK. | PROVED-HUMAN + 정확 산술 | review/REVIEW_room3_R28.md ③, K3 | 같음 |
+| R2-32 | [검증·오류] 3번 방 R28 "Not covered(감싸는 구멍)"는 거짓: 창 값 비율 2+(42−a)/(a+7M) < 2 (a ≥ 56), X-다수 블록 하나에 늘 창(s=8..200 산술 실패 0; 감싸는 구멍 실제 색칠 496창 위반 0). ⇒ det34 기반 색칠 전부 사멸 = main Corollary 3(q=7, C=0). | PROVED-HUMAN(산술) + 검사 | review/REVIEW_room3_R28.md ③′, K4 | 같음 |
+| R2-33 | [검증] 4번 방 Lemma OCT: OK(M′−2M 항등식 실패 0). Theorem LAT4: OK, main Corollary 3(q=4, C=0)의 재증명이며 그보다 넓지 않음. Addendum 5 §4는 det34 범위를 좁게 적음(틈). | PROVED-HUMAN(대조) | review/REVIEW_room4_OCT.md, K5 | 같음 |
 
 제외한 파일:
 - 5MB 초과: 없음. data/ 전체가 4.1MB이고 가장 큰 파일은 cegar20.err(902532 B)입니다.
@@ -85,26 +96,29 @@ R16 검증 결과(3번 방 핵심 사슬, `review/REVIEW_room3_R23.md`):
 - 그 밖에 9차까지의 기각 목록(유한 창 장부, NG4 예산 사각형, 주기 W, mod-3 비율만으로 (B) 판정 등): docs/NO_RETRY_ko.md
 
 ## 5. 지금 실행 중인 작업
-없음. R16의 Lemma W h=9 재현 중 N=512 4건은 TIMEOUT(10분, CPU 경합)이었고, N=722는 시간 관계로 중단했습니다. 다시 돌려도 등급은 바뀌지 않습니다(FINITE-UNSAT 증거 추가뿐).
+없음. R17 계산(r17_checks.py, 정확 SAT 대조)은 모두 끝났습니다.
 
-## 6. 다음 태스크 제안 (우선순위순, 최대 3개) — R16 검증 결과에 따라
-1. **Lemma W2(구멍 없는 2배 창)의 구조 분석과 DRUP 인증**
-   - 목표: R2-27의 UNSAT 증명서(최소 코어)를 뽑아 N과 함께 어떻게 크는지 봅니다. 대표 사례(N=64~256)는 DRUP으로 독립 인증합니다. 사람 증명이 가능한 형태인지(DEGS 1977과의 대응)도 판정합니다.
-   - 산출물: 최소 코어 표, DRUP 인증 파일, Lemma W2 진술 확정안(필요한 Π′ 최소 조건).
-   - 중단 기준: 코어가 N에 대해 지수적으로 커지거나, 필요한 Π′가 N과 함께 커지면 중단합니다.
-   - 자기 평가: 성공하면 3번 방 R19가 구멍과 무관한 구간 진술 하나로 줄어듭니다(모든 N에 대한 진술의 후보). 인증 자체는 유한 사례입니다.
-2. **3번 방 Lemma W 사람 증명 초안이 나오면 즉시 적대적 검증**
-   - 목표: 3번 방 §6-1의 산출물(DEGS를 구멍 있는 창으로 다시 한 것)을 단계별로 점검하고, 이 방의 정확 판정기로 경계 사례(구멍이 (N, 2N+2]에 걸침, 큰 차이 쌍)를 시험합니다.
-   - 산출물: REVIEW_room3_LemmaW.md.
-   - 중단 기준: 판정이 나오면 끝입니다.
-   - 자기 평가: 전체 사슬(Lemma W ⇒ R23 ⇒ R19)의 마지막 고리이므로 모든 N에 대한 진술입니다.
-3. **보류했던 검증: 4번 방 LB / GP(g) / VC-long, 3번 방 Prop N / Prop P(§13.3, §15.1)**
-   - 목표: 같은 형식으로 검증합니다. 특히 Prop P의 "AP 끝점이 Π인 관계 전부" 완전성과, LB의 Hall 결손 계산을 봅니다.
+## 6. 다음 태스크 제안 (우선순위순, 최대 3개) — R17 검증 결과에 따라
+(R16 제안 1인 Lemma W2 구조 분석·DRUP은 main Corollary 3의 사례이므로 **취소**합니다.)
+1. **Corollary 3 밖에 남는 색칠의 명확한 정의와 검증 대상 재정렬**
+   - 목표: "모든 고정 q, r에서 두 팀의 클래스 단면이 큰 블록마다 비유계로 쪼개짐"(= Case 2 / GAP-AFFORD‴-SPLIT)을 정확한 조건으로 적습니다. 그다음 3·4번 방의 기존 시험 색칠(det34·Theorem C, mod-4 격자, rotlin/rotlog, ROT4) 각각이 Corollary 3 안인지 밖인지 판정표를 만듭니다.
+   - 산출물: review/SCOPE_COR3.md(색칠별 판정과 근거 창).
+   - 중단 기준: 기존 색칠 전부를 분류하면 끝입니다.
+   - 자기 평가: 일반 진술(Corollary 3)의 적용 범위를 정하는 일이라, 어느 실험이 Case 2에 정보가 있는지를 가릅니다. 새 사례를 늘리지 않습니다.
+2. **보류했던 검증: 4번 방 LB / GP(g) / VC-long, 3번 방 Prop N / Prop P**
+   - 목표: 같은 형식으로 검증합니다. 특히 대상 색칠이 Corollary 3 밖인지 먼저 확인해, 이미 죽은 족에 대한 진술인지 가립니다.
    - 산출물: REVIEW 추가.
    - 중단 기준: 대상마다 판정이 나오면 끝입니다.
    - 자기 평가: 일반 진술의 정확성 문제입니다.
+3. **4번 방 rotlin/rotlog(quarter-cell 준격자) R18식 UNSAT의 정확 판정 재검사**
+   - 목표: Corollary 3 밖의 첫 실질 후보입니다. 3·4번 방이 전파 엔진으로 낸 UNSAT/SAT을 이 방의 완전 SAT 판정기로 다시 판정합니다(E10과 같은 엔진 불완전성 점검).
+   - 산출물: 재판정 표.
+   - 중단 기준: h ≤ 11의 기존 사례를 재판정하면 끝입니다.
+   - 자기 평가: 유한 사례 재판정이지만, 어느 쪽이 "살아 있는 후보"인지의 증거 해석을 바로잡습니다.
 
 ## 7. 다른 방과의 접점
+- 4번 방에 줄 것 (R17 추가): LAT4는 Cor. 3 재증명, §4의 det34 범위 정정(E12).
+- 3번 방에 줄 것 (R17 추가): R28 'Not covered' 오류와 det34 전부 사멸(E11).
 - 4번 방에 줄 것:
   - TC-L5 (1)의 상수 정정("−6"→"−5.6", 또는 간격 상한 4 사용).
   - EP 괄호 속 "g≥2"를 "g≥3"으로.
@@ -118,6 +132,7 @@ R16 검증 결과(3번 방 핵심 사슬, `review/REVIEW_room3_R23.md`):
   - 정정에 대한 각 방의 수용 여부.
 
 ## 8. PM 질문 답변
+(R17 지시: 0 → REVIEW_room3_R28.md §0(W2 = Cor. 3 사례, 제안 1 취소), 1 → REVIEW_room3_R28.md, 2 → REVIEW_room4_OCT.md(LAT4 = Cor. 3 재증명), 3 보류 → §6-2.)
 (R16 지시: 1 → review/ERRATA.md, 2 → review/REVIEW_room3_R23.md, 3 보류 → §6-3, 4 → §6.)
 (R14 질문 Q1–Q4 답변은 아래에 유지합니다. R15 지시 항목은 §1, §2 R2-15~22, §4, §6에 반영했습니다. Q2의 "다리 없는 우회로" 중 꽉 찬 구간 경로는 R2-15에 따라 Theorem C 색칠에는 해당하지 않습니다.)
 

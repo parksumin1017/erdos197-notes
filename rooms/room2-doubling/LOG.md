@@ -14,3 +14,8 @@
 - 한 일: review/ERRATA.md(E1~E10, 방별 한 줄 문구)와 review/REVIEW_room3_R23.md를 작성했습니다. Lemma W 정확 SAT 판정기(code/r16_lemmaW.py), Glucose 교차 확인(r16_crosscheck.py), R23 산술 검사(r16_r23_checks.py)를 새로 썼습니다.
 - 바뀐 등급: R2-23~28을 추가했습니다. R23 환원 OK(경계 틈 E9), Q2 OK, Lemma W 반례 없음(정확 판정), 3번 방 엔진 음성 진술 반증(E10), Theorem C (c)는 ε=1/10 상수에서 증명됨.
 - 남은 일: Lemma W2 구조 분석과 DRUP 인증, Lemma W 사람 증명 검증 대기, 보류 검증(LB/GP/VC-long, Prop N/P).
+
+## 2026-11-30 10:25 KST — [R17] 3번 방 R28·R29·R30, 4번 방 OCT·LAT4 검증; det34 전부가 main Corollary 3의 사례임을 확인
+- 한 일: main chart_lemma.md와 Lopez Challenge.lean을 대조했습니다. review/REVIEW_room3_R28.md, review/REVIEW_room4_OCT.md를 작성하고, code/r17_checks.py(K1~K5)와 정확 SAT 대조(Theorem I, [M,2M+5])를 돌렸습니다. ERRATA에 E11~E13을 추가하고 bridge_verdict §4에 맥락을 더했습니다.
+- 바뀐 등급: R2-29~33 추가. R2-27(W2)은 Cor. 3 사례로 재표기. R28 'Not covered'는 오류 → det34 기반 색칠은 구멍과 무관하게 모두 사멸. LAT4는 Cor. 3(q=4) 재증명.
+- 남은 일: Cor. 3 밖 색칠의 범위표(SCOPE_COR3), 보류 검증, rotlin/rotlog 정확 재판정.
