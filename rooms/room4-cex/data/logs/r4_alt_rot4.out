@@ -1,0 +1,16 @@
+{"exp": "r4_alt", "colouring": "rot4", "h": 9, "team": "A", "window": "seg", "n": 256, "lo": 641, "hi": 896, "Pi": "X cap [1,64]", "result": "SAT", "secs": 15.3}
+{"exp": "r4_alt", "colouring": "rot4", "h": 9, "team": "A", "window": "seam", "n": 229, "lo": 756, "hi": 1624, "Pi": "X cap [1,64]", "result": "SAT", "secs": 11.3}
+{"exp": "r4_alt", "colouring": "rot4", "h": 9, "team": "B", "window": "seg", "n": 256, "lo": 513, "hi": 1024, "Pi": "X cap [1,64]", "result": "SAT", "secs": 16.6}
+{"exp": "r4_alt", "colouring": "rot4", "h": 9, "team": "B", "window": "seam", "n": 280, "lo": 628, "hi": 1163, "Pi": "X cap [1,64]", "result": "SAT", "secs": 23.9}
+{"exp": "r4_alt", "colouring": "rot4", "h": 10, "team": "A", "window": "seg", "n": 280, "lo": 1537, "hi": 1816, "Pi": "X cap [1,64]", "result": "SAT", "secs": 22.5}
+{"exp": "r4_alt", "colouring": "rot4", "h": 10, "team": "A", "window": "seam", "n": 280, "lo": 1908, "hi": 2187, "Pi": "X cap [1,64]", "result": "SAT", "secs": 20.5}
+{"exp": "r4_alt", "colouring": "rot4", "h": 10, "team": "B", "window": "seg", "n": 280, "lo": 1025, "hi": 1304, "Pi": "X cap [1,64]", "result": "SAT", "secs": 19.3}
+{"exp": "r4_alt", "colouring": "rot4", "h": 10, "team": "B", "window": "seam", "n": 177, "lo": 1448, "hi": 2648, "Pi": "X cap [1,64]", "result": "SAT", "secs": 5.3}
+{"exp": "r4_alt", "colouring": "rot4", "h": 11, "team": "A", "window": "seg", "n": 280, "lo": 2049, "hi": 2328, "Pi": "X cap [1,64]", "result": "SAT", "secs": 19.7}
+{"exp": "r4_alt", "colouring": "rot4", "h": 11, "team": "A", "window": "seam", "n": 280, "lo": 3956, "hi": 4235, "Pi": "X cap [1,64]", "result": "SAT", "secs": 19.4}
+{"exp": "r4_alt", "colouring": "rot4", "h": 11, "team": "B", "window": "seg", "n": 280, "lo": 2561, "hi": 2840, "Pi": "X cap [1,64]", "result": "SAT", "secs": 20.1}
+{"exp": "r4_alt", "colouring": "rot4", "h": 11, "team": "B", "window": "seam", "n": 89, "lo": 3496, "hi": 3584, "Pi": "X cap [1,64]", "result": "SAT", "secs": 0.8}
+Traceback (most recent call last):
+  File "/root/gapafford_cex/r4_alt.py", line 53, in <module>
+    mid = min(range(len(up)), key=lambda i: abs(up[i] - 2 ** (h + 1)))
+ValueError: min() iterable argument is empty

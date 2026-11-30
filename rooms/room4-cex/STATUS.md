@@ -1,11 +1,12 @@
 # room4-cex STATUS
-- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-11-30 KST (PM 3회차) / 기준 main 커밋: fc6c74f
+- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-11-30 KST (PM 4회차) / 기준 main 커밋: fc6c74f
 
 ## 1. 한 줄 요약
-'공급 쪽 고리'(존재 미만 지불이 무한히 자주)는 Theorem C 족에서는 GAP-AFFORD′와 동치(순환)이고, 일반 축에서는 R17이 빠진 만큼만 약한 같은 종류의 진술이라 내려놓았다. 목표는 "Theorem C 족은 유효 쌍이 아니다"(3번 방 R19)로 좁혔다. 측정 결과는 셋이다.
-- 4블록 창(M=8·16)에서 두 팀의 모든 앵커가 존재 규모의 3~22배를 지불해야 하고, 이웃 앵커의 최솟값은 동시에 달성되지 않는다(M=8).
-- 블록 증분 점검에서는 "예"의 증거(유계 성장)도 새 "아니오"의 증거도 나오지 않았다. 초기 구간 비용은 자라지만 ROT4 대조도 똑같이 자란다.
-- 현재 기울기는 "아니오" 쪽이다. 근거는 주로 3번 방의 구별력 있는 R18이며, 확신은 낮음~중간이다.
+GAP-AFFORD″-ALT는 Kasel이 이미 RETIRED했고(Lemma Q + ALT-DEAD), 프로젝트 main의 chart_lemma Cor. 3이 남은 관문(N3-GROW, Q-ODD)까지 없앴다. 이번 라운드는 그 위에서 다음을 확인했다.
+- 고정 앵커를 멀리(a ≥ 9d) 두면 클래스 한 옥타브만으로 죽는다(Lemma OCT, 정확 확인). 그래서 PM이 예상한 생존 패턴("같은 잔여류 교대")도 죽는다.
+- 블록별 mod 4 격자는 어떤 수열 패턴이든 전부 죽는다.
+- 차트가 걸리지 않는 4분 칸 준격자는 R18 방식 창에서 h = 9~11에 UNSAT이 나왔다(ROT4는 전부 통과). 모든 높이를 통과한 "예" 후보는 없다.
+- 남은 것은 Kasel의 GAP-AFFORD‴-SPLIT(비격자, 2-adic 분할 소수)뿐이다.
 
 ## 2. 결과 표
 경로는 `rooms/room4-cex/` 기준. 재현 명령은 `rooms/room4-cex/`에서 `python3 code/...`로 실행한다. 스크립트는 자기 위치 기준 경로를 쓴다(데이터는 `../data/`, 없으면 스크립트 폴더). 필요 패키지는 python-sat. 기호는 §3.
@@ -30,7 +31,7 @@
 | R16 | 구멍(소수에 길이 \|B\|/4, \|B\|/2, B1·B2·B3의 아래·가운데·위) 강제 색칠 96개 표본(M=16, 32): WMD+단일 사용 아래 전부 UNSAT, 증명서 4~61 AP. | EMPIRICAL | results.jsonl (exp=holes); code/holes.py | `python3 code/holes.py 32 B1bot 2 4` |
 | R17 | 존재 보조정리(일반 축): mod 4 분할 + 간격 ≥3 + 밀도 공리 ⇒ 큰 소수 이음매마다 (EP 변위 + 그 이음매의 double duty 없음) 아래 AP ≤ S개, 점 ≤ 2S개의 모순 증명서가 (N/2, 4N] 안에 존재(S 상수). Theorem C 족에서는 S = 7로 증명(R24). 일반 축에서는 미증명. | CONJECTURE | lemma_drafts.md (Addendum 3) | — |
 | R23 | **Lemma L5 (이음매 빗)**: B_{i−1}=(N/2,N], B_i=(N,2N], T가 B_i 소수. 소수값 y<y'=y+d에 대해 T∩B_{i−1} 전부가 y, y'보다 앞서고 a=y−5d, a+2d, a+3d, a+4d=y−d ∈ T∩B_{i−1}이면 3-AP 없는 순서가 없다(AP 5개, 점 6개). | PROVED-HUMAN | lemma_drafts.md (Addendum 3); data/logs/theoremC.jsonl (M=32, φ=0.8 증명서가 a=34, d=7 사례) | `python3 code/theoremC_gen.py 32 4 0.8` |
-| R24 | **Theorem TC-L5**: 결정적 Theorem C 색칠(O_t 소수 = 잔여 {t, t+3} mod 7, 소유 A ⟺ t 홀수, 구멍 폭 ε_t ≤ 1/10, 위상 임의)의 팀 T의 3-AP 없는 ω-순서에서, 충분히 큰 모든 t(T가 O_t 소수 소유)에 대해 T∩O_t의 어떤 값이 double duty(β_{t−1}의 높은 원소이자 β_t의 낮은 원소). 따라서 Inv_T(2^{t−1}) ≥ \|O_t∩T\|+1. 증명서 크기 AP ≤ 7, 점 ≤ 10(t와 무관), t ≥ max(10, t_EP). | PROVED-HUMAN (자체 검토) + 산술 부분 수치 확인 660사례(t ≥ 9 전부 성립) | lemma_drafts.md (Addendum 3); REPORT.md §13.3; code/tc_l5.py; data/logs/tc_l5_7_17.json | `python3 code/tc_l5.py 7 17` |
+| R24 | **Theorem TC-L5**: 결정적 Theorem C 색칠(O_t 소수 = 잔여 {t, t+3} mod 7, 소유 A ⟺ t 홀수, 구멍 폭 ε_t ≤ 1/10, 위상 임의)의 팀 T의 3-AP 없는 ω-순서에서, 충분히 큰 모든 t(T가 O_t 소수 소유)에 대해 T∩O_t의 어떤 값이 double duty(β_{t−1}의 높은 원소이자 β_t의 낮은 원소). 따라서 Inv_T(2^{t−1}) ≥ \|O_t∩T\|+1(이 가격 부분은 Kasel L-DOUBLE-DUTY, notes/79 §1에 외부 의존. 같은 옥타브의 double duty가 여럿이어도 \|O_t∩T\|+1). 증명서 크기 AP ≤ 7, 점 ≤ 10(t와 무관), t ≥ max(10, t_EP). 2번 방 검토(77f5832)를 반영해 상수를 0.012345N − 5.6으로 정정. | PROVED-HUMAN (자체 검토) + 산술 부분 수치 확인 660사례(t ≥ 9 전부 성립) | lemma_drafts.md (Addendum 3); REPORT.md §13.3; code/tc_l5.py; data/logs/tc_l5_7_17.json | `python3 code/tc_l5.py 7 17` |
 | R25 | Theorem C 색칠(ε = 1/10, 구멍 t ≥ 3 전 블록, φ_A ∈ {0, 0.1, …, 0.9}, φ_B = φ_A+1/2), 4블록 M=8·16·32, 존재형 WMD + 두 팀 단일 사용: 30/30 UNSAT. 증명서 5~32 AP. 분류: P5 6개, P5 퇴화형(y2=y1) 2개, L5 1개, 새 패턴 21개. 축을 전부 만족하는 경우는 M=32의 9개(크기 16 블록은 mod 4 분할 실패, 밀도 미달 3회). | FINITE-UNSAT | REPORT.md §13.2; data/logs/theoremC.jsonl; code/theoremC_gen.py, classify_tc.py, run_tc.sh | `bash code/run_tc.sh`; `python3 code/classify_tc.py` |
 | R26 | 비교(Theorem C 가정 밖, ε = min(0.9, 6/t)): 3번 방과 같은 t ≥ 6 구멍에서 M=8·16·32 × φ 0, 0.5 → 6/6 UNSAT. 모든 블록 구멍판은 M=8 SAT(블록 0·1 소수가 비어 WMD 공허, 축 위반 — 반례 아님), M=16·32 UNSAT. | FINITE-UNSAT (비교용, 가정 밖) | data/logs/theoremC.jsonl (eps 필드 "OUTSIDE HYPOTHESIS"), data/logs/theoremC_SAT_M8_phi*.json | `python3 code/theoremC_gen.py 32 4 0.0 --room3 --hole_from 6` |
 | R27 | 절제: 같은 Theorem C 색칠(ε = 1/10)에서 WMD만 → 30/30 SAT, 단일 사용만 → 31/31 UNSAT(M=8·16·32). | FINITE-UNSAT / SAT (각 사례) | data/logs/theoremC_ablate.jsonl; code/tc_ablate.py | `python3 code/tc_ablate.py 32 0.0 0 1` |
@@ -40,6 +41,11 @@
 | R31 | Theorem C 4블록 창(ε=1/10), 팀별 3-AP 없는 순서만: 앵커별 Inv_T 정확 최솟값. M=8 φ0: A 41/존재 11, 207/10; B 37/5, 115/22. M=8 φ0.5: A 36/12, 156/8; B 35/4, 141/24. M=16 앵커 1: A 223/10(φ0), 169/8(φ0.5); B 180/22, 212/24. 모든 경우 문턱(존재+1)의 3~22배. M=16 앵커 2는 2400초 안에 판정 못 함/취소. | FINITE-UNSAT (하한) + SAT 증인 | REPORT.md §14.2; data/logs/tc_inv.jsonl, tc_inv16.out; code/tc_inv.py, tc_inv_rc2.py | `python3 code/tc_inv.py 8 0.0 0`; `python3 code/tc_inv_rc2.py 16 0.0 A 1` |
 | R32 | 같은 창에서 한 팀의 두 앵커 최솟값은 한 순서로 동시에 달성되지 않는다(M=8, 두 위상, 두 팀, WMD 유무 8/8). 두 앵커 합의 최솟값은 최솟값의 합보다 14~27 크다. ROT4 대조 A는 앵커별로는 존재 미만(4/8, 0/16)이 가능하다. | FINITE-UNSAT (각 사례) | REPORT.md §14.2; data/logs/tc_inv.jsonl | `python3 code/tc_inv.py 8 0.5 0` |
 | R33 | 블록 증분(M=8, L=4→6, 팀별, TC φ 0·0.5와 ROT4): (a) L블록 최적 순서를 얼리면 모든 경우(ROT4 포함) L=5로 연장 불가(구별력 없음). (b) 팀 최솟값 e의 최소 선행자 수는 L≤6에서 0(유계). (b′) Π=T∩B_0을 초기 구간으로 만드는 비용은 TC 16→79→136(B), 15→33→121(A), ROT4 A 1→35→165 등으로 모두 자람. 이 크기에서는 Theorem C 고유 현상이 아님. | FINITE (정확 최솟값) / 해석은 EMPIRICAL | REPORT.md §14.3; data/logs/tc_grow.jsonl; code/tc_grow.py | `python3 code/tc_grow.py 8 0.0 B 4 6 prefix` |
+| R34 | **Lemma OCT**: 고정 앵커 a, a+d ∈ X(a ≡ c mod d), O_t의 클래스 c 원소가 2^t+s … 2^{t+1}−s'일 때 a ≥ 2s + s' + 6d이면, 클래스 c 구간 전체를 무한히 많은 t에서 갖는 X는 permutable 아님(3번 방 R30 = Lopez Corollary I의 차트 형태에서 두 줄). 앵커는 초기 구간에 있을 필요 없음(ω에서 고정 쌍은 선행자 유한). | PROVED-HUMAN (외부: Lopez Theorem I(Lean), 3번 방 R29·R30) | lemma_drafts.md Addendum 5 §1 | — |
+| R35 | Lemma OCT의 정확 확인: d=4, t=8, 앵커 a, a+4를 먼저 두고 클래스 a mod 4의 O_8 구간: a = 1~28 SAT, 29~44 UNSAT. 전환점이 정확히 T − 2N = 8(N=57, T=2N+7은 SAT: W₀*(2N+7) 거짓과 일치). | FINITE-UNSAT / SAT (각 사례) | data/logs/w_anchor.jsonl; code/w_anchor.py | `python3 code/w_anchor.py 4 8 1 44` |
+| R36 | **Theorem LAT4**: 블록별 mod 4 격자 색칠(t ≥ t0의 모든 블록에서 각 잔여류가 단색)은 수열 (소수 팀, 소수 클래스 집합)이 무엇이든 무효 쌍이다. 특히 "같은 잔여류를 매 블록 번갈아 소유"도 무효(PM 예상 반박). 증명: 블록마다 각 팀이 클래스 구간을 하나 이상 통째로 가짐 → 비둘기집 → Lemma OCT. (main chart_lemma Cor. 3의 q=4, C=0 경우와 같은 결론이며 Kasel ALT-DEAD의 재증명.) | PROVED-HUMAN (R34에 의존) | lemma_drafts.md Addendum 5 §2; REPORT.md §15.2 | — |
+| R37 | 구멍 뚫린 준격자: 구간당 예외 C개 이하면 무효(main Cor. 3). 소수 구간만 뚫리거나 다수 구간만 뚫리면 다른 팀의 깨끗한 구간으로 무효. 살아남으려면 모든 법 d에서 두 팀의 모든 클래스 연속 구간이 결국 비 ≈ 2보다 짧아야 하고, 간격 ≥3 소수에서는 이것이 2-adic 분할(비격자)을 뜻한다. | PROVED-HUMAN (R34, main Cor. 3에 의존) | lemma_drafts.md Addendum 5 §3 | — |
+| R38 | R18 방식 정확 시험(Π = X∩[1,64] 먼저, 창 ≤ 300값, 206회, 최대 43초): UNSAT 창 수 h=9/10/11/12 — altlat(대조) 9/11, 9/12, 4/8, 0/8; altshift(대조) 9/11, 7/12, 2/8, 0/8; rotlin 2/8, 2/12, 1/12, 0/12; rotlog 3/8, 2/12, 2/12, 0/12; ROT4 0/8, 0/12, 0/12, 0/8. h=12는 죽은 대조도 통과하므로 구별력 없음. 모든 높이를 통과한 후보 없음. Kasel S5 증인은 비 40~126의 클래스 연속 구간을 가짐. S5-ALT 교대 증인은 이미 비격자(블록마다 소수가 클래스 3~4개)이고 W₀ 창 0. | FINITE-UNSAT / SAT (각 창) / 해석 EMPIRICAL | REPORT.md §15.3–15.4; data/logs/r4_alt.jsonl, s5_chart_scan.jsonl; code/r4_alt.py, s5_chart_scan.py | `python3 code/r4_alt.py rotlin 9 12 --sub` |
 | R18 | 다수팀도 창마다 Θ(M) 지불 | RETRACTED | REPORT.md §2.1 | `python3 code/majority.py 16 3 1 --asplit 4` |
 | R19 | 블록 2 비둘기집(Adv_B(1)+D_B(2) > \|B∩B2\|)으로 5블록 충돌 폐쇄 | RETRACTED | REPORT.md §3.2 | — |
 | R20 | COVER-2(다수 블록 전원 역할) | RETRACTED | REPORT.md §4.1 | — |
@@ -79,6 +85,9 @@
 - 막다른 길(논리): "큰 창마다 double duty 1개(또는 몇 개)"를 뒤집힘 수로 세어 GAP-AFFORD′와 모순을 내는 길. 가격이 선형(|O_m∩T|+1)인데 가능한 쌍 수는 제곱이고, NG4에 따라 수요 하한만으로는 닫히지 않는다. 다시 시도하려면 공급 상한이 먼저 있어야 한다.
 - 막다른 길(계산): Theorem C M=16 앵커 2(윗블록 128값 포함) 최솟값은 RC2 2400초, totalizer 이분 탐색 45분 넘게 미판정.
 - 막다른 길(방법): 앞 블록의 최적 순서를 얼려 다음 블록을 붙이는 증분 판정은 ROT4 대조에서도 실패하므로 구별력이 없다. 반복 금지.
+- 내려놓음(PM 4회차 지시): GAP-AFFORD′_F 목표와 3회차 제안 1~3(R18 재현, F의 장부, R32 성장). 3번 방 R28이 det34 족을 무조건 처리.
+- 막다른 길(중복): GAP-AFFORD″-ALT의 격자 항목은 Kasel ALT-DEAD와 main chart_lemma Cor. 3이 이미 끝냈다. 이번 분류(R36)는 재증명이다.
+- 정정(외부 자료): PM 지시문의 "W₀*(2N+7)이 N ≤ 96에서 성립"은 3번 방 d6ff8fe와 충돌한다(N ≡ 1 mod 8 등에서 SAT). 이 방은 2N+8 형태(Lopez Theorem I)만 썼다.
 - 내려놓음: 일반 축의 '공급 쪽 고리'(R30). GAP-AFFORD′와 같은 종류이고 일반 축에서는 R17이 있어야 쓸 수 있다.
 - 정정: 이전 STATUS의 "단일 사용 = 금지 제약"은 모델 정의로는 맞지만, ω에서 저절로 성립하는 가정이 아니다(R28: double duty는 상례).
 
@@ -86,24 +95,21 @@
 없음. M=16 앵커 2 측정은 중단했다(§4). TC-L5 일반화와 덧셈적 가격은 PM 지시로 보류.
 
 ## 6. 다음 태스크 제안 (우선순위순, 최대 3개)
-1. **R18형 구별 측정을 정확 모델로 재현**
-   - 목표: Π = T∩[1,16](창보다 훨씬 아래)를 초기 구간으로 고정하고, 높은 창(2^9~2^12)에서 "Π 앞에 와야 하는 창 값의 최소 수"를 Theorem C와 ROT4 모두 정확히 잰다.
-   - 이유: 3번 방은 이 설정에서 TC는 모순, ROT4는 통과로 구별력을 보였다. 우리 R33의 Π는 창 바닥이라 구별력이 없었다.
-   - 산출물: 높이별 표. TC에서 높이와 함께 자라고 ROT4에서 0이면 R19 쪽 근거가 된다.
-   - 중단 기준: 팀별 300값을 넘는 창, 판정 1시간.
-2. **TC-L5 지불의 누적 장부**
-   - 목표: F의 유효 순서가 모든 큰 소수 앵커에서 내는 존재 규모 지불이 P3 환산으로 단일 사용 색 값 공급을 넘는지, mod 7 주기(t mod 14)와 구멍 회전을 써서 손으로 센다. 이것이 GAP-AFFORD′_F의 직접 공략이다.
-   - 산출물: 증명 또는 "감당 가능" 구성.
-   - 중단 기준: 감당 가능한 장부 배치의 유한 예(M=8 4블록)가 나오면.
-3. **창 간 동시 달성의 높이 의존성**
-   - 목표: R32(이웃 앵커 최솟값 동시 불가)의 차이(14~27)가 M과 함께 자라는지 M=8과 12에서 잰다.
-   - 중단 기준: 판정 1시간.
+1. **rotlin/rotlog UNSAT 창의 메커니즘 추출**
+   - 목표: R38에서 차트가 걸리지 않는데도 UNSAT인 창(h=9~11)의 최소 코어를 뽑아, 어떤 반사점과 어떤 AP가 쓰이는지 확인한다. 높이와 무관한 형태라면 비격자 잔여(GAP-AFFORD‴-SPLIT)의 첫 공격 도구가 된다.
+   - 산출물: 코어 목록, 강체성 여부(3번 방 R22 방식).
+   - 중단 기준: 코어가 높이에 따라 선형으로 커지면(유계 증명서 없음) 중단.
+2. **4분 칸 준격자 족의 "예" 가능성 점검**
+   - 목표: ROT4는 통과하고 rotlin은 실패한다. 둘의 차이(소수 밀도 1/4 대 1/2, 간격 ≥3)가 무엇을 바꾸는지 같은 도구로 칸 수 k = 4, 8과 회전 속도를 바꿔 잰다.
+   - 중단 기준: 판정 1시간, 팀별 300값.
+3. **GAP-AFFORD‴-SPLIT의 유한 거주자 탐색과 대조**: Kasel e187(F=12 약한 검열) 미완 탐색을 이 방 판정기(WMD 없이 순수 순서 + Π 먼저)로 재현할지 PM 판단 요청.
 
 ## 7. 다른 방과의 접점
 - 받아야 할 것:
   - 3번 방: Theorem D의 덮개 조건 수식(R17 일반화에 필요). Theorem C 생성 논리는 room3-cover 브랜치에서 읽어 받았다.
   - DOUBLING-BRIDGE 방: 가젯 6,408개의 정의(다리의 블록 배치, 반사점 위치)와 데이터.
 - 줄 수 있는 것:
+  - 3번 방에: R35(W₀ 경계가 앵커 위치에 따라 T−2N=8에서 정확히 바뀜), R36(같은 잔여류 교대 격자도 Lemma OCT로 죽음), R38(4분 칸 준격자 시험 자료).
   - 3번 방에: R33(얼린 순서 연장과 인접 초기 구간 비용은 ROT4와 구별되지 않음) — R18의 구별력이 "창보다 훨씬 아래의 Π"에서 온다는 대조 자료.
   - 3번 방에: Theorem TC-L5(R24) — R19(회전 구멍 색칠 사멸)의 "모든 높이" 부분을 L-DOUBLE-DUTY 가격 형태로 증명. 3번 방 R18의 창별 모순과 달리 높이와 무관한 상수 크기 증명서. 절제 결과(R27): 우리 모델의 추가 재료는 단일 사용.
   - Lemma EP: 큰 창마다 WMD 강제(고정된 이른 반사점 쌍의 2배 다리) — 다른 방의 궤도·다리 논증에 그대로 쓸 수 있는 ω 사실.
@@ -112,6 +118,28 @@
   - P5/P6 회피 색칠(data/witness/p5avoid_*.json): 단일 패턴 존재 논증의 반례.
 
 ## 8. PM 질문 답변
+**[4회차] Q8. 1·2번 결과로 GAP-AFFORD″-ALT 세 항목 중 무엇이 정리되고 무엇이 남는가**
+- 먼저 사실 확인: GAP-AFFORD″-ALT는 Kasel notes/50(CHART KILL)·notes/82에서 이미 **RETIRED**이고, 잔여는 GAP-AFFORD‴-SPLIT으로 바뀌었다. 프로젝트 main `chart_lemma.md` Cor. 3(2026-11-28)은 Kasel이 남긴 관문 두 개(N3-GROW, Q-ODD)도 없앴다. 그래서 아래 (1)·(2)의 상당 부분은 이 방의 새 결과가 아니라, W₀ = Lopez Theorem I이라는 다른 외부 정리로 같은 결론을 재확인한 것이다.
+- (1) **미루는 교대 격자: 정리됨(무조건).**
+  - Theorem LAT4(R36): 블록별 mod 4 격자는 소유 수열이 무엇이든 무효다. 의존은 Lopez Theorem I(Lean)과 3번 방 R29·R30이다. 1번 방 R1은 필요 없다.
+  - PM의 예상 생존 패턴(같은 잔여류 매 블록 교대)도 Lemma OCT로 죽는다. 앵커 a ≥ 29를 앞선 X 옥타브에서 고르면 되고, 정확 확인 결과 전환점이 T−2N=8이다(R35).
+  - 결론 자체는 Kasel ALT-DEAD, main Cor. 3과 같다.
+- (2) **구멍 뚫린 준격자: 대부분 정리됨.**
+  - 구간당 예외가 유계(온클래스든 오프클래스든)면 무효다(main Cor. 3, R37).
+  - 구멍이 무계라도 한 팀의 구간이 깨끗하게 남으면(소수 구간만 뚫리거나 다수 구간만 뚫리는 Theorem C형 포함) 무효다.
+  - 남는 것은 두 팀의 모든 클래스 구간이 모든 법에서 짧게 쪼개진 경우인데, 간격 ≥3 소수에서는 이미 2-adic 분할(비격자)이므로 (3)으로 넘어간다.
+  - det34(법 7) 회전 구멍 족은 3번 방 R28이 λ=0을 감싸지 않는 구멍까지 무조건 처리했다.
+- (3) **비격자 간격 ≥3 소수: 남음(= GAP-AFFORD‴-SPLIT).**
+  - 이 방의 기여는 유한 자료뿐이다. 차트가 걸리지 않는 4분 칸 준격자(rotlin/rotlog)는 R18 방식 창에서 h=9~11에 UNSAT이 나왔고, ROT4는 전부 통과했다(R38).
+  - "예" 쪽 후보는 찾지 못했다. Kasel S5-ALT 교대 증인은 이미 비격자이고 차트 창이 없다.
+- 1번 방 R1이나 W₀*(2N+7)에 조건부인 항목은 없다. W₀*(2N+7)은 3번 방 d6ff8fe에서 거짓으로 확인되어 쓰지 않았다.
+
+**[4회차] 과제별 상태**
+- 0(2번 방 검토 반영): TC-L5 상수, EP 괄호, L-DOUBLE-DUTY 외부 의존 명시를 모두 고쳤다(lemma_drafts.md, R24 진술).
+- 1(격자 잔여 분류): R34~R37, Addendum 5. 증인 구조 점검은 R38과 REPORT §15.3.
+- 2(반례 탐색): R38. h = 9~12, 판정당 최대 43초, 팀별 ≤ 300값. 모든 높이를 통과한 후보가 없어 STATUS 맨 위 기록 없음.
+
+**[3회차 답변 — 유지]**
 **[3회차] Q6. '공급 쪽 고리'는 GAP-AFFORD′와 동치인가, 엄밀히 약한가?**
 - Kasel 원문(그대로):
   - notes/50 §2d: "no valid pair of teams can fund one displaced value per octave forever in donation currency (single-use colored values)".

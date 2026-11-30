@@ -87,7 +87,7 @@ room nor the lemmas above provide it.
 
 ## Lemma EP (early pair) [PROVED]
 Let ≺ be an ω-enumeration of T with no monotone 3-AP. Pick z0 < z0' in T with 1 ≤ z0' − z0 < g (T's dense
-octaves contain consecutive values, so such a pair exists for g ≥ 2). Let q = max(pos z0, pos z0').
+octaves contain consecutive values, so such a pair exists for g ≥ 3; NOT for g = 2: the other team's minority could be all even numbers [corrected 2026-11-30 after room 2 review]). Let q = max(pos z0, pos z0').
 For every sparse octave B_i = (N, 2N] of T and every y ∈ T ∩ B_i with pos(y) > q and y > N + z0'/2:
 both w = 2y − z0 and w' = 2y − z0' lie in B_{i+1} = (2N, 4N] (T-dense; the other team S has gaps ≥ g there),
 w − w' = z0' − z0 < g so not both are in S, and for the one in T, L-STEP (reflector early) gives w ≺ y.
@@ -237,6 +237,9 @@ Now a+4d ≺ a+2d ≺ a+3d ≺ a puts a+2d between a+4d and a: the AP (a, a+2d, 
 (6 points, 5 APs; the machine found it verbatim at M = 32, phase 0.8: a = 34, d = 7, y = 69, y' = 76.)
 
 ## Theorem TC-L5 (deterministic Theorem C colourings force a double duty at every minority seam) [PROVED]
+[External dependency, stated explicitly after room 2 review: the price conclusion Inv_T(2^{t−1}) ≥ |O_t∩T|+1
+is Kasel's Lemma L-DOUBLE-DUTY (notes/79 §1), used as a black box; this room did not re-prove it. Several double
+duties in one octave still give only |O_t∩T|+1 by that lemma. The double-duty conclusion itself is self-contained.]
 Colouring: room 3's deterministic base (minority of O_t = residues {t, t+3} mod 7, owner A ⟺ t odd) with
 holes of log-width ε_t ≤ 1/10 at arbitrary phases (each hole = one arc of λ = log2 x mod 1; removed minority
 values go to the majority). Let ≺ be a 3-AP-free ω-order of a team T. Then there is t1 such that for every
@@ -251,7 +254,7 @@ Proof.
       both have λ < 0.05 once N > 397, and a = y − 35 > N/2.
     Case B — the hole meets [0, 0.05): it lies inside λ ∈ (−0.1, 0.15), so λ ∈ [0.15, 0.9) is hole-free.
       Let y be the smallest minority value with λ(y) ≥ 0.15, y = N(1+h), h ≤ 2^0.15 − 1 + 7/N ≈ 0.1096 + 7/N.
-      Pick d ≡ 0 (mod 7) with hN ≤ d < (0.5+h)N/5; the window has length (0.1 − 0.8h)N ≥ 0.0123N − 6 > 7 for
+      Pick d ≡ 0 (mod 7) with hN ≤ d < (0.5+h)N/5; the window has length (0.1 − 0.8h)N ≥ 0.012345N − 5.6 > 7 for [corrected 2026-11-30 after room 2 review; was "0.0123N − 6", false at N = 1024]
       N ≥ 1024. Then y − d ≤ N, a = y − 5d > N/2, and λ(y + d) ≤ log2(1.232) < 0.31, hole-free.
     In both cases y, y' = y + d are minority values of T in O_t and a, a+2d, a+3d, a+4d ∈ T∩O_{t−1}.
 (2) Displacement (Lemma EP). T's dense octaves contain consecutive values; fix z0 < z0' in T with z0' − z0 ≤ 2 < 3
@@ -323,3 +326,67 @@ Let V = the set of valid Case-2 pairs, D = T-TEL″ (every p ∈ V carries the f
   valid pair, i.e. room 3's R19. By TC-L5 every valid order of F would pay ≥ |O_t∩T| + 1 at every large minority
   anchor, so what must be shown is that F cannot sustain those payments — or, failing that, find structure showing
   it can (YES evidence).
+
+# Addendum 5 (2026-11-30, PM round 4): the mod-4 lattice corner through the chart lemma / Lopez Theorem I
+
+## 0. What is already on record (checked before working — the core of this addendum is NOT new)
+* Kasel notes/50 + notes/82: Lemma Q + Theorem ALT-DEAD [PROVED] killed the whole blockwise mod-4 lattice corner
+  ("constant, alternating, ANY run law, T-SHARP-procrastinating") and all on-class punctured variants ("ANY puncture
+  count"); GAP-AFFORD″-ALT was RETIRED and renamed GAP-AFFORD‴-SPLIT. Off-class bounded dust was left to GAP-N3-GROW
+  and odd moduli to the Q-ODD gates.
+* Project main (chart_lemma.md, 2026-11-28, from Kasel's C3 core theorem): Lemma 1 (chart lemma), Theorem 2 (Case 1
+  without N3-GROW) and Corollary 3 (all moduli q, any residue r, any fixed number C of exceptions: a permutable T
+  contains the class section {u ∈ B(m) : u ≡ r (mod q)} up to C exceptions for only finitely many m). Corollary 3
+  removes both remaining gates (N3-GROW for bounded dust, Q-ODD for odd q).
+* Room 3: R29 (W₀(N, T) with T ≥ 2N+8 is exactly Lopez et al. Theorem I, Lean) and R30 (the chart form with an
+  arbitrary anchor pair a, a+d). Note: room 3's d6ff8fe records that W₀*(N, 2N+7) is FALSE (SAT for N = 7, 15, 23 and
+  N ≡ 1 mod 8 except 65); the usable window is 2N+8. Our w_anchor data agree (N = 57, T = 2N+7: SAT).
+
+## 1. Lemma OCT (one octave of a class suffices; far anchor) [PROVED from R29/R30 — two-line consequence]
+Let d ≥ 1, c a residue, and a, a+d ∈ X fixed with a ≡ c (mod d). Write the class-c elements of O_t = (2^t, 2^{t+1}]
+as 2^t + s, …, 2^{t+1} − s' (1 ≤ s ≤ d, 0 ≤ s' < d for t large). If a ≥ 2s + s' + 6d and X contains that whole
+class section for infinitely many t, X is not permutable.
+Proof: chart i = (x − a)/d. The section is i ∈ [M, M'] with M = (2^t + s − a)/d, M' = (2^{t+1} − s' − a)/d =
+2M + (a − 2s − s')/d ≥ 2M + 6, so {a + d i : M ≤ i ≤ 2M+6} ⊆ X for infinitely many M; R30 (= Lopez Corollary I in
+the chart) forbids this. ∎
+* The anchor need not lie in any prescribed initial segment: in an ω-order every fixed pair has finitely many
+  predecessors. It must only be FIXED and of size ≥ 2s + s' + 6d (≈ 9d), e.g. two consecutive class elements of
+  any earlier octave in which X owns the class.
+* Exact check (`w_anchor.py`, d = 4, t = 8, class a mod 4, anchors a, a+4 first): a = 1..28 SAT, a = 29..44 UNSAT —
+  the switch is exactly at T − 2N = 8 (a = 29 = 2·1 + 3 + 24 for class 1).
+
+## 2. Classification of blockwise mod-4 lattice sequences (minority team m_t, minority class set C_t) [PROVED]
+Blockwise lattice = in every block O_t (t ≥ t0) every residue class mod 4 is monochromatic.
+Theorem LAT4. Every blockwise mod-4 lattice colouring is invalid; both teams fail to be permutable whenever both
+own a section infinitely often (which is automatic unless one team is eventually empty in whole blocks).
+Proof: in each block each team owning anything owns at least one full class section; pigeonhole gives a fixed
+class c owned by X in infinitely many blocks; anchors: two consecutive class-c elements of X in one such block with
+a ≥ 9·4 (exists once 2^t ≥ 64); Lemma OCT. (Or main Corollary 3 with q = 4, C = 0.) ∎
+Consequences for the sequence patterns:
+| pattern | X's class runs | verdict |
+|---|---|---|
+| constant ownership, any C_t | majority owns ≥ 1 class every block; minority owns C_t every block | both dead (L-NOTAIL already kills the infinite-run case) |
+| alternating owner, C_t ≠ C_{t+1} infinitely often | some runs span two octaves | both dead (already a ratio-4 run) |
+| **alternating owner, same class c every block (PM's expected survivor)** | every run is exactly one octave | **both dead by Lemma OCT** (anchor a ≥ 29 inside an earlier X-octave of the class); the expectation "only up to 2N+4" assumed anchors at the bottom of the chart (a ≈ 0) |
+| procrastinating / any run law | — | dead (Kasel ALT-DEAD; here by Lemma OCT, independent of B1/PIN/DIAG-DENSE) |
+Anchor availability: for the ω statement any fixed pair works (§1). In a FINITE test with Π = X ∩ [1, 64] first, the
+needed anchors may be missing (e.g. alternating-shift lattice, A, class 0 at h = 10: no class-0 pair of A in [33, 64],
+the window is SAT) — a limitation of the finite instrument, not of the theorem.
+
+## 3. Punctured near-lattices [PROVED where stated]
+* Up to C exceptions per section (any fixed C, on-class or off-class): dead (main Corollary 3; equivalently Lemma OCT
+  applied to a subclass mod 4·2^k avoiding the exceptions). This removes Kasel's GAP-N3-GROW caveat for bounded dust.
+* Unbounded punctures that leave the OTHER team's sections clean: if only minority sections are punctured
+  (minority values handed to the majority — Theorem C type on mod 4), the majority owns full class sections in every
+  majority block ⇒ dead (both teams, since ownership alternates). Same if only majority sections are punctured.
+* Survival requires that, for every modulus d, every team's class runs are eventually shorter than the Lemma OCT
+  window (ratio ≈ 2 − a/u) — i.e. every class section of BOTH teams is split, at bounded log spacing, in every block.
+  For gap-≥3 minorities this forces the minority to meet all four classes mod 4 in a block: the colouring is then
+  2-adically split, i.e. no longer a lattice in Kasel's sense; it belongs to item 3 (GAP-AFFORD‴-SPLIT).
+
+## 4. Non-lattice gap-≥3 minorities: not settled here
+Instances settled elsewhere: det34 Theorem C colourings (room 3 R28, chart through the mod-7 class, holes not wrapping
+λ = 0). Finite evidence only (REPORT §15.3): quarter-cell near-lattices (rotlin / rotlog: minority class (j+t) mod 4
+in the j-th quarter of O_t, gap ≥ 3; every class run mod d ≤ 16 starting above 256 has ratio ≤ 1.75 / 1.68 up to
+2^13, so Lemma OCT does not apply) still give UNSAT R18-style windows at h = 9, 10, 11
+(Π = X ∩ [1,64] first), while ROT4 passes every window; no proof.

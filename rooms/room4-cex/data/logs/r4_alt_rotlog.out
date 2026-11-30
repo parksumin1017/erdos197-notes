@@ -1,0 +1,16 @@
+{"exp": "r4_alt", "colouring": "rotlog", "h": 9, "team": "A", "window": "seg", "n": 127, "lo": 513, "hi": 1021, "Pi": "X cap [1,64]", "result": "SAT", "secs": 2.0}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 9, "team": "A", "window": "seam", "n": 280, "lo": 496, "hi": 1210, "Pi": "X cap [1,64]", "result": "UNSAT", "secs": 43.1}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 9, "team": "B", "window": "seg", "n": 280, "lo": 514, "hi": 885, "Pi": "X cap [1,64]", "result": "SAT", "secs": 27.2}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 9, "team": "B", "window": "seam", "n": 280, "lo": 838, "hi": 1581, "Pi": "X cap [1,64]", "result": "SAT", "secs": 22.6}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 10, "team": "A", "window": "seg", "n": 280, "lo": 1025, "hi": 1397, "Pi": "X cap [1,64]", "result": "SAT", "secs": 19.8}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 10, "team": "A", "window": "seam", "n": 280, "lo": 1861, "hi": 2605, "Pi": "X cap [1,64]", "result": "SAT", "secs": 18.8}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 10, "team": "B", "window": "seg", "n": 255, "lo": 1027, "hi": 2046, "Pi": "X cap [1,64]", "result": "SAT", "secs": 15.2}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 10, "team": "B", "window": "seam", "n": 280, "lo": 1489, "hi": 2234, "Pi": "X cap [1,64]", "result": "SAT", "secs": 20.2}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 11, "team": "A", "window": "seg", "n": 280, "lo": 2052, "hi": 3171, "Pi": "X cap [1,64]", "result": "SAT", "secs": 18.7}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 11, "team": "A", "window": "seam", "n": 280, "lo": 3535, "hi": 4281, "Pi": "X cap [1,64]", "result": "SAT", "secs": 15.6}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 11, "team": "B", "window": "seg", "n": 280, "lo": 2049, "hi": 2420, "Pi": "X cap [1,64]", "result": "SAT", "secs": 17.5}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 11, "team": "B", "window": "seam", "n": 280, "lo": 3909, "hi": 4650, "Pi": "X cap [1,64]", "result": "SAT", "secs": 15.9}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 12, "team": "A", "window": "seg", "n": 280, "lo": 4097, "hi": 4469, "Pi": "X cap [1,64]", "result": "SAT", "secs": 13.2}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 12, "team": "A", "window": "seam", "n": 280, "lo": 8006, "hi": 8747, "Pi": "X cap [1,64]", "result": "SAT", "secs": 17.9}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 12, "team": "B", "window": "seg", "n": 280, "lo": 4098, "hi": 5215, "Pi": "X cap [1,64]", "result": "SAT", "secs": 30.9}
+{"exp": "r4_alt", "colouring": "rotlog", "h": 12, "team": "B", "window": "seam", "n": 280, "lo": 7633, "hi": 8378, "Pi": "X cap [1,64]", "result": "SAT", "secs": 30.3}

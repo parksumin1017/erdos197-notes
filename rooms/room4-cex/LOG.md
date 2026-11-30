@@ -33,3 +33,18 @@
   - 일반 축의 '공급 쪽 고리'는 내려놓음(§4).
   - Q7 기울기는 "아니오", 확신 낮음~중간.
 - 남은 일: R18형 구별 측정을 정확 모델로 재현, TC-L5 지불의 누적 장부(GAP-AFFORD′_F 직접 공략), 동시 달성 차이의 높이 의존성(STATUS §6). M=16 앵커 2는 시간 초과로 미판정.
+
+## 2026-11-30 09:51 KST — PM 4회차: 2번 방 검토 반영, 격자 모서리를 Lopez Theorem I 차트로 분류, R18 방식 준격자 시험
+- 한 일:
+  - 2번 방 REVIEW_room4 세 항목을 반영했다(TC-L5 상수, EP 괄호, L-DOUBLE-DUTY 외부 의존 명시).
+  - Kasel notes/50·82와 main chart_lemma.md를 먼저 확인했다. GAP-AFFORD″-ALT는 이미 RETIRED이고 Cor. 3이 남은 관문을 없앴음을 기록했다.
+  - Lemma OCT(먼 앵커면 한 옥타브로 충분)를 증명하고 정확 SAT로 전환점 T−2N=8을 확인했다. 이로써 PM 예상 생존 패턴을 반박했다.
+  - Theorem LAT4와 준격자 분류를 Addendum 5에 정리했다.
+  - Kasel S5·S5-ALT 증인 구조를 점검했다.
+  - R18 방식 정확 시험 206회(대조 3종, 준격자 2종)를 돌렸다.
+- 바뀐 등급:
+  - 새로 PROVED-HUMAN: R34, R36, R37.
+  - 새로 FINITE: R35, R38.
+  - R24 진술에 외부 의존을 명시하고 상수를 정정했다.
+  - "예" 후보 없음.
+- 남은 일: rotlin/rotlog UNSAT 코어의 메커니즘 추출, 4분 칸 족의 칸 수·회전 속도 의존성, GAP-AFFORD‴-SPLIT 거주자 탐색(PM 판단)(STATUS §6).
