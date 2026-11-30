@@ -17,6 +17,7 @@ Bases
   'const:C'    ε_t = C
   'none'       no holes
   'fixed:W'    one hole arc of width W at fixed start 0.3 (control: orbits survive off the arc)
+  bases: det34 (mod-7 residues), rand345, rand34 (i.i.d. {3,4} gaps), sturm34[:beta] (Sturmian {3,4}, golden default)
   'fixedat:S:W' one hole arc of width W at fixed start S in every block (non-rotating; R28 tests)
 
 Output: dict value -> 'A' / 'B' for all 1 <= v <= 2^{t_hi+1}; blocks below t_lo are still generated (needed so the
@@ -66,6 +67,21 @@ def colour(base='det34', eps='kappa/t:6', seed=1, t_hi=16, hole_from=6, phiA0=0.
             S = set(); x = lo + rng.randrange(3)
             while x <= hi:
                 S.add(x); x += rng.choice([3, 4, 5])
+        elif base == 'rand34':                       # i.i.d. gaps uniform on {3,4}, restarted per block (seeded)
+            S = set(); x = lo + rng.randrange(3)
+            while x <= hi:
+                S.add(x); x += rng.choice([3, 4])
+        elif base.startswith('sturm34'):             # global Sturmian set p_n = floor(n*(3+beta) + rho): gaps in {3,4},
+            beta = float(base.split(':')[1]) if ':' in base else (3 - 5 ** 0.5) / 2   # default beta = 2 - golden ratio
+            al = 3 + beta; rho = 0.5                 # 4-gaps occur with frequency beta (mechanical word, slope beta)
+            n0 = max(0, int((lo - rho) / al) - 1)
+            S = set()
+            n = n0
+            while True:
+                x = int(n * al + rho)
+                if x > hi: break
+                if x >= lo: S.add(x)
+                n += 1
         else:
             raise ValueError(base)
         if eps != 'none' and t >= hole_from:

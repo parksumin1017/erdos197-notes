@@ -1,8 +1,8 @@
 # room3-cover STATUS
-- 방/세션: 3번 방 (GAP-AFFORD′ #3 ω 구조) / 갱신: 2026-11-30 07:00 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
+- 방/세션: 3번 방 (GAP-AFFORD′ #3 ω 구조) / 갱신: 2026-11-30 11:30 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
 
 ## 1. 한 줄 요약
-구멍 없는 W₀ 을 창 (N, 2N+8] 에서 보면 Lopez et al. 의 Lean 검증 Theorem I 과 정확히 같아(정확 SAT 경계 N=2–128 이 그 논문의 표와 일치, 2N+7 은 N≡1 mod 8 등에서 성립 안 함), 이를 클래스 차트(q=7)로 옮겨 **det34 기반 교대 색칠은 구멍이 λ=0 을 감싸지 않는 한(폭 임의, 위치 임의, 회전 여부 무관) 두 팀 모두 permutable 아님을 1번 방 의존 없이 증명**함(R28); 남은 것은 λ=0 을 감싸는 구멍뿐.
+SPLIT 의 교대 부분 경우에서, 주기 기반이 아닌 Theorem C 족(Sturmian {3,4}, 무작위 {3,4}, ε = 1/12 회전 구멍)이 SPLIT 축 (a)–(d) 를 만족하고 Cor. 3·Lemma OCT 밖이며 궤도로도 안 죽음을 확인했고, 정확 SAT(전파 엔진 아님)로 Π = X∩[1,64] 를 먼저 둔 R18 형 창이 높이 h = 9–12 에서 두 팀 모두 UNSAT(대조군 ROT4 는 전부 SAT)이며 그 반박이 Theorem I 차트 창이 아님을 보임; 자라는 법의 chart 는 앵커가 고정되지 않아 원리적으로 막힘. 또 R28 등 det34 줄은 main Cor. 3 에 포섭됨을 정정함.
 
 ## 2. 결과 표
 재현 명령은 모두 `rooms/room3-cover/` 에서 실행(스크립트는 `data/` 에 행을 덧붙임). `ext/` 가 필요한 명령은 아래 "외부 데이터" 참고.
@@ -35,15 +35,19 @@
 | R25 W 의 경계 (R13 정정) | **엔진(건전·불완전) 기준** 임계 창 비 ≈3.069 는 실제 경계가 아님 — 정확 SAT 로는 구멍 없는 W₀ 이 T = 2N+7 (N=8–28), T=69 (N=32) 에서 이미 UNSAT (비 2.88→2.16). 엔진 자료의 나머지(구멍 폭 ≤0.3 견딤, 쌍의 차 1–128 성립, ℕ 창 1-최소 코어 ≈√N, Z 형 블록 선행 없음)는 엔진 기준 진술로 유지. | EMPIRICAL (엔진) / FINITE-UNSAT (정확 경계, N ≤ 32) | NOTES.md §17.2–17.4, §18.1, data/e45_boundaries.jsonl, data/e48_W0_exact.jsonl | `python3 code/e48_W0_exact.py thresholds` |
 | R26 회전 구멍 det34 색칠 사멸 (조건부; R14 에서 R28 로 무조건화) | **1번 방 R1(ODD-KILL on D, 점근, 증명기 건전성)에 조건부로**, det34 기반 Theorem C 색칠(소수 블록 O_t 에서 회전 로그 호 [φ_t, φ_t+ε_t) 를 뺌, ε_t ≤ 1/10, 각 홀짝 부류에서 Σε_t = ∞, 초기 위상 임의)은 두 팀 모두 permutable 아님. 핵심: 클래스 r∈{t,t+3} 은 O_{t−1}∪O_t∪O_{t+1} 에서 X 자신의 구멍만 빼고 X; 구멍 회피 조건 (L) 3/4 ≤ φ_t ≤ 1−ε_t 이면 로그 폭 ≥ 7/4 인 구멍 없는 창이 있고, 회전 위상은 (L) 을 연속 두 자기 블록에서 무한히 자주 만족(A 는 한쪽이 t ≢ 11 mod 14); 창 비 c = 2^{1.7} 에서 W₀ 점은 (q/L, g/L) → (0.4446, 0), x+y = 1/(c−1) 이 정확히 성립해 D(조건 c > 3.1277, COR 회피 c < 4.5) 안의 콤팩트 집합에 들어감. 의존성: 1번 방 R1; W₀ = ThFG (R27); R23 의 클래스·위상 표; Q2 의 유한 선행자 논증. 불필요: 구멍 뚫린 W₀, 궤도, 정규성 (R), 밀도. 실제 색칠(ε=1/10, 1/12; t=7–12) 구멍 회피 창 19건 모두 정확 SAT UNSAT. | PROVED-HUMAN (1번 방 R1 에 조건부; 자체 검토, 외부 검토 전) | NOTES.md §18.2, docs/lemmaW.md §9, data/e49_R26_instances.jsonl | `python3 code/e49_R26_instances.py const:0.1 0.0 0.9 7 12` |
 | R27 W₀ = ThFG | W₀(N,T)(반사점 {0,1} 먼저, 창 (N,T]) 는 a = x − N 으로 ThFG(N−1, N; T−N)(팬 단위 (2a+r) ≺ a, r ∈ {N−1, N}) 과 판정이 같음; 구멍 R 이 있으면 [1,L] ∖ (R−N) 위 ThFG. 정확 SAT 2개(즉시 추이성) + 1번 방 sat_fan: 구멍 없음 176건, 구멍 있음 72건, 불일치 0. | PROVED-HUMAN (+ 기계 대조) | NOTES.md §18.1, docs/lemmaW.md §8, data/e48_W0_exact.jsonl | `python3 code/e48_W0_exact.py compare` (ROOM1_CODE 에 1번 방 fan.py 읽기 전용 사본) |
-| R28 det34 색칠 사멸 (구멍 위치 무관, 무조건) | det34 기반 교대 색칠(소수 = {x ≡ t, t+3 (mod 7)} 에서 로그 호 H_t = [φ_t, φ_t+ε_t) 하나를 뺌, 폭·위치 임의, t ≥ 6): 무한히 많은 X-소수 블록에서 H_t 가 [0, δ_t) 또는 (1−δ_{t+1}, 1) 을 피하면(δ_t = log₂(1+56·2^{−t}) ≈ 81·2^{−t}) X 는 permutable 아님. 따라서 λ=0 을 감싸지 않는 모든 구멍(폭 ≤ 1 − δ_t − δ_{t+1}, 즉 고정 ε < 1 이면 충분), 모든 회전 구멍(Theorem C), 두 팀 모두. 증명: 클래스 r 은 O_{t−1}∪O_t∪O_{t+1} 에서 구멍만 빼고 X → 아래 run (2^{t−1}, 2^{t+φ}) 또는 위 run [2^{t+φ+ε}, 2^{t+2}] 안에 차트 창 a + 7·[M, 2M+6] → 차트 따름정리(R30) 로 Theorem I 에 모순. 고정 앵커 쌍 a, a+7 ∈ X (a ≡ r) 은 모든 클래스에 있어 위상 제한(τ ≡ 11) 도 사라짐. 의존성: Lopez Theorem I(Lean), R30, 클래스 run 보조정리(NOTES §18.2(c)), Q2. 1번 방·밀도·Σε·정규성 불필요. 미포함: λ=0 을 감싸는 구멍(거의 모든 블록에서). 실제 색칠(φ ≡ 0.45, ε = 0.1·0.5; φ = 0.02, ε = 0.9; t = 8–12) 30 창 모두 UNSAT, 감싸는 구멍(φ ≡ 0.95·0.97)은 예측대로 대부분 창 없음. | PROVED-HUMAN (외부 Lean 정리 + 자체 검토, 외부 검토 전) | NOTES.md §19.3, docs/lemmaW.md §11, data/e52_R28_instances.jsonl | `python3 code/e52_R28_instances.py fixedat:0.45:0.1 8 12` |
+| R28 det34 색칠 사멸 (R15 정정: main Cor. 3 의 사례) | det34 기반 교대 색칠(소수 = {x ≡ t, t+3 (mod 7)} 에서 로그 호 H_t = [φ_t, φ_t+ε_t) 하나를 뺌, 폭·위치 임의, t ≥ 6): 무한히 많은 X-소수 블록에서 H_t 가 [0, δ_t) 또는 (1−δ_{t+1}, 1) 을 피하면(δ_t = log₂(1+56·2^{−t}) ≈ 81·2^{−t}) X 는 permutable 아님. 따라서 λ=0 을 감싸지 않는 모든 구멍(폭 ≤ 1 − δ_t − δ_{t+1}, 즉 고정 ε < 1 이면 충분), 모든 회전 구멍(Theorem C), 두 팀 모두. 증명: 클래스 r 은 O_{t−1}∪O_t∪O_{t+1} 에서 구멍만 빼고 X → 아래 run (2^{t−1}, 2^{t+φ}) 또는 위 run [2^{t+φ+ε}, 2^{t+2}] 안에 차트 창 a + 7·[M, 2M+6] → 차트 따름정리(R30) 로 Theorem I 에 모순. 고정 앵커 쌍 a, a+7 ∈ X (a ≡ r) 은 모든 클래스에 있어 위상 제한(τ ≡ 11) 도 사라짐. 의존성: Lopez Theorem I(Lean), R30, 클래스 run 보조정리(NOTES §18.2(c)), Q2. 1번 방·밀도·Σε·정규성 불필요. **R15 정정: "λ=0 을 감싸는 구멍은 미포함" 은 틀림 — 앵커 a ≥ 43 이면 창 a+7·[M,2M+6] 의 값 비가 2 미만이라 다수 블록 하나에 들어감; 더 직접적으로 main Cor. 3 (q=7, C=0) 이 det34 기반 교대 색칠 전체를 구멍과 무관하게 죽임. R23/R26/R28 은 새 사멸 결과가 아님(NOTES §20.1).** 실제 색칠(φ ≡ 0.45, ε = 0.1·0.5; φ = 0.02, ε = 0.9; t = 8–12) 30 창 모두 UNSAT, 감싸는 구멍(φ ≡ 0.95·0.97)은 예측대로 대부분 창 없음. | PROVED-HUMAN (외부 Lean 정리 + 자체 검토, 외부 검토 전) | NOTES.md §19.3, docs/lemmaW.md §11, data/e52_R28_instances.jsonl | `python3 code/e52_R28_instances.py fixedat:0.45:0.1 8 12` |
 | R29 W₀ = Lopez Theorem I (창 2N+8) | W₀(N, T) 는 T ≥ 2N+8 이면 모든 N ≥ 7 에서 UNSAT: [M, 2M+6] (M = N+1) 의 여덟 앵커 제약이 정확히 Π′={0,1} 이 주는 관계이므로 Lopez et al. Theorem I(Lean, abd9764) 그 자체. 정확 SAT(즉시 추이성): N = 2..128 전부 T_min − 2N ∈ {5,6,7,8}; (N, 2N+7] 이 SAT 인 N = 7, 15, 23 과 N ≡ 1 (mod 8) 중 9, 17, …, 121 (65 제외) — Lopez §6 의 목록·1번 방 Prop W 와 동일. 정확 MUS 크기 ≈ 2.7L (N 에 선형, 창 거의 전부 사용): 유계 증명서 없음, 손 증명은 Lopez 의 사다리(zigzag/flood) 전 구간 논증. | PROVED (외부 Lean) + FINITE (경계 자료) | NOTES.md §19.1–19.2, data/e50_thresholds.jsonl, data/e51_mus.jsonl | `python3 code/e50_W0star_thresholds.py 2 128`; `python3 code/e51_mus.py 32` |
 | R30 차트 따름정리 (기존 결과 인용) | T permutable, a, a+d ∈ T ⇒ {a + d·i : M ≤ i ≤ 2M+6} ⊆ T 인 M ≥ 8 은 유한개. 값 형태: X₀ ≡ a (mod d), (X₀−a)/d ≥ 8, X₁ ≥ 2X₀ − a + 6d 인 구간 [X₀, X₁] 의 클래스 a mod d 전부를 무한히 자주 가지면 죽음. 출처: 프로젝트 main/chart_lemma.md Lemma 1′ (q=1 은 Lopez Corollary I). | PROVED (기존, 인용) | NOTES.md §19.4, main:chart_lemma.md §2b | (증명) |
+| R31 비주기 {3,4} Theorem C 족 (교대 부분 경우) | sturm34 (Sturmian, 4-간격 빈도 β = 2−φ = 0.382, 기반 밀도 0.296, 구멍 뒤 0.262), rand34 (i.i.d. {3,4}, 빈도 1/2; 씨앗 1–3), 교대 소유, ε = 1/12 회전 구멍: SPLIT 축 (a) 분할 floor, (b) 블록 경계를 걸치는 것 포함 모든 비 2 창에서 각 팀 ≥ 1/4 (최악 0.250 / 0.2585), (c) 소수 간격 ≥ 3, (d) mod 4·mod 8 모든 클래스 두 색(t = 6–14; rand34 씨앗 2 는 t = 6 에서 하나 예외) 모두 만족. q ≤ 64 클래스 단면의 최소 예외 수가 t = 12, 13, 14 에서 6, 25, 63 (sturm) / 9, 18, 45 (rand) 로 커짐 → 고정 법 Cor. 3·Lemma OCT 밖(KNOWN_RESULTS §E 관문 통과). Theorem C 증명은 기반의 잔여류 구조를 쓰지 않으므로 이 족들도 모든 유한 반사점 집합에 대해 궤도 없음. | FINITE 점검 (t ≤ 14) + PROVED (궤도 없음, Theorem C 의 기반 무관성) | NOTES.md §21.1, data/e53_split_axes.jsonl | `python3 code/e53_split_axes.py sturm34 const:0.083333 1 14` |
+| R32 정확 SAT: 비주기 족의 R18 형 창 UNSAT (h = 9–12) | Π_r = X∩[1,64]∩(r mod q) 를 먼저, 창 W = X∩(7/8·2^h, 9/4·2^h]∩(r mod q) (q = 2^{h−8}, ≤ 231 값), 모든 3-AP 금지 + 즉시 추이성, 완전 판정: sturm34·rand34 모두 A·B, h = 9,10,11,12 전부 UNSAT (각 ≤ 13 초); 대조 det34 전부 UNSAT, ROT4 전부 SAT. 추가: rand34 씨앗 2·3, sturm34 β = 0.5 UNSAT; β = 0.2 의 B h=12 (96값 클래스 창) 는 SAT. 어떤 UNSAT 사례도 인스턴스 안 앵커로 만든 Theorem I 차트 창을 포함하지 않음(e57). 정확 MUS: 창 전체(비 2.56)와 값의 ~70 %(소수·다수 블록 반반)를 쓰고, 그 클래스의 반사점을 거의 전부 사용, 크기 195–380 (n ≈ 145 고정). 높이 ≥ 13 과 q 고정 지속성은 미시험. | FINITE-UNSAT (h ≤ 12, 클래스 제한 창) | NOTES.md §21.2–21.3, data/e54_exact_window.jsonl, data/e56_mus_window.jsonl, data/e57_theoremI_cover.jsonl | `EAGER_MAX=240 python3 code/e54_exact_window.py sturm34 const:0.083333 1 A 12 16 3` |
+| R33 자라는 법의 chart: 원리적 장애 | Sturmian 기반에서 한 팀이 클래스 구간(값 비 ≥ 2)을 갖는 최소 법 d_t 는 연분수 분자 17, 44, 71, 186 (≈ 2^{t/2}), 무작위는 32→577. chart 사멸은 고정 앵커 쌍을 무한히 많은 창에 재사용해야 하므로(Lemma 1′ 증명의 "큰 M 에서 창은 두 앵커 뒤" 단계), d_t → ∞ 이면 앵커 쌍이 서로 다르고 ω-순서는 각 쌍의 한 원소를 그 창 바로 뒤에 두어 모든 제약을 만족할 수 있음. 앵커를 앞 블록에서 고르는 방식(4번 방 Lemma OCT)도 고정 쌍이 필요해 우회 안 됨. | PROVED-HUMAN (장애 논증) + EMPIRICAL (d_t) | NOTES.md §21.4, data/e55_class_runs.jsonl | `python3 code/e55_class_runs.py sturm34 const:0.083333 9 14 1200` |
 | R20 교대 검열 탐색 | 교대 소유 + gap-3 + 밀도 ≥1/4: 깊이 2 사슬 금지 검열은 시험한 모든 (F,u₀) 에서 UNSAT(자유 소유는 SAT); 깊이 3, F=64 에서 소수 간격 상한 6–96 은 UNSAT, 192/무상한은 SAT (h4096). | FINITE-UNSAT | NOTES.md §11.3–11.4, data/e16_s5alt.jsonl | `python3 code/e16_s5alt.py alt 4096 3 64 256 1200 4 24` |
 
 Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/samples/rand345_s1_k6_t6_16.json 575,907 B, export/samples/det34_k6_t6_16.json 567,008 B — sha256 은 아래 "Round 11 파일 목록".
 
 ## 3. 정의와 가정
 - 블록: §11 이후 O_t = (2^t, 2^{t+1}]. §1–§10 의 LP 실험은 B_j = (M0·2^j, M0·2^{j+1}], 앵커 j = B_j∪B_{j+1}∪B_{j+2}.
+- **범위 (R15, PM 정정; pm/KNOWN_RESULTS.md §B): 교대 소유는 GAP-AFFORD‴-SPLIT 의 축이 아니다. ALT-ORBIT, 궤도 구속, Theorem C·D, R23/R26/R28, R31–R32 의 족은 모두 교대 소유를 가정하므로 SPLIT 의 교대 부분 경우에만 적용된다.** 4번 방 rot8irr(교대형 아님)와 비교할 때 이 차이를 둔다.
 - 교대 소유(MmM/mMm): t ≥ t₁ 에서 한 팀이 O_t 의 소수이고 소수 소유자가 t 마다 바뀜. **다른 방(~/gapafford, 1·2·4번 방)의 MmM/mMm 인코딩은 읽지 않았고 이 문장으로 재정의함.**
 - gap-3: 블록 소수의 서로 다른 두 값 차가 ≥3. 소수 밀도 ρ_t = |소수∩O_t|/2^t. 밀도 하한(1/4)은 e16 검열 탐색(R20)에서만 쓰고, R9/R11/R13–R15 는 쓰지 않음(R13 은 결과로 ≥1/4 를 만족).
 - 구멍: X 소수 블록에서 X 가 없는 최대 연속 구간. hole_X(t) = 그 최대 길이.
@@ -79,13 +83,16 @@ Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/sa
 - 정정 (R14): PM 의 W₀* ("(N, 2N+7] 은 N ≥ N₁ 에서 UNSAT") 는 거짓 — N = 7, 15, 23 과 N ≡ 1 (mod 8) 의 9, 17, …, 121 (65 제외) 에서 SAT (정확 SAT, Lopez §6·1번 방 Prop W 와 일치). 맞는 진술은 2N+8 이고 이미 Lopez Theorem I(Lean).
 - 정리 (R14): R26 의 1번 방 R1 의존은 R28 로 제거됨(R26 은 R28 의 특수 경우). 구멍 뚫린 ThFG 명세(§7)는 λ=0 을 감싸는 구멍에만 필요.
 
+- 정정 (R15): R23/R26/R28 은 main Cor. 3 (q = 7, C = 0) 에 포섭됨 — det34 기반 교대 색칠은 다수 블록에서 다수 팀이 다섯 잔여류 단면을 통째로 가짐. R28 의 "λ=0 을 감싸는 구멍은 미포함" 진술 철회(앵커 a ≥ 43 이면 창이 비 2 미만으로 들어감; e52 의 t = 11 창이 그 예였고 작은 t 효과가 아님).
+- 막다른 길 (R15): 자라는 법의 chart (R33).
+
 ## 5. 지금 실행 중인 작업
 없음. (e31 의 h=14 A 는 1500 s 시간 초과로 중단 — 등급 영향 없음.)
 
 ## 6. 다음 태스크 제안 (우선순위순, 최대 3개)
-1. **λ=0 을 감싸는 구멍** — 목표: det34 의 클래스 run 이 O_{t−1}(비 2) | O_t 가운데 | O_{t+1}(비 2) 로 끊기는 경우를 죽이는 가젯. 후보: (i) Lopez 의 Gadget P/F(비 ≈ 3/2) 차트판, (ii) 비 2 run 두 개 + 가운데 조각을 한 번에 쓰는 구멍 ThFG(§7 명세를 이 경우로 좁힘), (iii) 두 클래스 r=t, t+3 를 함께 쓰는 차트(q=7 이 아닌 다른 차트). 산출물: 정리 또는 막힘 보고 + 정확 SAT. 중단 기준: 모든 후보에서 창이 비 2 + O(1/N) 를 요구하면 그 사실을 기록. 자기 평가: 성공 시 det34 기반 교대 색칠 전체(구멍 1개, 모든 위치).
-2. **R28 외부 검토용 정리** — 목표: R28 전체를 docs/lemmaW.md §11 수준에서 Lean 진술 후보로 다듬기(Theorem I 은 Lean 존재; 차트·클래스 run·Q2 만 남음). 산출물: Lean 진술 초안 + 사람 증명. 중단 기준: 없음(문서화). 자기 평가: 모든 N 진술의 형식화 준비.
-3. **(보류) 일반 기반** — 쓸 일반 진술 후보: "일반 교대 gap-3 색칠에서도 두 블록 동안 팀이 통째로 갖는 아핀 구간(구멍 하나 이하)이 무한히 자주 존재한다". R30 이 있으므로 정확히는 "값 비 2 + O(1/N) 인 구간에서 한 잔여류를 통째로 갖는 일이 무한히 자주"면 충분.
+1. **R32 의 지속성: q 고정·높이 증가** — 목표: 같은 클래스(예: q = 4)로 h = 10–14 를 정확 판정(지연 추이성 개선 또는 CEGAR + 대칭 깨기). 산출물: UNSAT 지속 여부 표 + 지속 시 MUS 크기의 높이 의존. 중단 기준: 인스턴스 하나가 1 시간을 넘으면 그 높이에서 멈추고 기록. 자기 평가: "고정 Π 로 모든 높이에서 모순" 이 R19 형 사멸의 필요충분 조건(Q2)이므로 핵심.
+2. **MUS 의 구조 분해** — 목표: R32 코어를 소수 블록 조각·다수 블록 조각·반사점 다리로 나눠, 비주기 기반에서도 성립할 "국소 클래스 구간 대체물"(예: 비 2.56 창 안에서 팀 밀도 ≥ 0.7 인 다수 블록 + 간격 ≤ 4 소수 블록)을 진술 후보로 추출. 산출물: 진술 후보 + 무작위 집합 대조(같은 밀도의 비구조 집합에서도 UNSAT 인가). 중단 기준: 대조군이 같은 비율로 UNSAT 이면 "밀도만의 효과" 로 기록. 자기 평가: 4번 방 rot8irr(비교대) 코어와 비교 가능한 언어 확보.
+3. **보류 항목 (지시대로)**: λ=0 을 감싸는 구멍(det34 경계 사례 — R15 정정으로 이미 Cor. 3 에 포섭돼 사실상 해소), 논문 골격, Lean 진술 초안, 일반 기반 진술 후보("일반 교대 gap-3 색칠에서도 값 비 2 + O(1/N) 구간에서 한 잔여류를 통째로 갖는 일이 무한히 자주").
 
 ## 7. 다른 방과의 접점
 - 받아야 할 것: 2번 방 DOUBLING-BRIDGE 가젯의 정확한 정의(반사점 크기 범위, 창 크기, 사용하는 AP 종류)와 "빈틈 질량" 정의; 4번 방 ALT-SPARSE-PAY 의 지불·미루기 정의; 1번 방의 MmM/mMm 인코딩.
@@ -96,6 +103,9 @@ Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/sa
 - **1번 방에 줄 것 (R13, 구멍 뚫린 ThFG 명세 — R14: R28 로 det34 의 비감싸기 구멍은 불필요해짐, λ=0 을 감싸는 구멍에만 필요)**: ThFG_H(q, q+1; L, I) — [1,L] ∖ I 의 단조 3-AP 없는 순서, 팬 단위 (2a+r) ≺ a (r ∈ {q, q+1}, a, 2a+r ∈ [1,L] ∖ I), I = [⌈αL⌉, ⌊βL⌋], α = x(2^{h₀} − 1), β = x(2^{h₀+ε} − 1). 매개변수: x = q/L ∈ [0.30, 0.46], h₀ ∈ [0, log₂(1+1/x) − ε] (구멍의 창 안 상대 로그 위치), ε = 1/10 (+O(1/L)), 두 계열·모든 잉여류, p = q+1 (g = 1). 요청: 이 콤팩트 매개변수 집합에서 L ≥ L₀ 이면 UNSAT. 이게 증명되면 R26 과 같은 논증으로 det34 기반·임의 위치 구멍(폭 ≤ 1/10) 색칠 전체가 사멸(NOTES §18.3, docs/lemmaW.md §10). 3번 방 쪽 자료: 정확 SAT 로 구멍 W₀ = 구멍 ThFG 72건 일치(e48).
 - 1번 방에서 받은 것(읽기 전용): R1 진술(44f241f), code/fan.py 의 sat_fan(교차 판정용, e48·e49 에서 사용).
 - 줄 수 있는 것(갱신): export/theoremC.py + export/README.md (Theorem C 색칠 생성기, mod 4·mod 7 클래스별 밀도·간격 표).
+
+## 8. PM 질문 답변 (Round 15)
+**Q8. 비주기 기반 Theorem C 족은 SPLIT 축을 만족하는가, 정확 SAT 로 높이에 따라 죽는 신호가 있는가, 그 메커니즘은 chart lemma·R28 과 어떻게 다른가.** 만족합니다(교대 부분 경우로서): Sturmian {3,4}(4-간격 빈도 0.382)와 무작위 {3,4}(빈도 1/2) 기반에 ε = 1/12 회전 구멍을 넣으면 t = 6–14 에서 축 (a)–(d) 를 모두 지키고(축 (b) 는 블록 경계를 걸치는 모든 비 2 창까지 점검, 최악 0.250/0.2585), 모든 고정 법 q ≤ 64 에서 클래스 단면 예외가 높이마다 커져 Cor. 3·Lemma OCT 밖이며, Theorem C 의 궤도 차단은 기반의 잔여류 구조를 쓰지 않으므로 그대로 성립합니다. 죽는 신호는 있습니다: Π = X∩[1,64] 를 먼저 둔 R18 형 창(클래스 r mod 2^{h−8} 로 줄인 비 2.57 창)이 h = 9–12 에서 두 족·두 팀 모두 정확 SAT 로 UNSAT 이고, 같은 인스턴스 형태에서 ROT4 는 전부 SAT 입니다. 메커니즘은 chart lemma·R28 과 다릅니다. (i) 어떤 UNSAT 사례에도 인스턴스 안 반사점 쌍으로 만든 Theorem I 차트 창(한 잔여류를 비 2 구간 동안 통째로)이 없고, (ii) 정확 MUS 는 창 전체와 값의 약 70 % 를 소수·다수 블록에서 반반 쓰며 그 클래스의 반사점을 거의 다 씁니다 — "한 클래스 구간 + 고정 앵커 두 개" 가 아니라 "조밀한 팀 창 + 여러 개의 고정 초기 반사점" 입니다. 한편 chart 를 법 d_t (Sturmian 연분수 분자 17, 44, 71, 186…) 로 높이마다 바꾸는 길은 앵커 쌍이 고정되지 않아 원리적으로 막힙니다(R33). 남은 질문은 이 UNSAT 이 같은 고정 Π 로 모든 높이에서 지속되는지이고(Q2 에 의해 그것이 곧 사멸), 지금 자료(h ≤ 12, q 가 높이와 함께 커지는 클래스 제한)로는 판정할 수 없습니다.
 
 ## 8. PM 질문 답변 (Round 14)
 **Q6. W₀* 의 증명 상태와, 증명되면 R26/R28 이 1번 방 의존 없이 무엇을 주는가.** PM 이 적은 형태(창 (N, 2N+7])는 **거짓**입니다: 정확 SAT 로 N = 2..128 을 전부 재 보니 (N, 2N+7] 이 SAT 인 N 이 N = 7, 15, 23 과 N ≡ 1 (mod 8) 인 9, 17, 25, 33, 41, 49, 57, 73, 81, 89, 97, 105, 113, 121 (65 만 예외) 에 있고, 이는 Lopez et al. docs/proof.md §6 의 [M, 2M+5] 가능 목록과 1번 방 Proposition W 와 정확히 같습니다. PM 이 잰 N(36, 40, 48, 56, 64, 80, 96)은 모두 ≢ 1 (mod 8) 이라 보이지 않았던 것입니다. 맞는 형태는 창 (N, 2N+8] 이고, 이것은 **이미 증명돼 있습니다**: M = N+1 로 두면 정확히 Lopez et al. 의 Theorem I(Lean 4, `Erdos197Interval.gadget`, sorry 없음)입니다. 그 손 증명은 Kasel 의 사다리 보조정리(zigzag·flood)로 전 구간에 "선도 홀짝"을 세운 뒤 M mod 8 × 선도 홀짝 16 경우를 두 메커니즘으로 닫는 구조이고, 우리 정확 MUS 가 N 에 선형(≈2.7L)이며 창 거의 전부를 쓰는 것과 맞습니다. 이것으로 1번 방 의존 없이 얻는 것: **R28** — det34 기반 교대 색칠에서 무한히 많은 소수 블록의 구멍이 λ=0 을 감싸지 않으면(폭 임의, 고정 위치든 회전이든) 두 팀 모두 permutable 아님. R26(회전 구멍)은 R28 의 특수 경우가 되어 무조건 정리가 됩니다. 의존성은 Lopez Theorem I(Lean), 차트 따름정리(R30), 클래스 run 보조정리, Q2 뿐입니다. 남는 것은 거의 모든 블록에서 λ=0 을 감싸는 구멍(그때는 클래스 run 이 비 2 조각들로 끊겨 [M, 2M+6] 이 들어가지 않음)입니다.
@@ -206,3 +216,18 @@ Round 11 추가 파일(가장 큰 것): data/e28_core.jsonl 339,371 B, export/sa
 - `data/e50_thresholds.jsonl` 9026 B sha256 f19aec597891afde91ff63094c7ff9ab8e9fd541e0cc53c0163f8445e941e97c
 - `data/e51_mus.jsonl` 13923 B sha256 e921ef78a0208dd44b9d3ef5c0a1b837fc0997ac9370acc40655985d6be2ce51
 - `data/e52_R28_instances.jsonl` 12110 B sha256 7585b1c63f2373683ad7d8fb4cfa5157c9ce45801b4d086d7431020371a0c1d5
+
+### Round 15 파일 목록 (이름·크기·sha256)
+- `NOTES.md` 128070 B sha256 3d87f2b5e4ff2719099fd444dc1a87c8b3b8f0a5b2b6f068793af50684669869
+- `export/theoremC.py` 9495 B sha256 96a3ca191f9323969f60348dea11804d2a0b633b1503cf50331917f5f2a7b60a
+- `code/e53_split_axes.py` 2503 B sha256 7bc1e2ca50c5441c25e9b7f54eeb7abd9c16b665ef544ef065c16b7c74d9ad79
+- `code/e54_exact_window.py` 5272 B sha256 9d856f0c24a5c58015ab4923267f4a13dd85d46f44005b5cbb222bc524e11e61
+- `code/e55_class_runs.py` 1718 B sha256 449195376d56daf11e66465be4aa0c4fe28f7b8d1eb40fa2fd784e5e32b0c8e4
+- `code/e56_mus_window.py` 3466 B sha256 07079fcf451522dce8bcde9cfdd46891ff2f251b9da961d2cfee850c9fc64c83
+- `code/e57_theoremI_cover.py` 1758 B sha256 12db849a9bf800b1f99cb572ad2a2f8ce3d94a9ee1d8e9e0b0fb329fa2be9ab1
+- `code/run_e54b.sh` 567 B sha256 06bee47e27930cfbfef1e600d286b977088db9759561cdfbc3d6d7bb58895399
+- `data/e53_split_axes.jsonl` 5067 B sha256 6e1752b72d1852022c396f4672f2d2f3d055c70c69c17b61b8ffdcb63b2281fd
+- `data/e54_exact_window.jsonl` 9528 B sha256 a9873d9c9c0f35845e2713947e6dad43d4701231903c663a4840b72b73296db2
+- `data/e55_class_runs.jsonl` 1530 B sha256 f8d631d4090b1215edfc931bfd7613814eb312557525a3f73b53a0effaa24c2e
+- `data/e56_mus_window.jsonl` 32149 B sha256 3d8427446c62e4269b4bb8ae679466cb0556ba0275a3ac5b981b21fafca8bc0a
+- `data/e57_theoremI_cover.jsonl` 4443 B sha256 fa804a88ee01848c88468b804787cc493003647e345c49c55591d5696e6aaee6

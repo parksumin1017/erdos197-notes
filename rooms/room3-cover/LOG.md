@@ -29,3 +29,8 @@
 - 한 일: 정확 SAT 경계 N = 2..128 전수(e50) — T_min − 2N ∈ {5..8}, (N,2N+7] SAT 인 N 목록이 Lopez §6·1번 방 Prop W 와 일치; 정확 MUS(e51) N 에 선형; Lopez et al. 저장소(abd9764, Lean) 읽기 전용 확인 — W₀(N, 2N+8) = Theorem I; 문헌(Sharma 2009 홀짝 끝 정리, Kasel 사다리 보조정리); R28(차트 q=7 + 클래스 run) 증명과 고정 위상 색칠 정확 SAT(e52); Q7 일반형(R30, main/chart_lemma.md Lemma 1′ 과 동일).
 - 바뀐 등급: 신규 R28 (PROVED-HUMAN, 외부 Lean 정리 의존), R29 (PROVED 외부 Lean + 경계 자료), R30 (기존 결과 인용); R21 구멍 없는 경우 PROVED; R26 은 R28 로 무조건화. 철회: PM 의 W₀*(2N+7).
 - 남은 일: λ=0 을 감싸는 구멍, R28 형식화 준비, (보류) 일반 기반.
+
+## 2026-11-30 11:30 KST — Round 15: 비주기 {3,4} Theorem C 족, 정확 SAT, 자라는 법 chart, det34 줄의 Cor. 3 포섭 정정
+- 한 일: main chart_lemma (Cor. 3), Kasel notes/82 §5·83 §0·89 Cor. 3·97 §4, pm/KNOWN_RESULTS.md(db3e111) 대조; NOTES §20 신규성 표와 범위(교대는 SPLIT 축 아님) 명시; theoremC.py 에 sturm34·rand34 기반; SPLIT 축·Cor. 3 노출 점검(e53); 정확 SAT R18 형 창(e54, Glucose + 즉시 추이성, 대조 det34·ROT4); 정확 MUS(e56); Theorem I 차트 설명 여부(e57); 자라는 법 분석(e55, NOTES §21.4).
+- 바뀐 등급: R28 을 "main Cor. 3 의 사례" 로 정정(감싸는 구멍 미포함 진술 철회); 신규 R31 (FINITE + 궤도 없음), R32 (FINITE-UNSAT, h ≤ 12), R33 (장애 논증).
+- 남은 일: R32 의 q 고정·높이 증가 지속성, MUS 구조 분해와 무작위 대조. 보류: 감싸는 구멍(사실상 해소), 논문 골격, Lean.

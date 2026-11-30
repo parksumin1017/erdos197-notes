@@ -1368,3 +1368,117 @@ Lemma 1′; the q = 1 case is Lopez's Corollary I.)  Wording for room 4: "a resi
 value interval [X₀, X₁] (X₀ ≡ a) with X₁ ≥ 2X₀ − a + 6d, infinitely often, plus two fixed early elements of that class at
 distance d" ⇒ dead.  The two anchors must be FIXED (independent of M); "2 + O(1/N)" cannot be weakened to "≥ 2"
 (Proposition W / Lopez §6: [M, 2M+5] is feasible for infinitely many tested M).
+
+## 20. Round 15 (2026-11-30): what is new relative to existing results; correction to R28
+
+### 20.0 Prior results read (item 0)
+main/chart_lemma.md (Lemma 1/1′, Theorem 2, Corollary 3: for every modulus q and residue r, a 3-permutable set
+contains the class section {u ∈ B(m) : u ≡ r (q)} up to C exceptions for only finitely many m); Kasel notes/82 §5
+(GAP-AFFORD″-ALT retired; survivor = non-lattice, 2-adically split, gap-≥3 minorities), notes/83 §0 (axes (a)–(e)
+of GAP-AFFORD‴-SPLIT), notes/89 Corollary 3 (HSPLIT: every class mod 2^k bichromatic in cofinitely many blocks),
+notes/97 §4 (six attack routes refuted; X-CAP the only lead).
+
+### 20.1 Correction (important): the det34 line R23/R26/R28 is subsumed by main Corollary 3
+In a det34-based colouring, team X is the MAJORITY in every other block O_s and owns there the full class sections
+{u ∈ O_s : u ≡ r (mod 7)} for the five residues r ∉ {s, s+3}; holes live only in minority blocks and the other
+team's holes only add to X.  So main/chart_lemma Corollary 3 with q = 7, C = 0 kills BOTH teams of every
+det34-based colouring outright — whatever the holes (any number, any width, wrapping or not).  Equivalently, in R28's
+chart argument a fixed anchor a ≥ 6·7 + 1 makes the window a + 7·[M, 2M+6] have value ratio
+2 − (a − 42)/(a + 7M) < 2, so it fits inside a single majority block (this is Theorem 2's "α ≥ 8q").
+**Retraction:** R28's "not covered: holes wrapping around λ = 0" is wrong — those are covered too (e52's t = 11
+window with anchor 70 was this effect, and it is not a small-t artefact).  Lemma W, R23, R26, R28 contain nothing
+beyond main Corollary 3 for det34; their content is the reduction technique, not the kill.
+
+### 20.1b Scope (PM correction, pm/KNOWN_RESULTS.md §B)
+Block-alternating ownership is NOT a SPLIT axis.  ALT-ORBIT, the Orbit Confinement Lemma, Theorems C and D, R23/R26/R28
+and every family built in this room assume alternating ownership, so they concern only the alternating SUB-CASE
+of GAP-AFFORD‴-SPLIT.  Comparisons with room 4's rot8irr (not alternating) must keep this in mind.
+Cross-check done before this round: pm/KNOWN_RESULTS.md (pm branch db3e111) §A–§E; 20.1 agrees with its §C
+("주기 기반 + 교대 소유 색칠은 구멍과 무관하게 죽는다", room 2 R17).
+
+### 20.2 Novelty table
+| result | Kasel (paper + notes) | main Cor. 3 / chart lemma | Lopez Theorem I | what remains new here |
+|---|---|---|---|---|
+| ALT-ORBIT (necessary structure of orbit-immune alternating pairs) | lem:orbit = sufficient kill; ALT-DEAD kills lattices | silent on orbits | — | the converse direction: what orbit-immunity forces (4-run majorities, recurring long holes) |
+| Theorem C / D (covering law for orbit-killability) | none (lem:orbit only sufficient) | Theorem C's det34 examples die by Cor. 3 | — | exact characterisation of lem:orbit's reach ("hole arcs must keep re-covering the circle"); the families are interesting only on non-periodic bases (§21) |
+| R18 purity (bridge + AP-middle + TR, no ledger) | ledger arguments (price, single use) | Cor. 3 also pure order | Theorem I pure order | a mechanical, complete-for-these-rules engine and audit; no new kill by itself |
+| R27 W₀ = ThFG | double-fan theory (ThFG) | — | — | the dictionary (two reflectors ↔ g = 1 fan), 248 exact checks |
+| R28 | — | **subsumes it** (20.1) | uses it | nothing new as a kill; Q7 = chart Lemma 1′ |
+So the genuinely new material is the orbit side (ALT-ORBIT, Theorems C/D) and the engines; the kill side so far
+only re-derives Cor. 3 / Theorem I.  The real test is a base with NO bounded-exception class section — §21.
+
+## 21. Round 15: non-periodic {3,4} Theorem C families (alternating sub-case of SPLIT)
+
+### 21.1 Families and checks (e53; export/theoremC.py bases `sturm34[:β]`, `rand34`)
+* sturm34: global Sturmian set p_n = ⌊n(3+β) + 1/2⌋, β = 2 − φ = 0.381966 (frequency of 4-gaps = β; this is the
+  PM's "slope 1/φ²"; base density 1/(3+β) = 0.2957, with the ε = 1/12 hole 0.262 ≥ 1/4).  Variants β = 0.2, 0.5.
+* rand34: i.i.d. gaps uniform on {3,4} (frequency 1/2 ≤ 0.54; density 2/7, with hole ≈ 0.253), seeds 1–3.
+* Both: alternating minority ownership, rotating holes ε = 1/12 (A phase 0, B phase 1/2).
+SPLIT axes for t = 6–14 (all ratio-2 windows (a, 2a], 32 ≤ a ≤ 2^14, i.e. including windows across block seams):
+| family | (a) floor | (b) worst window share | (c) min gap | (d) HSPLIT mod 4, 8 | Cor. 3 exposure: fewest exceptions over q ≤ 64 (t = 12, 13, 14) |
+|---|---|---|---|---|---|
+| sturm34 (β = 0.382) | ✓ | 0.2500 (a = 64) | 3 | ✓ all t | 6, 25, 63 |
+| rand34 seed 1 | ✓ | 0.2585 | 3 | ✓ all t | 9, 18, 45 |
+| rand34 seed 2 | ✓ | 0.2500 (a = 64) | 3 | ✓ for t ≥ 7 (t = 6: one mono class) | 9, 18, 47 |
+| det34 (control) | ✓ | 0.2587 | 3 | ✓ | 0 at every t (q = 7) — dead by Cor. 3 |
+The exceptions grow ≈ ×2.5 per octave (no bounded C at any fixed q ≤ 64), so the non-periodic families are outside
+main Cor. 3 and Lemma OCT for every fixed modulus tested — they pass the gate of pm/KNOWN_RESULTS.md §E.
+Theorem C on these bases: the proof of §13.2 uses only (i) the Orbit Confinement Lemma (base-independent),
+(ii) that the hole removes every base point of X's minority whose λ lies in H_t, (iii) ε constant ≤ 1/10 (one
+revolution = 2/ε own blocks, regularity (R) holds).  None uses the residue structure of det34, so the families are
+orbit-free for every finite reflector set.  (Density 1/4: needs ε ≤ 0.093 and base density as above.)
+
+### 21.2 Exact SAT, R18 setting (e54; complete decision, not the propagation engine)
+Instance: Π_r = X ∩ [1,64] ∩ (r mod q) placed first, W = X ∩ (7/8·2^h, 9/4·2^h] ∩ (r mod q), every 3-AP of
+Π_r ∪ W forbidden monotone, eager transitivity (Glucose 4.2; SAT models decoded and re-checked).  q = 2^{h−8} keeps
+|W| ≤ 231 (≤ 300); r = the class with most reflectors.  Restricting to a class only deletes values, so UNSAT refutes
+the team at that height (given Π first).
+| family | A: h = 9, 10, 11, 12 | B: h = 9, 10, 11, 12 |
+|---|---|---|
+| sturm34 | UNSAT ×4 | UNSAT ×4 |
+| rand34 (seed 1) | UNSAT ×4 | UNSAT ×4 |
+| det34 (control, must die) | UNSAT ×4 | UNSAT ×4 |
+| ROT4 (control) | SAT ×4 | SAT ×4 |
+Extra: rand34 seeds 2, 3 (h = 11, 12): UNSAT ×3; sturm34 β = 0.5 (h = 12, A): UNSAT; sturm34 β = 0.2: A h = 11 UNSAT,
+B h = 12 SAT (a 96-value class window — the class restriction can lose the contradiction).  All runs ≤ 13 s.
+Explanation check (e57): no UNSAT sturm34/rand34 instance contains a Theorem I chart window
+z₁ + d·[M, 2M+6] ⊆ W with z₁, z₂ = z₁ + d ∈ Π_r (det34 has such windows at two heights).  So these refutations are
+not in-instance applications of Lopez's gadget nor of Cor. 3.
+
+### 21.3 Exact MUS (e56)
+| instance | n | MUS groups | reflectors used | values used | split minority/majority blocks | span | max gap / q |
+|---|---|---|---|---|---|---|---|
+| sturm34 A h=9 (q=2) | 153 | 250 | 13 of 16 | 90 | 56 / 34 | 449–1151 (2.56) | 20 |
+| sturm34 B h=10 (q=4) | 154 | 195 | 11 of 12 | 84 | 54 / 30 | 904–2304 (2.55) | 27 |
+| sturm34 A h=11 (q=8) | 147 | 308 | 5 of 5 | 109 | 56 / 53 | 1797–4605 (2.56) | 22 |
+| sturm34 B h=12 (q=16) | 146 | 380 | 4 of 4 | 106 | 59 / 47 | 3604–9188 (2.55) | 30 |
+| rand34 B h=12 (q=16) | 142 | 311 | 4 of 4 | 100 | 47 / 53 | 3602–9202 (2.56) | 29 |
+Observations: (i) the cores use the whole window (span = window ratio 2.56) and about 70 % of its values from BOTH the
+minority and the majority blocks — not a class interval and not a Theorem I window (21.2); (ii) the reflectors stay
+in the fixed set X ∩ [1,64] (Q2 holds by construction) and every available reflector of the class is used;
+(iii) at fixed instance size (≈ 145 values) the MUS grows mildly with h (195–380); the growth at full scale cannot
+be read off because q grows with h.  The mechanism is therefore "dense-team window + several early reflectors",
+closer to the propagation picture of §16 than to a chart gadget.  Not yet tested: whether UNSAT persists with q fixed
+as h grows (instances become too large for eager transitivity beyond ≈ 240 values).
+
+### 21.4 Growing-modulus chart (item 2)
+Sturmian structure: for a convergent p_k/q_k of α = 3 + β, translation by p_k maps the base set to itself except on
+a set of relative density ≈ |q_k α − p_k|, so a class section r mod p_k flips membership only rarely: its constant
+runs have length ≈ p_k / |q_k α − p_k| in values.  e55 (least modulus d with a one-team class run of value ratio ≥ 2,
+blocks t … t+1): sturm34 t = 9–14: d = 17, 44, 44, 71, 71, 186 — exactly the convergent numerators of
+3.381966… = [3; 2, 1, 1, 1, …] (convergents 17/5, 44/13, 71/21, 186/55), growing like ≈ 2^{t/2}; rand34:
+d = 32, 77, 79, 213, 334, 577 (no arithmetic structure, faster growth).  So the octave runs needed by Lemma OCT /
+Cor. 3 / R30 exist at every height, but only with a modulus d_t → ∞.
+Why fixed anchors are essential (principled obstruction).  A chart kill needs anchors a, a + d_t ∈ X with d_t | the
+chart step, both before the window.  Q2 makes "both before" automatic only for a FIXED finite anchor set.  With
+d_t → ∞ the anchor pairs A_t = {a_t, a_t + d_t} are pairwise distinct (eventually disjoint), and Theorem I only
+forbids "A_t entirely before W_t".  An ω-order can satisfy every such constraint by listing, for each t, one anchor
+of A_t right after the window W_t: each anchor is then constrained by finitely many windows (one), so it keeps
+finitely many predecessors.  A contradiction would need some element to be forced after infinitely many windows,
+i.e. a fixed anchor used for infinitely many t, i.e. a bounded modulus.  Choosing anchors "in earlier blocks"
+(room 4 Lemma OCT: the pair may be anywhere, but must be FIXED) does not help: OCT still uses one fixed pair for
+infinitely many windows, and with d_t → ∞ no pair serves two different moduli d_t ≠ d_{t'} (both elements of the
+chart window's class mod d_t must come from the same pair).  Exact failure point: the step "for all but finitely
+many M the window comes after both anchors" in the proof of chart Lemma 1′ — with anchors depending on M it is
+false in general.  The alternative that does not need growing anchors is what 21.2 tests: a fixed Π (here ⊆ [1,64])
+and windows whose internal structure is arbitrary — an R18-type statement, which is neither a chart lemma nor R28.
