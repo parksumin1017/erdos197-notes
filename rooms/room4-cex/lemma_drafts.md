@@ -390,3 +390,35 @@ Instances settled elsewhere: det34 Theorem C colourings (room 3 R28, chart throu
 in the j-th quarter of O_t, gap ≥ 3; every class run mod d ≤ 16 starting above 256 has ratio ≤ 1.75 / 1.68 up to
 2^13, so Lemma OCT does not apply) still give UNSAT R18-style windows at h = 9, 10, 11
 (Π = X ∩ [1,64] first), while ROT4 passes every window; no proof.
+
+# Addendum 6 (2026-11-30, PM round 5): first look at GAP-AFFORD‴-SPLIT with the pure-order instrument
+
+## 1. Axes (Kasel notes/83 §0, verbatim content) and the test family
+(a) everywhere-split, floor f(t) = max(2, t−5); (b) window-diffuse: each team ≥ 1/4 of every (a, 2a], a ≥ 32;
+(c) minority gaps ≥ 3; (d) every class mod 4 and mod 8 bichromatic in every block t ≥ 6 (ω-law: ASPLIT, all m);
+(e) orbit censor (proxy, not a necessary condition).
+* rotlin / rotlog (round 4) FAIL (b): deficit −1 to −1.25 just above every 2^t (17 / 20 violations, a ≤ 4096) — their
+  round-4 results are outside the front.
+* rot8irr (built here): 8 log-cells per octave, grid rotated by frac(t·φ), φ = golden ratio; the minority steps by 4 inside
+  a cell and by 3 across a cell boundary (class c → c−1). Checked on [1, 2^13]: (a)–(d) all hold (worst (b) slack +2);
+  ASPLIT also holds at m = 3, 5, 6, 7 for t ≥ 7; minority gaps ∈ {3, 4} (gap 3 only at the ~10 cell switches per block,
+  so it is a rotating near-lattice, not a {3,4}-Sturmian shape); every class run mod d ≤ 16 starting above 256 has
+  ratio ≤ 1.825, so Lemma OCT / Cor. 3 do not reach it. (e) not imposed.
+
+## 2. What kills the UNSAT windows (exact MUS, r5_mus.py) [FINITE, mechanism read off the cores]
+Every UNSAT window of rot8irr except one is a MAJORITY team restricted to one residue class r mod q (q = 2^{h−8} or
+fixed q = 4, 8). In the chart x ↦ (x − r)/q this is a dyadic block (N, 2N] with holes = the minority cells of that
+class (two cells of log-width 1/8 per mod-4 class, i.e. hole measure ≈ 1/4), and the cores use only in-class
+reflectors from Π (3–7 of them, e.g. {11, 35, 51, 59} ≡ 3 mod 8 → chart {1, 4, 6, 7}).
+* Core sizes grow with the chart length: fixed q = 4, r = 0: 96 APs / 45 points at N = 128 (h = 9) versus 246–351 APs /
+  93–111 points at N = 256 (h = 10); the points span the whole block. So these are whole-block certificates of the
+  Lopez-Theorem-I kind (room 3 R29: MUS ≈ 2.7 L), not a height-independent pattern. Stop criterion of round-4
+  proposal 1 met; the R22 rigidity test is not applicable.
+* The one minority window (h = 9, A, seam, mixed classes) has 473 APs on 160 points, 14 reflectors.
+
+## 3. Conjecture W-H (holed W₀ with several reflectors) [CONJECTURE — what a proof along this line would need]
+For a reflector set R ⊆ [0, K] with |R| ≥ 3 (gcd 1) placed first and a window (N, 2N] minus holes of total
+log-measure ≤ δ, there is no 3-AP-free order — for all large N and suitable hole positions. With δ ≈ 1/4 this would kill
+the majority team of rot8irr at every height (both teams: ownership alternates). The data say "suitable" is needed:
+several rot8irr majority windows with hole fraction 0.13–0.30 are SAT (e.g. q = 4, r = 1, h = 10, fraction 0.867). Room 3's
+R21 (holed W₀, one hole ≤ 1/8, two reflectors) is the closest existing statement; it is itself only FINITE-UNSAT.

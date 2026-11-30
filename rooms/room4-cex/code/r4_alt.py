@@ -8,6 +8,9 @@ Colourings (owner of the minority alternates: A minority in O_t iff t odd; every
               (j + t) mod 4, gap >= 3 enforced greedily (a value closer than 3 to the previous minority value is
               skipped). Every class section of both teams is bichromatic: chart-immune at ratio > 2.
   rotlog      same with log-quarters (lambda in [j/4, (j+1)/4)) rotated by 1/8 per block.
+  rot8irr     Round 5 axis-compliant aperiodic near-lattice: 8 log-cells per octave, grid rotated by frac(t*golden)
+              each block; the minority steps by 4 inside a cell and by 3 across a cell boundary (class c -> c-1), so
+              every minority gap is 3 or 4 (mostly 4) and each class mod 4 is minority in two cells per block.
   rot4        Kasel/room-3 ROT4 (position cells, no minority) — room 3's passing control.
 Windows per team X and height h ('--sub': only the subclass windows): 'sub{q}r{r}' = X cap (r mod q) cap O_h,
 q = 2^{h-8} (about 256 values; r = 0..3 mod q); 'class' = X cap (class c) cap O_h for each class c with that section inside X
@@ -20,17 +23,41 @@ from w_anchor import check
 from tc_common import rot4
 
 
+ALPHA = (5 ** 0.5 - 1) / 2
+
+
 def make(kind, H):
     col = {}
+    J0 = {}; acc = 0
+    for t in range(3, H + 1):            # J0[t] = cells used by earlier blocks (continuous global counter)
+        J0[t] = acc; th = (t * ALPHA) % 1.0
+        acc += int(8 * (math.log2(2 ** (t + 1)) - t) + 8 * th) - int(8 * th) + 1
     for v in range(1, 9): col[v] = 'A' if v % 2 else 'B'
     for t in range(3, H):
         lo, hi = 2 ** t + 1, 2 ** (t + 1); mino = 'A' if t % 2 else 'B'; maj = 'B' if mino == 'A' else 'A'
         S = set(); last = -10
+        if kind == 'rot8irr':
+            # step rule: from the last minority value step 4 inside a cell, step 3 when the next step crosses a cell
+            # boundary (so the class moves c -> c-1); gaps are 3 or 4, density >= 1/4 in every stretch
+            th = (t * ALPHA) % 1.0
+            cell = lambda v: int(8 * (math.log2(v) - t) + 8 * th)
+            x = next(v for v in range(lo, lo + 4) if v % 4 == (-(J0[t])) % 4)
+            while x <= hi:
+                S.add(x); nx = x + 4
+                if nx <= hi and cell(nx) != cell(x): nx = x + 3
+                x = nx
+            for v in range(lo, hi + 1): col[v] = mino if v in S else maj
+            continue
         for v in range(lo, hi + 1):
             if kind == 'altlat': want = v % 4 == 1
             elif kind == 'altshift': want = v % 4 == t % 4
             elif kind == 'rotlin': j = min(3, 4 * (v - lo) // 2 ** t); want = v % 4 == (j + t) % 4
             elif kind == 'rotlog': j = int(4 * ((math.log2(v) - t + t / 8.0) % 1.0)); want = v % 4 == (j + t) % 4
+            elif kind == 'rot8irr':
+                # 8 log-cells per octave, grid rotated by theta_t = frac(t*alpha), alpha = golden; global cell counter
+                # J continues across blocks; minority class = (-J) mod 4, so every class switch is c -> c-1 (gap 3)
+                th = (t * ALPHA) % 1.0; s_ = int(8 * (math.log2(v) - t) + 8 * th)
+                J = J0[t] + s_ - int(8 * th); want = v % 4 == (-J) % 4
             else: raise ValueError(kind)
             if want and v - last >= 3: S.add(v); last = v
         for v in range(lo, hi + 1): col[v] = mino if v in S else maj
