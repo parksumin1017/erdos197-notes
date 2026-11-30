@@ -1,4 +1,4 @@
-# 알려진 결과 색인 (PM, 2026-11-30, 15:50 보강)
+# 알려진 결과 색인 (PM, 2026-11-30, 16:30 보강)
 
 새 작업이나 지시 전에 이 표와 먼저 대조한다. 각 줄은 PM이 원문을 직접 읽었거나(✔), 2번 방이 원문과 대조해 확인한 것(②)이다. 확인하지 않은 항목은 넣지 않는다.
 
@@ -7,7 +7,14 @@
 - 우리 main chart_lemma.md가 N3-GROW와 Q-ODD 관문을 제거한다고 주장한다(아래 C). 이 주장은 자체 검토 + PM의 줄 단위 점검(2026-11-30)만 거쳤다.
 - GAP-N6a 묶음의 중심은 **GAP-RES**(notes/77 §7, notes/84): 이중 팬 이론 F(N, A)(창 [1, N], 공격자 0 ≤ q < p ≤ A, 팬 단위 (2a+r) ≺ a)의 SAT 생존 쌍을 창 길이에 균일하게 분류. ODD-KILL(홀수 간격 쌍 전부 사멸)은 그 핵심이고, H-LAT은 반분 3단으로 생존 간격 ≡ 0 mod 8. 함께 다니는 항목: FG-scaled-zone, FG-deep taxonomy, DICH-ALPHA, ThW1′-ROBUST/-TOL, DICH-F2/CASC, LLOP-α/β, PARM, ASM′ (notes/50 행 357). ✔
 
-## B. GAP-AFFORD‴-SPLIT의 축 (notes/83 §0) ✔
+## A′. 중요: SPLIT은 일반 GAP-AFFORD′의 '모서리'일 뿐이다 ✔ (2번 방 R19 E19, PM 원문 확인)
+- notes/50 §6의 GAP-AFFORD′ 진술은 "**모든** 유효 Case 2 쌍". "residue = ‴-SPLIT"은 모서리 위 잔여다.
+- 모서리 축 (c)는 notes/83이 "notes/46 §5 axis (iii) verbatim"으로 가져온 것인데, notes/46 §5는 휴리스틱 "Dodger shape (the YES-material)"이다("No coloring with properties (i)+(ii) simultaneously is known to exist"). 축 (b)의 '≥ 1/4'도 같은 출처다.
+- 증명된 필요조건은 이것뿐이다: 어떤 팀도 비 2 창 (a, 2a]를 유계 예외로 무한히 자주 갖지 않음(chart lemma의 창 형태, main chart_lemma Remark).
+- 그러므로 ‴-SPLIT을 닫아도 조립은 완성되지 않는다. 모서리 밖 후보(예: Lopez A3 8칸 로그 주기 색칠, θ 클래스 0)도 남는다. "Case 2 후보"라고 쓸 때는 **모서리 안/밖**을 함께 적을 것.
+- Lopez θ: 클래스 1은 Lopez hole theorem(사람 증명, Lean 아님, 감사 안 됨)으로 사망, **클래스 0은 SAT 증거만 있음**(main case2_frontier §3~5). θ 클래스 0을 엄밀히 죽이는 건 Lopez가 명시한 생존 후보를 지우는 일이다.
+
+## B. GAP-AFFORD‴-SPLIT(모서리)의 축 (notes/83 §0) ✔
 (a) 전 블록 분할, floor f(t) = max(2, t−5); (b) 창 확산: 비 2 창 (a, 2a]마다 각 팀 ≥ 1/4 (a ≥ 32); (c) 블록별 소수 간격 ≥ 3; (d) HSPLIT 호환: 모든 블록 t ≥ 6에서 mod 4와 mod 8의 모든 잔여류가 두 색; (e) 궤도 검열(대리 조건).
 - **교대 소유는 축이 아니다.** 블록 교대를 가정하는 결과(3번 방 ALT-ORBIT, Theorem C/D)는 SPLIT의 부분 경우에만 적용된다.
 - Kasel이 막혔다고 기록한 경로: notes/82 (1)~(4), notes/97의 네 경로(MULTIPLICITY, TELESCOPE, ORDER-DODGE, BUILD-YES). 살아남은 단서: X-CAP (notes/97 §4).
@@ -35,7 +42,7 @@
 - **§7 배가 탑 법칙** (경험): T(A, ℓ, d)는 ℓ/A ≳ 2^{1−d}이면 가젯. 휴리스틱으로 로그 밀도 1/2에서 임계. **Conjecture T**.
 - **ladder_prover.md Theorem T3** (증명기, 자체 검토): 모든 A ≥ 8, ℓ ≥ A/4 + 3에서 T(A, ℓ, 3) = [A, A+ℓ] ∪ [2A−1, 2A+2ℓ] ∪ [4A−3, 4A+4ℓ] (반사점 0, 1)은 불가능. **Proposition W**: [M, 2M+5]는 M ≢ 2 mod 8에서 불가능(8, 16, 24 제외).
 - **§8**: 다섯 UNSAT 사례를 DRUP 인증(θ 클래스 0 한 쌍 포함).
-- **Lopez Gadget P / Corollary P, Gadget F** (2번 방 SCOPE_COR3 인용: Lean, P는 "not audited", F는 독립 감사 없음; main chart_lemma §2c도 언급). 출처는 Lopez 초안 erdos-195-197로 보이며, **PM은 Alex-lop/erdos-197-interval-gadget(abd9764)에서 찾지 못했다 → 출처 확인 필요.** 진술(차트형): P = 고정 앵커 + {c, c+1} ∪ [2c−1, 3c+20], F = 앵커 1, 2 + [c, c+3] ∪ [⌊3c/2⌋−13, 2c+20].
+- **Lopez Gadget P / Corollary P, Gadget F** (2번 방 SCOPE_COR3 인용: Lean, P는 "not audited", F는 독립 감사 없음; main chart_lemma §2c도 언급). 출처는 Lopez 초안 erdos-195-197로 보이며, **PM은 Alex-lop/erdos-197-interval-gadget(abd9764)에서 찾지 못했다 → 출처 확인 필요.** 진술(차트형): P = 고정 앵커 + {c, c+1} ∪ [2c−1, 3c+20], F = 앵커 1, 2 + [c, c+3] ∪ [⌊3c/2⌋−13, 2c+20]. **2번 방 R19 확인: 출처는 Lopez 저장소 커밋 9faf749의 README뿐이고 Lean 코드는 비공개 → '출처 미확인 전제'로 취급. ROT4의 Corollary P 사망도 같은 등급.**
 
 ## D. 우리 쪽 확인된 결과 (2번 방 검토 통과, 정정 반영)
 - 3번 방: ALT-ORBIT, 궤도 구속, Theorem D, Theorem C(상수 ε ≤ 1/10에서 궤도 없음; 밀도 1/4은 ε ≤ 0.093), CASE34-SWITCH. **Theorem C 색칠 중 주기 기반은 Corollary 3으로 죽는다** → 궤도 방법의 한계를 보이는 진술로만 의미가 있다. 비주기 기반에서는 Corollary 3 밖.
@@ -43,4 +50,4 @@
 - 1번 방: ODD-KILL g = 1 선분 CERTIFIED(L ≥ 101,310, 0.32 ≤ q/L < 0.47). D 전체는 증명기, 표본 인증.
 
 ## E. 시험 족을 만들 때의 관문
-새 시험 색칠은 (1) SPLIT 축 (a)~(d)를 만족하고 (2) Corollary 3·Lemma OCT 밖(모든 고정 q에서 클래스 단면이 큰 블록마다 비유계로 쪼개짐)이어야 최전선 정보가 된다. 2번 방 review/SCOPE_COR3.md가 판정표(T1 Cor. 3, T2 Gadget P, T3 Gadget F). 여기에 main의 Theorem T3 탑, Prop W, 구간 사슬도 대조할 것. 현재 판정: ROT4는 Corollary P로 사망, rot8irr는 Gadget F 사정권 정황(판정 보류), sturm34·rand34 Theorem C 족은 알려진 도구 밖.
+새 시험 색칠은 (1) SPLIT 축 (a)~(d)를 만족하고 (2) Corollary 3·Lemma OCT 밖(모든 고정 q에서 클래스 단면이 큰 블록마다 비유계로 쪼개짐)이어야 최전선 정보가 된다. 2번 방 review/SCOPE_COR3.md가 판정표(T1 Cor. 3, T2 Gadget P, T3 Gadget F). 여기에 main의 Theorem T3 탑, Prop W, 구간 사슬도 대조할 것. 현재 판정(2번 방 R19): T4(Theorem T3 탑, 깊이 4~7)·T5(Prop W)까지 넣어도 새 사살 없음. ROT4는 Corollary P(출처 미확인 전제)로 사망, rot8irr는 t=14 결함으로 rot8b로 교체됨(4번 방 R44), sturm34·rand34는 T1~T5 모두 밖. 모두 모서리 안 후보다.
