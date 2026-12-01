@@ -1,0 +1,1737 @@
+{
+"axes": {
+"H": 18,
+"fails": {
+"a": 0,
+"b": 0,
+"c": 0,
+"d": 0
+},
+"b_worst_slack": 2
+},
+"cor3_rot8b": [
+{
+"t": 9,
+"min_exceptions": 0,
+"where": [
+46,
+38,
+"B",
+11
+]
+},
+{
+"t": 10,
+"min_exceptions": 2,
+"where": [
+45,
+19,
+"A",
+23
+]
+},
+{
+"t": 11,
+"min_exceptions": 5,
+"where": [
+61,
+8,
+"B",
+34
+]
+},
+{
+"t": 12,
+"min_exceptions": 14,
+"where": [
+61,
+20,
+"A",
+67
+]
+},
+{
+"t": 13,
+"min_exceptions": 29,
+"where": [
+64,
+13,
+"B",
+128
+]
+},
+{
+"t": 14,
+"min_exceptions": 59,
+"where": [
+64,
+1,
+"A",
+256
+]
+},
+{
+"t": 15,
+"min_exceptions": 116,
+"where": [
+64,
+32,
+"B",
+512
+]
+},
+{
+"t": 16,
+"min_exceptions": 230,
+"where": [
+64,
+31,
+"A",
+1024
+]
+},
+{
+"t": 17,
+"min_exceptions": 454,
+"where": [
+64,
+6,
+"B",
+2048
+]
+}
+],
+"cor3_rot8irr": [
+{
+"t": 9,
+"min_exceptions": 0,
+"where": [
+43,
+0,
+"B",
+12
+]
+},
+{
+"t": 10,
+"min_exceptions": 0,
+"where": [
+57,
+36,
+"A",
+18
+]
+},
+{
+"t": 11,
+"min_exceptions": 5,
+"where": [
+63,
+31,
+"B",
+32
+]
+},
+{
+"t": 12,
+"min_exceptions": 10,
+"where": [
+62,
+9,
+"A",
+66
+]
+},
+{
+"t": 13,
+"min_exceptions": 23,
+"where": [
+64,
+16,
+"B",
+128
+]
+},
+{
+"t": 14,
+"min_exceptions": 0,
+"where": [
+12,
+6,
+"A",
+1366
+]
+},
+{
+"t": 15,
+"min_exceptions": 116,
+"where": [
+64,
+32,
+"B",
+512
+]
+},
+{
+"t": 16,
+"min_exceptions": 229,
+"where": [
+64,
+34,
+"A",
+1024
+]
+},
+{
+"t": 17,
+"min_exceptions": 219,
+"where": [
+64,
+1,
+"B",
+2048
+]
+}
+],
+"chart": [
+{
+"h": 9,
+"X": "B",
+"r": 0,
+"N": 128,
+"top": 256,
+"holes": [
+[
+0.18982,
+0.12306
+],
+[
+0.6865,
+0.12728
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 9,
+"X": "B",
+"r": 1,
+"N": 127,
+"top": 255,
+"holes": [
+[
+0.0774,
+0.12374
+],
+[
+0.57356,
+0.12426
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 9,
+"X": "B",
+"r": 2,
+"N": 127,
+"top": 255,
+"holes": [
+[
+0.01132,
+0.06609
+],
+[
+0.44594,
+0.12761
+],
+[
+0.94795,
+0.06336
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0113",
+"top clearance -0.0113"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 9,
+"X": "B",
+"r": 3,
+"N": 127,
+"top": 255,
+"holes": [
+[
+0.3151,
+0.13085
+],
+[
+0.81867,
+0.12928
+]
+],
+"WH_applicable": false,
+"why_not": [
+"width 0.1308"
+],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 10,
+"X": "A",
+"r": 0,
+"N": 256,
+"top": 512,
+"holes": [
+[
+0.07146,
+0.12329
+],
+[
+0.56986,
+0.12711
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 10,
+"X": "A",
+"r": 1,
+"N": 255,
+"top": 511,
+"holes": [
+[
+0.00565,
+0.07146
+],
+[
+0.44859,
+0.12691
+],
+[
+0.95109,
+0.05456
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0056",
+"top clearance -0.0056"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 10,
+"X": "A",
+"r": 2,
+"N": 255,
+"top": 511,
+"holes": [
+[
+0.32306,
+0.12553
+],
+[
+0.82583,
+0.12526
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 10,
+"X": "A",
+"r": 3,
+"N": 255,
+"top": 511,
+"holes": [
+[
+0.19547,
+0.12759
+],
+[
+0.69913,
+0.12669
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 11,
+"X": "B",
+"r": 0,
+"N": 512,
+"top": 1024,
+"holes": [
+[
+0.00282,
+0.074
+],
+[
+0.45121,
+0.12622
+],
+[
+0.95128,
+0.05012
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0028",
+"top clearance -0.0014"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 11,
+"X": "B",
+"r": 1,
+"N": 511,
+"top": 1023,
+"holes": [
+[
+0.32925,
+0.12478
+],
+[
+0.82937,
+0.12474
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 11,
+"X": "B",
+"r": 2,
+"N": 511,
+"top": 1023,
+"holes": [
+[
+0.20494,
+0.12431
+],
+[
+0.70326,
+0.12611
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 11,
+"X": "B",
+"r": 3,
+"N": 511,
+"top": 1023,
+"holes": [
+[
+0.07696,
+0.12798
+],
+[
+0.57836,
+0.1249
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 12,
+"X": "A",
+"r": 0,
+"N": 1024,
+"top": 2048,
+"holes": [
+[
+0.33427,
+0.12516
+],
+[
+0.83368,
+0.1256
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 12,
+"X": "A",
+"r": 1,
+"N": 1023,
+"top": 2047,
+"holes": [
+[
+0.20964,
+0.12604
+],
+[
+0.70963,
+0.12546
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 12,
+"X": "A",
+"r": 2,
+"N": 1023,
+"top": 2047,
+"holes": [
+[
+0.08489,
+0.12476
+],
+[
+0.58449,
+0.12514
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 12,
+"X": "A",
+"r": 3,
+"N": 1023,
+"top": 2047,
+"holes": [
+[
+0.00141,
+0.08348
+],
+[
+0.45982,
+0.12468
+],
+[
+0.95996,
+0.04145
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0014",
+"top clearance -0.0014"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 13,
+"X": "B",
+"r": 0,
+"N": 2048,
+"top": 4096,
+"holes": [
+[
+0.21553,
+0.12543
+],
+[
+0.71553,
+0.12524
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 13,
+"X": "B",
+"r": 1,
+"N": 2047,
+"top": 4095,
+"holes": [
+[
+0.09148,
+0.12476
+],
+[
+0.59129,
+0.12495
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 13,
+"X": "B",
+"r": 2,
+"N": 2047,
+"top": 4095,
+"holes": [
+[
+0.0007,
+0.09077
+],
+[
+0.46627,
+0.12502
+],
+[
+0.96613,
+0.03458
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0007",
+"top clearance -0.0007"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 13,
+"X": "B",
+"r": 3,
+"N": 2047,
+"top": 4095,
+"holes": [
+[
+0.34111,
+0.12516
+],
+[
+0.84109,
+0.12504
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 14,
+"X": "A",
+"r": 0,
+"N": 4096,
+"top": 8192,
+"holes": [
+[
+0.0977,
+0.12509
+],
+[
+0.59759,
+0.12501
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 14,
+"X": "A",
+"r": 1,
+"N": 4095,
+"top": 8191,
+"holes": [
+[
+0.00035,
+0.0977
+],
+[
+0.47279,
+0.12515
+],
+[
+0.97279,
+0.02756
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0004",
+"top clearance -0.0004"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 14,
+"X": "A",
+"r": 2,
+"N": 4095,
+"top": 8191,
+"holes": [
+[
+0.3477,
+0.12509
+],
+[
+0.8478,
+0.12499
+]
+],
+"WH_applicable": false,
+"why_not": [
+"top clearance 0.0272"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 14,
+"X": "A",
+"r": 3,
+"N": 4095,
+"top": 8191,
+"holes": [
+[
+0.22285,
+0.12485
+],
+[
+0.72273,
+0.12507
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 15,
+"X": "B",
+"r": 0,
+"N": 8192,
+"top": 16384,
+"holes": [
+[
+0.00018,
+0.10442
+],
+[
+0.47953,
+0.12503
+],
+[
+0.97951,
+0.02057
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0002",
+"top clearance -0.0001"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 15,
+"X": "B",
+"r": 1,
+"N": 8191,
+"top": 16383,
+"holes": [
+[
+0.3547,
+0.125
+],
+[
+0.85465,
+0.12504
+]
+],
+"WH_applicable": false,
+"why_not": [
+"top clearance 0.0203"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 15,
+"X": "B",
+"r": 2,
+"N": 8191,
+"top": 16383,
+"holes": [
+[
+0.2296,
+0.12511
+],
+[
+0.72969,
+0.12496
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 15,
+"X": "B",
+"r": 3,
+"N": 8191,
+"top": 16383,
+"holes": [
+[
+0.10461,
+0.12498
+],
+[
+0.60461,
+0.12508
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 16,
+"X": "A",
+"r": 0,
+"N": 16384,
+"top": 32768,
+"holes": [
+[
+0.36146,
+0.12499
+],
+[
+0.86147,
+0.12499
+]
+],
+"WH_applicable": false,
+"why_not": [
+"top clearance 0.0135"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 16,
+"X": "A",
+"r": 1,
+"N": 16383,
+"top": 32767,
+"holes": [
+[
+0.23655,
+0.125
+],
+[
+0.73654,
+0.12502
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 16,
+"X": "A",
+"r": 2,
+"N": 16383,
+"top": 32767,
+"holes": [
+[
+0.11155,
+0.125
+],
+[
+0.61152,
+0.12503
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 16,
+"X": "A",
+"r": 3,
+"N": 16383,
+"top": 32767,
+"holes": [
+[
+9e-05,
+0.11146
+],
+[
+0.48648,
+0.12503
+],
+[
+0.98651,
+0.01358
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0001",
+"top clearance -0.0001"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 17,
+"X": "B",
+"r": 0,
+"N": 32768,
+"top": 65536,
+"holes": [
+[
+0.24343,
+0.125
+],
+[
+0.74344,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 17,
+"X": "B",
+"r": 1,
+"N": 32767,
+"top": 65535,
+"holes": [
+[
+0.11846,
+0.12502
+],
+[
+0.61846,
+0.12503
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 17,
+"X": "B",
+"r": 2,
+"N": 32767,
+"top": 65535,
+"holes": [
+[
+4e-05,
+0.11841
+],
+[
+0.49346,
+0.125
+],
+[
+0.99347,
+0.00658
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0000",
+"top clearance -0.0000"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 17,
+"X": "B",
+"r": 3,
+"N": 32767,
+"top": 65535,
+"holes": [
+[
+0.36845,
+0.12501
+],
+[
+0.86846,
+0.12501
+]
+],
+"WH_applicable": false,
+"why_not": [
+"top clearance 0.0065"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 18,
+"X": "A",
+"r": 0,
+"N": 65536,
+"top": 131072,
+"holes": [
+[
+0.0004,
+0.125
+],
+[
+0.50039,
+0.125
+]
+],
+"WH_applicable": false,
+"why_not": [
+"bottom clearance 0.0004"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 18,
+"X": "A",
+"r": 1,
+"N": 65535,
+"top": 131071,
+"holes": [
+[
+2e-05,
+0.0004
+],
+[
+0.37542,
+0.12499
+],
+[
+0.87541,
+0.12461
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0000",
+"top clearance -0.0000"
+],
+"room4_clear": false,
+"room4_tiny_bottom": true
+},
+{
+"h": 18,
+"X": "A",
+"r": 2,
+"N": 65535,
+"top": 131071,
+"holes": [
+[
+0.25041,
+0.125
+],
+[
+0.7504,
+0.12501
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 18,
+"X": "A",
+"r": 3,
+"N": 65535,
+"top": 131071,
+"holes": [
+[
+0.1254,
+0.12502
+],
+[
+0.6254,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 19,
+"X": "B",
+"r": 0,
+"N": 131072,
+"top": 262144,
+"holes": [
+[
+1e-05,
+0.00734
+],
+[
+0.38235,
+0.12501
+],
+[
+0.88236,
+0.11765
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0000",
+"top clearance -0.0000"
+],
+"room4_clear": false,
+"room4_tiny_bottom": true
+},
+{
+"h": 19,
+"X": "B",
+"r": 1,
+"N": 131071,
+"top": 262143,
+"holes": [
+[
+0.25736,
+0.125
+],
+[
+0.75737,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 19,
+"X": "B",
+"r": 2,
+"N": 131071,
+"top": 262143,
+"holes": [
+[
+0.13236,
+0.125
+],
+[
+0.63236,
+0.12501
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 19,
+"X": "B",
+"r": 3,
+"N": 131071,
+"top": 262143,
+"holes": [
+[
+0.00736,
+0.125
+],
+[
+0.50736,
+0.125
+]
+],
+"WH_applicable": false,
+"why_not": [
+"bottom clearance 0.0074"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 20,
+"X": "A",
+"r": 0,
+"N": 262144,
+"top": 524288,
+"holes": [
+[
+0.26432,
+0.125
+],
+[
+0.76432,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 20,
+"X": "A",
+"r": 1,
+"N": 262143,
+"top": 524287,
+"holes": [
+[
+0.13933,
+0.125
+],
+[
+0.63933,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 20,
+"X": "A",
+"r": 2,
+"N": 262143,
+"top": 524287,
+"holes": [
+[
+0.01433,
+0.125
+],
+[
+0.51433,
+0.125
+]
+],
+"WH_applicable": false,
+"why_not": [
+"bottom clearance 0.0143"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 20,
+"X": "A",
+"r": 3,
+"N": 262143,
+"top": 524287,
+"holes": [
+[
+1e-05,
+0.01432
+],
+[
+0.38932,
+0.125
+],
+[
+0.88933,
+0.11068
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0000",
+"top clearance -0.0000"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 21,
+"X": "B",
+"r": 0,
+"N": 524288,
+"top": 1048576,
+"holes": [
+[
+0.14629,
+0.125
+],
+[
+0.64629,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 21,
+"X": "B",
+"r": 1,
+"N": 524287,
+"top": 1048575,
+"holes": [
+[
+0.02129,
+0.125
+],
+[
+0.52129,
+0.125
+]
+],
+"WH_applicable": false,
+"why_not": [
+"bottom clearance 0.0213"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 21,
+"X": "B",
+"r": 2,
+"N": 524287,
+"top": 1048575,
+"holes": [
+[
+0.0,
+0.02129
+],
+[
+0.39629,
+0.125
+],
+[
+0.89629,
+0.10371
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0000",
+"top clearance -0.0000"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 21,
+"X": "B",
+"r": 3,
+"N": 524287,
+"top": 1048575,
+"holes": [
+[
+0.27129,
+0.125
+],
+[
+0.77129,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 22,
+"X": "A",
+"r": 0,
+"N": 1048576,
+"top": 2097152,
+"holes": [
+[
+0.02825,
+0.125
+],
+[
+0.52825,
+0.125
+]
+],
+"WH_applicable": false,
+"why_not": [
+"bottom clearance 0.0283"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 22,
+"X": "A",
+"r": 1,
+"N": 1048575,
+"top": 2097151,
+"holes": [
+[
+0.0,
+0.02825
+],
+[
+0.40325,
+0.125
+],
+[
+0.90325,
+0.09675
+]
+],
+"WH_applicable": false,
+"why_not": [
+"3 holes",
+"bottom clearance 0.0000",
+"top clearance -0.0000"
+],
+"room4_clear": false,
+"room4_tiny_bottom": false
+},
+{
+"h": 22,
+"X": "A",
+"r": 2,
+"N": 1048575,
+"top": 2097151,
+"holes": [
+[
+0.27825,
+0.125
+],
+[
+0.77825,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+},
+{
+"h": 22,
+"X": "A",
+"r": 3,
+"N": 1048575,
+"top": 2097151,
+"holes": [
+[
+0.15325,
+0.125
+],
+[
+0.65325,
+0.125
+]
+],
+"WH_applicable": true,
+"why_not": [],
+"room4_clear": true,
+"room4_tiny_bottom": false
+}
+],
+"chart_summary": {
+"9": {
+"WH": [
+0,
+1
+],
+"room4": [
+0,
+1,
+3
+],
+"disagree": [
+3
+]
+},
+"10": {
+"WH": [
+0,
+2,
+3
+],
+"room4": [
+0,
+2,
+3
+],
+"disagree": []
+},
+"11": {
+"WH": [
+1,
+2,
+3
+],
+"room4": [
+1,
+2,
+3
+],
+"disagree": []
+},
+"12": {
+"WH": [
+0,
+1,
+2
+],
+"room4": [
+0,
+1,
+2
+],
+"disagree": []
+},
+"13": {
+"WH": [
+0,
+1,
+3
+],
+"room4": [
+0,
+1,
+3
+],
+"disagree": []
+},
+"14": {
+"WH": [
+0,
+3
+],
+"room4": [
+0,
+3
+],
+"disagree": []
+},
+"15": {
+"WH": [
+2,
+3
+],
+"room4": [
+2,
+3
+],
+"disagree": []
+},
+"16": {
+"WH": [
+1,
+2
+],
+"room4": [
+1,
+2
+],
+"disagree": []
+},
+"17": {
+"WH": [
+0,
+1
+],
+"room4": [
+0,
+1
+],
+"disagree": []
+},
+"18": {
+"WH": [
+2,
+3
+],
+"room4": [
+2,
+3
+],
+"disagree": []
+},
+"19": {
+"WH": [
+1,
+2
+],
+"room4": [
+1,
+2
+],
+"disagree": []
+},
+"20": {
+"WH": [
+0,
+1
+],
+"room4": [
+0,
+1
+],
+"disagree": []
+},
+"21": {
+"WH": [
+0,
+3
+],
+"room4": [
+0,
+3
+],
+"disagree": []
+},
+"22": {
+"WH": [
+2,
+3
+],
+"room4": [
+2,
+3
+],
+"disagree": []
+}
+},
+"chart_extremes": {
+"min_bottom": 0.07146,
+"max_top_end": 0.96613,
+"max_width": 0.12798,
+"min_gap": 0.3724199999999999,
+"min_count": 2
+},
+"anchors_z_8_20": {
+"A_r0": [
+14,
+18,
+19,
+20
+],
+"A_r1": [
+17,
+18,
+19
+],
+"A_r2": [
+11,
+16,
+17
+],
+"A_r3": [
+15,
+19,
+20
+],
+"B_r0": [
+11,
+12,
+16
+],
+"B_r1": [
+10,
+11,
+14,
+15
+],
+"B_r2": [
+9,
+13,
+14,
+19
+],
+"B_r3": [
+8,
+11,
+12,
+13,
+17
+]
+},
+"continuous": {
+"phases_tested": 517,
+"phases_with_fewer_than_2_clear": [],
+"worst_clear_class": {
+"clearance": 0.03125,
+"arcs": 2,
+"width": 0.125,
+"gap": 0.375
+}
+}
+}

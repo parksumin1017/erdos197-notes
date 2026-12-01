@@ -1,0 +1,178 @@
+{"kind": "actual", "h": 9, "r": 0, "X": "B", "room4_clear": true, "WH_applicable": true, "z": 11, "n": 96, "verdict": "UNSAT", "secs": 0.7}
+{"kind": "actual", "h": 9, "r": 1, "X": "B", "room4_clear": true, "WH_applicable": true, "z": 10, "n": 99, "verdict": "UNSAT", "secs": 0.8}
+{"kind": "actual", "h": 9, "r": 2, "X": "B", "room4_clear": false, "WH_applicable": false, "z": 9, "n": 95, "verdict": "SAT", "secs": 0.1, "order_check": "ok"}
+{"kind": "actual", "h": 9, "r": 3, "X": "B", "room4_clear": true, "WH_applicable": false, "z": 8, "n": 92, "verdict": "UNSAT", "secs": 0.7}
+{"kind": "actual", "h": 10, "r": 1, "X": "A", "room4_clear": false, "WH_applicable": false, "z": 17, "n": 192, "verdict": "SAT", "secs": 0.8, "order_check": "ok"}
+{"kind": "actual", "h": 10, "r": 0, "X": "A", "room4_clear": true, "WH_applicable": true, "z": 14, "n": 197, "verdict": "UNSAT", "secs": 3.9}
+{"kind": "actual", "h": 10, "r": 2, "X": "A", "room4_clear": true, "WH_applicable": true, "z": 11, "n": 186, "verdict": "UNSAT", "secs": 7.1}
+{"kind": "actual", "h": 11, "r": 0, "X": "B", "room4_clear": false, "WH_applicable": false, "z": 11, "n": 386, "verdict": "SAT", "secs": 3.2, "order_check": "ok"}
+{"kind": "actual", "h": 10, "r": 3, "X": "A", "room4_clear": true, "WH_applicable": true, "z": 15, "n": 191, "verdict": "UNSAT", "secs": 15.6}
+{"kind": "actual", "h": 11, "r": 1, "X": "B", "room4_clear": true, "WH_applicable": true, "z": 10, "n": 372, "verdict": "UNSAT", "secs": 36.2}
+{"kind": "actual", "h": 11, "r": 2, "X": "B", "room4_clear": true, "WH_applicable": true, "z": 9, "n": 383, "verdict": "UNSAT", "secs": 29.0}
+{"kind": "transfer", "src": "h12r0", "N": 256, "z": 8, "holes": [[0.33427, 0.12516], [0.83368, 0.1256]], "n": 186, "verdict": "UNSAT", "secs": 5.9}
+{"kind": "transfer", "src": "h12r0", "N": 256, "z": 20, "holes": [[0.33427, 0.12516], [0.83368, 0.1256]], "n": 186, "verdict": "UNSAT", "secs": 3.4}
+{"kind": "transfer", "src": "h12r1", "N": 256, "z": 8, "holes": [[0.20964, 0.12604], [0.70963, 0.12546]], "n": 191, "verdict": "UNSAT", "secs": 11.3}
+{"kind": "actual", "h": 11, "r": 3, "X": "B", "room4_clear": true, "WH_applicable": true, "z": 8, "n": 393, "verdict": "UNSAT", "secs": 25.6}
+{"kind": "transfer", "src": "h12r1", "N": 256, "z": 20, "holes": [[0.20964, 0.12604], [0.70963, 0.12546]], "n": 191, "verdict": "UNSAT", "secs": 6.9}
+{"kind": "transfer", "src": "h12r2", "N": 256, "z": 8, "holes": [[0.08489, 0.12476], [0.58449, 0.12514]], "n": 196, "verdict": "UNSAT", "secs": 6.9}
+{"kind": "transfer", "src": "h12r2", "N": 256, "z": 20, "holes": [[0.08489, 0.12476], [0.58449, 0.12514]], "n": 196, "verdict": "UNSAT", "secs": 4.5}
+{"kind": "transfer", "src": "h13r0", "N": 256, "z": 20, "holes": [[0.21553, 0.12543], [0.71553, 0.12524]], "n": 191, "verdict": "UNSAT", "secs": 8.2}
+{"kind": "transfer", "src": "h13r0", "N": 256, "z": 8, "holes": [[0.21553, 0.12543], [0.71553, 0.12524]], "n": 191, "verdict": "UNSAT", "secs": 8.7}
+{"kind": "transfer", "src": "h13r1", "N": 256, "z": 8, "holes": [[0.09148, 0.12476], [0.59129, 0.12495]], "n": 196, "verdict": "UNSAT", "secs": 4.9}
+{"kind": "transfer", "src": "h13r3", "N": 256, "z": 8, "holes": [[0.34111, 0.12516], [0.84109, 0.12504]], "n": 185, "verdict": "UNSAT", "secs": 4.3}
+{"kind": "transfer", "src": "h13r1", "N": 256, "z": 20, "holes": [[0.09148, 0.12476], [0.59129, 0.12495]], "n": 196, "verdict": "UNSAT", "secs": 9.6}
+{"kind": "transfer", "src": "h13r3", "N": 256, "z": 20, "holes": [[0.34111, 0.12516], [0.84109, 0.12504]], "n": 185, "verdict": "UNSAT", "secs": 4.9}
+{"kind": "transfer", "src": "h14r0", "N": 256, "z": 8, "holes": [[0.0977, 0.12509], [0.59759, 0.12501]], "n": 196, "verdict": "UNSAT", "secs": 8.6}
+{"kind": "transfer", "src": "h14r0", "N": 256, "z": 20, "holes": [[0.0977, 0.12509], [0.59759, 0.12501]], "n": 196, "verdict": "UNSAT", "secs": 8.2}
+{"kind": "transfer", "src": "h14r3", "N": 256, "z": 8, "holes": [[0.22285, 0.12485], [0.72273, 0.12507]], "n": 191, "verdict": "UNSAT", "secs": 6.9}
+{"kind": "transfer", "src": "h14r3", "N": 256, "z": 20, "holes": [[0.22285, 0.12485], [0.72273, 0.12507]], "n": 191, "verdict": "UNSAT", "secs": 4.9}
+{"kind": "transfer", "src": "h15r2", "N": 256, "z": 8, "holes": [[0.2296, 0.12511], [0.72969, 0.12496]], "n": 191, "verdict": "UNSAT", "secs": 7.0}
+{"kind": "transfer", "src": "h15r2", "N": 256, "z": 20, "holes": [[0.2296, 0.12511], [0.72969, 0.12496]], "n": 191, "verdict": "UNSAT", "secs": 7.8}
+{"kind": "transfer", "src": "h15r3", "N": 256, "z": 8, "holes": [[0.10461, 0.12498], [0.60461, 0.12508]], "n": 196, "verdict": "UNSAT", "secs": 7.0}
+{"kind": "transfer", "src": "h15r3", "N": 256, "z": 20, "holes": [[0.10461, 0.12498], [0.60461, 0.12508]], "n": 196, "verdict": "UNSAT", "secs": 5.6}
+{"kind": "transfer", "src": "h16r1", "N": 256, "z": 8, "holes": [[0.23655, 0.125], [0.73654, 0.12502]], "n": 190, "verdict": "UNSAT", "secs": 5.4}
+{"kind": "transfer", "src": "h16r1", "N": 256, "z": 20, "holes": [[0.23655, 0.125], [0.73654, 0.12502]], "n": 190, "verdict": "UNSAT", "secs": 8.0}
+{"kind": "transfer", "src": "h16r2", "N": 256, "z": 8, "holes": [[0.11155, 0.125], [0.61152, 0.12503]], "n": 196, "verdict": "UNSAT", "secs": 6.4}
+{"kind": "transfer", "src": "h16r2", "N": 256, "z": 20, "holes": [[0.11155, 0.125], [0.61152, 0.12503]], "n": 196, "verdict": "UNSAT", "secs": 7.8}
+{"kind": "transfer", "src": "h17r0", "N": 256, "z": 8, "holes": [[0.24343, 0.125], [0.74344, 0.125]], "n": 190, "verdict": "UNSAT", "secs": 8.7}
+{"kind": "transfer", "src": "h17r0", "N": 256, "z": 20, "holes": [[0.24343, 0.125], [0.74344, 0.125]], "n": 190, "verdict": "UNSAT", "secs": 5.4}
+{"kind": "transfer", "src": "h17r1", "N": 256, "z": 8, "holes": [[0.11846, 0.12502], [0.61846, 0.12503]], "n": 195, "verdict": "UNSAT", "secs": 5.7}
+{"kind": "transfer", "src": "h17r1", "N": 256, "z": 20, "holes": [[0.11846, 0.12502], [0.61846, 0.12503]], "n": 195, "verdict": "UNSAT", "secs": 6.6}
+{"kind": "transfer", "src": "h17r0", "N": 512, "z": 8, "holes": [[0.24343, 0.125], [0.74344, 0.125]], "n": 381, "verdict": "UNSAT", "secs": 27.4}
+{"kind": "transfer", "src": "h18r2", "N": 256, "z": 8, "holes": [[0.25041, 0.125], [0.7504, 0.12501]], "n": 189, "verdict": "UNSAT", "secs": 4.0}
+{"kind": "transfer", "src": "h18r2", "N": 256, "z": 20, "holes": [[0.25041, 0.125], [0.7504, 0.12501]], "n": 189, "verdict": "UNSAT", "secs": 6.5}
+{"kind": "transfer", "src": "h17r1", "N": 512, "z": 8, "holes": [[0.11846, 0.12502], [0.61846, 0.12503]], "n": 390, "verdict": "UNSAT", "secs": 30.0}
+{"kind": "transfer", "src": "h18r3", "N": 256, "z": 8, "holes": [[0.1254, 0.12502], [0.6254, 0.125]], "n": 195, "verdict": "UNSAT", "secs": 6.5}
+{"kind": "transfer", "src": "h18r3", "N": 256, "z": 20, "holes": [[0.1254, 0.12502], [0.6254, 0.125]], "n": 195, "verdict": "UNSAT", "secs": 6.3}
+{"kind": "transfer", "src": "h18r2", "N": 512, "z": 8, "holes": [[0.25041, 0.125], [0.7504, 0.12501]], "n": 379, "verdict": "UNSAT", "secs": 32.9}
+{"kind": "transfer", "src": "h19r1", "N": 256, "z": 8, "holes": [[0.25736, 0.125], [0.75737, 0.125]], "n": 189, "verdict": "UNSAT", "secs": 6.3}
+{"kind": "transfer", "src": "h19r1", "N": 256, "z": 20, "holes": [[0.25736, 0.125], [0.75737, 0.125]], "n": 189, "verdict": "UNSAT", "secs": 5.3}
+{"kind": "transfer", "src": "h18r3", "N": 512, "z": 8, "holes": [[0.1254, 0.12502], [0.6254, 0.125]], "n": 389, "verdict": "UNSAT", "secs": 26.5}
+{"kind": "transfer", "src": "h19r2", "N": 256, "z": 8, "holes": [[0.13236, 0.125], [0.63236, 0.12501]], "n": 195, "verdict": "UNSAT", "secs": 6.3}
+{"kind": "transfer", "src": "h19r2", "N": 256, "z": 20, "holes": [[0.13236, 0.125], [0.63236, 0.12501]], "n": 195, "verdict": "UNSAT", "secs": 6.0}
+{"kind": "transfer", "src": "h19r1", "N": 512, "z": 8, "holes": [[0.25736, 0.125], [0.75737, 0.125]], "n": 378, "verdict": "UNSAT", "secs": 31.8}
+{"kind": "transfer", "src": "h20r0", "N": 256, "z": 8, "holes": [[0.26432, 0.125], [0.76432, 0.125]], "n": 188, "verdict": "UNSAT", "secs": 2.8}
+{"kind": "transfer", "src": "h20r0", "N": 256, "z": 20, "holes": [[0.26432, 0.125], [0.76432, 0.125]], "n": 188, "verdict": "UNSAT", "secs": 3.6}
+{"kind": "transfer", "src": "h19r2", "N": 512, "z": 8, "holes": [[0.13236, 0.125], [0.63236, 0.12501]], "n": 390, "verdict": "UNSAT", "secs": 30.5}
+{"kind": "transfer", "src": "h20r1", "N": 256, "z": 8, "holes": [[0.13933, 0.125], [0.63933, 0.125]], "n": 194, "verdict": "UNSAT", "secs": 7.1}
+{"kind": "transfer", "src": "h20r1", "N": 256, "z": 20, "holes": [[0.13933, 0.125], [0.63933, 0.125]], "n": 194, "verdict": "UNSAT", "secs": 12.2}
+{"kind": "transfer", "src": "h20r0", "N": 512, "z": 8, "holes": [[0.26432, 0.125], [0.76432, 0.125]], "n": 377, "verdict": "UNSAT", "secs": 40.7}
+{"kind": "transfer", "src": "h21r0", "N": 256, "z": 8, "holes": [[0.14629, 0.125], [0.64629, 0.125]], "n": 195, "verdict": "UNSAT", "secs": 9.3}
+{"kind": "transfer", "src": "h20r1", "N": 512, "z": 8, "holes": [[0.13933, 0.125], [0.63933, 0.125]], "n": 389, "verdict": "UNSAT", "secs": 27.4}
+{"kind": "transfer", "src": "h21r0", "N": 256, "z": 20, "holes": [[0.14629, 0.125], [0.64629, 0.125]], "n": 195, "verdict": "UNSAT", "secs": 6.3}
+{"kind": "transfer", "src": "h21r3", "N": 256, "z": 8, "holes": [[0.27129, 0.125], [0.77129, 0.125]], "n": 188, "verdict": "UNSAT", "secs": 5.4}
+{"kind": "transfer", "src": "h21r3", "N": 256, "z": 20, "holes": [[0.27129, 0.125], [0.77129, 0.125]], "n": 188, "verdict": "UNSAT", "secs": 4.3}
+{"kind": "transfer", "src": "h21r0", "N": 512, "z": 8, "holes": [[0.14629, 0.125], [0.64629, 0.125]], "n": 389, "verdict": "UNSAT", "secs": 32.7}
+{"kind": "transfer", "src": "h22r2", "N": 256, "z": 8, "holes": [[0.27825, 0.125], [0.77825, 0.125]], "n": 189, "verdict": "UNSAT", "secs": 7.5}
+{"kind": "transfer", "src": "h21r3", "N": 512, "z": 8, "holes": [[0.27129, 0.125], [0.77129, 0.125]], "n": 377, "verdict": "UNSAT", "secs": 34.7}
+{"kind": "transfer", "src": "h22r2", "N": 256, "z": 20, "holes": [[0.27825, 0.125], [0.77825, 0.125]], "n": 189, "verdict": "UNSAT", "secs": 12.4}
+{"kind": "transfer", "src": "h22r3", "N": 256, "z": 8, "holes": [[0.15325, 0.125], [0.65325, 0.125]], "n": 193, "verdict": "UNSAT", "secs": 10.6}
+{"kind": "transfer", "src": "h22r3", "N": 256, "z": 20, "holes": [[0.15325, 0.125], [0.65325, 0.125]], "n": 193, "verdict": "UNSAT", "secs": 10.5}
+{"kind": "transfer", "src": "h22r2", "N": 512, "z": 8, "holes": [[0.27825, 0.125], [0.77825, 0.125]], "n": 376, "verdict": "UNSAT", "secs": 53.2}
+{"kind": "transfer", "src": "h22r3", "N": 512, "z": 8, "holes": [[0.15325, 0.125], [0.65325, 0.125]], "n": 388, "verdict": "UNSAT", "secs": 33.3}
+{"kind": "corner", "name": "E1 bottom+gap", "N": 256, "z": 8, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 9.3}
+{"kind": "corner", "name": "E1 bottom+gap", "N": 256, "z": 14, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 7.3}
+{"kind": "corner", "name": "E1 bottom+gap", "N": 256, "z": 20, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 8.7}
+{"kind": "corner", "name": "E2 top+gap", "N": 256, "z": 8, "holes": [[0.35, 0.13], [0.84, 0.13]], "n": 182, "verdict": "UNSAT", "secs": 4.7}
+{"kind": "corner", "name": "E2 top+gap", "N": 256, "z": 14, "holes": [[0.35, 0.13], [0.84, 0.13]], "n": 182, "verdict": "UNSAT", "secs": 5.3}
+{"kind": "corner", "name": "E2 top+gap", "N": 256, "z": 20, "holes": [[0.35, 0.13], [0.84, 0.13]], "n": 182, "verdict": "UNSAT", "secs": 3.3}
+{"kind": "corner", "name": "E1 bottom+gap", "N": 512, "z": 8, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 393, "verdict": "UNSAT", "secs": 39.6}
+{"kind": "corner", "name": "E3 bottom+top", "N": 256, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 3.4}
+{"kind": "corner", "name": "E3 bottom+top", "N": 256, "z": 14, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "SAT", "secs": 2.8, "order_check": "ok"}
+{"kind": "corner", "name": "E3 bottom+top", "N": 256, "z": 20, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "SAT", "secs": 0.5, "order_check": "ok"}
+{"kind": "corner", "name": "E2 top+gap", "N": 512, "z": 8, "holes": [[0.35, 0.13], [0.84, 0.13]], "n": 364, "verdict": "UNSAT", "secs": 35.9}
+{"kind": "corner", "name": "E4 one bottom", "N": 256, "z": 8, "holes": [[0.03, 0.13]], "n": 231, "verdict": "UNSAT", "secs": 4.2}
+{"kind": "corner", "name": "E4 one bottom", "N": 256, "z": 14, "holes": [[0.03, 0.13]], "n": 231, "verdict": "UNSAT", "secs": 3.8}
+{"kind": "corner", "name": "E3 bottom+top", "N": 512, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 16.7}
+{"kind": "corner", "name": "E4 one bottom", "N": 256, "z": 20, "holes": [[0.03, 0.13]], "n": 231, "verdict": "UNSAT", "secs": 4.0}
+{"kind": "corner", "name": "E5 one top", "N": 256, "z": 8, "holes": [[0.84, 0.13]], "n": 213, "verdict": "UNSAT", "secs": 2.8}
+{"kind": "corner", "name": "E5 one top", "N": 256, "z": 14, "holes": [[0.84, 0.13]], "n": 213, "verdict": "UNSAT", "secs": 4.1}
+{"kind": "corner", "name": "E5 one top", "N": 256, "z": 20, "holes": [[0.84, 0.13]], "n": 213, "verdict": "UNSAT", "secs": 3.3}
+{"kind": "corner", "name": "E4 one bottom", "N": 512, "z": 8, "holes": [[0.03, 0.13]], "n": 462, "verdict": "UNSAT", "secs": 36.9}
+{"kind": "corner", "name": "E6 top end 0.93", "N": 256, "z": 8, "holes": [[0.3, 0.13], [0.8, 0.13]], "n": 185, "verdict": "UNSAT", "secs": 6.2}
+{"kind": "corner", "name": "E6 top end 0.93", "N": 256, "z": 14, "holes": [[0.3, 0.13], [0.8, 0.13]], "n": 185, "verdict": "UNSAT", "secs": 4.1}
+{"kind": "corner", "name": "E5 one top", "N": 512, "z": 8, "holes": [[0.84, 0.13]], "n": 426, "verdict": "UNSAT", "secs": 38.7}
+{"kind": "corner", "name": "E6 top end 0.93", "N": 256, "z": 20, "holes": [[0.3, 0.13], [0.8, 0.13]], "n": 185, "verdict": "UNSAT", "secs": 5.4}
+{"kind": "corner", "name": "R45iv#10 sub {1,3}", "N": 256, "z": 8, "holes": [[0.2678, 0.125], [0.8042, 0.125]], "n": 188, "verdict": "UNSAT", "secs": 7.5}
+{"kind": "corner", "name": "R45iv#10 sub {1,3}", "N": 256, "z": 14, "holes": [[0.2678, 0.125], [0.8042, 0.125]], "n": 188, "verdict": "UNSAT", "secs": 4.6}
+{"kind": "corner", "name": "R45iv#10 sub {1,3}", "N": 256, "z": 20, "holes": [[0.2678, 0.125], [0.8042, 0.125]], "n": 188, "verdict": "UNSAT", "secs": 8.8}
+{"kind": "corner", "name": "E6 top end 0.93", "N": 512, "z": 8, "holes": [[0.3, 0.13], [0.8, 0.13]], "n": 369, "verdict": "UNSAT", "secs": 30.8}
+{"kind": "corner", "name": "R45iv#7 sub {1,3}", "N": 256, "z": 8, "holes": [[0.3039, 0.125], [0.7172, 0.125]], "n": 190, "verdict": "UNSAT", "secs": 9.6}
+{"kind": "corner", "name": "R45iv#7 sub {1,3}", "N": 256, "z": 14, "holes": [[0.3039, 0.125], [0.7172, 0.125]], "n": 190, "verdict": "UNSAT", "secs": 15.2}
+{"kind": "corner", "name": "R45iv#10 sub {1,3}", "N": 512, "z": 8, "holes": [[0.2678, 0.125], [0.8042, 0.125]], "n": 376, "verdict": "UNSAT", "secs": 41.0}
+{"kind": "corner", "name": "R45iv#7 sub {1,3}", "N": 256, "z": 20, "holes": [[0.3039, 0.125], [0.7172, 0.125]], "n": 190, "verdict": "UNSAT", "secs": 13.2}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 9, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 6.7}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 10, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 3.5}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 11, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 8.2}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 12, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 3.6}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 13, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 6.8}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 15, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 4.9}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 16, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 4.7}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 17, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 5.6}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 18, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 3.5}
+{"kind": "corner", "name": "E1 z-scan", "N": 256, "z": 19, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 197, "verdict": "UNSAT", "secs": 5.4}
+{"kind": "corner", "name": "E3 odd N", "N": 255, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 3.9}
+{"kind": "corner", "name": "E3 odd N", "N": 300, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 221, "verdict": "UNSAT", "secs": 4.9}
+{"kind": "corner", "name": "E3 odd N", "N": 383, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 282, "verdict": "UNSAT", "secs": 6.6}
+{"kind": "corner", "name": "R45iv#7 sub {1,3}", "N": 512, "z": 8, "holes": [[0.3039, 0.125], [0.7172, 0.125]], "n": 379, "verdict": "UNSAT", "secs": 86.2}
+{"kind": "corner", "name": "E3 odd N", "N": 457, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 336, "verdict": "UNSAT", "secs": 12.6}
+{"kind": "corner", "name": "O1 bottom 0.01", "N": 256, "z": 8, "holes": [[0.01, 0.13], [0.5, 0.13]], "n": 197, "verdict": "SAT", "secs": 3.2, "order_check": "ok"}
+{"kind": "corner", "name": "O2 bottom 0.0", "N": 256, "z": 8, "holes": [[0.0, 0.13], [0.5, 0.13]], "n": 198, "verdict": "SAT", "secs": 0.6, "order_check": "ok"}
+{"kind": "corner", "name": "O1 bottom 0.01", "N": 256, "z": 20, "holes": [[0.01, 0.13], [0.5, 0.13]], "n": 197, "verdict": "SAT", "secs": 2.9, "order_check": "ok"}
+{"kind": "corner", "name": "O2 bottom 0.0", "N": 256, "z": 20, "holes": [[0.0, 0.13], [0.5, 0.13]], "n": 198, "verdict": "SAT", "secs": 0.6, "order_check": "ok"}
+{"kind": "corner", "name": "O3 top end 0.99", "N": 256, "z": 20, "holes": [[0.37, 0.13], [0.86, 0.13]], "n": 180, "verdict": "SAT", "secs": 1.2, "order_check": "ok"}
+{"kind": "corner", "name": "O4 top end 1.0", "N": 256, "z": 8, "holes": [[0.37, 0.13], [0.87, 0.13]], "n": 180, "verdict": "SAT", "secs": 0.7, "order_check": "ok"}
+{"kind": "corner", "name": "O4 top end 1.0", "N": 256, "z": 20, "holes": [[0.37, 0.13], [0.87, 0.13]], "n": 180, "verdict": "SAT", "secs": 0.6, "order_check": "ok"}
+{"kind": "corner", "name": "O3 top end 0.99", "N": 256, "z": 8, "holes": [[0.37, 0.13], [0.86, 0.13]], "n": 180, "verdict": "SAT", "secs": 5.4, "order_check": "ok"}
+{"kind": "corner", "name": "O5 gap 0.25", "N": 256, "z": 8, "holes": [[0.2, 0.13], [0.58, 0.13]], "n": 193, "verdict": "UNSAT", "secs": 15.6}
+{"kind": "corner", "name": "O5 gap 0.25", "N": 256, "z": 20, "holes": [[0.2, 0.13], [0.58, 0.13]], "n": 193, "verdict": "UNSAT", "secs": 19.0}
+{"kind": "corner", "name": "O6 gap 0.12", "N": 256, "z": 8, "holes": [[0.2, 0.13], [0.45, 0.13]], "n": 196, "verdict": "UNSAT", "secs": 24.4}
+{"kind": "corner", "name": "O7 width 0.20", "N": 256, "z": 8, "holes": [[0.1, 0.2], [0.66, 0.2]], "n": 155, "verdict": "UNSAT", "secs": 4.5}
+{"kind": "corner", "name": "O7 width 0.20", "N": 256, "z": 20, "holes": [[0.1, 0.2], [0.66, 0.2]], "n": 155, "verdict": "UNSAT", "secs": 4.2}
+{"kind": "corner", "name": "O8 width 0.26 one", "N": 256, "z": 8, "holes": [[0.4, 0.26]], "n": 189, "verdict": "UNSAT", "secs": 5.1}
+{"kind": "corner", "name": "O6 gap 0.12", "N": 256, "z": 20, "holes": [[0.2, 0.13], [0.45, 0.13]], "n": 196, "verdict": "UNSAT", "secs": 37.1}
+{"kind": "corner", "name": "O8 width 0.26 one", "N": 256, "z": 20, "holes": [[0.4, 0.26]], "n": 189, "verdict": "UNSAT", "secs": 5.7}
+{"kind": "corner", "name": "O9 three holes", "N": 256, "z": 20, "holes": [[0.05, 0.1], [0.4, 0.1], [0.75, 0.1]], "n": 181, "verdict": "UNSAT", "secs": 6.0}
+{"kind": "corner", "name": "O9 three holes", "N": 256, "z": 8, "holes": [[0.05, 0.1], [0.4, 0.1], [0.75, 0.1]], "n": 181, "verdict": "UNSAT", "secs": 8.7}
+{"kind": "corner", "name": "F clear 0.03", "N": 256, "z": 11, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 2.9}
+{"kind": "corner", "name": "F clear 0.03", "N": 256, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 3.2}
+{"kind": "corner", "name": "F clear 0.03", "N": 256, "z": 14, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "SAT", "secs": 2.8, "order_check": "ok"}
+{"kind": "corner", "name": "F clear 0.03", "N": 256, "z": 20, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "SAT", "secs": 0.5, "order_check": "ok"}
+{"kind": "corner", "name": "F clear 0.03", "N": 256, "z": 17, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 188, "verdict": "SAT", "secs": 3.4, "order_check": "ok"}
+{"kind": "corner", "name": "F clear 0.03", "N": 512, "z": 8, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 17.2}
+{"kind": "corner", "name": "F clear 0.03", "N": 512, "z": 11, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 19.9}
+{"kind": "corner", "name": "F clear 0.03", "N": 512, "z": 14, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 25.9}
+{"kind": "corner", "name": "F clear 0.03", "N": 512, "z": 17, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 25.4}
+{"kind": "corner", "name": "F clear 0.035", "N": 256, "z": 8, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 3.8}
+{"kind": "corner", "name": "F clear 0.035", "N": 256, "z": 11, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 2.8}
+{"kind": "corner", "name": "F clear 0.035", "N": 256, "z": 14, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 3.8}
+{"kind": "corner", "name": "F clear 0.03", "N": 512, "z": 20, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 14.8}
+{"kind": "corner", "name": "F clear 0.035", "N": 256, "z": 17, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 2.7}
+{"kind": "corner", "name": "F clear 0.035", "N": 256, "z": 20, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 188, "verdict": "SAT", "secs": 4.0, "order_check": "ok"}
+{"kind": "corner", "name": "F clear 0.035", "N": 512, "z": 8, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 16.9}
+{"kind": "corner", "name": "F clear 0.035", "N": 512, "z": 11, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 24.9}
+{"kind": "corner", "name": "F clear 0.035", "N": 512, "z": 14, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 17.5}
+{"kind": "corner", "name": "F clear 0.035", "N": 512, "z": 17, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 14.8}
+{"kind": "corner", "name": "F clear 0.04", "N": 256, "z": 8, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 189, "verdict": "UNSAT", "secs": 4.0}
+{"kind": "corner", "name": "F clear 0.04", "N": 256, "z": 11, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 189, "verdict": "UNSAT", "secs": 2.9}
+{"kind": "corner", "name": "F clear 0.04", "N": 256, "z": 14, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 189, "verdict": "UNSAT", "secs": 2.8}
+{"kind": "corner", "name": "F clear 0.04", "N": 256, "z": 17, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 189, "verdict": "UNSAT", "secs": 3.4}
+{"kind": "corner", "name": "F clear 0.035", "N": 512, "z": 20, "holes": [[0.035, 0.13], [0.835, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 21.4}
+{"kind": "corner", "name": "F clear 0.04", "N": 256, "z": 20, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 189, "verdict": "UNSAT", "secs": 3.3}
+{"kind": "corner", "name": "F clear 0.04", "N": 512, "z": 8, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 377, "verdict": "UNSAT", "secs": 20.0}
+{"kind": "corner", "name": "F clear 0.04", "N": 512, "z": 11, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 377, "verdict": "UNSAT", "secs": 28.4}
+{"kind": "corner", "name": "F clear 0.04", "N": 512, "z": 14, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 377, "verdict": "UNSAT", "secs": 15.9}
+{"kind": "corner", "name": "F clear 0.04", "N": 512, "z": 17, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 377, "verdict": "UNSAT", "secs": 15.8}
+{"kind": "corner", "name": "F clear 0.05", "N": 256, "z": 8, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 3.0}
+{"kind": "corner", "name": "F clear 0.05", "N": 256, "z": 11, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 2.9}
+{"kind": "corner", "name": "F clear 0.05", "N": 256, "z": 14, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 4.0}
+{"kind": "corner", "name": "F clear 0.04", "N": 512, "z": 20, "holes": [[0.04, 0.13], [0.83, 0.13]], "n": 377, "verdict": "UNSAT", "secs": 21.8}
+{"kind": "corner", "name": "F clear 0.05", "N": 256, "z": 20, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 2.5}
+{"kind": "corner", "name": "F clear 0.05", "N": 256, "z": 17, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 188, "verdict": "UNSAT", "secs": 4.1}
+{"kind": "corner", "name": "F clear 0.05", "N": 512, "z": 11, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 19.1}
+{"kind": "corner", "name": "F clear 0.05", "N": 512, "z": 8, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 25.1}
+{"kind": "corner", "name": "F clear 0.05", "N": 512, "z": 14, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 16.8}
+{"kind": "corner", "name": "F clear 0.05", "N": 512, "z": 17, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 14.0}
+{"kind": "corner", "name": "F clear 0.05", "N": 512, "z": 20, "holes": [[0.05, 0.13], [0.82, 0.13]], "n": 376, "verdict": "UNSAT", "secs": 19.1}
+{"kind": "corner", "name": "F clear 0.03", "N": 768, "z": 20, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 564, "verdict": "UNSAT", "secs": 93.9}
+{"kind": "corner", "name": "F clear 0.03", "N": 1024, "z": 20, "holes": [[0.03, 0.13], [0.84, 0.13]], "n": 753, "verdict": "UNSAT", "secs": 459.4}

@@ -1,6 +1,7 @@
 """r19_scope.py -- Round 19: extend SCOPE_COR3 with T4 (main ladder_prover Theorem T3 tower, plus depths 4-7 of its
 tower table) and T5 (main ladder_prover Proposition W window), and add room 3's own sturm34 / rand34 colourings
 (room3-cover d40ff66, export/theoremC.colour, eps 'const:0.083333', read-only import) and Lopez's eight-arc theta.
+[R20] also 'rot8b' (room 4 round-6 family, room 2's value-identical re-implementation r20_rot8b.py).
 
 Tools are transported along a chart i -> a + d*i (class c mod d, d <= 16), anchors FIXED at chart 0, 1
 (the largest a < 2^9 with a, a+d in X, a = c mod d), exactly as T1-T3 in r18_scope.py:
@@ -90,6 +91,7 @@ if __name__ == '__main__':
         'sturm_tc_r2': lambda: S.tc_on_base(S.base34('sturm')), 'rand34_tc_r2': lambda: S.tc_on_base(S.base34('rand')),
         'sturm34_r3': lambda: room3('sturm34', 1), 'rand34_r3_s1': lambda: room3('rand34', 1),
         'rand34_r3_s2': lambda: room3('rand34', 2),
+        'rot8b': lambda: __import__('r20_rot8b').rot8b(H + 1),
         'theta_ph0': lambda: theta(0.0), 'theta_ph05': lambda: theta(0.5), 'theta_ph1': lambda: theta(1.0),
     }
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}

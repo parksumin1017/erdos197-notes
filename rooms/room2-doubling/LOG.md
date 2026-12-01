@@ -29,3 +29,8 @@
 - 한 일: review/REVIEW_room1_TAIL.md, review/SCOPE_LOPEZ_A3.md를 새로 썼습니다. review/SCOPE_COR3.md를 고쳐 썼습니다(§0 출처, T4·T5, 3번 방 구현 행, θ 행). 계산은 code/r19_scope.py(→ data/r19_scope_H18.json), code/r19_room3_identity.py(→ data/r19_room3_identity.json)입니다. ERRATA에 E17~E20을 추가했습니다.
 - 바뀐 등급: R2-39~43을 추가했습니다. 1번 방 판독은 결론 OK, 근거 정정입니다(무한히 많은 척도로는 불충분). T2·T3와 R2-35(ROT4)는 "출처 미확인 전제"로 낮췄습니다. T4·T5로 새로 죽는 색칠은 없습니다. 3번 방 sturm34·rand34는 값 단위로 일치하고 T1~T5 모두 밖입니다. Lopez A3 후보는 (ii) 조건부 제외이며 ‴-SPLIT 정의역 밖입니다.
 - 남은 일: rot8irr Gadget F 손 증명(R20), 3번 방 족에서 창 정확 재판정, 보류 검증.
+
+## 2026-11-30 18:40 KST — [R20] 4번 방 R47 "W-H ⇒ rot8b 무효" 검토: 함의 OK, W-H 매개변수에 N = 256 반례
+- 한 일: review/REVIEW_room4_WH.md를 새로 썼습니다. 계산은 code/r20_rot8b.py(독립 재구현, 2^22 값 일치), r20_wh_geom.py(축·Cor. 3 q ≤ 64·차트 정규형·앵커·연속 모형), r20_wh_sat.py와 r20_wh_followup.py(정확 SAT 178건)입니다. SCOPE_COR3에 "모서리" 열, 표기 규칙, rot8b 행을 넣었습니다(r19_scope.py에 rot8b 추가). ERRATA에 E21~E23을 추가했습니다.
+- 바뀐 등급: R2-44~46을 추가했습니다. rot8b 결론(W-H 조건부)은 유지됩니다. W-H(…, N₀ = 256)는 반례로 깨져서 N₀ = 512 또는 δ = 0.04로 고쳐야 합니다. #10 원인 설명은 오류이고, Cor. 3 검사는 q ≤ 64로 넓혀야 합니다.
+- 남은 일: W-H′ 선형 여유 문턱 지도, Lopez hole theorem 검토(보류), 보류 검증.

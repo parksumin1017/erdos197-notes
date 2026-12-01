@@ -1,5 +1,5 @@
 # room2-doubling STATUS
-- 방/세션: 2번 방 (GAP-AFFORD′ #2 DOUBLING-BRIDGE → R15부터 적대적 검증 방) / 갱신: 2026-11-30 16:30 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
+- 방/세션: 2번 방 (GAP-AFFORD′ #2 DOUBLING-BRIDGE → R15부터 적대적 검증 방) / 갱신: 2026-11-30 18:40 KST / 기준 main 커밋: fc6c74f392b48754a91ba31283149ea88984cd0c
 
 ## 1. 한 줄 요약
 **역할 전환(R15):** 원래 과제인 DOUBLING-BRIDGE는 음의 결론으로 닫았습니다(`docs/bridge_verdict_ko.md`: Case 2의 숲 사멸 조건은 2배 다리를 강제하지 않음). 이제 이 방은 **다른 방의 사람 증명을 적대적으로 검증하는 방**입니다.
@@ -44,6 +44,15 @@ R19 검증 결과:
 - `review/SCOPE_LOPEZ_A3.md`: Lopez A3의 8칸 로그 주기 후보는 **(ii) 조건부 제외**입니다.
   - Case 2에 속하지만, 증명된 Case 2 보조정리로는 죽지 않습니다. 조립 가정 (iii)+(iv)(일반 GAP-AFFORD′)로만 제외됩니다.
   - 모서리 축 (b)·(c)를 위반하므로 ‴-SPLIT의 정의역 밖입니다. notes/50의 "residue = ‴-SPLIT"은 모서리 위의 잔여입니다(E19).
+
+R20 검증 결과:
+- `review/REVIEW_room4_WH.md`: 4번 방 R47 "W-H ⇒ rot8b 무효"는 **함의 OK, W-H 매개변수에 반례**입니다.
+  - rot8b 독립 재구현이 2^22까지 값 단위로 일치합니다. 축 (a)~(d)는 위반 0이고, Cor. 3 최소 예외는 q ≤ 64에서도 자랍니다. rot8irr의 t = 14 결함(q = 12)은 사라졌습니다.
+  - 칸 개수 세기(깨끗한 클래스 ≥ 2)는 손 점검과 정확한 유리수 위상 점검으로 OK입니다. 앵커(두 팀 네 클래스 모두 z ∈ [8, 20])와 Q2도 OK이고, 차트 상위집합 처리도 정확합니다.
+  - 실제 창 12/12과 이전 실험 60/60을 4번 방 판정대로 재현했습니다.
+  - **W-H(8,20,0.03,0.13,0.36; N₀ = 256)는 N = 256에서 반례가 있습니다**(양 끝 구멍, z = 14, 17, 20 SAT). 유한 크기 효과이며 N = 512, 768, 1024에서는 UNSAT입니다. N₀ = 512 또는 δ = 0.04로 고쳐야 합니다(E21). rot8b 결론은 큰 h만 쓰므로 유지됩니다.
+  - R45 (iv) #10의 원인 설명은 틀렸습니다(E22). W-H는 main §6 구간 사슬 추측과 다른 것이고, Lopez "Gadget P with a hole"과 같은 계열(구멍을 견디는 Theorem I)입니다.
+- SCOPE_COR3: "모서리 안/밖" 열과 표기 규칙을 추가했습니다. rot8b는 모서리 안이고 T1~T5 모두 밖입니다(Gadget F 배치 0).
 
 ## 2. 결과 표
 재현 명령은 `rooms/room2-doubling/code/`에서 실행합니다(python3, `python-sat`, numpy). 결과는 `../data/*.jsonl`에 추가됩니다.
@@ -93,6 +102,9 @@ R19 검증 결과:
 | R2-41 | SCOPE T4(Theorem T3 탑 + 깊이 4~7)·T5(Prop W) 판정(2^18, 15개 색칠): 새 사살 없음(det34만 지속, 그 밖은 t = 9 앵커 이점). | 계산(유한 범위) | review/SCOPE_COR3.md §2, data/r19_scope_H18.json | `python3 code/r19_scope.py <room4/code> <room3/export> 18` |
 | R2-42 | 3번 방 sturm34·rand34(s1, s2) 독립 재구현이 3번 방 colour()와 2^18까지 값 차이 0. 세 색칠 모두 축 (a)~(d) 충족(s2는 (d) 1회), T1~T5 모두 밖 → 모서리 안의 진짜 후보. | 계산(값 단위 일치) | data/r19_room3_identity.json, data/r19_scope_H18.json | `python3 code/r19_room3_identity.py <room3/export> <room4/code> 18` |
 | R2-43 | Lopez A3 8칸 로그 주기(θ): Case 2(두 팀 모든 블록 Θ(2^t)), 증명된 Case 2 보조정리·T1~T5로 안 죽음, 축 (b)·(c) 구조적 위반 → ‴-SPLIT 정의역 밖, 일반 GAP-AFFORD′로만 조건부 제외(판정 (ii)). notes/50 "residue = ‴-SPLIT"은 모서리 위 잔여(E19). | PROVED-HUMAN(원문 판독) + 계산 | review/SCOPE_LOPEZ_A3.md | – |
+| R2-44 | rot8b(4번 방 R47) 독립 재구현 = 4번 방 생성기(2^22까지 차이 0); 축 (a)~(d) 위반 0(2^18); Cor. 3 최소 예외 q ≤ 64에서 0,2,5,14,29,59,116,230,454(t=9..17) 증가; t=14: rot8irr q=12 예외 0 → rot8b 59; T1~T5 모두 밖(Gadget F 0). | 계산(값 단위 일치) | data/r20_rot8b_identity.json, data/r20_wh_geom.json, data/r19_scope_H18.json | `python3 code/r20_rot8b.py <room4/code> 22` |
+| R2-45 | rot8b 칸 개수 세기: K = 9, 망가지는 클래스는 c0와 (ℓ0 < δ면 c0−1 / ℓ8 < δ면 c0−3) 중 하나, ℓ0+ℓ8 = 1/8 > 2δ → 깨끗 ≥ 2; 깨끗한 클래스 구멍 = 폭 1/8 두 개, 간격 3/8, 여유 ≥ δ(최악 = δ). 유리수 위상 517점 점검. 앵커 z ∈ [8,20] 8칸 모두 존재, Q2 적용, 차트 r ≠ 0은 (N′, 2N′+1] 상위집합. | PROVED-HUMAN + 계산 | review/REVIEW_room4_WH.md ②③④ | `python3 code/r20_wh_geom.py <room4/code> 18 22` |
+| R2-46 | W-H(8,20,0.03,0.13,0.36; N0=256) 반례: N=256, 구멍 (0.03,0.13),(0.84,0.13), z=14,17,20 SAT(여유 0.035: z=20 SAT; 0.04·0.05: 전부 UNSAT); N=512 z=8..20, N=768·1024 z=20 UNSAT. 실제 rot8b 창 12/12, 이전 60/60은 4번 방 판정과 일치. 가정 바깥 시험: 양 끝 여유만 필요, 폭·간격·개수 위반 표본은 UNSAT. | FINITE-SAT (반례, 순서 재검사) / FINITE-UNSAT | review/REVIEW_room4_WH.md ⑤, data/r20_wh_sat.jsonl | `python3 code/r20_wh_sat.py <room4/code> actual,corner,transfer`; `python3 code/r20_wh_followup.py` |
 
 제외한 파일:
 - 5MB 초과: 없음. data/ 전체가 4.1MB이고 가장 큰 파일은 cegar20.err(902532 B)입니다.
@@ -127,22 +139,20 @@ R19 검증 결과:
 - 그 밖에 9차까지의 기각 목록(유한 창 장부, NG4 예산 사각형, 주기 W, mod-3 비율만으로 (B) 판정 등): docs/NO_RETRY_ko.md
 
 ## 5. 지금 실행 중인 작업
-없음. R19 계산은 모두 끝났습니다.
+없음. R20 계산은 모두 끝났습니다.
 
-## 6. 다음 태스크 제안 (우선순위순, 최대 3개) — R19 결과에 따라
-1. **rot8irr의 Gadget F 손 증명(또는 반증)** (R19 지시로 R20에 진행)
-   - 목표: 큰 척도 극한에서 Gadget F 배치가 존재하는 위상 집합이 열린 구간을 포함함을 보입니다. 그러면 등분포로 사망입니다. T3 출처가 README뿐이므로, 가능하면 Gadget F의 UNSAT을 앵커 먼저 두는 정확 SAT로 매개변수 c 전체에 대해 보강(증명기 형태)합니다.
-   - 산출물: 손 증명 또는 반례 위상.
-   - 중단 기준: 극한 모델에서 맞는 위상이 측도 0이면 중단하고 rot8irr를 "알려진 도구 밖"으로 확정합니다.
-   - 자기 평가: 최전선 후보의 생사에 관한, 모든 높이 진술입니다.
-2. **3번 방 sturm34·rand34에서 창 시험의 정확 재판정**
-   - 목표: T1~T5 밖으로 확정된 두 족에서 4번 방 R40식 창 시험을 이 방 정확 판정기(`r18_decide.py`)로 돌립니다.
-   - 산출물: 창별 SAT/UNSAT 표.
-   - 중단 기준: 족마다 대표 높이 3개씩 판정되면 끝입니다.
-   - 자기 평가: 유한 사례지만 정보가 있는 쪽의 첫 정확 자료입니다.
-3. **보류 검증(4번 방 LB / GP / VC-long, 3번 방 Prop N / P)** — 대상 색칠이 SCOPE 표의 어느 칸인지부터 확인한 뒤 진행합니다.
+## 6. 다음 태스크 제안 (우선순위순, 최대 3개) — R20 결과에 따라
+1. **W-H′의 문턱 지도(선형 여유형으로)**
+   - 목표: 양 끝 구멍 꼭짓점에서 (N, z, 바닥·위 선형 여유)의 SAT/UNSAT 경계를 재서, 로그 δ 대신 "창이 (N, N + c₁z]와 (2N − c₂z, 2N]를 통째로 포함" 형태의 c₁, c₂를 정합니다. 1번 방 증명기에 넘길 정확한 진술을 만드는 일입니다.
+   - 산출물: 문턱표와 고친 진술.
+   - 중단 기준: c₁, c₂가 N = 256..1024에서 안정되면 끝입니다.
+   - 자기 평가: 유한 자료지만, 증명 대상 진술의 오류를 막습니다.
+2. **Lopez hole theorem(θ 클래스 1, 감사 안 된 사람 증명) 검토** — 보류(PM R20). 4번 방의 "W-H가 θ 클래스 0에 통하는가" 결과를 보고 우선순위를 정합니다. 2번 방 예측: W-H형(한 옥타브, 구멍 ≤ 0.26)은 θ에 맞지 않습니다(θ는 옥타브의 약 0.57을 다른 클래스가 차지).
+3. **보류 검증(4번 방 LB / GP / VC-long, 3번 방 Prop N / P)** 및 3번 방 sturm34·rand34의 창 정확 재판정.
 
 ## 7. 다른 방과의 접점
+- 4번 방에 줄 것 (R20): W-H 매개변수 반례와 고친 진술(E21), R45 (iv) #10 원인(E22), Cor. 3 검사 q ≤ 64(E23).
+- 1번 방에 줄 것 (R20): 증명기에 W-H를 넣을 때는 W-H′(N₀ = 512 또는 δ = 0.04)로, 그리고 무구멍 경우가 평행이동으로 Lopez Theorem I와 같다는 점(REVIEW_room4_WH ⑤-1).
 - 1번 방에 줄 것 (R19): 꼬리 판독 정정 조건(E20, REVIEW_room1_TAIL §5).
 - 3·4번 방에 줄 것 (R19): Gadget P/F 출처 미확인 표기, "residue = ‴-SPLIT"의 범위(E17·E19); 3번 방 sturm34·rand34 값 일치와 T1~T5 밖 판정.
 - 4번 방에 줄 것 (R17 추가): LAT4는 Cor. 3 재증명, §4의 det34 범위 정정(E12).
@@ -160,6 +170,7 @@ R19 검증 결과:
   - 정정에 대한 각 방의 수용 여부.
 
 ## 8. PM 질문 답변
+(R20 지시: 0 → pm/KNOWN_RESULTS §A′(2b81b9f) 확인, SCOPE 표기 규칙에 반영; 1 → review/REVIEW_room4_WH.md(①~⑤), 2 → SCOPE_COR3 첫머리 규칙 + "모서리" 열 + rot8b 행, 3 보류 → §6-2.)
 (R19 지시: 0 → pm/KNOWN_RESULTS §C′ 확인(main Theorem T3·Prop W를 T4·T5로 사용, Gadget P/F 출처 질문에 답함), 1 → review/REVIEW_room1_TAIL.md, 2 → SCOPE_COR3 §0 + ERRATA E17, 3 → SCOPE_COR3 §2 + R2-41·42, 4 → review/SCOPE_LOPEZ_A3.md, 5 보류 → §6-1·3.)
 (R18 지시: 1 → review/SCOPE_COR3.md, 2 → review/REVIEW_room4_SPLIT.md, 3 보류 → §6-3.)
 (R17 지시: 0 → REVIEW_room3_R28.md §0(W2 = Cor. 3 사례, 제안 1 취소), 1 → REVIEW_room3_R28.md, 2 → REVIEW_room4_OCT.md(LAT4 = Cor. 3 재증명), 3 보류 → §6-2.)
