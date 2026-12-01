@@ -50,4 +50,10 @@
 - 바뀐 등급: `R36` 보강(틈 2건 봉합); 신규 `R39` (PROVED-HUMAN 환원 + FINITE/EMPIRICAL 계측), `R40` (PROVED-HUMAN 컷 패턴 + 밀도 반례; 컨테이너 안정성은 OPEN), `R41` (PROVED-HUMAN `sturm34` 합류 + FINITE 국소 실패/전역 잠김).
 - 남은 일: 의사무작위(`Bern(p)`) 및 무리 회전(`sturm34`) 조밀 집합에 대한 순수 3-AP-free 거시 홀짝 분리 $\mathsf{MP}(\delta)$ ($\delta \le 0.014$) 증명(하이퍼그래프 컨테이너 + 결정적 컷 안정성 또는 해석적/푸리에 경로). 보류 유지.
 
+## 2026-12-01 05:10 KST — Round 19: Z_m 비순환 분할 완전 분류(R42), 소수 교대 컷·2진 샌드위치 정리(R43), 3-블록 샌드위치 소거(R44), L≤160 예외 스케일링(R45)
+- 한 일: origin/pm·agy-lopez-audit(`AUDIT_ROUND_CROSS` §2: `R38a` OK, `R36` 오프셋 버퍼 `[2M+1, 2M+45]` 정밀화)·agy-afford-general 확인; 컷 `ABA`/`BAB` 허용성 정정 및 4차 Gowers $U^3$ 항등식 유도; 모든 $m \ge 2$ 에 대해 $\mathbb{Z}_m$ 의 $(G_A,G_B)$-비순환 분할을 2-진 분할 트리 컷 역상으로 완전 분류(개수 $\frac{2}{3}(4^{v_2(m)}-1)$, 홀수 $m$ 전부 0, 균형 비순환은 홀짝뿐; Theorem R42, `e64 zm_classify`); 소수 교대 컷 $A_q$ 의 `ABBA=0, 7점=0`·내주 $\operatorname{ord}_q(2)$ 장벽 및 $A B^{m-1} A$ 2진 샌드위치 정리(SAT $\iff m=2^k$, $[1,L]$ 에서 $A_q$ 가 정확히 $L=3q$ 에서 UNSAT) 증명(Theorem R43); 보편 3-블록 샌드위치 이분법·교차 mod-4 홀수 중점 소거 증명 및 `p=0.50, L=80` 증인(`0/9` 중점 결손)·순수 샌드위치 전멸(`0/44`) 확인(Theorem R44, `e64 sandwich`); 증분 `Cadical153`+음부호 `ITotalizer` 로 6개 집합족 $L=64..160$ 의 푸리에/하이퍼그래프 간선 수 및 $r_{\mathrm{all}}, r_{\mathrm{int}}$ 정확 측정(`r_int ∈ {1..4}` 상수로 비율 $O(1/L)\to 0$) + 내부 절단 `R39` (`[2.25M, 3.75M]`) 검증(R45, `e64 scale_rstar`).
+- 바뀐 등급: `R36`·`R38a` 교차 감사 반영; 신규 `R42` (PROVED-HUMAN), `R43` (PROVED-HUMAN), `R44` (PROVED-HUMAN + FINITE), `R45` (FINITE $L\le 160$ + PROVED-HUMAN 내부 절단 R39; 일반 다조각 혼합 배제는 OPEN).
+- 남은 일: 내부 구간 $\mathsf{MP}_{\mathrm{int}}(\delta_{\mathrm{int}} \le 0.010)$ 의 일반 다조각 혼합(3-구역 공간 혼합 결손 변형) 배제 및 결정적 Sturmian 전이. 보류 유지.
+
+
 

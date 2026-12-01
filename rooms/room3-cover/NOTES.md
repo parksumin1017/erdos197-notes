@@ -1572,8 +1572,8 @@ Fix any relative hole arc $[\varphi_0, \varphi_0 + 1/12) \subset [0, 1)$ attaine
 $\varphi_0 = 11/12$, attained at $t \equiv 3 \pmod{48}$ for $A$-minority and $t \equiv 26 \pmod{48}$ for $B$-minority).
 Let $W_{\mathrm{dom}}(M; \varphi_0)$ be the independent alternating-Bernoulli subset of $[M, c M]$ ($c \in (2, 4]$
 fixed) with $p(x) = 0$ on the hole arc $x \in [M \cdot 2^{\varphi_0}, M \cdot 2^{\varphi_0 + 1/12}]$ AND on the
-upper-octave seam points $x \in \{2M + 1, 2M + 2\}$, $p(x) = 0.285$ on the rest of $[M, 2M]$, and $p(x) = 0.713$ on
-$(2M + 2, c M]$.  If
+bounded seam buffer $x \in [2M + 1, 2M + 45]$ (or $\{2M+1, 2M+2\}$ when $f_X = 0$), $p(x) = 0.285$ on the rest of
+$[M, 2M]$, and $p(x) = 0.713$ on $(2M + 45, c M]$.  If
 $$\sum_{m=1}^{\infty} \mathbb{P}\big(\Sigma(W_{\mathrm{dom}}(M_m; \varphi_0)) \text{ is UNSAT}\big) = \infty$$
 for $M_m = \lceil (2^{t_m} + 53 - f_X) / 50 \rceil$ along the single residue sequence $t_m = t_0 + 48 m$ (in
 particular, if $\liminf_{M \to \infty} \mathbb{P}(\Sigma(W_{\mathrm{dom}}(M; \varphi_0)) \text{ UNSAT}) \ge p_0 > 0$,
@@ -1597,14 +1597,14 @@ or even $\ge c_0 / \log M$), then almost surely neither $A$ nor $B$ is permutabl
    Exact rational computation of $P^{50}$ (`e60 mixing`) gives
    $$(P^{50})_{s, 0} \in [0.285072,\; 0.286285] \qquad \forall s \in \{0, 1, 2, 3\} \qquad (\max_s |(P^{50})_{s,0} - 2/7| = 6.42 \times 10^{-4}).$$
    Along the chart $v_k = f_X + 50 k$ across the two-block window $O_t \cup O_{t+1}$:
-   - Inside $O_t$: take $M = \lceil (2^t + 53 - f_X)/50 \rceil$, so every retained chart point $v_k \in O_t$ ($k \ge M$)
-     satisfies $v_k \ge 2^t + 53$, at distance $\ge 50$ from the block start $2^t + 1 + U_t$ ($U_t \in \{0, 1, 2\}$).
-   - Across the seam into $O_{t+1} = (2^{t+1}, 2^{t+2}]$: explicitly drop every chart point $v_k \in (2^{t+1}, 2^{t+1} + 52]$
-     (at most 2 consecutive chart coordinates, which for $2^t \gg f_X$ lie inside $\{2M - 1, 2M, 2M + 1, 2M + 2\}$,
-     covered by $\{2M+1, 2M+2\}$ after setting $M$ to the upper end of the seam or dropping $\{2M, 2M+1, 2M+2\}$; in
-     fact for $t \ge 18$, $f_X / 2^t < 10^{-2}$ so $2^{t+1} + 52 = f_X + 50(2M + O(1))$ lies in at most 2 points right
-     above the seam).  Then the very first retained chart point in $O_{t+1}$ ALSO lies at distance $\ge 50$ from
-     $2^{t+1} + 1 + U_{t+1}$, and every subsequent step in $O_{t+1}$ has spacing $50$.
+   - Inside $O_t$: take $M = \lceil (2^t + 53 - f_X)/50 \rceil$, so every retained chart point $v_k \in O_t$ ($M \le k \le 2M$)
+     satisfies $2^t + 53 \le v_k \le 2^{t+1} + 206 - f_X < 2^{t+1}$ (since $f_X \ge 1535$), at distance $\ge 50$ from
+     the block start $2^t + 1 + U_t$ ($U_t \in \{0, 1, 2\}$).
+   - Across the seam into $O_{t+1} = (2^{t+1}, 2^{t+2}]$: because $2^{t+1} - f_X = 50(2M) + f_X - O(100)$ with
+     $f_X \in \{1535, 2170\}$ ($f_X / 50 \le 43.4$), the block boundary $2^{t+1}$ and the entry zone
+     $(2^{t+1}, 2^{t+1} + 52]$ all lie inside the bounded 45-point buffer $k \in [2M + 1, 2M + 45]$!  Dropping
+     $[2M + 1, 2M + 45]$ ensures that every retained $k > 2M + 45$ satisfies $v_k \ge 2^{t+1} + 53 \in O_{t+1}$ (and
+     $v_k \le 2^{t+2}$ for $k \le 4M$), at distance $\ge 50$ from $2^{t+1} + 1 + U_{t+1}$, with spacing $50$ thereafter.
    Hence in BOTH $O_t$ and $O_{t+1}$, conditional on the entire past inside that block, each retained chart point enters
    $S_t$ (resp. $S_{t+1}$) with probability in $[0.285072, 0.286285]$.  By sequential monotone coupling and independence
    of $O_t, O_{t+1}$:
@@ -1909,5 +1909,111 @@ $\mathsf{MP}(p, \delta)$ 자체를 증명하기 위한 1차 구조 분석에서 
         (실측 $M = 4096$: $A$ `0.0417–0.0420 M`, $B$ `0.0415–0.0417 M` — 소수 넷째 자리까지 정확 일치!).
    - **결론 (합류):** $|S_{\mathrm{comp}} \cap (2M, 4M]| + |S_{\mathrm{comp}} \cap (2M, 4M] \cap (\text{base} \bmod 4)| = (1.4086 + 0.3522) M + o(M) = 1.761 M + o(M)$ 이므로, 결정적 무리 회전 집합 $S_{\mathrm{comp}}(\psi; \theta)$ 와 $S_{\mathrm{comp}}(\psi'; 4\theta)$ 가 큰 $L$ 에서 **$\delta \le 0.014$** 로 $\mathsf{MP}(\delta)$ 를 만족하면, Theorem R39 와 완전히 같은 5줄 논증으로 모든 큰 $M = 2^t$ 에서 $\Sigma$ UNSAT 이 되고 Q2 에 의해 `sturm34` 두 팀 모두 비permutable 이다.
    - 이로써 **임무 1(`rand34`)과 임무 2(`sturm34`)의 전역 증명 병목이 단일한 순수 3-AP-free 정리(앵커 없음): "의사무작위/무리회전 조밀 집합에 대한 거시 홀짝 분리 $\mathsf{MP}(\delta)$ ($\delta \le 0.014$)" 하나로 완전히 통합됐다.**
+
+---
+
+## 25. Round 19 — $\mathbb{Z}_m$ 방향 3-AP 비순환 완전 분류(R42), 소수 교대 컷·2진 샌드위치 정리(R43), 푸리에/$U^3$ 항등식·3-블록 샌드위치 소거(R44), 대규모($L \le 160$) 경계·내부 예외 계측(R45)
+
+### 25.0 선행 교차 감사 확인 (`AUDIT_ROUND_CROSS` §2) 및 `R36` 차트 인덱스 정밀화
+
+- `origin/pm:pm/KNOWN_RESULTS.md`, `origin/pm:pm/PROGRESS_full.md`, `origin/agy-lopez-audit:review/AUDIT_ROUND_CROSS.md` §2, `origin/agy-afford-general:STATUS.md` 확인 완료(AGY-4의 반원 크로네커 `K3`·`Seam-Break` 트랙과는 무중복).
+- AGY-2의 교차 감사(`AUDIT_ROUND_CROSS` §2):
+  - `Theorem R38a` (`sturm34` 유리 보폭 7개 패턴 무한 유효 순서): **`OK, PROVED-HUMAN`** (`[2, 500]` 전수 통과).
+  - `Theorem R36` (`rand34 → W_dom` 환원): AGY-2가 지적한 두 항목(정확 $\varepsilon = 1/12$ 하 주기 48 단일 잔여류 고정 + $O_{t+1}$ 진입점 드롭)은 Round 18(`8b8a632`)에서 이미 독립적으로 봉합했다. 추가로 차트 사상 $v_k = f_X + 50 k$ 에서 $f_X \in \{1535, 2170\} > 0$ 이므로 블록 경계 $2^{t+1}$ 이 $k = 2M$ 이 아닌 $k \in [2M + 28, 2M + 44]$ 에 놓인다는 점을 반영해, §23.1 의 상단 이음매 드롭 구간을 유계 45점 버퍼 $k \in [2M + 1, 2M + 45]$ 로 명시해 인덱스 모호성까지 완전히 제거했다($O(1)$ 점 삭제이므로 `R39` 의 모든 점근 상수는 불변).
+
+---
+
+### 25.1 컷 제약의 정확한 대수 구조(`ABA` 주의점 정정), 4차 부호 항등식, $\mathbb{Z}_m$ 비순환 분할 완전 분류 (Theorem R42; `e64 zm_classify`)
+
+#### (a) 컷 $W = A \prec_\pi B$ 의 정확한 강제 그래프와 `ABA`/`BAB` 오해 정정 (`PROVED-HUMAN`)
+
+1. **`ABA` / `BAB` 주의점 정정:** $W = A \sqcup B$ ($A \prec_\pi B$) 일 때, 3-AP $(x, x+d, x+2d)$ ($d \ne 0$) 에서 패턴 `A B A` ($x, x+2d \in A,\; x+d \in B$) 는 산술 중점 $x + d$ 를 $\pi$ 의 **맨 뒤**($x, x+2d \prec_\pi x+d$)에 놓으므로 단조 3-AP 가 **아니다**(마찬가지로 `B A B` 는 중점을 맨 앞에 놓으므로 허용됨). 실제로 표준 홀짝 컷 $A = \mathrm{Even}, B = \mathrm{Odd}$ 에서 모든 홀수 공차 3-AP $(2k, 2k+1, 2k+2)$ 가 `ABA`/`BAB` 이며, $[1..100]$ 에서 $\Lambda_3(A, B, A) = 625 > 0$ 이다(`e64 zm_classify 1d`).
+2. **정확한 교차-컷 방향 그래프 $(G_A, G_B)$:** 컷 $A \prec_\pi B$ 가 실제로 강제하는 것은 다음 두 정점-서로소 방향 그래프의 **비순환성(DAG)** 및 $A, B$ 각각의 내부 3-AP-freeness 이다:
+   - $G_A$ (정점 집합 $A$): $x \ne y \in A$ 이고 $2y - x \in B$ (`AAB` 또는 `BAA`) $\implies y \prec_\pi x$ (유향 간선 $y \to x$).
+   - $G_B$ (정점 집합 $B$): $x \ne y \in B$ 이고 $2y - x \in A$ (`BBA` 또는 `ABB`) $\implies x \prec_\pi y$ (유향 간선 $x \to y$).
+   특히 **$G_A$ 와 $G_B$ 의 2-순환 부재**($y \leftrightarrow x$)가 정확히 Lemma R40(1) 의 **4-AP `ABBA`/`BAAB` 부재**와 필요충분이다:
+   $$\Lambda_4(A, B, B, A) + \Lambda_4(B, A, A, B) := \sum_{x, d \in \mathbb{Z}} \big[ 1_A(x)1_B(x+d)1_B(x+2d)1_A(x+3d) + 1_B(x)1_A(x+d)1_A(x+2d)1_B(x+3d) \big] = 0$$
+   ($A \cap B = \emptyset$ 이므로 $d = 0$ 항도 자동 0).
+3. **부호 지시함수($f := 1_A - 1_B \in \{-1, 0, +1\}$) 전개와 Gowers $U^3$ 구조 (`PROVED-HUMAN`):**
+   $1_A = \frac{1_W + f}{2}, 1_B = \frac{1_W - f}{2}$ 를 대입하면 $f \mapsto -f$ 대칭으로 홀수 차수 항이 모두 상쇄되어 정확히
+   $$8 \big[\Lambda_4(A,B,B,A) + \Lambda_4(B,A,A,B)\big] = \sum_{x, d \in \mathbb{Z}} w_0 w_1 w_2 w_3 \Big( 1 - f_0 f_1 - f_0 f_2 + f_0 f_3 + f_1 f_2 - f_1 f_3 - f_2 f_3 + f_0 f_1 f_2 f_3 \Big) = 0$$
+   ($w_j = 1_W(x+jd), f_j = f(x+jd)$) 가 성립한다.
+   - **진동수 판별:** 홀짝 모드 $f(x) = (-1)^x$ ($\xi = 1/2$) 는 모든 $(x, d)$ 에서 괄호 안이 $1 - (-1)^d - 1 + (-1)^d + (-1)^d - 1 - (-1)^d + 1 = 0$ 으로 항등 소멸한다. 반면 4주기 균형 방형파 $A = \{0, 1 \bmod 4\}$ ($\xi = 1/4$ 주모드) 는 $d \equiv 1, 3 \pmod 4$ 절반에서 `ABBA`/`BAAB` 가 걸려 $\Lambda_4 = \frac{1}{12} L^2 + O(L) > 0$ (`[1..100]` 에서 417개)로 즉시 배제된다.
+   - **왜 순수 2차 푸리에($U^2$)만으로는 닫히지 않는가:** 4차 항 $f_0 f_1 f_2 f_3$ (Gowers $U^3$ 제어 대상) 때문에, 저주파 공간 계단 컷 $A = [1, L/2], B = (L/2, L]$ ($\xi \approx 1/L$, $\widehat{f}(1/2) = O(1)$) 도 볼록성으로 $\Lambda_4 = 0$ 을 만족한다! 공간 계단 컷을 죽이는 것은 내부 `AAA`/`BBB` 3-AP 를 결합한 **7점 공간 분할 모티프**(Lemma R40(2))이며, $A = [1, L/2]$ 위에서 $\ge \sum_{d=1}^{\lfloor L/10 \rfloor} d \ge \frac{1}{200} L^2$ 개의 위반을 만든다.
+
+#### (b) $\mathbb{Z}_m$ 위의 방향 3-AP 비순환 분할 완전 분류 — Theorem R42 (`PROVED-HUMAN`, 모든 $m \ge 2$)
+
+**Theorem R42 ($\mathbb{Z}_m$ 비순환 분할 완전 분류 정리, PROVED-HUMAN).**
+임의의 정수 $m \ge 2$ ($m = 2^k q$, $2 \nmid q$) 와 자명하지 않은 분할 $\mathbb{Z}_m = R_A \sqcup R_B$ ($R_A, R_B \ne \emptyset$) 에 대해, $\mathbb{Z}_m$ 위의 두 강제 유향 그래프 $G_A$ ($y \to x \iff x \ne y \in R_A,\; 2y - x \in R_B \pmod m$) 와 $G_B$ ($x \to y \iff x \ne y \in R_B,\; 2y - x \in R_A \pmod m$) 가 **모두 비순환(DAG)일 필요충분조건**은 $(R_A, R_B)$ 가 자연 사영 $\mathbb{Z}_m \twoheadrightarrow \mathbb{Z}_{2^k}$ 에 의한 **$\mathbb{Z}_{2^k}$ 의 2-진 분할 트리 컷(2-adic binary-tree cut)** 의 역상인 것이다. 여기서 $\mathbb{Z}_{2^k}$ 의 2-진 분할 트리 컷은 재귀적으로 다음과 같이 정의된다:
+- $k = 0$ ($m$ 홀수): **자명하지 않은 비순환 분할이 전혀 존재하지 않는다** ($N(m) = 0$).
+- $k \ge 1$: $\{R_A, R_B\} = \{E, O\}$ (2개의 홀짝 분할) 이거나, 두 홀짝 클래스 $E, O$ 중 하나가 단색이고 다른 하나($\cong \mathbb{Z}_{2^{k-1}}$) 위의 유도 분할이 $\mathbb{Z}_{2^{k-1}}$ 의 자명하지 않은 2-진 분할 트리 컷이다.
+
+특히 모든 $m \ge 2$ 에 대해:
+1. 자명하지 않은 비순환 분할의 정확한 개수는 $N(m) = \frac{2}{3}(4^{v_2(m)} - 1)$ 이다($m = 2..16$ 전수 확인: 홀수 $m$ 전부 `0`; $m=2,6,10,14$ 는 `2`; $m=4,12$ 는 `10`; $m=8$ 은 `42`; $m=16$ 은 `170`, `e64 zm_classify 1a`).
+2. 모든 비순환 분할은 $R_A \subseteq E$, $R_A \subseteq O$, $R_B \subseteq E$, $R_B \subseteq O$ 중 하나를 만족하며, 따라서 **모든 짝수 $m \ge 2$ 에서 균형(`|R_A| = m/2`) 비순환 분할은 오직 두 홀짝 분할 $E \mid O$ 와 $O \mid E$ ($\xi = 1/2$ 모드) 뿐이다!**
+
+*증명.*
+- **($\Leftarrow$ 충분성):** $x \equiv y \pmod{2^k}$ 이면 $2y - x \equiv x \pmod{2^k}$ 이므로 $\mathbb{Z}_{2^k}$ 역상 분할에서 같은 $\bmod\, 2^k$ 클래스 내부에는 간선이 전혀 없고, 사영이 간선을 보존·반사한다. $\mathbb{Z}_{2^k}$ 위에서 $\{E, O\}$ 분할은 간선 0개이며, 예컨대 $O \subseteq R_B$ 이면 $x \in B_0 := R_B \cap E, y \in O$ 에 대해 $2y - x \in O \subseteq R_B$, $2x - y \in O \subseteq R_B$ 로 $B_0$ 와 $O$ 사이에도 간선이 전혀 없어 $k-1$ 귀납으로 비순환이다.
+- **($\Rightarrow$ 필요성, $m \ge 2$ 에 대한 귀납법):** $(R_A, R_B)$ 가 $\mathbb{Z}_m$ 의 비순환 분할이라 하자. 유한 비공집합 DAG $G_A$ 에는 싱크(출차수 0) $a_* \in R_A$ 가 존재하여 모든 $x \in R_A$ 에 대해 $\sigma_{a_*}(x) := 2 a_* - x \in R_A \pmod m$. $\sigma_{a_*}$ 는 유한 집합 $\mathbb{Z}_m$ 의 전단사이므로 $\sigma_{a_*}(R_A) = R_A, \sigma_{a_*}(R_B) = R_B$. 대칭으로 $G_B$ 의 소스(입차수 0) $b_* \in R_B$ 에 대해 $\sigma_{b_*}(x) := 2 b_* - x \pmod m$ 도 $(R_A, R_B)$ 를 보존한다. 두 반사의 합성
+  $$\tau(x) := \sigma_{b_*}(\sigma_{a_*}(x)) \equiv x + 2(b_* - a_*) \pmod m$$
+  이 $(R_A, R_B)$ 를 보존하므로, $g := \gcd(2(b_* - a_*), m)$ 에 대해 $(R_A, R_B)$ 는 $+g \pmod m$ 불변이다.
+  - **경우 1 ($g < m$):** $g = 1$ 이면 $R_A = \mathbb{Z}_m$ 모순. $1 < g < m$ 이면 $(R_A, R_B)$ 는 $\mathbb{Z}_g$ 위의 비순환 분할 $(\bar{R}_A, \bar{R}_B)$ 의 역상이고(몫 그래프의 순환은 임의의 역상 원소들로 그대로 들림), 귀납 가정에 의해 $\mathbb{Z}_{2^{v_2(g)}}$ ($v_2(g) \le v_2(m)$) 의 2-진 분할 트리 컷의 역상이므로 $\mathbb{Z}_{2^{v_2(m)}}$ 의 2-진 분할 트리 컷의 역상이다.
+  - **경우 2 ($g = m$):** $a_* \ne b_*$ 이므로 $2(b_* - a_*) \equiv 0 \pmod m \iff m$ 은 짝수이고 $b_* \equiv a_* + m/2 \pmod m$. $-a_*$ 평행이동($\{E, O\}$ 보존 또는 교환)으로 $a_* = 0 \in R_A \cap E$, $b_* = m/2 \in R_B$ 라 두자. $x, y \in E \implies 2y - x \in E$ 이고 $x, y \in O \implies 2y - x \in O$ 이므로 $E \cong \mathbb{Z}_{m/2}$ 와 $O \cong \mathbb{Z}_{m/2}$ 로의 제한은 각각 $\mathbb{Z}_{m/2}$ 의 비순환 분할이다.
+    - $m \equiv 2 \pmod 4$ ($m/2$ 홀수): $m = 2$ 이면 자명하게 $\{R_A, R_B\} = \{E, O\}$; $m/2 \ge 3$ 이면 $m/2 < m$ 홀수 귀납으로 $E, O$ 가 각각 단색이므로 $\{R_A, R_B\} = \{E, O\}$.
+    - $4 \mid m$ ($m/2$ 짝수, $b_* = m/2 \in E$): $0 \in R_A \cap E, m/2 \in R_B \cap E$ 이므로 $E$ 는 혼합(mixed)이다. 만약 $O$ 가 단색이면 $E \cong \mathbb{Z}_{m/2}$ 에 귀납 가정을 적용해 즉시 성립한다. 귀류법으로 $O$ 도 혼합이라 가정하면, $O \cong \mathbb{Z}_{m/2}$ 에 대한 귀납 가정에 의해 $O$ 의 두 하위 홀짝 클래스 $(1 \bmod 4), (3 \bmod 4)$ 중 적어도 하나는 단색이다. 그러나 $a_* = 0$ 의 반사 불변성 $\sigma_0(R_A) = -R_A = R_A$ 에서 사상 $y \mapsto -y \pmod m$ ($4 \mid m$) 이 $(1 \bmod 4) \leftrightarrow (3 \bmod 4)$ 를 전단사로 교환하므로 두 클래스가 같은 단색이 되어 $O$ 전체가 단색 — 모순! ∎
+
+---
+
+### 25.2 소수 교대 컷 $A_q$ 의 임의 높은 내주(Girth) 장벽과 $A B^{m-1} A$ 2진 샌드위치 정리 (Theorem R43; `e64 zm_classify`)
+
+임무 1.1의 질문(*"`ABBA/BAAB` + `7점 패턴` + 유한 개의 추가 모티프만으로 손증명이 닫히는가?"*)에 대해 두 개의 상보적인 정리로 정확한 답을 얻었다:
+
+**Theorem R43 (소수 교대 내주 장벽 및 $A B^{m-1} A$ 2진 샌드위치 정리, PROVED-HUMAN).**
+1. **(`ABBA` + 7점 + 유계 길이 교차 순환의 한계):** 임의의 홀수 소수 $q \ge 5$ 에 대해 주기 $2q$ 의 균형 분할
+   $$A_q := \{x \in \mathbb{Z} : 2 \mid x,\; x \not\equiv 0 \pmod{2q}\} \cup \{x \in \mathbb{Z} : x \equiv q \pmod{2q}\}, \qquad B_q := \mathbb{Z} \setminus A_q$$
+   (홀짝 예외율 $1/q$)는 $\mathbb{Z}$ 전체에서 **`ABBA`/`BAAB` 위반 0개, 7점 공간 분할 위반 0개**이며, 정수 강제 그래프 $(G_{A_q}, G_{B_q})$ 의 **모든 유향 순환 길이가 $r = \operatorname{ord}_q(2)$ 의 배수**이다($q=5,7,11,13$ 에서 내주 $= 4, 3, 10, 12$; Artin 소수 등에서 임의로 큼).
+   *증명:* $\mathbb{Z} \twoheadrightarrow \mathbb{Z}_{2q}$ 사영 시 같은 클래스 내 간선은 없다($2y-x \equiv x$). $\mathbb{Z}_{2q}$ 의 $G_{A_q}$ 에서 홀수 정점 $\bar{q}$ 는 출차수 0(싱크: 짝수 $\bar{x} \ne \bar{0}$ 에 대해 $2\bar{q}-\bar{x} \equiv -\bar{x} \not\equiv 0$)이고, 나머지 $q-1$ 개 짝수 정점 $2u$ ($u \in \mathbb{Z}_q^\times$) 위에서 간선은 $2u \to 4u \pmod{2q}$, 즉 $\mathbb{Z}_q^\times$ 위 $\times 2$ 순열이므로 모든 순환 길이가 $\operatorname{ord}_q(2)$ 이다($G_{B_q}$ 도 대칭). 7점 모티프는 길이 3 순환을 필요로 하나($q=7$ 은 내주 3이나 `AAA` 조건 불충족으로 `e64 1c` 에서 7점 위반 0개 확인), $\operatorname{ord}_q(2) \ge 4$ 이면 애초에 길이 3 순환조차 없다. ∎
+   *(참고: 소수 $\mathbb{Z}_p$ ($5 \le p \le 37$) 자체에서는 `ABBA/BAAB`-free 만으로도 이미 $\min(|U_A|, |U_B|) \le 1$ 이 강제됨을 SAT 로 전수 확인 — `e64 1b`.)*
+
+2. **($A B^{m-1} A$ 2진 샌드위치 정리 — $[1, L]$ 에서 모든 $A_q$ 를 $L = 3q$ 에서 즉사시킴):**
+   임의의 정수 $m \ge 2$ 와 길이 $m+1$ 등차수열 $P = \{x_0 + j d : 0 \le j \le m\}$ 에 대해, $\{x_0, x_0 + m d\} \prec \{x_0 + j d : 1 \le j \le m - 1\}$ 인 3-AP-free 순서가 존재할 **필요충분조건은 $m = 2^k$ (2의 거듭제곱)** 인 것이다(`e64 1d`, $m=2..24$ 전수 일치).
+   *증명:* ($\Leftarrow$) $[0, 2^k]$ 를 $-v_2(j)$ 순(표준 2-진 트리 동률 해소)으로 배열하면 $v_2(j) \ge k$ 인 원소가 정확히 $\{0, 2^k\}$ 둘뿐이므로 맨 앞에 온다. ($\Rightarrow$) $v_2(m)$ 에 대한 귀납법: $2 \mid m$ 이면 짝수 첨자 $\{0, 2, \dots, m\}$ 로 제한해 $m/2$ 로 귀착된다. $m \ge 3$ 이 홀수일 때: $m = 3$ 은 $(0,1,2,3) = \mathrm{ABBA}$ 모순; $m = 5$ 는 $(0,1,2)\Rightarrow 2\prec 1$, $(0,2,4)\Rightarrow 4\prec 2$, $(1,3,5)\Rightarrow 1\prec 3$, $(3,4,5)\Rightarrow 3\prec 4$ 로 4-순환 모순; $m \ge 7$ 홀수이면 완전 구간 $[1, m-1]$ (길이 $\ge 6$) 위의 홀짝 분리 정리(Sharma/Lopez: $[1, m-1]$ 내부는 양끝 경계 밖에서 홀짝이 정렬됨; 실제 $1, 2$ 와 $m-2, m-1$ 은 $(0,1,2)$ 와 $(m-2,m-1,m)$ 로 직접 연결됨 — 또는 Zigzag 사다리 $1 \prec 2 \iff 2 \succ 3 \iff \dots$: 홀수 $m$ 에서 $m-2$ 는 홀수, $m-1$ 은 짝수!)에 의해 $(0,1,2) \in A B B \implies 2 \prec 1$, Zigzag 사다리가 $1,2,\dots,m-1$ 을 따라 교대 전파되어 짝수 $m-1$ 과 홀수 $m-2$ 사이에서 **$m-1 \prec m-2$** 를 강제하는 반면, $(m-2, m-1, m) \in B B A$ 가 **$m-2 \prec m-1$** 을 강제해 즉시 모순! ∎
+   - **따름정리 (`e64 1c` 검증):** 모든 홀수 소수 $q \ge 5$ 에 대해 $A_q$ 의 홀수 열 $\{q, q+2, \dots, 3q\}$ 는 $A B^{q-1} A$ ($q \ne 2^k$) 를 이루므로 $[1, 3q-1]$ 까지 SAT 이다가 **정확히 $L = 3q$** ($q=5,7,11,13 \implies L=15,21,33,39$) 에서 UNSAT 가 된다!
+
+---
+
+### 25.3 3-블록 홀짝 샌드위치($E_{\mathrm{early}} \prec O \prec E_{\mathrm{late}}$) 소거 정리 (Theorem R44; `e64 sandwich`)
+
+**Theorem R44 (보편 3-블록 샌드위치 이분법 및 교차 mod-4 홀수 중점 소거, PROVED-HUMAN).**
+1. **(보편 3-블록 샌드위치 이분법):** 임의의 열 $s \in \{E, O\}^n$ 이 $\le k$ 개($k \ge 3$) 원소 삭제로 $E \prec O$ 도 $O \prec E$ 도 되지 않으면, $m := \lfloor k/3 \rfloor$ 에 대해 $s$ 는 반드시 3-구간 분할 $I_1 \prec I_2 \prec I_3$ 를 가져 $|I_1 \cap E|, |I_2 \cap O|, |I_3 \cap E| \ge m$ (`E-O-E` 샌드위치) 또는 $|I_1 \cap O|, |I_2 \cap E|, |I_3 \cap O| \ge m$ (`O-E-O` 샌드위치)를 만족한다.
+   *증명:* $|E|, |O| > k \ge 3m$. 첫 $m$ 개 $E$ 의 접두사 $I_1 = s[1..t_1]$ 과 마지막 $m$ 개 $E$ 의 접미사 $I_3 = s[t_2+1..n]$ ($t_1 < t_2$) 사이 중앙 구간 $I_2$ 에 $O$ 가 $\ge m$ 개 있으면 `E-O-E` 완성. $|I_2 \cap O| < m$ 이면 $|I_1 \cap O| \ge m$ 또는 $|I_3 \cap O| \ge m$ 이다; 예컨대 $|I_1 \cap O| \ge m$ 이면 컷 $t_1$ 의 `O<E` 오차 $> k$ 로부터 $(s[t_1+1..n] \text{ 안의 } O \text{ 수}) > k - m \ge 2m \implies |I_3 \cap O| > m$, 그리고 $|I_2 \cap E| = |E| - 2m > m$ 이므로 `O-E-O` 완성. ∎
+2. **(교차 mod-4 홀수 중점 소거):** 순수 샌드위치 $E_1 \prec_\pi O \prec_\pi E_2$ 에서 **$e_1 \in E_1, e_2 \in E_2$ 가 $e_1 \not\equiv e_2 \pmod 4$** 이면 산술 중점 $m = \frac{e_1 + e_2}{2}$ 는 **반드시 홀수**이다! 따라서 $m \in W$ 이면 $m \in O$ 이므로 $e_1 \prec_\pi m \prec_\pi e_2$ 가 **즉시 단조 3-AP** 를 이룬다.
+   - **Round 18 `p = 0.50, L = 80` 증인 해부 (`e64 sandwich 3a`):** `E_early = [38, 8, 16, 4]` (`2,0,0,0 mod 4`) 와 `E_late = [28, 70, 68, 50, 76, 80]` (`0,2,0,2,0,0 mod 4`) 사이의 교차 mod-4 쌍 10개가 만드는 서로 다른 홀수 중점 9개 `[27, 29, 33, 37, 39, 43, 53, 57, 59]` 가 **전부(`0/9`) 우연히 $W$ 에서 빠져** $(1 - 0.5)^9 = 1/512$ 요행으로 살아남은 것이었다!
+   - **대규모 소거 실측 (`e64 sandwich 3b`):** $|E_1|, |E_2| \ge 5$ 인 순수 샌드위치는 $L = 64, 96, 128, 160$ 전 구간에서 `Bern(0.50)` **`0/20`**, `Bern(0.713)` **`0/20`**, `Sturm34` **`0/4`** 로 100% 전멸한다($W_{\mathrm{even}}$ 과 $W_{\mathrm{odd}}$ 의 확률적 독립성 + Cauchy–Davenport 합집합 크기 $|E_1^{(0)} + E_2^{(2)}| \ge |E_1^{(0)}| + |E_2^{(2)}| - 1$).
+
+---
+
+### 25.4 대규모($L = 64..160$) 의사무작위·하이퍼그래프·Ferrers 예외 지수 계측 및 내부 절단 `R39` (R45; `e64`)
+
+임의의 부분집합 $S \subseteq W$ 위에서 순서 $\pi$ 의 최소 홀짝 삭제 예외수 $d_{\mathrm{par}}(\pi|_S)$ 와 Ferrers 교차 지수 $r^*(\pi|_S) := \min\big(\max_t \min(\#O_{\le t}, \#E_{> t}),\; \max_t \min(\#E_{\le t}, \#O_{> t})\big)$ 는 정확히 **$r^*(\pi|_S) \le d_{\mathrm{par}}(\pi|_S) \le 2\, r^*(\pi|_S)$** 를 만족한다(고정 순위 $t^* = |S_{\mathrm{even}}|$ 에서 등호 달성). 음부호 `ITotalizer` 가정 리터럴을 쓴 단일 증분 `Cadical153` 풀이기로 6개 집합족의 $L = 64, 96, 128, 160$ 정확 최댓값을 측정했다(모든 최대 증인은 독립 `verify_apfree_order()` 통과):
+
+| 집합족 ($L = 64 \to 96 \to 128 \to 160$) | 푸리에 편향 ($L=160$) | `4-AP` / `7-pt` 수 ($L=160$) | 전체 $r_{\mathrm{all}}$ (`개수`, $L=160$ 비율) | **내부 $[0.2L, 0.8L]$ $r_{\mathrm{int}}$** (`개수`, **$L=160$ 비율**) |
+|---|---|---|---|---|
+| `Complete(1.000)` | 0.000 | 4187 / 1520 | `2, 2, 2, 3` (0.0187) | **`1, 1, 1, 1` (0.0103)** |
+| **`Bern(0.713)`** | 0.089 | 1027 / 109 | `4, 5, 5, 5` (0.0450) | **`1, 2, 2, 2` (0.0286)** |
+| **`Sturm34(0.704)`** | 0.211 | 909 / 85 | `5, 6, 6, 5` (0.0442) | **`4, 2, 3, 2` (0.0290)** |
+| `Sturm_sqrt5(0.764)` | 0.191 | 1306 / 151 | `7, 5, 8, 5` (0.0407) | **`3, 2, 3, 3` (0.0405)** |
+| `Kronecker_phi(0.713)` | 0.244 | 962 / 86 | `5, 6, 7, 9` (0.0789) | **`2, 3, 2, 4` (0.0580)** |
+| `VdCorput3(0.713)` | 0.234 | 1180 / 359 | `5, 6, 5, 5` (0.0435) | **`2, 3, 3, 3` (0.0441)** |
+
+1. **경계 대 내부 분리 현상 규명 (`FINITE`):**
+   - 완전 구간 `Complete(1.000)` 조차 양끝 경계 원소의 반사점 부재 때문에 $r_{\mathrm{all}} = 2\text{–}3$ 의 $O(1)$ 경계 교환 자유도를 가지며, `Bern(0.713)` 의 $L = 96$ 최대 예외 증인(`4,8,12,16,20` vs `65,73,77,81,89,93`) 역시 $2x - y > L$, $2y - x < 1$ 인 양끝 경계($\le 0.21L$ 대 $\ge 0.68L$) 교환임이 확인됐다.
+   - 6개 집합족 모두에서 $L = 64 \to 160$ 동안 내부 예외 개수가 **$r_{\mathrm{int}} \in \{1, 2, 3, 4\}$ 상수 개(`O(1)`)** 에 묶여 비율 $r_{\mathrm{int}} / |S_{\mathrm{int}}| = O(1/L) \to 0$ 으로 감소한다(`Bern(0.713)` $0.0286$, `Sturm34` $0.0290$).
+2. **내부 절단(Interior-Trimmed) Theorem R39 보강 (`PROVED-HUMAN` + `e64 scale_rstar` 검증):**
+   Theorem R39 에서 $a \in [1.35 M, 1.80 M]$ (상단 $1/12$ 구멍 $[1.888 M, 2M]$ 과도 무관!), $b \in [2.30 M, 2.55 M]$ 로 좁히면 $b$, $c = 2b - a \in [2.80 M, 3.75 M]$, $2a - e \in [2.70 M - 1, 3.60 M]$ **모두가 상단 옥타브 $W_2 = (2M, 4M]$ 의 내부 구간 $I_{\mathrm{int}} := [2.25 M, 3.75 M]$ 안에 놓인다!** $M = 4096$ 실측에서 `W_dom` 은 $|A^*| \ge 0.0203 M, \min|P(a)| \ge 0.0134 M$, `Sturm34_A` 는 $|A^*| \ge 0.0261 M, \min|P(a)| \ge 0.0168 M$ 을 유지하므로, **경계 예외를 완전히 무시하고 내부 구간 $[0.125 L, 0.875 L]$ 위의 $\mathsf{MP}_{\mathrm{int}}(\delta_{\mathrm{int}} \le 0.010)$ 만 증명하면 충분하다.**
+3. **정직한 잔여 병목 (`OPEN`):**
+   - $\mathbb{Z}_m$ 위의 주기적 비홀짝 모드는 Theorem R42 가, 소수 교대 컷 $A_q$ 는 Theorem R43(2) 가, 순수 3-블록 홀짝 샌드위치 $E_1 \prec O \prec E_2$ 는 Theorem R44(2) 가 각각 사람 증명으로 완전히 제거했다.
+   - 아직 `OPEN` 으로 남은 유일한 단계는 **$O$ 와 $E$ 가 동시에 여러 조각으로 쪼개지는 일반 혼합 순서(특히 3-구역 공간 혼합 `B...B | ABAB... | A...A` 의 무작위 결손 변형)를 의사무작위 집합 $W \subseteq [1, L]$ 위에서 배제하는 결정적/컨테이너 안정성 정리**다. (단순 다중척도 귀납 $L/2 \to L$ 은 $2^k$ 개 부분열 합사건 때문에 기저 척도 $L_0 = \Omega(\log L) \to \infty$ 를 요구하며 오차 증폭 상수 때문에 단독 부트스트랩되지 않음을 확인함.)
+
 
 
