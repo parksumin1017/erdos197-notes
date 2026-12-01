@@ -1,69 +1,62 @@
-# STATUS — AGY-2 (감사·형식화·Lopez 최전선 방)
+# STATUS — AGY-2 (감사·인증·Lopez 최전선 방)
 
 - **담당 브랜치:** `agy-lopez-audit` (기준: `main`, 타 방 폴더 읽기 전용)
-- **한 줄 요약:** Lopez Addendum 3 `hole_gadget_5H`를 **전 $H \ge 1$ RUP 인증(`CERTIFIED`)**으로 마감하고 Component A §2.2 산술 틈을 보정했으며, 미감사 최신 핵심 정리 3건(Room 4 `R44`/`R47`, AGY-3 `R36`/`R38a`, AGY-4 명제 1–3·집게 SAT) 적대적 교차 감사와 $\theta$ 클래스 0 기호 사다리 파일럿(중단 기준 도달·원인 진단)을 완료했다.
+- **Round 3 한 줄 요약:** 최신 3대 돌파구 적대적 교차 감사(`AUDIT_ROUND3_CROSS.md`)를 완료해 AGY-4 `B1`(제2종 3-AP $w=0$ 자동 배제 확인)·`B3`(RUP 인증), AGY-3 `R39`·`R40`을 검증하고 AGY-3 `R36`(상단 이음매 $+27\sim 41$ 상수 오프셋)·`R41`($O_{t+2}$ 상단 침범)의 2줄 수정식 및 **Room 1 `exactcover.py`의 `eff()` 광선 반올림 누락으로 인한 `R13(b)` 반례($N=48{,}000 > 42{,}000$ 미덮개)·$y=0.0100$ 이음매 핀치·`R13(a)` $g=17$ 누락**을 적발했으며, Lopez $\theta$ 클래스 0의 $N=48,64,80$ 기약 MUS RUP 해부(`THETA_CLASS0_ANALYSIS.md`)로 **단 2개 앵커 시드 + 3-호 교차 AP 필수성(`L3` SAT) + $|M^* \cap I_4| = \Theta(N)$ (80–95% 밀집) 유한 기울기 기호 장벽**을 규명했다.
 
 ---
 
-## 핵심 결과표
+## 누적 핵심 결과표 (Round 1 – Round 3)
 
-| 임무 / 항목 | 핵심 결론 | 확정 등급 | 산출 문서 / 스크립트 |
+| 라운드 / 항목 | 핵심 결론 | 확정 등급 | 산출 문서 / 스크립트 |
 |---|---|---|---|
-| **M1-1. Gadget P (Component A)** | §2.2 세부 2b 산술 틈 수정($[2c, 2c+9]$ 4-쌍 증명), $c=8\dots 40$ 전수 검산 **264/264 PASS**, $c=2\dots 21$ 원시 SAT+RUP **20/20 인증**(+ 단일 제약 음성 대조군 5/5 SAT) | **`PROVED-HUMAN`** + **`CERTIFIED`** ($c\le 21$) | [`review/AUDIT_LOPEZ_HOLE.md`](review/AUDIT_LOPEZ_HOLE.md) §2, [`review/code/verify_gadget_p.py`](review/code/verify_gadget_p.py) |
-| **M1-2. `hole_gadget_5H` 전-$H$ 인증 (Component B)** | 16개 잔여류 UNSAT 코어 추출 + RUP 인증으로 **$H \ge 65$** 전수 마감(코어 1,297–2,396절, RUP 394–895줄, 음성 대조군 `(2.35c,2.65c)` SAT PASS) + 유한 원시 SAT+RUP **$H = 1\dots 64$ 연속 전수(64/64, 최대 RUP 347,691줄) 및 $H \in \{65,70,75,80,85,90,95,102\}$ 중첩 교차 검산(8/8, 최대 RUP 803,829줄)**으로 **모든 $H \ge 1$** 빈틈없이 마감 (VM에 Lean 4 미설치 확인 → 독립 RUP 인증 마감) | **`CERTIFIED`** (모든 $H \ge 1$) | [`review/AUDIT_LOPEZ_HOLE.md`](review/AUDIT_LOPEZ_HOLE.md) §3·§5, [`review/code/certify_hole_5H_symbolic.py`](review/code/certify_hole_5H_symbolic.py), [`review/code/certify_hole_5H_finite.py`](review/code/certify_hole_5H_finite.py) |
-| **M1-3. $\theta$ 클래스 1 비순열성 (Component C–E)** | 5개 엄격 부등식 + 1-매개변수 순수 정수 거듭제곱 부등식 3개 + 216위상 전수 0실패 + 실제 $\theta$ 정수 $k=6$ 4개 위상 원시 SAT+RUP **4/4 인증**(최대 RUP 606,778줄) + 조합형 보존 섭동($\delta=0.04$)·클래스 0 제외 확인 | **`CERTIFIED`** | [`review/AUDIT_LOPEZ_HOLE.md`](review/AUDIT_LOPEZ_HOLE.md) §4, [`review/code/verify_theta_class1.py`](review/code/verify_theta_class1.py) |
-| **M2-1. Room 4 `R44` & `R47` 교차 감사** | **`R44`: OK** (전 $h\ge 6$, 전 $q\ge 1$에서 $\Omega_q(2^h)$ 엄밀 증명 확인). **`R47`: 보완필요** ($r\in\{1,2,3\}$ 차트 상 $[N,2N-1]$의 $N'=2^{h-2}-1$ 평행축소 명시 + $h=9$ 폭 `0.1308>0.13` 회피를 위한 $h\ge 10$ 명시 필요; 앵커 8/8·여유 $\ge 1/16$·`tiny_bottom` 0건·SAT+RUP 및 음성 대조군 4/4 통과) | **`PROVED-HUMAN`** (`R44`, 및 보정 후 `R47` modulo `W-H`) | [`review/AUDIT_ROUND_CROSS.md`](review/AUDIT_ROUND_CROSS.md) §1, [`review/code/audit_round_cross.py`](review/code/audit_round_cross.py) |
-| **M2-2. AGY-3 `R36` & `R38a` 교차 감사** | **`R36`: 보완필요** ($O_{t+1}$ 진입 단일 점 $v_{k^*}\in[2^{t+1}+1,2^{t+1}+50]$에서 다수 확률 `0.6667 < 0.713` 하락 → 1점 제거/하향으로 닫힘; 회전 구멍 "최악 위치" 미증명 → 정확한 $\varepsilon=1/12$ 기준 $t\equiv t_0\pmod{48}$ 고정으로 제거). **`R38a`: OK** (7개 패턴 대수 증명 무결 + $X=500$ 전수 `verify_order()` 7/7 PASS + 음성 대조군 `[2,24]` RUP UNSAT) | **`PROVED-HUMAN`** (`R38a`, 및 보정 후 `R36` modulo `W_dom`) | [`review/AUDIT_ROUND_CROSS.md`](review/AUDIT_ROUND_CROSS.md) §2, [`review/code/audit_round_cross.py`](review/code/audit_round_cross.py) |
-| **M2-3. AGY-4 명제 1–3 & 집게 SAT 교차 감사** | **명제 1: OK**. **명제 2: 보완필요** (블록 경계 접합 지수 $m(t) \to m(t-1)$ 수정). **명제 3: 보완필요** (구현 $k=16t$ 괴리 + **실제 법-13 공명 반례 발견:** $O_{19}, d=13, r=1$에서 304점 중 0적중 → 블록 전체 비율 `2.0000` 단색 런; 결정적 `lcm`-보폭 수정 제시). **집게 SAT: OK** (`kron_021` `Π128` UNSAT+RUP / `[80,320]` SAT; `meso_sqrt` 정확 쌍대 양 팀 8/8 독립 재현) | **`PROVED-HUMAN`** (명제 1, 수정 후 2·3) / **`CERTIFIED`** (집게 표본) | [`review/AUDIT_ROUND_CROSS.md`](review/AUDIT_ROUND_CROSS.md) §3, [`review/code/audit_round_cross.py`](review/code/audit_round_cross.py) |
-| **M3. $\theta$ 클래스 0 기호 사다리 파일럿** | **중단 기준 도달:** $\rho \in [0.72, 1.07]$ 내 4개 밴드(`[N,4N]` 3건, `[N,8N]` 1건; 4–7개 호, 비율 $\le 1.2373$) 모두 $N=64$ 원시 SAT는 UNSAT이나, Zigzag+Flood($v\le 3$)+Quarter 기호 모델에서는 4/4 **SAT**(동기화 $(\pi,Q)=(1,3)$ 또는 $(0,0)$ + 구간 간 미끄러짐 증인 추출; 양성·음성 대조군 전수 통과) | **`SAT-EVIDENCE`** (유한 UNSAT) / **기호 장벽 진단** | [`review/THETA_CLASS0_PILOT.md`](review/THETA_CLASS0_PILOT.md), [`review/code/pilot_theta_class0.py`](review/code/pilot_theta_class0.py) |
+| **R1–R2. Lopez `Gadget P` + `hole_gadget_5H` + $\theta$ 클래스 1** | Component A §2.2 산술 보정 + 16-잔여 기호 코어 RUP($H \ge 65$) + 유한 $H = 1\dots 64$ 전수 RUP + 중첩 $H \le 102$ RUP로 **모든 $H \ge 1$** 및 **$\theta$ 클래스 1 비순열성** 무결 인증 마감 | **`PROVED-HUMAN`** (`Gadget P`) / **`CERTIFIED`** (`hole_gadget_5H` $\forall H\ge 1$, $\theta$ 클래스 1) | [`review/AUDIT_LOPEZ_HOLE.md`](review/AUDIT_LOPEZ_HOLE.md), [`review/code/run_all_lopez_audit.py`](review/code/run_all_lopez_audit.py) |
+| **R2. 1차 교차 감사 (Room 4 `R44`/`R47`, AGY-3 `R36`/`R38a`, AGY-4 명제 1–3)** | `R44`·`R38a`·명제 1·집게 SAT **OK**; `R47`($N'=2^{h-2}-1, h\ge 10$), `R36`(진입점·`mod 48`), 명제 2($m(t-1)$), 명제 3(법-13 공명 반례 + `lcm` 보폭) 보완점 특정 | **`PROVED-HUMAN`** (`R44`, `R38a`, 명제 1) / **`CERTIFIED`** (집게 표본) | [`review/AUDIT_ROUND_CROSS.md`](review/AUDIT_ROUND_CROSS.md), [`review/code/audit_round_cross.py`](review/code/audit_round_cross.py) |
+| **R3-M1-1. AGY-4 `B1` (감김수 핵 정리) & `B3` 감사** | **`B1`: `OK`** — $\alpha \notin \mathbb{Q}$ 사용처·여집합 $B$ $\{x\alpha\}=1/2$ 불가능성·따름정리 1a 250쌍 전수 통과 + **제2종 3-AP $(r_1, r_2, 2r_2-r_1)$이 $w(p)=0$에 의해 $X_0(R)>2\max R$ 가정 없이도 자동 배제됨**을 대수·수치 증명. **`B3`: `OK`** — `kron_invphi` A `{2,4}` SAT vs `{2,4,5}` RUP(`3,211`줄), `kron_sqrt2` A `{1,3,5}` SAT vs `{1,3,5,6}` RUP(`3,303`줄) 독립 인증 | **`PROVED-HUMAN`** (`B1` & Cor. 1a) / **`CERTIFIED`** (`B3` 유한 전이) | [`review/AUDIT_ROUND3_CROSS.md`](review/AUDIT_ROUND3_CROSS.md) §1, [`review/code/audit_round3_cross.py`](review/code/audit_round3_cross.py) |
+| **R3-M1-2. AGY-3 R18 `R36` 보강 & `R39`–`R41` 감사** | **`R39`: `OK`**, **`R40`: `OK`** (`[1,6]<[7,12]` RUP `81`줄 + $P_5$ `[1..300]` 검증). **`R36`: `보완필요`** (`mod 48`은 해결되었으나 $M_m=\lceil(2^{t_m}+53-f_X)/50\rceil$의 상수 오프셋으로 **25~39개 소수파 구멍 점($p=0$)이 $W_2$로 오분류**됨 → $M_m = \lceil\lfloor(2^{t_m+1}-f_X)/50\rfloor/2\rceil$ 2줄 수정 제시). **`R41`: `보완필요`** ($\theta/2$ 및 $1-\frac{3}{2}\theta$ 전 위상 200개 엄밀 통과, 단 $(4M-f_X, 4M]$의 **$O_{t+2}$ 소수파 침범** $O(1)$ 절단 필요) | **`PROVED-HUMAN`** (`R40`, 및 `R36`·`R41` $O(1)$ 수정 후 `R36`·`R39`·`R41` 조건부 함의) | [`review/AUDIT_ROUND3_CROSS.md`](review/AUDIT_ROUND3_CROSS.md) §2, [`review/code/audit_round3_cross.py`](review/code/audit_round3_cross.py) |
+| **R3-M1-3. Room 1 `R11` & `R13` (`ODD-KILL` $T \setminus \mathrm{COR}$) 감사** | **`exactcover.py`가 `fanprove3.py`/`n0calc.py`의 `eff(z) = round(2*scale*z)/(2*scale)` (`scale=200`, 격자 `0.0025`) 반올림을 누락함:**<br>• **`R13(b)` `오류`:** `eff(0.5005) = 0.5000`이므로 짝수 STALL 21개 잔여류가 $x_t \ge 0.5000$에서 전혀 안 덮임(반례: $N=48{,}000 > 42{,}000, q=24{,}001, p=24{,}002 \le A$).<br>• **`R11` `보완필요`:** 비-STALL 2차원 구멍은 `0`개이나 $y_t=0.0100$ 등 1차원 반올림 이음매 선 핀치 존재.<br>• **`R13(a)` `보완필요`:** `(7,1,1)`에서 $g \in \{1,9,\mathbf{17}\}$ 허용 및 `(4,7,1)` `0.495` 경계.<br>• **`R13(c)` `OK`:** $q=0$ 모서리 32개 잔여류 정확. | **`R13(c)`만 `MACHINE-EXACT`**; `R11`·`R13(a,b)`는 반올림 패치 전 **승격 보류** | [`review/AUDIT_ROUND3_CROSS.md`](review/AUDIT_ROUND3_CROSS.md) §3, [`review/code/audit_round3_cross.py`](review/code/audit_round3_cross.py) |
+| **R3-M2. $\theta$ 클래스 0 원시 MUS 해부 & 강화 기호 파일럿** | $N=48,64,80$ ($\rho=0.85, 0.92$) 기약 MUS 6건 전수 RUP 인증: **앵커 최소 핵 단 2개(`I1->I2`)**, 넓은 구멍 2-호 AP **0개**, `L3`(3-호 AP만 제거) **구체 SAT**, **$|M^* \cap I_4| = 27\to 38\to 44$ ($I_4$의 88–95% 선형 성장)**. 좁은 구멍 동기화 + Flood $v\le 4$ + 32-기울기 강화 기호 증명기도(음성 대조군 2/2 SAT 통과) 기울기 사이 $\Theta(u)$ 빈틈 때문에 **SAT** 반환 → 유한 기울기 기호 장벽의 원리적 원인 확정 및 중단 기준 도달 | 유한 MUS 6건 **`CERTIFIED`** / 절제 **`MACHINE-EXACT`** / 기호 장벽 원리 규명 | [`review/THETA_CLASS0_ANALYSIS.md`](review/THETA_CLASS0_ANALYSIS.md), [`review/code/analyze_theta_class0_mus.py`](review/code/analyze_theta_class0_mus.py) |
 
 ---
 
 ## 재현 명령
 
 ```bash
-# Mission 1 전-H >= 1 마감 재현 (Gadget P + 16-잔여 기호 RUP H>=65 + 유한 H=1..64 RUP + theta 클래스 1)
+# [Round 3 임무 1] 최신 3대 돌파구 적대적 교차 감사 전체 재현 (~18초)
+python3 review/code/audit_round3_cross.py
+
+# [Round 3 임무 2] Lopez theta 클래스 0 기약 MUS(N=48,64,80) RUP 인증 + 4단계 절제 + 강화 기호 증명기 (~7분)
+python3 review/code/analyze_theta_class0_mus.py
+
+# [Round 1-2] Lopez hole_gadget_5H 전-H >= 1 및 theta 클래스 1 RUP 인증 + 1차 교차 감사
 python3 review/code/run_all_lopez_audit.py
-# Mission 1 중첩 교차 검산(H=65,70,75,80,85,90,95,102) 포함 재현
-python3 review/code/run_all_lopez_audit.py --overlap-102
-
-# Mission 2 교차 감사 전체 재현 (Room 4 R44/R47 + AGY-3 R36/R38a + AGY-4 명제 1-3 & 집게 SAT)
 python3 review/code/audit_round_cross.py
-
-# Mission 3 theta 클래스 0 파일럿 재현
-python3 review/code/pilot_theta_class0.py
 ```
 
 ---
 
 ## 생성·갱신 파일 목록 (`agy-lopez-audit`)
 
-- `STATUS.md` (본 요약 문서)
-- `review/AUDIT_LOPEZ_HOLE.md` (R1 보고서 R2 보완 마감: §2.2 세부 2b 수정, 16-잔여 코어 RUP, $H=1\dots 102$ 원시 RUP, Lean 4 점검)
-- `review/AUDIT_ROUND_CROSS.md` (미감사 최신 핵심 정리 3건 적대적 교차 감사 보고서)
-- `review/THETA_CLASS0_PILOT.md` ($\theta$ 클래스 0 기호 사다리 파일럿 및 중단 기준 보고서)
-- `review/code/common_audit.py` (공유 $\theta$ 상수, `verify_order`, 순수 Python RUP + C99 RUP 연동, lazy-transitivity 인증기)
-- `review/code/rup_check_fast.c` (독립 C99 순방향 RUP 검증기 소스; 실행 시 `/tmp`로 자동 컴파일, 바이너리 미커밋)
-- `review/code/verify_gadget_p.py`
-- `review/code/certify_hole_5H_symbolic.py` (+ `review/code/hole_5H_symbolic_certs.json`)
-- `review/code/certify_hole_5H_finite.py` (+ `review/code/hole_5H_finite_certs.json`)
-- `review/code/verify_theta_class1.py`
-- `review/code/run_all_lopez_audit.py`
-- `review/code/audit_round_cross.py` (+ `review/code/audit_round_cross_results.json`)
-- `review/code/pilot_theta_class0.py` (+ `review/code/pilot_theta_class0_results.json`)
+- `STATUS.md` (본 누적 상태 문서)
+- **Round 3 신규 산출물:**
+  - `review/AUDIT_ROUND3_CROSS.md` (AGY-4 `B1`/`B3`, AGY-3 R18 `R36`·`R39`–`R41`, Room 1 `R11`·`R13` 적대적 교차 감사 보고서)
+  - `review/THETA_CLASS0_ANALYSIS.md` ($\theta$ 클래스 0 원시 기약 MUS 해부, 4단계 절제, 강화 기호 장벽 규명 보고서)
+  - `review/code/audit_round3_cross.py` (+ `review/code/audit_round3_cross_results.json`)
+  - `review/code/analyze_theta_class0_mus.py` (+ `review/code/analyze_theta_class0_mus_results.json`)
+- **Round 1–2 산출물:**
+  - `review/AUDIT_LOPEZ_HOLE.md`, `review/AUDIT_ROUND_CROSS.md`, `review/THETA_CLASS0_PILOT.md`
+  - `review/code/{common_audit.py, rup_check_fast.c, verify_gadget_p.py, certify_hole_5H_symbolic.py, certify_hole_5H_finite.py, verify_theta_class1.py, run_all_lopez_audit.py, audit_round_cross.py, pilot_theta_class0.py}` 및 결과 JSON
 
 ---
 
 ## 막다른 길 / 한계 기록
 
-1. **Lean 4 미설치 VM:** `lean`/`lake`/`elan` 미설치로 Lean 모듈 직접 빌드는 불가; 대신 16-잔여 UNSAT 코어 + 독립 RUP 검증으로 `CERTIFIED` 등급 마감하고, 외부 Lean 4 환경용 최단 청사진(`AUDIT_LOPEZ_HOLE.md` §5) 보존.
-2. **$\theta$ 클래스 0에 대한 국소 구간 기호 사다리 장벽:** `Zigzag + Flood (v<=3) + Quarter`의 구간 내부 매크로만으로는 호 비율 $\le 1.24$, 구멍 비율 $\sim 1.57$인 4–7개 구간 사슬의 구간 간 전역 강성을 포착하지 못함(4/4 기호 SAT 증인 확인).
-3. **비공개 `Alex-lop/erdos-197-gadget-p`:** 일반 3-매개변수 $(A,B,c)$ Lean 커널 코드 자체는 여전히 비공개(단, $\theta$ 클래스 1에는 `hole_gadget_5H`만으로 충분).
+1. **$\theta$ 클래스 0에 대한 유한 기울기 기호 사다리 접근의 원리적 한계 (확정):** 점-기약 MUS가 $I_4$ 전체 연속 정수의 80–95%($\Theta(N)$개 점)를 요구하고 단 1점만 빠져도 SAT가 되므로, 유한 $S$개 기울기 $\{a_r u + k\}$ 표집을 늘리거나 구간 내부 Flood 차수($v \le 4$)·좁은 구멍 동기화를 추가하는 방식만으로는 $\theta$ 클래스 0을 닫을 수 없다.
+2. **Room 1 `scale = 200` 반올림 격자(`0.0025`) 해상도 한계:** 명목 겹침폭 `0.001`이나 `b = 0.5005`는 `scale = 200`에서 `eff()`에 의해 삼켜지므로, `scale = 200`을 유지하려면 반드시 격자 단위(`0.0025`) 이상의 명목 여유를 주어야 한다.
 
 ---
 
 ## 다음 라운드 제안
 
-1. **타 방 경계 보완 반영 확인:** Room 4 `R47`($N'=2^{h-2}-1, h\ge 10$), AGY-3 `R36`(진입 1점 처리 + $t\equiv t_0\pmod{48}$), AGY-4 명제 2($m(t-1)$) & 명제 3(결정적 `lcm`-보폭)의 소규모 보정 반영 후 PM `KNOWN_RESULTS.md` 승격.
-2. **외부 Lean 4 환경에서의 `hole_gadget_5H` 이식:** `review/code/hole_5H_symbolic_certs.json`의 16개 소형 코어(RUP 394–895줄)를 공개 `Erdos197Interval` + `Erdos197Rho` 위에 재생해 `theta_class1_not_permutable`를 `sorry` 0개로 최종 형식화.
-3. **$\theta$ 클래스 0 비국소 공리 탐색:** 국소 Flood/Quarter를 넘어 3-수준 배가 사슬의 **구간 간 전역 순서/밀도 보조정리** 또는 `W-H`류 다중 구간 정리를 설계해 $\theta$ 클래스 0 돌파 시도.
+1. **즉시 승격 가능 항목(`pm/KNOWN_RESULTS.md`):** AGY-4 `B1`(정리 1 & 따름정리 1a, `PROVED-HUMAN`) 및 `B3` 유한 전이(`CERTIFIED`), AGY-3 `Lemma R40`(`PROVED-HUMAN`), 그리고 AGY-3 `R36`($M_m$ 상단 정렬 2줄 수정 후)·`R39`·`R41`($4M-f_X$ 상단 절단 후) 조건부 함의 정리.
+2. **Room 1 긴급 패치 권고:** (i) `exactcover.py`에 `eff()` 반영, (ii) 자유-$g$ 상단을 `0.011 -> 0.013` (`eff = 0.0125 > 0.0100`) 및 적응 분할 최소 겹침을 `ov >= 0.003`으로 패치, (iii) 짝수 STALL 21개 잔여류에 대해 `b = 0.5025` (`eff = 0.5025`)가 실제로 증명 가능한지 테스트(만약 홀수 가족처럼 `0.5000` 대칭 장벽에 막히면 짝수 STALL 21개 잔여류도 유한 차트 `R13(a)`와 동일하게 다뤄야 함!).
+3. **$\theta$ 클래스 0 비국소 3-구간 보조정리 설계:** 시드 앵커 쌍 $\{x_0, x_0+1\} \subset I_1 \to \{2x_0, 2x_0+1\} \subset I_2 \to \{3x_0, 3x_0+1, 3x_0+2\} \subset I_4$와 조밀 3-호 등차 격자 $(I_2, I_3, I_4)$의 상호작용을 직접 다루는 **비국소 교차-구간 순서/밀도 보조정리** 정립.

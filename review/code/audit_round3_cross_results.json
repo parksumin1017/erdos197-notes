@@ -1,0 +1,203 @@
+{
+  "target1_agy4": {
+    "cor1a_trials_passed": 250,
+    "max_I0_seen": 724,
+    "type2_ap_exclusion_verified": true,
+    "b3_transitions": {
+      "neg_ctrl_S1": "SAT_VERIFIED(|R|=8,|P|=17)",
+      "kron_invphi_A_R24": "SAT_VERIFIED(M=64,|P|=97,full_RUP_order=OK)",
+      "kron_invphi_A_R245": "CERTIFIED_UNSAT(M=64,|P|=97,cnf=17245,rup=3211)",
+      "kron_sqrt2_A_R135": "SAT_VERIFIED(M=64,|P|=96,full_RUP_order=OK)",
+      "kron_sqrt2_A_R1356": "CERTIFIED_UNSAT(M=64,|P|=96,cnf=11492,rup=3303)"
+    }
+  },
+  "target2_agy3": {
+    "r36_mod48_exact": true,
+    "r36_seam_offset_bug": {
+      "A": {
+        "t": 51,
+        "f_X": 1535,
+        "two_M_old": 90071992547352,
+        "k_last_in_Ot": 90071992547379,
+        "k_true_entry_Ot1": 90071992547380,
+        "false_majority_pts_in_minority_hole": 25
+      },
+      "B": {
+        "t": 26,
+        "f_X": 2170,
+        "two_M_old": 2684270,
+        "k_last_in_Ot": 2684311,
+        "k_true_entry_Ot1": 2684312,
+        "false_majority_pts_in_minority_hole": 39
+      }
+    },
+    "r36_seam_fix_verified": true,
+    "r39_constants": {
+      "w1_len_coeff": 0.687749,
+      "exp_A_coeff": 0.034938,
+      "exp_P_coeff": 0.038128,
+      "max_D_at_0018": 0.03222
+    },
+    "r40_cut12_rup_lines": 81,
+    "r40_P5_300_verified": true,
+    "r41_min_A_meas": 0.147843,
+    "r41_P_meas_range": [
+      0.55645,
+      0.55645
+    ],
+    "r41_spillover_count_M512_A": 12
+  },
+  "target3_room1": {
+    "fanstate": {
+      "unrounded_pieces": 436,
+      "eff_rounded_pieces": 20195,
+      "nonstall_2d_area_gaps": 0,
+      "q0_res_count": 32,
+      "stall_res_count": 24,
+      "stall_min_x_overall": 0.495,
+      "stall_residues_below_050": {
+        "(4, 7, 1)": 0.495
+      },
+      "y001_seam_pinch_pieces": 17565,
+      "y001_seam_pinch_residues": 256,
+      "adaptive_split_1d0d_seam_pieces": 1980,
+      "adaptive_seam_sample": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.435,
+            0.435
+          ],
+          [
+            0.005,
+            0.005
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.435,
+            0.4375
+          ],
+          [
+            0.005,
+            0.005
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.4375,
+            0.4375
+          ],
+          [
+            0.005,
+            0.005
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0.435,
+            0.435
+          ],
+          [
+            0.005,
+            0.005
+          ]
+        ]
+      ]
+    },
+    "fanstate_even": {
+      "unrounded_pieces": 444,
+      "eff_rounded_pieces": 19247,
+      "nonstall_2d_area_gaps": 0,
+      "q0_res_count": 32,
+      "stall_res_count": 21,
+      "stall_min_x_overall": 0.5,
+      "stall_residues_below_050": {},
+      "y001_seam_pinch_pieces": 13512,
+      "y001_seam_pinch_residues": 256,
+      "adaptive_split_1d0d_seam_pieces": 5131,
+      "adaptive_seam_sample": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.265,
+            0.275
+          ],
+          [
+            0.0125,
+            0.0125
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.275,
+            0.275
+          ],
+          [
+            0.0125,
+            0.0125
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.3475,
+            0.3475
+          ],
+          [
+            0.01,
+            0.0125
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.3475,
+            0.3475
+          ],
+          [
+            0.0125,
+            0.0125
+          ]
+        ]
+      ]
+    }
+  },
+  "elapsed_s": 17.66
+}

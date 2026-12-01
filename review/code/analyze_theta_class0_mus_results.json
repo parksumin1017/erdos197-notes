@@ -1,0 +1,870 @@
+{
+  "mus_records": [
+    {
+      "rho": 0.85,
+      "N": 48,
+      "n_exact": 80,
+      "exact_rup_lines": 5005,
+      "n_band": 74,
+      "band_rup_lines": 3896,
+      "mus_n_pts": 48,
+      "mus_pts_by_arc": {
+        "0": 2,
+        "1": 2,
+        "2": 5,
+        "3": 12,
+        "4": 27
+      },
+      "mus_n_anchors": 3,
+      "mus_anchors_exact": [
+        [
+          114,
+          57,
+          0
+        ],
+        [
+          113,
+          57,
+          1
+        ],
+        [
+          115,
+          58,
+          1
+        ]
+      ],
+      "mus_anchors_by_arc_pair": {
+        "I1->I2(e=0)": 1,
+        "I1->I2(e=1)": 2
+      },
+      "mus_n_aps": 151,
+      "mus_ap_breakdown": {
+        "intra_arc": 68,
+        "two_arc_narrow_hole": 46,
+        "two_arc_wide_gap": 0,
+        "three_arc_cross": 37
+      },
+      "mus_3arc_patterns": {
+        "(I0,I2,I4)": 5,
+        "(I1,I2,I4)": 6,
+        "(I2,I3,I4)": 26
+      },
+      "mus_3arc_sample": [
+        [
+          51,
+          113,
+          175
+        ],
+        [
+          51,
+          114,
+          177
+        ],
+        [
+          52,
+          114,
+          176
+        ],
+        [
+          52,
+          115,
+          178
+        ],
+        [
+          52,
+          116,
+          180
+        ],
+        [
+          57,
+          113,
+          169
+        ]
+      ],
+      "mus_rup_lines": 5040,
+      "mus_pts_sample": [
+        51,
+        52,
+        57,
+        58,
+        113,
+        114,
+        115,
+        116,
+        117,
+        140,
+        141,
+        142
+      ]
+    },
+    {
+      "rho": 0.85,
+      "N": 64,
+      "n_exact": 108,
+      "exact_rup_lines": 5498,
+      "n_band": 95,
+      "band_rup_lines": 92127,
+      "mus_n_pts": 58,
+      "mus_pts_by_arc": {
+        "0": 0,
+        "1": 2,
+        "2": 7,
+        "3": 11,
+        "4": 38
+      },
+      "mus_n_anchors": 2,
+      "mus_anchors_exact": [
+        [
+          154,
+          77,
+          0
+        ],
+        [
+          155,
+          78,
+          1
+        ]
+      ],
+      "mus_anchors_by_arc_pair": {
+        "I1->I2(e=0)": 1,
+        "I1->I2(e=1)": 1
+      },
+      "mus_n_aps": 223,
+      "mus_ap_breakdown": {
+        "intra_arc": 113,
+        "two_arc_narrow_hole": 64,
+        "two_arc_wide_gap": 0,
+        "three_arc_cross": 46
+      },
+      "mus_3arc_patterns": {
+        "(I1,I2,I4)": 8,
+        "(I2,I3,I4)": 38
+      },
+      "mus_3arc_sample": [
+        [
+          77,
+          149,
+          221
+        ],
+        [
+          77,
+          151,
+          225
+        ],
+        [
+          77,
+          154,
+          231
+        ],
+        [
+          77,
+          155,
+          233
+        ],
+        [
+          78,
+          148,
+          218
+        ],
+        [
+          78,
+          152,
+          226
+        ]
+      ],
+      "mus_rup_lines": 16116,
+      "mus_pts_sample": [
+        77,
+        78,
+        148,
+        149,
+        151,
+        152,
+        154,
+        155,
+        156,
+        187,
+        188,
+        189
+      ]
+    },
+    {
+      "rho": 0.85,
+      "N": 80,
+      "n_exact": 136,
+      "exact_rup_lines": null,
+      "n_band": 119,
+      "band_rup_lines": null,
+      "mus_n_pts": 62,
+      "mus_pts_by_arc": {
+        "0": 0,
+        "1": 4,
+        "2": 4,
+        "3": 10,
+        "4": 44
+      },
+      "mus_n_anchors": 2,
+      "mus_anchors_exact": [
+        [
+          190,
+          95,
+          0
+        ],
+        [
+          191,
+          96,
+          1
+        ]
+      ],
+      "mus_anchors_by_arc_pair": {
+        "I1->I2(e=0)": 1,
+        "I1->I2(e=1)": 1
+      },
+      "mus_n_aps": 206,
+      "mus_ap_breakdown": {
+        "intra_arc": 122,
+        "two_arc_narrow_hole": 53,
+        "two_arc_wide_gap": 0,
+        "three_arc_cross": 31
+      },
+      "mus_3arc_patterns": {
+        "(I1,I2,I4)": 9,
+        "(I2,I3,I4)": 22
+      },
+      "mus_3arc_sample": [
+        [
+          95,
+          189,
+          283
+        ],
+        [
+          95,
+          190,
+          285
+        ],
+        [
+          96,
+          190,
+          284
+        ],
+        [
+          96,
+          191,
+          286
+        ],
+        [
+          96,
+          192,
+          288
+        ],
+        [
+          97,
+          189,
+          281
+        ]
+      ],
+      "mus_rup_lines": 4174,
+      "mus_pts_sample": [
+        95,
+        96,
+        97,
+        99,
+        189,
+        190,
+        191,
+        192,
+        238,
+        241,
+        247,
+        249
+      ]
+    },
+    {
+      "rho": 0.92,
+      "N": 48,
+      "n_exact": 81,
+      "exact_rup_lines": 4467,
+      "n_band": 72,
+      "band_rup_lines": 19285,
+      "mus_n_pts": 35,
+      "mus_pts_by_arc": {
+        "0": 0,
+        "1": 4,
+        "2": 3,
+        "3": 6,
+        "4": 22
+      },
+      "mus_n_anchors": 3,
+      "mus_anchors_exact": [
+        [
+          106,
+          53,
+          0
+        ],
+        [
+          108,
+          54,
+          0
+        ],
+        [
+          107,
+          54,
+          1
+        ]
+      ],
+      "mus_anchors_by_arc_pair": {
+        "I1->I2(e=0)": 2,
+        "I1->I2(e=1)": 1
+      },
+      "mus_n_aps": 86,
+      "mus_ap_breakdown": {
+        "intra_arc": 46,
+        "two_arc_narrow_hole": 22,
+        "two_arc_wide_gap": 0,
+        "three_arc_cross": 18
+      },
+      "mus_3arc_patterns": {
+        "(I1,I2,I4)": 8,
+        "(I2,I3,I4)": 10
+      },
+      "mus_3arc_sample": [
+        [
+          53,
+          106,
+          159
+        ],
+        [
+          54,
+          107,
+          160
+        ],
+        [
+          54,
+          108,
+          162
+        ],
+        [
+          56,
+          106,
+          156
+        ],
+        [
+          56,
+          107,
+          158
+        ],
+        [
+          56,
+          108,
+          160
+        ]
+      ],
+      "mus_rup_lines": 681,
+      "mus_pts_sample": [
+        53,
+        54,
+        56,
+        58,
+        106,
+        107,
+        108,
+        130,
+        134,
+        138,
+        140,
+        142
+      ]
+    },
+    {
+      "rho": 0.92,
+      "N": 64,
+      "n_exact": 110,
+      "exact_rup_lines": 89865,
+      "n_band": 96,
+      "band_rup_lines": 79195,
+      "mus_n_pts": 53,
+      "mus_pts_by_arc": {
+        "0": 0,
+        "1": 2,
+        "2": 3,
+        "3": 8,
+        "4": 40
+      },
+      "mus_n_anchors": 2,
+      "mus_anchors_exact": [
+        [
+          142,
+          71,
+          0
+        ],
+        [
+          143,
+          72,
+          1
+        ]
+      ],
+      "mus_anchors_by_arc_pair": {
+        "I1->I2(e=0)": 1,
+        "I1->I2(e=1)": 1
+      },
+      "mus_n_aps": 174,
+      "mus_ap_breakdown": {
+        "intra_arc": 109,
+        "two_arc_narrow_hole": 46,
+        "two_arc_wide_gap": 0,
+        "three_arc_cross": 19
+      },
+      "mus_3arc_patterns": {
+        "(I1,I2,I4)": 4,
+        "(I2,I3,I4)": 15
+      },
+      "mus_3arc_sample": [
+        [
+          71,
+          141,
+          211
+        ],
+        [
+          71,
+          142,
+          213
+        ],
+        [
+          72,
+          142,
+          212
+        ],
+        [
+          72,
+          143,
+          214
+        ],
+        [
+          141,
+          173,
+          205
+        ],
+        [
+          141,
+          185,
+          229
+        ]
+      ],
+      "mus_rup_lines": 1509,
+      "mus_pts_sample": [
+        71,
+        72,
+        141,
+        142,
+        143,
+        173,
+        174,
+        185,
+        186,
+        187,
+        188,
+        189
+      ]
+    },
+    {
+      "rho": 0.92,
+      "N": 80,
+      "n_exact": 135,
+      "exact_rup_lines": null,
+      "n_band": 120,
+      "band_rup_lines": null,
+      "mus_n_pts": 58,
+      "mus_pts_by_arc": {
+        "0": 0,
+        "1": 2,
+        "2": 3,
+        "3": 7,
+        "4": 46
+      },
+      "mus_n_anchors": 2,
+      "mus_anchors_exact": [
+        [
+          178,
+          89,
+          0
+        ],
+        [
+          179,
+          90,
+          1
+        ]
+      ],
+      "mus_anchors_by_arc_pair": {
+        "I1->I2(e=0)": 1,
+        "I1->I2(e=1)": 1
+      },
+      "mus_n_aps": 186,
+      "mus_ap_breakdown": {
+        "intra_arc": 132,
+        "two_arc_narrow_hole": 34,
+        "two_arc_wide_gap": 0,
+        "three_arc_cross": 20
+      },
+      "mus_3arc_patterns": {
+        "(I1,I2,I4)": 4,
+        "(I2,I3,I4)": 16
+      },
+      "mus_3arc_sample": [
+        [
+          89,
+          178,
+          267
+        ],
+        [
+          89,
+          179,
+          269
+        ],
+        [
+          90,
+          179,
+          268
+        ],
+        [
+          90,
+          180,
+          270
+        ],
+        [
+          178,
+          219,
+          260
+        ],
+        [
+          178,
+          228,
+          278
+        ]
+      ],
+      "mus_rup_lines": 1550,
+      "mus_pts_sample": [
+        89,
+        90,
+        178,
+        179,
+        180,
+        219,
+        228,
+        230,
+        231,
+        232,
+        233,
+        235
+      ]
+    }
+  ],
+  "concrete_ablations_N64": {
+    "rho=0.85": {
+      "L1_intra_arc_only": {
+        "n_aps": 571,
+        "sat": true
+      },
+      "L2_narrow_holes_merged": {
+        "n_aps": 840,
+        "sat": true
+      },
+      "L3_all_intra_and_2arc_no_3arc": {
+        "n_aps": 840,
+        "sat": true
+      },
+      "L4_full_with_3arc": {
+        "n_aps": 1205,
+        "sat": false,
+        "rup_ok": true
+      }
+    },
+    "rho=0.92": {
+      "L1_intra_arc_only": {
+        "n_aps": 712,
+        "sat": true
+      },
+      "L2_narrow_holes_merged": {
+        "n_aps": 1070,
+        "sat": true
+      },
+      "L3_all_intra_and_2arc_no_3arc": {
+        "n_aps": 1070,
+        "sat": true
+      },
+      "L4_full_with_3arc": {
+        "n_aps": 1350,
+        "sat": false,
+        "rup_ok": true
+      }
+    }
+  },
+  "controls": {
+    "pos_tower": {
+      "sat": false,
+      "n_slopes": 32,
+      "n_pts": 399,
+      "n_anchors": 272,
+      "n_aps": 7923,
+      "n_cross3_aps": 269,
+      "iters": 55
+    },
+    "neg_subthreshold_tower": {
+      "sat": true,
+      "n_slopes": 17,
+      "n_pts": 183,
+      "n_anchors": 110,
+      "n_aps": 1835,
+      "n_cross3_aps": 0,
+      "iters": 30,
+      "iv_witness": [
+        {
+          "iv": 0,
+          "range": [
+            256,
+            288
+          ],
+          "pi": 1,
+          "Q": 3,
+          "E": 7
+        },
+        {
+          "iv": 1,
+          "range": [
+            512,
+            576
+          ],
+          "pi": 1,
+          "Q": 3,
+          "E": 7
+        },
+        {
+          "iv": 2,
+          "range": [
+            1024,
+            1152
+          ],
+          "pi": 1,
+          "Q": 3,
+          "E": 7
+        }
+      ]
+    },
+    "neg_nonband_rho030_symbolic": {
+      "sat": true,
+      "n_slopes": 32,
+      "n_pts": 206,
+      "n_anchors": 0,
+      "n_aps": 2153,
+      "n_cross3_aps": 547,
+      "iters": 179,
+      "iv_witness": [
+        {
+          "iv": 0,
+          "range": [
+            2288,
+            2416
+          ],
+          "pi": 0,
+          "Q": 0,
+          "E": 0
+        },
+        {
+          "iv": 1,
+          "range": [
+            2896,
+            3216
+          ],
+          "pi": 0,
+          "Q": 0,
+          "E": 0
+        },
+        {
+          "iv": 2,
+          "range": [
+            3376,
+            4160
+          ],
+          "pi": 0,
+          "Q": 0,
+          "E": 0
+        }
+      ]
+    },
+    "neg_nonband_rho030_concrete_N64_sat": true
+  },
+  "enhanced_symbolic_pilots": [
+    {
+      "label": "rho=0.85,[N,4N]",
+      "intervals": [
+        [
+          1632,
+          1808
+        ],
+        [
+          1888,
+          2336
+        ],
+        [
+          3664,
+          3904
+        ],
+        [
+          4656,
+          5168
+        ],
+        [
+          5408,
+          6400
+        ]
+      ],
+      "enhanced_symbolic": {
+        "sat": true,
+        "n_slopes": 32,
+        "n_pts": 212,
+        "n_anchors": 38,
+        "n_aps": 960,
+        "n_cross3_aps": 85,
+        "iters": 207,
+        "iv_witness": [
+          {
+            "iv": 0,
+            "range": [
+              1632,
+              1808
+            ],
+            "pi": 0,
+            "Q": 2,
+            "E": 2
+          },
+          {
+            "iv": 1,
+            "range": [
+              1888,
+              2336
+            ],
+            "pi": 0,
+            "Q": 2,
+            "E": 2
+          },
+          {
+            "iv": 2,
+            "range": [
+              3664,
+              3904
+            ],
+            "pi": 1,
+            "Q": 3,
+            "E": 3
+          },
+          {
+            "iv": 3,
+            "range": [
+              4656,
+              5168
+            ],
+            "pi": 0,
+            "Q": 2,
+            "E": 6
+          },
+          {
+            "iv": 4,
+            "range": [
+              5408,
+              6400
+            ],
+            "pi": 0,
+            "Q": 2,
+            "E": 6
+          }
+        ]
+      }
+    },
+    {
+      "label": "rho=0.92,[N,4N]",
+      "intervals": [
+        [
+          1600,
+          1680
+        ],
+        [
+          1760,
+          2160
+        ],
+        [
+          3408,
+          3616
+        ],
+        [
+          4320,
+          4800
+        ],
+        [
+          5024,
+          6208
+        ]
+      ],
+      "enhanced_symbolic": {
+        "sat": true,
+        "n_slopes": 32,
+        "n_pts": 208,
+        "n_anchors": 31,
+        "n_aps": 785,
+        "n_cross3_aps": 223,
+        "iters": 317,
+        "iv_witness": [
+          {
+            "iv": 0,
+            "range": [
+              1600,
+              1680
+            ],
+            "pi": 0,
+            "Q": 2,
+            "E": 6
+          },
+          {
+            "iv": 1,
+            "range": [
+              1760,
+              2160
+            ],
+            "pi": 0,
+            "Q": 2,
+            "E": 2
+          },
+          {
+            "iv": 2,
+            "range": [
+              3408,
+              3616
+            ],
+            "pi": 0,
+            "Q": 0,
+            "E": 0
+          },
+          {
+            "iv": 3,
+            "range": [
+              4320,
+              4800
+            ],
+            "pi": 0,
+            "Q": 0,
+            "E": 0
+          },
+          {
+            "iv": 4,
+            "range": [
+              5024,
+              6208
+            ],
+            "pi": 0,
+            "Q": 0,
+            "E": 0
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_s": 444.08
+}
