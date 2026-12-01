@@ -57,3 +57,8 @@
 
 
 
+
+## 2026-12-01 KST — Round 20 (Claude 재인수): 감사 수정 R36·R41, 균등성 가정판 MP(R46), 순환 들어올리기(R47), 결정적 균등 vs Bohr 수치(R48)
+- 한 일: origin/pm KNOWN_RESULTS(6fe0b12) §F, agy-lopez-audit `AUDIT_ROUND3_CROSS` §2 확인; R36 M_m 공식 정수 정확 재계산(옛 공식 위반 A 24–26·B 37–39 → 고친 공식 0, 너비 w=4) 및 고친 모형 SAT 재실행(e65); R41 상단 O(1) 절단 소속 검사(18/11 → 0, e65); 잔여류판 MP 반례(소수 q>K Bohr 호 들어올리기, 정확 검증) 및 푸리에판 MP_unif 진술·증명 경로 4조각 정리; 순환 들어올리기 보조정리와 q≤199 정확 SAT 표(e67); QR·이차 Weyl·Bern·Kronecker 반원·Bohr 구멍·P5 의 L≤160 정확 r*(e66 rstar), 홀수 Z_m 균형 컷 ABBA 최소값 담금질(e66 zp).
+- 바뀐 등급: R36·R41 감사 수정 반영(결론 불변); R42–R45 를 미감사로 표시; 신규 R46 (PROVED-HUMAN 반례 + OPEN 진술), R47 (PROVED-HUMAN 보조정리 + FINITE), R48 (FINITE/EMPIRICAL). sturm34 는 4번 방으로 넘김.
+- 남은 일: MP_unif 약한 판의 S3/S4(홀수군 ABBA 하한 → 순서 가능 T 의 편향 하한), S1 세기형 제거 보조정리. 보류: 3구역 혼합 유한 배제.
