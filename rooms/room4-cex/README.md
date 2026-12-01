@@ -47,3 +47,10 @@ seam (stronger "no-skip" model). Not equivalent to cex.Model — see results.
 - R45 chart landscape: `python3 code/chart_wh.py shift 128`; `python3 code/chart_wh.py fine 256 A2`; `python3 code/chart_wh2.py`; `python3 code/chart_wh3.py 256 30`; table: `python3 code/chart_wh_table.py 128`
 - R47 clear classes: `KIND=rot8b python3 code/r6_clear.py 9 24 0.03125`
 Outputs append to `data/logs/*.jsonl`.
+
+## 재현 (rounds 7–8)
+- R49 θ class 0: `python3 code/theta_wh.py sat 128 8`; `python3 code/theta_len.py 128 2.5,3,3.5,4`; MUS comparison `python3 code/theta_mus.py`
+- R51 W-H at N = 768: `python3 code/wh_n1024.py 768` (lazy transitivity, `code/lazy_order.py`)
+- R53 Kronecker sweep: `python3 code/kron_sweep.py invphi 0.30 64,128,256`
+- R54 phase mismatch: `RTYPE=D1 python3 code/kron_mismatch.py invphi 0.30 128 4`
+- R55 phase flip: `python3 code/kron_flip.py invphi 0.3 A 64,128,192,256`

@@ -461,6 +461,18 @@ Parameters supported by the data: z0 = 8, z1 = 20, δ = 0.03, w = 0.13, g = 0.36
 Equivalently in x: the window must contain (N, N·2^{δ}) and (2N·2^{−δ}, 2N] in full; the fan offsets are N − z − 1 and
 N − z; the reflector slack z ≥ 8 replaces Lopez's "+8" overshoot.
 
+**Relation to main case2_frontier.md §6 (interval-chain gadget conjecture) — round 7.** Same family (fixed-anchor
+interval-union gadgets in a chart), different regime; neither contains the other.
+* W-H: ONE octave (N, 2N], small holes (width ≤ 0.13, ≤ 2), and the doubling overlap is O(1): the reflector pair at
+  z ≥ 8 sends the bottom of the window onto 2N − z, i.e. the Lopez "+8" boundary is supplied by the slack z. Exact MUS
+  (theta_mus.py, case B): 405 APs, only 4 bridges, all inside octave 0 (bottom → top), doubling depth 2.
+* §6: three intervals I₁, I₂, I₃ across ≈ 2 octaves with LINEAR overlaps |2I₁ ∩ I₂|, |2I₂ ∩ I₃| ≥ γs and wide holes.
+  Exact MUS of main §5's θ pair s ≈ 355 (chart [95,132] ∪ [216,292] ∪ [311,450]): 200 APs, 19 bridges split
+  octave 0 → 1 (8) and 1 → 2 (11), doubling depth 3 — the three-level chain main §5 describes.
+* So W-H is not a special case of §6 (its overlap 2J₁ ∩ J_top has length ≈ z, not γs), and §6 is not a case of W-H
+  (more than one octave, holes ≫ 0.13). KNOWN_RESULTS C′ calls them "the same series", which is right only at the level
+  of "fixed-anchor interval gadget".
+
 ### 3.4 rot8b at every height, conditional on W-H [PROVED-HUMAN modulo W-H; geometry checked h = 9..24]
 Claim: in every block O_h of rot8b, at least two of the four classes r mod 4 have their majority-section holes clear of
 λ ≡ 0 by δ = 1/32. Proof: the block is cut into K = 8 or 9 cells (first and last partial, total log length 1); the
@@ -481,3 +493,73 @@ N ≥ N0, and since an ω-order has {p, p+4} before all large values, X has no v
 The golden rotation plays no role: the argument works for any sequence of cell phases. Exact SAT on the actual
 windows agrees with "UNSAT iff clear" in 52/52 anchor tests (rot8irr q = 4, h = 9, 10; rot8irr and rot8b q = 8,
 h = 11, 12; rot8b q = 4, h = 9–11).
+
+### 3.5 Does W-H reach Lopez's θ class 0 (outside the corner)? — No (round 7) [FINITE]
+θ (main scripts/toptarget.py, exact fractions): eight arcs, period L ≈ 1.5186 (log2 units), class 0 = arcs 0, 2, 4, 6
+of log lengths 0.329, 0.026, 0.117, 0.180 (log density 0.429); the holes (class 1) have widths 0.266, 0.333, 0.228,
+0.040. For a fixed anchor pair the chart set C ∩ (N, 2N] far above it is the phase-shifted class.
+* Geometry (theta_wh.py geom, 64 phases): every octave window (N, 2N] has 2–4 holes; the maximal hole width is ≥ 0.228
+  at every phase (vs W-H's 0.13); the minimal gap is 0.026 or 0.117 (vs 0.36); 0 of 64 phases satisfy the W-H
+  hypotheses.
+* Exact SAT (theta_wh.py sat): octave windows (N, 2N+8] with reflectors 0, 1 first: 0/64 UNSAT at N = 128 and at
+  N = 256. So θ class 0 has NO W-H-type window; per the stop rule, W-H is not pursued for θ further.
+* What does kill (theta_len.py, N = 128, windows (N, cN], 32 phases): c = 2.5: 1/32 UNSAT, c = 3: 9/32, c = 3.5:
+  22/32, c = 4: 27/32 (cf. main §3, windows [N, 4N]). The UNSAT windows at c = 3 have 4–5 holes, widths up to 0.333,
+  gaps down to 0.026, log span ≥ 1.38, and do NOT need bottom clearance (ρ = 0.344 is UNSAT with a hole at λ = 0).
+* Target values for a θ-class-0 version (so a different statement, not a widened W-H): window log length
+  ≥ log2 3 ≈ 1.585 (≈ one θ period, 1.519), up to 5 holes of width ≤ 1/3, gaps ≥ 0.025, no end clearance.
+  Its exact MUS (theta_mus.py, case A; c = 3, ρ = 1/16): 248 APs, 7 bridges all octave 0 → 1, doubling depth 2,
+  span 1.38 octaves — a third regime between W-H (depth 2 inside one octave) and §6 (depth 3).
+
+# Addendum 7 (2026-12-01, PM round 8): structured side — Kronecker/Bohr arcs, phase mismatch, sturm34 in one frame
+
+## 1. Objects
+* Kronecker arc S(α, L, β) = {x ≥ 1 : frac(xα + β) < L}; lattice point P(x) = (x, ⌊xα + β⌋); a reflector set R is
+  collinear iff its lattice points lie on a line (AGY-4 Theorem 1, audited OK: collinear R and L ≤ 1/2 ⇒ SAT forever).
+* Charts of Kronecker sets are Kronecker sets: for a pair (f, g = f + q), i ↦ f + qi sends S(α, L, β) to
+  S(α′, L, β′) with α′ = frac(qα), β′ = frac(fα + β). So every chart question about a Kronecker team is again a
+  question about some S(α′, L, β′) — the family is closed, and the ∀-pair criterion (main Observation 5) runs over
+  all α′ = frac(qα) (including α′ close to rationals with small denominators — K3-Rat5's large-M0 regime; no
+  uniformity in the pair is needed, only one gadget per pair).
+* sturm34 (room 3; AGY common_colourings.col_sturm34_tc): the minority is the Beatty set {round(n(3 + β))},
+  β = (3 − √5)/2, i.e. a Kronecker arc with α = L = 1/(3 + β) ≈ 0.2957 < 1/2; ownership alternates by octave and a
+  rotating hole of width 1/12 is cut. So each team is, octave by octave, either a minority arc (L ≈ 0.296) or a
+  majority arc (1 − L ≈ 0.704 > 1/2), with an octave-dependent phase.
+
+## 2. The two regimes (round-8 data, REPORT §19)
+(a) Stationary phase (team = one S(α, L, β) everywhere): reflectors and windows share the phase. Data: for
+    L ∈ [0.20, 0.49], α ∈ {1/φ, √2 − 1}, 8 phases, 672 adversarial non-collinear triples: every triple with D ≤ 8 is
+    UNSAT by M ≤ 384; one D = 16 triple is undecided at M = 512 (consistent with M0 ≈ (20–50)·D). No critical L:
+    Conjecture K3 looks valid for every L ∈ (0, 1/2] in this regime.
+(b) Rotating / octave-coded phase (sturm34, Theorem-C-type holes, phase-flip colourings): a fixed reflector set
+    lives at one phase, a window far above at another, so the relevant object is the mismatch problem
+    MIS(α, L, R, δ; M): reflectors from S(α, L, 0), window S(α, L, δ) ∩ (M, 4M]. Data (1/φ, D = 1 triple, M = 128):
+    all 32 δ UNSAT at L = 0.45; SAT band around δ ≈ 1/2 of 2/32 (L = 0.40), 10/32 (0.35), 12/32 (0.30), 16/32 (0.25);
+    at L = 0.30 the band shrinks 12 → 10 → 8 for M = 128, 256, 512. One-octave windows (M, 2M] are SAT for every δ at
+    M = 128, for L = 0.30, 0.45 and also for the majority arc 0.704 (sturm34's) with the first pair.
+
+## 3. The kill route for rotating families (R26-type), stated as two lemmas to prove
+Lemma A (mismatch gadget, CONJECTURE). For irrational α, L ∈ (0, 1/2] and a non-collinear reflector triple R there
+are an interval J ⊂ [0, 1) of positive length (containing δ = 0 by K3) and M1 such that MIS(α, L, R, δ; M) is UNSAT
+for all δ ∈ J and all M ≥ M1. (Data: J ⊇ [0, 0.34] ∪ [0.62, 1) at L = 0.30 for M = 128–512; J = [0, 1) at L = 0.45,
+M = 128.)
+Lemma B (visiting, elementary). If the window phases δ_t seen from R (t = octave index of the window) are
+equidistributed mod 1 (e.g. δ_t = frac(tγ + c) with γ irrational — the rotating holes of Theorem C / sturm34 give
+this), then δ_t ∈ J for infinitely many t.
+Proposition (conditional). Lemma A with windows that stay inside one phase region + Lemma B ⇒ the rotating family is
+not permutable. Gap: in octave-coded families the phase changes at every octave boundary, while Lemma A needs windows
+of ≈ two octaves (one octave is SAT in all data). So the needed form is a SEAM version: window (M, 4M] whose two
+octaves carry phases δ_t, δ_{t+1} = δ_t + γ. That is exactly AGY-4's seam problem (Theorem 3 / Conjecture SB); the
+phase-flip test (§19.3: L = 0.30, δ alternating 0, 1/2) shows UNSAT at M = 192, 224, 320, 384 for the triple (1, 2, 5)
+but SAT at M = 256 — so seam windows are decided by where the seam sits, and Lemma A must be stated for the
+two-phase window with the seam position as a parameter.
+For sturm34 the majority octaves (L ≈ 0.704 > 1/2) are killed in two-octave windows by Corollary 1b-type winding
+defects already with two anchors; the minority octaves need Lemma A at L ≈ 0.296 (the shrinking-band regime).
+
+## 4. Where L_c sits
+* Stationary: no L_c in (0, 1/2] (all evidence UNSAT for non-collinear R).
+* Mismatch, (M, 4M], M = 128: all-phase lock for L ≥ L_c with 0.40 < L_c ≤ 0.45; below it a SAT band around δ = 1/2
+  that narrows with M (L = 0.30: 12 → 10 → 8 of 32). Whether L_c(M) → 0 as M → ∞ is open; the band's centre at
+  δ ≈ 1/2 is the "half-shift" of AGY-4's Theorem 3 in Kronecker form.
+* No survivor: no (α, L ≤ 0.45, phase law) found in which every finite reflector set stays SAT at every height
+  (stop criterion not triggered).

@@ -1,0 +1,124 @@
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 64, "n": 60, "result": "SAT", "secs": 0.15}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 96, "n": 87, "result": "SAT", "secs": 0.35}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5], "Rtype": "pair", "M": 64, "n": 96, "result": "UNSAT", "secs": 0.52}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6], "Rtype": "pair", "M": 64, "n": 93, "result": "SAT", "secs": 0.58}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 64, "n": 99, "result": "UNSAT", "secs": 0.67}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 128, "n": 115, "result": "SAT", "secs": 0.82}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6], "Rtype": "pair", "M": 96, "n": 143, "result": "UNSAT", "secs": 1.56}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 96, "n": 145, "result": "UNSAT", "secs": 1.57}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5], "Rtype": "pair", "M": 96, "n": 145, "result": "UNSAT", "secs": 1.74}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 128, "n": 193, "result": "UNSAT", "secs": 3.73}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 192, "n": 173, "result": "SAT", "secs": 4.9}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6], "Rtype": "pair", "M": 128, "n": 191, "result": "UNSAT", "secs": 4.15}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5], "Rtype": "pair", "M": 128, "n": 192, "result": "UNSAT", "secs": 4.59}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 192, "n": 288, "result": "UNSAT", "secs": 14.27}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5], "Rtype": "pair", "M": 192, "n": 287, "result": "UNSAT", "secs": 14.18}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6], "Rtype": "pair", "M": 192, "n": 288, "result": "UNSAT", "secs": 15.19}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6], "Rtype": "pair", "M": 256, "n": 383, "result": "UNSAT", "secs": 8.6}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6, 8], "Rtype": "first3", "M": 64, "n": 93, "result": "UNSAT", "secs": 0.41}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6, 8], "Rtype": "first3", "M": 96, "n": 143, "result": "UNSAT", "secs": 1.46}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6, 8], "Rtype": "first3", "M": 128, "n": 191, "result": "UNSAT", "secs": 3.97}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 256, "n": 231, "result": "SAT", "secs": 36.32}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "Rtype": "first3", "M": 64, "n": 60, "result": "SAT", "secs": 0.13}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "Rtype": "first3", "M": 96, "n": 87, "result": "SAT", "secs": 0.37}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "Rtype": "first3", "M": 128, "n": 115, "result": "SAT", "secs": 0.93}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "Rtype": "first3", "M": 192, "n": 173, "result": "UNSAT", "secs": 3.39}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2], "Rtype": "pair", "M": 256, "n": 385, "result": "UNSAT", "secs": 27.24}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2, 3], "Rtype": "first3", "M": 64, "n": 99, "result": "UNSAT", "secs": 0.44}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2, 3], "Rtype": "first3", "M": 96, "n": 145, "result": "UNSAT", "secs": 1.49}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6, 8], "Rtype": "first3", "M": 192, "n": 288, "result": "UNSAT", "secs": 14.06}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2, 3], "Rtype": "first3", "M": 128, "n": 193, "result": "UNSAT", "secs": 3.48}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [4, 6, 8], "Rtype": "first3", "M": 256, "n": 383, "result": "UNSAT", "secs": 4.5}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [22, 33, 46], "Rtype": "rand0", "M": 64, "n": 93, "result": "UNSAT", "secs": 0.39}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [22, 33, 46], "Rtype": "rand0", "M": 96, "n": 143, "result": "UNSAT", "secs": 1.61}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [22, 33, 46], "Rtype": "rand0", "M": 128, "n": 191, "result": "UNSAT", "secs": 3.4}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "Rtype": "first3", "M": 256, "n": 231, "result": "SAT", "secs": 17.24}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [11, 18, 31], "Rtype": "rand0", "M": 64, "n": 60, "result": "SAT", "secs": 0.16}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [11, 18, 31], "Rtype": "rand0", "M": 96, "n": 87, "result": "SAT", "secs": 0.4}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [11, 18, 31], "Rtype": "rand0", "M": 128, "n": 115, "result": "SAT", "secs": 0.87}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2, 3], "Rtype": "first3", "M": 192, "n": 288, "result": "UNSAT", "secs": 13.84}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [11, 18, 31], "Rtype": "rand0", "M": 192, "n": 173, "result": "UNSAT", "secs": 3.85}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [22, 33, 46], "Rtype": "rand0", "M": 192, "n": 288, "result": "UNSAT", "secs": 14.08}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [1, 2, 3], "Rtype": "first3", "M": 256, "n": 385, "result": "UNSAT", "secs": 10.13}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 55, 58], "Rtype": "rand0", "M": 64, "n": 99, "result": "UNSAT", "secs": 0.47}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [22, 33, 46], "Rtype": "rand0", "M": 256, "n": 383, "result": "UNSAT", "secs": 3.44}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 47, 57], "Rtype": "rand1", "M": 64, "n": 93, "result": "UNSAT", "secs": 0.38}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [11, 18, 31], "Rtype": "rand0", "M": 256, "n": 231, "result": "SAT", "secs": 8.84}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 51], "Rtype": "rand1", "M": 64, "n": 60, "result": "SAT", "secs": 0.1}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 55, 58], "Rtype": "rand0", "M": 96, "n": 145, "result": "UNSAT", "secs": 1.61}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 51], "Rtype": "rand1", "M": 96, "n": 87, "result": "SAT", "secs": 0.31}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 47, 57], "Rtype": "rand1", "M": 96, "n": 143, "result": "UNSAT", "secs": 1.55}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 51], "Rtype": "rand1", "M": 128, "n": 115, "result": "SAT", "secs": 1.04}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 55, 58], "Rtype": "rand0", "M": 128, "n": 193, "result": "UNSAT", "secs": 3.64}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 47, 57], "Rtype": "rand1", "M": 128, "n": 191, "result": "UNSAT", "secs": 3.49}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 51], "Rtype": "rand1", "M": 192, "n": 173, "result": "UNSAT", "secs": 2.82}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 55, 58], "Rtype": "rand0", "M": 192, "n": 288, "result": "UNSAT", "secs": 13.41}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 47, 57], "Rtype": "rand1", "M": 192, "n": 288, "result": "UNSAT", "secs": 13.4}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 47, 57], "Rtype": "rand1", "M": 256, "n": 383, "result": "UNSAT", "secs": 3.26}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [19, 21, 27], "Rtype": "rand2", "M": 64, "n": 93, "result": "UNSAT", "secs": 0.36}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [19, 21, 27], "Rtype": "rand2", "M": 96, "n": 143, "result": "UNSAT", "secs": 1.54}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [19, 21, 27], "Rtype": "rand2", "M": 128, "n": 191, "result": "UNSAT", "secs": 3.57}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 55, 58], "Rtype": "rand0", "M": 256, "n": 385, "result": "UNSAT", "secs": 9.71}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 56], "Rtype": "rand1", "M": 64, "n": 99, "result": "UNSAT", "secs": 0.46}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 56], "Rtype": "rand1", "M": 96, "n": 145, "result": "UNSAT", "secs": 1.48}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 56], "Rtype": "rand1", "M": 128, "n": 193, "result": "UNSAT", "secs": 3.64}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [19, 21, 27], "Rtype": "rand2", "M": 192, "n": 288, "result": "UNSAT", "secs": 13.55}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 51], "Rtype": "rand1", "M": 256, "n": 231, "result": "UNSAT", "secs": 38.65}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [9, 18, 26], "Rtype": "rand2", "M": 64, "n": 60, "result": "SAT", "secs": 0.11}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [19, 21, 27], "Rtype": "rand2", "M": 256, "n": 383, "result": "UNSAT", "secs": 3.53}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [9, 18, 26], "Rtype": "rand2", "M": 96, "n": 87, "result": "SAT", "secs": 0.32}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 39, 41], "Rtype": "rand3", "M": 64, "n": 93, "result": "UNSAT", "secs": 0.37}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [9, 18, 26], "Rtype": "rand2", "M": 128, "n": 115, "result": "SAT", "secs": 0.93}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 39, 41], "Rtype": "rand3", "M": 96, "n": 143, "result": "UNSAT", "secs": 1.46}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 56], "Rtype": "rand1", "M": 192, "n": 288, "result": "UNSAT", "secs": 13.32}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [9, 18, 26], "Rtype": "rand2", "M": 192, "n": 173, "result": "UNSAT", "secs": 2.86}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 39, 41], "Rtype": "rand3", "M": 128, "n": 191, "result": "UNSAT", "secs": 3.46}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 56], "Rtype": "rand1", "M": 256, "n": 385, "result": "UNSAT", "secs": 9.03}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 9, 31], "Rtype": "rand2", "M": 64, "n": 99, "result": "UNSAT", "secs": 0.53}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 9, 31], "Rtype": "rand2", "M": 96, "n": 145, "result": "UNSAT", "secs": 1.57}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [9, 18, 26], "Rtype": "rand2", "M": 256, "n": 231, "result": "SAT", "secs": 10.86}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 31], "Rtype": "rand3", "M": 64, "n": 60, "result": "SAT", "secs": 0.1}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 31], "Rtype": "rand3", "M": 96, "n": 87, "result": "SAT", "secs": 0.3}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 31], "Rtype": "rand3", "M": 128, "n": 115, "result": "SAT", "secs": 1.07}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 9, 31], "Rtype": "rand2", "M": 128, "n": 193, "result": "UNSAT", "secs": 3.83}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 39, 41], "Rtype": "rand3", "M": 192, "n": 288, "result": "UNSAT", "secs": 13.21}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 31], "Rtype": "rand3", "M": 192, "n": 173, "result": "UNSAT", "secs": 5.28}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "B", "R": [10, 39, 41], "Rtype": "rand3", "M": 256, "n": 383, "result": "UNSAT", "secs": 6.98}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.3, "team": "A", "R": [2, 26, 31], "Rtype": "rand3", "M": 256, "n": 231, "result": "SAT", "secs": 6.43}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 9, 31], "Rtype": "rand2", "M": 192, "n": 288, "result": "UNSAT", "secs": 11.55}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [7, 9, 31], "Rtype": "rand2", "M": 256, "n": 385, "result": "UNSAT", "secs": 3.15}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 16], "Rtype": "rand3", "M": 64, "n": 99, "result": "UNSAT", "secs": 0.23}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 16], "Rtype": "rand3", "M": 96, "n": 145, "result": "UNSAT", "secs": 0.7}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 16], "Rtype": "rand3", "M": 128, "n": 193, "result": "UNSAT", "secs": 1.72}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 16], "Rtype": "rand3", "M": 192, "n": 288, "result": "UNSAT", "secs": 6.55}
+{"exp": "kron_flip", "alpha": "invphi", "L": 0.5, "team": "A", "R": [3, 7, 16], "Rtype": "rand3", "M": 256, "n": 385, "result": "UNSAT", "secs": 5.4}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5], "Rtype": "pair", "M": 256, "n": 383, "result": "UNSAT", "secs": 168.69}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5, 6], "Rtype": "first3", "M": 64, "n": 96, "result": "UNSAT", "secs": 0.19}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5, 6], "Rtype": "first3", "M": 96, "n": 145, "result": "UNSAT", "secs": 0.76}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5, 6], "Rtype": "first3", "M": 128, "n": 192, "result": "UNSAT", "secs": 1.74}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5, 6], "Rtype": "first3", "M": 192, "n": 287, "result": "UNSAT", "secs": 6.62}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [4, 5, 6], "Rtype": "first3", "M": 256, "n": 383, "result": "UNSAT", "secs": 11.89}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [17, 25, 40], "Rtype": "rand0", "M": 64, "n": 96, "result": "UNSAT", "secs": 0.19}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [17, 25, 40], "Rtype": "rand0", "M": 96, "n": 145, "result": "UNSAT", "secs": 0.74}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [17, 25, 40], "Rtype": "rand0", "M": 128, "n": 192, "result": "UNSAT", "secs": 1.73}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [17, 25, 40], "Rtype": "rand0", "M": 192, "n": 287, "result": "UNSAT", "secs": 6.79}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [17, 25, 40], "Rtype": "rand0", "M": 256, "n": 383, "result": "UNSAT", "secs": 4.04}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 29, 38], "Rtype": "rand1", "M": 64, "n": 96, "result": "UNSAT", "secs": 0.22}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 29, 38], "Rtype": "rand1", "M": 96, "n": 145, "result": "UNSAT", "secs": 0.77}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 29, 38], "Rtype": "rand1", "M": 128, "n": 192, "result": "UNSAT", "secs": 1.81}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 29, 38], "Rtype": "rand1", "M": 192, "n": 287, "result": "UNSAT", "secs": 6.79}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 29, 38], "Rtype": "rand1", "M": 256, "n": 383, "result": "UNSAT", "secs": 5.05}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [14, 20, 22], "Rtype": "rand2", "M": 64, "n": 96, "result": "UNSAT", "secs": 0.21}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [14, 20, 22], "Rtype": "rand2", "M": 96, "n": 145, "result": "UNSAT", "secs": 0.81}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [14, 20, 22], "Rtype": "rand2", "M": 128, "n": 192, "result": "UNSAT", "secs": 1.63}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [14, 20, 22], "Rtype": "rand2", "M": 192, "n": 287, "result": "UNSAT", "secs": 6.27}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [14, 20, 22], "Rtype": "rand2", "M": 256, "n": 383, "result": "UNSAT", "secs": 1.25}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 25, 30], "Rtype": "rand3", "M": 64, "n": 96, "result": "UNSAT", "secs": 0.19}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 25, 30], "Rtype": "rand3", "M": 96, "n": 145, "result": "UNSAT", "secs": 0.72}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 25, 30], "Rtype": "rand3", "M": 128, "n": 192, "result": "UNSAT", "secs": 1.77}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 25, 30], "Rtype": "rand3", "M": 192, "n": 287, "result": "UNSAT", "secs": 6.36}
+{"exp": "kron_flip", "alpha": "sqrt2m1", "L": 0.5, "team": "A", "R": [8, 25, 30], "Rtype": "rand3", "M": 256, "n": 383, "result": "UNSAT", "secs": 4.22}
+{"exp": "kron_flip_ext", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "M": 160, "n": 145, "result": "UNSAT", "secs": 1.5}
+{"exp": "kron_flip_ext", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "M": 224, "n": 202, "result": "UNSAT", "secs": 5.5}
+{"exp": "kron_flip_ext", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "M": 320, "n": 289, "result": "UNSAT", "secs": 11.0}
+{"exp": "kron_flip_ext", "alpha": "invphi", "L": 0.3, "team": "A", "R": [1, 2, 5], "M": 384, "n": 346, "result": "UNSAT", "secs": 43.7}

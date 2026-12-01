@@ -1,0 +1,10 @@
+{"exp": "wh_n1024", "N": 768, "case": 1, "z": 8, "holes": [[0.05, 0.13], [0.55, 0.13]], "n": 587, "result": "UNSAT", "rounds": 141, "trans_clauses": 3194111, "secs": 168.5}
+{"exp": "wh_n1024", "N": 768, "case": 2, "z": 20, "holes": [[0.05, 0.13], [0.55, 0.13]], "n": 587, "result": "UNSAT", "rounds": 64, "trans_clauses": 1537846, "secs": 44.9}
+{"exp": "wh_n1024", "N": 768, "case": 3, "z": 8, "holes": [[0.03, 0.13], [0.52, 0.13]], "n": 590, "result": "UNSAT", "rounds": 126, "trans_clauses": 2856662, "secs": 154.2}
+{"exp": "wh_n1024", "N": 768, "case": 4, "z": 8, "holes": [[0.2, 0.13], [0.69, 0.13]], "n": 569, "result": "UNSAT", "rounds": 116, "trans_clauses": 2567574, "secs": 77.9}
+{"exp": "wh_n1024", "N": 768, "case": 5, "z": 8, "holes": [[0.3, 0.13], [0.84, 0.13]], "n": 549, "result": "UNSAT", "rounds": 84, "trans_clauses": 1952645, "secs": 47.9}
+{"exp": "wh_n1024", "N": 768, "case": 6, "z": 8, "holes": [[0.45, 0.13]], "n": 669, "result": "UNSAT", "rounds": 105, "trans_clauses": 2586296, "secs": 70.4}
+{"exp": "wh_n1024", "N": 768, "case": 7, "z": 8, "holes": [[0.0, 0.13], [0.55, 0.13]], "n": 589, "result": "SAT", "rounds": 72, "trans_clauses": 1465180, "secs": 24.1}
+{"exp": "wh_n1024", "N": 768, "case": 8, "z": 20, "holes": [[0.3, 0.13], [0.84, 0.13]], "n": 549, "result": "UNSAT", "rounds": 62, "trans_clauses": 1481389, "secs": 66.0}
+{"exp": "wh_n1024", "N": 1024, "case": 1, "z": 8, "holes": [[0.05, 0.13], [0.55, 0.13]], "n": 783, "result": "UNSAT", "rounds": 159, "trans_clauses": 3719542, "secs": 355.5}
+{"exp": "wh_n1024", "N": 1024, "case": 2, "z": 20, "holes": [[0.05, 0.13], [0.55, 0.13]], "n": 783, "result": "UNSAT", "rounds": 169, "trans_clauses": 4400850, "secs": 447.4}

@@ -1,11 +1,17 @@
 # room4-cex STATUS
-- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-11-30 KST (PM 6회차) / 기준 main 커밋: fc6c74f
+- 방/세션: 4번 방 (GAP-AFFORD′ #4 증거 색칠) / 갱신: 2026-12-01 KST (PM 8회차; 7회차 미커밋분 포함) / 기준 main 커밋: fc6c74f
 
 ## 1. 한 줄 요약
-이번 라운드의 결론은 다음과 같다.
-- h=12에서 UNSAT이 없던 것은 같은 종류 창의 SAT 전환이 아니라 도구의 인공물이다. Π ⊆ [1,64]에서는 q가 커질수록 차트 반사점이 4 이하로 줄어든다. 앵커를 z ≥ 8로 고정하면 h=12에서도 UNSAT이 돌아온다.
-- 차트 수준 W-H 지형에서 UNSAT을 정하는 것은 반사점 수가 아니라 **구멍 위치**다. 구멍이 λ≡0(창 바닥·2N 위 초과분)에 닿으면 SAT이고, 반사점 위치 z가 창 길이 z를 대신한다(Lopez 경계 T ≥ 2N − z + c, c ≤ 8). 구멍끼리 간격 ≥ 0.36이라는 조건과 함께 후보 진술 W-H(8, 20, 0.03, 0.13, 0.36)를 ThFG 형태로 정리했다(무작위 42/42 UNSAT).
-- rot8irr에서 t=14에 예외 1개짜리 클래스 구간이 생기는 결함을 찾았다(Cor. 3 범위 가능). 이를 고친 rot8b(축 준수, Cor. 3 밖)에 대해 **W-H ⇒ rot8b 무효(모든 위상, 두 팀)**를 칸 개수 세기 + 비둘기집으로 증명했다.
+- 7회차(사용량 제한으로 중단, 이번에 함께 커밋):
+  - rot8b는 SPLIT **모서리 안** 후보이고, W-H는 main §6 구간 사슬과 같은 계열이지만 다른 체제다.
+  - θ 클래스 0(**모서리 밖**)에는 W-H형 창이 없다(옥타브 창 0/64 UNSAT). 죽이려면 로그 길이 ≥ log2 3 창이 필요하다.
+  - W-H 경계는 N=768에서 7/7 UNSAT(대조 SAT), N=1024에서 2/2 UNSAT이다.
+- 8회차(구조 쪽: 크로네커·Bohr·Sturmian):
+  - AGY-4의 B3·K3 D=1·K3-Rat5·1b를 독립 인코더로 재현했다.
+  - 고정 위상 크로네커 S(α, L, β)는 L = 0.20~0.49에서 비공선 3-반사점이 결국 모두 UNSAT이다(임계 L_c 없음).
+  - 반사점과 창의 위상이 어긋나면 L_c(M=128) ∈ (0.40, 0.45]이다. 그 아래 δ ≈ 1/2 둘레의 SAT 띠는 M과 함께 좁아진다(L=0.30: 12 → 10 → 8 / 32).
+  - sturm34와 회전 위상 족은 "위상 어긋남 가젯(Lemma A) + 고른 분포 방문(Lemma B)" 틀로 묶이고, 빈틈은 이음매 판 Lemma A다.
+  - **생존 후보 없음.**
 
 ## 2. 결과 표
 경로는 `rooms/room4-cex/` 기준. 재현 명령은 `rooms/room4-cex/`에서 `python3 code/...`로 실행한다. 스크립트는 자기 위치 기준 경로를 쓴다(데이터는 `../data/`, 없으면 스크립트 폴더). 필요 패키지는 python-sat. 기호는 §3.
@@ -53,7 +59,16 @@
 | R44 | rot8irr 결함: 클래스가 한 칸 경계에서 두 번 내려갈 수 있어 t=14에서 다수팀이 mod 8 클래스 구간을 예외 1개로 가짐(무한히 자주면 main Cor. 3 범위). 교체 족 rot8b(칸 경계마다 정확히 한 번 감소): [1,2^17]에서 축 (a)~(d)·m=3,5,6,7 ASPLIT 성립, 블록당 간격 3 정확히 8개, 클래스 구간 최소 예외 수 14, 29, 59, …, 116824(h=9…22)로 Cor. 3 밖. R40·R41(t ≤ 13, 예외 ≥ 14)은 유한 결과로 유효. | FINITE (기계 점검) | REPORT.md §17.1; lemma_drafts.md Addendum 6 §3.0; data/logs/r6_cor3check.jsonl; code/r6_cor3check.py | `python3 code/r6_cor3check.py rot8b 9 16` |
 | R45 | W-H 유한 지형(차트, 정확 SAT): (i) 구멍 없을 때 (z,z+1) 쌍은 T ≥ 2N − z + c(N−z), c ∈ {5,6,7}(N=128, z=0..12)에서 UNSAT. (ii) N=256에서 \|R\|=2와 4의 32위상 지형 동일, 짝수 차 {0,2}는 늘 SAT. (iii) 구멍 1개(1/8, 1/4)·2개(1/8, 1/2 간격): SAT ⟺ 어떤 구멍이 λ≡0에 닿음. 바닥 값 N+1 또는 N+2 하나만 빠져도 SAT. (iv) 무작위 3구멍 21/24 UNSAT(실패는 합친 폭 > 1/4 또는 위쪽 여유 0.07). (v) 실제 rot8irr 구멍의 차트 이전 23/24 일치. (vi) 후보 W-H 가정을 만족하는 무작위 42/42 UNSAT(N=256, 512). | FINITE-UNSAT / SAT (각 사례) | REPORT.md §17.2; lemma_drafts.md Addendum 6 §3.2; data/logs/chart_wh.jsonl, chart_wh2.out, chart_wh3_*.out; code/chart_wh.py, chart_wh2.py, chart_wh3.py, chart_transfer.py, chart_wh_table.py | `python3 code/chart_wh.py shift 128`; `python3 code/chart_wh3.py 256 30` |
 | R46 | Conjecture W-H(z0,z1,δ,w,g) 후보 진술(R42 대체): N ≥ N0, 반사점 쌍 (z,z+1), z0 ≤ z ≤ z1, ThFG(N−z−1, N−z; L=N)(창 (N,2N])에서 a-구간 [N(2^{α_i}−1), N(2^{α_i+w_i}−1)) 최대 2개(w_i ≤ w, α_1 ≥ δ, α_2 ≥ α_1+w_1+g, α_k+w_k ≤ 1−δ)를 빼면 3-AP 없는 순서 없음. 자료가 지지하는 값: (8, 20, 0.03, 0.13, 0.36), N0=256. | CONJECTURE (유한 근거 R45) | lemma_drafts.md Addendum 6 §3.3 | — |
-| R47 | **Theorem (W-H 조건부): rot8b는 무효 쌍이다(두 팀, 회전 위상 수열 무관).** 블록마다 다수팀 구멍이 λ≡0을 δ=1/32만큼 비켜 가는 클래스(mod 4)가 ≥ 2개(칸 K=8 또는 9, 클래스가 칸마다 1씩 감소, 양 끝 부분 칸이 동시에 δ보다 짧을 수 없음). 비둘기집으로 한 클래스가 무한히 자주 깨끗하고, z ∈ [8,20]인 앵커 쌍이 두 팀 네 클래스 모두에 존재하므로 W-H(8,20,0.03,0.13,0.36) 적용. 기계 확인 h=9~24(깨끗한 클래스 ≥ 2, 구멍 ≤ 2개, 폭 ≤ 0.13, 간격 ≥ 0.371, 여유 ≥ 0.034). 실제 창 정확 SAT 52/52가 "깨끗 ⟺ UNSAT"과 일치. | PROVED-HUMAN (W-H 조건부) + FINITE 확인 | lemma_drafts.md Addendum 6 §3.4; REPORT.md §17.3; data/logs/r6_clear_rot8b_9_24_0.03125.json, r6_anchor.jsonl; code/r6_clear.py | `KIND=rot8b python3 code/r6_clear.py 9 24 0.03125`; `python3 code/r6_anchor.py rot8b 4 9 11` |
+| R47 | (2번 방 감사 보완 반영: r ∈ {1,2,3} 클래스의 차트 상은 [N, 2N−1], N′ = 2^{h−2}−1, h ≥ 10에서 적용) **Theorem (W-H 조건부): rot8b는 무효 쌍이다(두 팀, 회전 위상 수열 무관).** 블록마다 다수팀 구멍이 λ≡0을 δ=1/32만큼 비켜 가는 클래스(mod 4)가 ≥ 2개(칸 K=8 또는 9, 클래스가 칸마다 1씩 감소, 양 끝 부분 칸이 동시에 δ보다 짧을 수 없음). 비둘기집으로 한 클래스가 무한히 자주 깨끗하고, z ∈ [8,20]인 앵커 쌍이 두 팀 네 클래스 모두에 존재하므로 W-H(8,20,0.03,0.13,0.36) 적용. 기계 확인 h=9~24(깨끗한 클래스 ≥ 2, 구멍 ≤ 2개, 폭 ≤ 0.13, 간격 ≥ 0.371, 여유 ≥ 0.034). 실제 창 정확 SAT 52/52가 "깨끗 ⟺ UNSAT"과 일치. | PROVED-HUMAN (W-H 조건부) + FINITE 확인 | lemma_drafts.md Addendum 6 §3.4; REPORT.md §17.3; data/logs/r6_clear_rot8b_9_24_0.03125.json, r6_anchor.jsonl; code/r6_clear.py | `KIND=rot8b python3 code/r6_clear.py 9 24 0.03125`; `python3 code/r6_anchor.py rot8b 4 9 11` |
+| R48 | 모서리 표기(pm KNOWN_RESULTS §A′): rot8irr·rot8b와 R39~R47은 SPLIT **모서리 안** 결과. W-H와 main §6 구간 사슬의 관계: 같은 계열(고정 앵커 구간 가젯), 다른 체제. W-H는 한 옥타브, 배가 겹침 O(1), 정확 MUS 다리 4개 깊이 2. §6은 2옥타브, 선형 겹침, main §5 θ s≈355 MUS 다리 19개 깊이 3. 서로 특수 경우 아님. | FINITE (MUS 비교) + 논리 | lemma_drafts.md Addendum 6 §3.3 끝; REPORT.md §18.1; code/theta_mus.py; data/logs/theta_mus.jsonl | `python3 code/theta_mus.py` |
+| R49 | θ 클래스 0(**모서리 밖**, main scripts/toptarget.py 정의 그대로)에는 W-H형 창이 없다: 옥타브 창 구멍 폭 최댓값이 모든 위상에서 ≥ 0.228, W-H 가정 만족 위상 0/64, 정확 SAT (N,2N+8] 반사점 0·1 먼저 N=128·256에서 0/64 UNSAT. 죽이는 창은 (N,cN] c=2.5: 1/32, 3: 9/32, 3.5: 22/32, 4: 27/32 UNSAT(N=128). 목표값: 창 로그 길이 ≥ log2 3, 구멍 ≤ 5, 폭 ≤ 1/3, 간격 ≥ 0.025, 끝 여유 불필요. 정확 MUS는 다리 7개 옥타브 0→1, 깊이 2(제3의 체제). 중단 기준에 따라 θ에 대한 W-H 추적 중단. | FINITE-UNSAT / SAT | lemma_drafts.md Addendum 6 §3.5; REPORT.md §18.2; code/theta_wh.py, theta_len.py; data/logs/theta_geom.json, theta_wh.jsonl, theta_len.jsonl | `python3 code/theta_wh.py sat 128 8`; `python3 code/theta_len.py 128 3` |
+| R50 | 게으른 전이성 정확 판정기(lazy_order.py, 3-순환 CEGAR, 건전·완전): N=256 네 사례에서 즉시 인코딩과 일치. | FINITE (도구 검증) | code/lazy_order.py; REPORT.md §18.3 | — |
+| R51 | W-H(8,20,0.03,0.13,0.36) 경계 보강: N=768 사전 등록 8사례(가정 만족 7, 바닥 여유 위반 대조 1) → 7/7 UNSAT, 대조 SAT(각 25~170초). N=1024는 사례 1·2(z=8, z=20) UNSAT, 나머지 6사례는 7회차 중단으로 미실행. 반례 없음 → 매개변수 유지. | FINITE-UNSAT / SAT | REPORT.md §18.3; code/wh_n1024.py; data/logs/wh_n1024.jsonl | `python3 code/wh_n1024.py 768` |
+| R52 | AGY-4 결과 독립 재현(이 방 인코더, kron_common.py): B3 표 4/4 일치(\|P\|=97/96 포함), K3 D=1 삼중쌍 3족 × M=64·128 6/6 UNSAT, K3-Rat5(S(1/5), R={1,2,5}, [6,X]) X=100·200·300 SAT, 따름정리 1b 첫 쌍 M=128(L 0.45·0.49 SAT, 0.55·0.60 UNSAT). AGY 스크립트 exp12b 재실행도 보고서 표 2와 일치. | FINITE (재현) | REPORT.md §19.0; code/kron_common.py | — |
+| R53 | 고정 위상 크로네커 S(α,L,β), α ∈ {1/φ, √2−1}, L ∈ [0.20, 0.49], β = k/8, 사전 등록 비공선 삼중쌍 7개씩(672개), 창 (M,4M]: D ≤ 8 삼중쌍은 모두 M ≤ 384에서 UNSAT. D=16 하나 (6,32,50)(√2−1, L=0.49, β=0.75)는 M=384·512에서 SAT(지시 상한, 미판정). 임계 L_c 없음. | FINITE-UNSAT / SAT | REPORT.md §19.1; code/kron_sweep.py; data/logs/kron_sweep.jsonl, kron_*.out | `python3 code/kron_sweep.py invphi 0.30 64,128,256` |
+| R54 | 위상 어긋남(반사점 위상 0, 창 위상 δ = k/32): 한 옥타브 창 (M,2M]은 M=128에서 L=0.30·0.45, 첫 쌍·D=1 삼중쌍 모두 32/32 SAT. (M,4M], D=1 삼중쌍, M=128: SAT 위상 수 L=0.45: 0, 0.40: 2, 0.35: 10, 0.30: 12, 0.25: 16 (모두 δ≈1/2 둘레 띠). L=0.30은 M=128·256·512에서 12 → 10 → 8. 첫 쌍(공선)도 L=0.45에서 δ ∈ [0.375, 0.72] UNSAT. → L_c(M=128) ∈ (0.40, 0.45]. | FINITE-UNSAT / SAT | REPORT.md §19.2; code/kron_mismatch.py; data/logs/kron_mismatch.jsonl, kmis_*.out | `RTYPE=D1 python3 code/kron_mismatch.py invphi 0.30 128 4` |
+| R55 | 위상 뒤집기 색칠(짝수 옥타브 위상 0, 홀수 1/2): L=1/2(두 팀 폭 1/2)은 1/φ·√2−1 모두 첫 쌍부터 M=64에서 UNSAT. L=0.30 A팀: 첫 쌍 M=64~256 SAT. 삼중쌍 5개는 M=64·96·128 SAT, 192 UNSAT(4개는 256에서 다시 SAT). (1,2,5)는 M=160·224·320·384 UNSAT(448·512는 시간 초과로 중단). | FINITE-UNSAT / SAT | REPORT.md §19.3; code/kron_flip.py; data/logs/kron_flip.jsonl | `python3 code/kron_flip.py invphi 0.3 A 64,128,192,256` |
+| R56 | 구조 쪽 틀(sturm34 포함): 크로네커 집합의 차트는 크로네커 집합(α′=frac(qα), β′=frac(fα+β)). sturm34 소수 = α = L ≈ 0.2957인 크로네커 호이고 소유는 옥타브 교대. 회전 위상 족 사멸 = Lemma A(위상 어긋남 가젯: 양의 길이 J, 큰 M마다 UNSAT; 추측) + Lemma B(고른 분포 방문; 초등). 빈틈: 2옥타브 창이 위상 이음매를 넘으므로 이음매 위치를 매개변수로 둔 Lemma A가 필요(= AGY-4 정리 3 / Conjecture SB 문제). 생존 후보 없음. | CONJECTURE (틀) + 초등 보조정리 | lemma_drafts.md Addendum 7 | — |
 | R18 | 다수팀도 창마다 Θ(M) 지불 | RETRACTED | REPORT.md §2.1 | `python3 code/majority.py 16 3 1 --asplit 4` |
 | R19 | 블록 2 비둘기집(Adv_B(1)+D_B(2) > \|B∩B2\|)으로 5블록 충돌 폐쇄 | RETRACTED | REPORT.md §3.2 | — |
 | R20 | COVER-2(다수 블록 전원 역할) | RETRACTED | REPORT.md §4.1 | — |
@@ -117,19 +132,20 @@
 없음. M=16 앵커 2 측정은 중단했다(§4). TC-L5 일반화와 덧셈적 가격은 PM 지시로 보류.
 
 ## 6. 다음 태스크 제안 (우선순위순, 최대 3개)
-1. **W-H(8,20,0.03,0.13,0.36)를 1번 방 매개변수 증명기에 넘기기**
-   - 넘길 것: Addendum 6 §3.3의 ThFG 형태(팬 오프셋 N−z−1, N−z; 빼는 a-구간을 비율로 지정).
-   - 이 방에서는 N=1024 근방 몇 사례의 정확 SAT(값 ≤ 800, 메모리 허용 범위)로 경계 N0를 보강한다.
-   - 중단 기준: N=1024에서 반례(SAT)가 나오면 진술의 매개변수를 줄인다.
-2. **W-H의 구멍 간격 조건 g의 최소값과 위쪽 여유의 정밀 측정**
-   - 목표: 17.2에서 실패한 3구멍 사례들을 기준으로 g·δ_top 경계를 N=256·512에서 잰다. 그러면 rot8b 밖의 다른 칸 준격자(칸 6·10·12개)까지 같은 정리로 덮이는지 판단할 수 있다.
-3. **rot8b형 일반화**: "블록마다 깨끗한 클래스가 하나 이상"이라는 조건만으로 W-H ⇒ 무효가 나오므로, 칸 준격자 족 전체(칸 수 k, 임의 위상)를 한 정리로 묶는 진술 초안.
+1. **이음매 판 Lemma A의 유한 지형**
+   - 목표: 창 (M,4M]의 두 옥타브에 위상 δ, δ+γ를 주고, 이음매 위치(M/2^k)를 매개변수로 UNSAT 영역 J(δ, γ, 이음매)를 잰다(L = 0.30·0.296(sturm34)·0.45, M ≤ 512).
+   - 이유: 회전 위상 족 사멸의 유일한 빈틈이다(R56).
+   - 중단 기준: 모든 (γ, 이음매)에서 J가 비는 L이 나오면 그 L의 회전 족을 생존 후보로 보고한다.
+2. **SAT 띠(δ≈1/2)의 점근**: L=0.30·0.35에서 M = 768·1024(게으른 판정)로 띠 폭을 재고, 0으로 가는지 확인한다.
+3. **D=16 삼중쌍 (6,32,50)의 판정**: M0 ∝ D 규모가 맞는지 M = 640~1024에서 확인한다.
 
 ## 7. 다른 방과의 접점
 - 받아야 할 것:
   - 3번 방: Theorem D의 덮개 조건 수식(R17 일반화에 필요). Theorem C 생성 논리는 room3-cover 브랜치에서 읽어 받았다.
   - DOUBLING-BRIDGE 방: 가젯 6,408개의 정의(다리의 블록 배치, 반사점 위치)와 데이터.
 - 줄 수 있는 것:
+  - 2번 방에: 재현 대상 R52~R55(명령은 표에 있음). R47 경계 보완은 반영했다.
+  - AGY-4에: 위상 어긋남 L_c(M=128) ∈ (0.40, 0.45]와 δ≈1/2 SAT 띠(R54). 정리 3의 크로네커 판 자료.
   - 1번 방에: R46(W-H 후보 진술, ThFG 형태와 팬 오프셋 명시) — 매개변수 증명기 입력.
   - 2번 방에: 재검사용 명령은 README의 "재현" 절(R39~R47)에 있다. rot8irr 대신 rot8b를 쓰는 것이 ω-족으로 맞다(R44).
   - 3번 방에: R41(rot8irr를 죽이는 것은 구멍 뚫린 W₀, 반사점 3~7개, 증명서 크기 선형) — 3번 방 R21(구멍 있는 W₀, CONJECTURE)의 새 사례와 다반사점 판.
@@ -142,6 +158,22 @@
   - P5/P6 회피 색칠(data/witness/p5avoid_*.json): 단일 패턴 존재 논증의 반례.
 
 ## 8. PM 질문 답변
+**[8회차] 과제 답**
+- 0(선행): AGY-4 STATUS·K3 보고서·감사 §1·KNOWN_RESULTS §F를 읽었다. 7회차 미커밋분은 로컬에만 있어 이번 커밋에 포함해 보존했다. agy-afford-general 결과를 먼저 재현했다(R52, 감사 통과분 B1·B3와 미감사분 K3-Rat5·1b 일부).
+- 2(A: 이음매 뚫기):
+  - 고정 위상에서는 비공선 3-반사점이 L = 0.20까지 모든 위상을 결국 잠근다. 임계 L_c가 없다(R53).
+  - 위상 어긋남에서는 L_c(M=128) ∈ (0.40, 0.45]이고, 그 아래 δ≈1/2 띠가 M과 함께 좁아진다(R54).
+  - 회전 위상이 UNSAT 배치를 무한히 자주 만드는지는 Lemma A(이음매 판)가 열쇠다(R56).
+- 3(B: sturm34): sturm34 = α = L ≈ 0.296 크로네커 호 + 옥타브 교대로 정리했다. 위 틀에 합쳤다(Addendum 7).
+- 중단 기준: 발동하지 않았다(생존 후보 없음).
+- 4(보류): X-CAP, 논문·Lean 초안은 하지 않았다.
+
+**[7회차 과제 답 (미커밋분)]**
+- 0: rot8b는 모서리 안이다. W-H와 §6은 같은 계열, 다른 체제다(R48).
+- 1: θ 클래스 0에는 W-H형 창이 없어 중단했다. 목표값은 R49에 있다.
+- 2: N=768 7/7, N=1024 2/2 UNSAT으로 매개변수를 유지했다(R51).
+
+**[6회차 답변 — 유지]**
 **[6회차] 과제별 상태**
 - 0(h=12): 도구의 인공물로 판정(R43). 같은 종류 창의 SAT 전환이 아니므로 STATUS 맨 위에는 올리지 않았다. 표는 REPORT §17.0에 있다.
 - 1(W-H 지형): R45, R46.
