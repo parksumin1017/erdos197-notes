@@ -1,0 +1,530 @@
+{
+ "r43": {
+  "sandwich": {
+   "2": "SAT/ok",
+   "3": "UNSAT",
+   "4": "SAT/ok",
+   "5": "UNSAT",
+   "6": "UNSAT",
+   "7": "UNSAT",
+   "8": "SAT/ok",
+   "9": "UNSAT",
+   "10": "UNSAT",
+   "11": "UNSAT",
+   "12": "UNSAT",
+   "13": "UNSAT",
+   "14": "UNSAT",
+   "15": "UNSAT",
+   "16": "SAT/ok",
+   "17": "UNSAT",
+   "18": "UNSAT",
+   "19": "UNSAT",
+   "20": "UNSAT",
+   "21": "UNSAT",
+   "22": "UNSAT",
+   "23": "UNSAT",
+   "24": "UNSAT",
+   "25": "UNSAT",
+   "26": "UNSAT",
+   "27": "UNSAT",
+   "28": "UNSAT",
+   "29": "UNSAT",
+   "30": "UNSAT",
+   "31": "UNSAT",
+   "32": "SAT/ok",
+   "33": "UNSAT",
+   "34": "UNSAT",
+   "35": "UNSAT",
+   "36": "UNSAT",
+   "37": "UNSAT",
+   "38": "UNSAT",
+   "39": "UNSAT",
+   "40": "UNSAT"
+  },
+  "sandwich_matches_power_of_2": true,
+  "odd_doubling_certificate_all_ok": true,
+  "Aq_cuts": {
+   "q5_L14": "SAT",
+   "q5_L15": "UNSAT",
+   "q7_L20": "SAT",
+   "q7_L21": "UNSAT",
+   "q11_L32": "SAT",
+   "q11_L33": "UNSAT"
+  }
+ },
+ "r43a": {
+  "5": {
+   "ord_q_2": 4,
+   "GA_cycle_lengths": [
+    4
+   ],
+   "GB_cycle_lengths": [
+    4
+   ],
+   "ABBA_BAAB_on_1_200": 0
+  },
+  "7": {
+   "ord_q_2": 3,
+   "GA_cycle_lengths": [
+    3
+   ],
+   "GB_cycle_lengths": [
+    3
+   ],
+   "ABBA_BAAB_on_1_200": 0
+  },
+  "11": {
+   "ord_q_2": 10,
+   "GA_cycle_lengths": [
+    10
+   ],
+   "GB_cycle_lengths": [
+    10
+   ],
+   "ABBA_BAAB_on_1_200": 0
+  },
+  "13": {
+   "ord_q_2": 12,
+   "GA_cycle_lengths": [
+    12
+   ],
+   "GB_cycle_lengths": [
+    12
+   ],
+   "ABBA_BAAB_on_1_200": 0
+  }
+ },
+ "r42": {
+  "2": {
+   "N": 2,
+   "formula": 2,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  "3": {
+   "N": 0,
+   "formula": 0,
+   "equals_tree_cuts": true,
+   "balanced": []
+  },
+  "4": {
+   "N": 10,
+   "formula": 10,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "5": {
+   "N": 0,
+   "formula": 0,
+   "equals_tree_cuts": true,
+   "balanced": []
+  },
+  "6": {
+   "N": 2,
+   "formula": 2,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ]
+  },
+  "7": {
+   "N": 0,
+   "formula": 0,
+   "equals_tree_cuts": true,
+   "balanced": []
+  },
+  "8": {
+   "N": 42,
+   "formula": 42,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0,
+     2,
+     4,
+     6
+    ],
+    [
+     1,
+     3,
+     5,
+     7
+    ]
+   ]
+  },
+  "9": {
+   "N": 0,
+   "formula": 0,
+   "equals_tree_cuts": true,
+   "balanced": []
+  },
+  "10": {
+   "N": 2,
+   "formula": 2,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8
+    ],
+    [
+     1,
+     3,
+     5,
+     7,
+     9
+    ]
+   ]
+  },
+  "11": {
+   "N": 0,
+   "formula": 0,
+   "equals_tree_cuts": true,
+   "balanced": []
+  },
+  "12": {
+   "N": 10,
+   "formula": 10,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11
+    ]
+   ]
+  },
+  "13": {
+   "N": 0,
+   "formula": 0,
+   "equals_tree_cuts": true,
+   "balanced": []
+  },
+  "14": {
+   "N": 2,
+   "formula": 2,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12
+    ],
+    [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13
+    ]
+   ]
+  },
+  "15": {
+   "N": 0,
+   "formula": 0,
+   "equals_tree_cuts": true,
+   "balanced": []
+  },
+  "16": {
+   "N": 170,
+   "formula": 170,
+   "equals_tree_cuts": true,
+   "balanced": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ]
+   ]
+  }
+ },
+ "rat5": {
+  "explicit_order": {
+   "X": 2000,
+   "n": 1197,
+   "ok": true,
+   "why": null,
+   "aps_inside_R": [],
+   "aps_two_reflectors_one_P": []
+  },
+  "sigma_window_SAT": {
+   "8": "SAT/ok",
+   "16": "SAT/ok",
+   "32": "SAT/ok",
+   "64": "SAT/ok",
+   "100": "SAT/ok"
+  },
+  "drift": {
+   "0.01": {
+    "X_drift": 8,
+    "agree_below": true,
+    "first_difference": 12
+   },
+   "0.001": {
+    "X_drift": 71,
+    "agree_below": true,
+    "first_difference": 72
+   },
+   "0.0001": {
+    "X_drift": 708,
+    "agree_below": true,
+    "first_difference": 712
+   }
+  }
+ },
+ "thm3": [
+  {
+   "k": 8,
+   "s": 1,
+   "anchors": [
+    1,
+    2
+   ],
+   "same_residue": false,
+   "M": 80,
+   "n": 120,
+   "verdict": "SAT/ok"
+  },
+  {
+   "k": 8,
+   "s": 1,
+   "anchors": [
+    1,
+    2
+   ],
+   "same_residue": false,
+   "M": 128,
+   "n": 192,
+   "verdict": "SAT/ok"
+  },
+  {
+   "k": 8,
+   "s": 1,
+   "anchors": [
+    3,
+    19
+   ],
+   "same_residue": true,
+   "M": 80,
+   "n": 120,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": 1,
+   "anchors": [
+    3,
+    19
+   ],
+   "same_residue": true,
+   "M": 100,
+   "n": 148,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": 1,
+   "anchors": [
+    3,
+    19
+   ],
+   "same_residue": true,
+   "M": 128,
+   "n": 192,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": 1,
+   "anchors": [
+    3,
+    19
+   ],
+   "same_residue": true,
+   "M": 160,
+   "n": 240,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": 0,
+   "anchors": [
+    1,
+    17
+   ],
+   "same_residue": true,
+   "M": 40,
+   "n": 56,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": 0,
+   "anchors": [
+    1,
+    17
+   ],
+   "same_residue": true,
+   "M": 80,
+   "n": 120,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": 0,
+   "anchors": [
+    1,
+    17
+   ],
+   "same_residue": true,
+   "M": 128,
+   "n": 192,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": -1,
+   "anchors": [
+    4,
+    20
+   ],
+   "same_residue": true,
+   "M": 80,
+   "n": 120,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 8,
+   "s": -1,
+   "anchors": [
+    4,
+    20
+   ],
+   "same_residue": true,
+   "M": 128,
+   "n": 192,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 12,
+   "s": 1,
+   "anchors": [
+    5,
+    29
+   ],
+   "same_residue": true,
+   "M": 80,
+   "n": 121,
+   "verdict": "UNSAT"
+  },
+  {
+   "k": 12,
+   "s": 1,
+   "anchors": [
+    5,
+    29
+   ],
+   "same_residue": true,
+   "M": 128,
+   "n": 193,
+   "verdict": "UNSAT"
+  }
+ ],
+ "cor1b": {
+  "0.5": {
+   "defect_APs_upto_1024": 0
+  },
+  "0.505": {
+   "defect_APs_upto_1024": 11
+  },
+  "0.51": {
+   "defect_APs_upto_1024": 51
+  },
+  "probe_L0.505": {
+   "anchors": [
+    2,
+    4
+   ],
+   "verdicts": {
+    "128": "SAT",
+    "256": "SAT"
+   }
+  }
+ },
+ "agy2_sample": {
+  "R40_P5_L200": true,
+  "R40_P5_L1000": true,
+  "B1_kron_invphi_(2, 4)": {
+   "128": "SAT/ok",
+   "256": "SAT/ok"
+  },
+  "B1_kron_invphi_(2, 12)": {
+   "128": "SAT/ok",
+   "256": "SAT/ok"
+  },
+  "B1_kron_invphi_(5, 20)": {
+   "128": "SAT/ok",
+   "256": "SAT/ok"
+  }
+ }
+}
