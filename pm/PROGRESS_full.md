@@ -4,6 +4,8 @@
 > 기준 커밋: room1 7369789 · room2 f388aa3 · room3 d6ff8fe · room4 c29888c · main fc6c74f
 
 ## 0. 한 줄 상태
+**(12-01 갱신) AGY 기간(11-30 오후~12-01) 결과는 KNOWN_RESULTS §F에 감사 상태별로 정리. 1번 방 exactcover eff() 버그로 ODD-KILL T∖COR 덮개 주장 보류. θ 클래스 1 사망 인증(AGY-2). 최전선 가설: MP(3번), K3(4번), W-H(4번 Claude), θ 클래스 0. 클로드 1·2·3·4번 방 체제로 복귀: 1번 room1-gapres, 2번 agy-lopez-audit 이어받음, 3번 room3-cover, 4번 agy-afford-general 이어받음.**
+
 **(16:30 갱신) 2번 방 R19: SPLIT은 일반 GAP-AFFORD′의 모서리일 뿐(축 (b)(c)는 Kasel notes/46 §5 휴리스틱에서 옴). 진짜 남은 노드는 일반 GAP-AFFORD′이고, Lopez A3 생존 후보(8칸 로그 주기, θ 클래스 0)는 모서리 밖이라 따로 남는다. 4번 방 R47: Conjecture W-H ⇒ rot8b 무효(모서리 안). 1번 방 꼬리 판독은 결론 OK(근거는 T-TEL″ cofinite로 교체, 실효 문턱 약 8N₀).**
 
 #197은 미해결이다. Kasel의 조건부 NO 증명에서 남은 노드는 **GAP-N6a**(1번 방이 ODD-KILL·H-LAT을 맡음, 나머지 하위 항목은 미배정)와 **GAP-AFFORD′**다. GAP-AFFORD′의 진짜 잔여는 **GAP-AFFORD‴-SPLIT**(비주기·2-adic 분할·간격 ≥3 소수)이다.
