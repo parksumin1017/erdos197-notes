@@ -1,0 +1,75 @@
+{"exp": "w_base", "Pi": [3, 4], "c": 2.5, "M": 21, "n": 19, "result": "SAT", "secs": 0.5}
+{"exp": "w_base", "Pi": [8, 9], "c": 2.5, "M": 21, "n": 19, "result": "SAT", "secs": 0.5}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 2.5, "M": 21, "n": 19, "result": "SAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [11, 12], "c": 2.5, "M": 21, "n": 19, "result": "SAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 3.0, "M": 21, "n": 26, "result": "SAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [8, 9], "c": 3.0, "M": 21, "n": 26, "result": "SAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [11, 12], "c": 3.0, "M": 21, "n": 26, "result": "UNSAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [3, 4], "c": 3.0, "M": 21, "n": 26, "result": "SAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [3, 4], "c": 2.5, "M": 34, "n": 32, "result": "SAT", "secs": 0.0}
+{"exp": "w_base", "Pi": [11, 12], "c": 2.5, "M": 34, "n": 32, "result": "SAT", "secs": 0.0}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 2.5, "M": 34, "n": 32, "result": "SAT", "secs": 0.0}
+{"exp": "w_base", "Pi": [8, 9], "c": 2.5, "M": 34, "n": 32, "result": "SAT", "secs": 0.0}
+{"exp": "w_base", "Pi": [3, 4], "c": 4.0, "M": 21, "n": 39, "result": "UNSAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [8, 9], "c": 4.0, "M": 21, "n": 39, "result": "UNSAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [11, 12], "c": 4.0, "M": 21, "n": 39, "result": "UNSAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 4.0, "M": 21, "n": 39, "result": "UNSAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [11, 12], "c": 3.0, "M": 34, "n": 42, "result": "UNSAT", "secs": 0.1}
+{"exp": "w_base", "Pi": [8, 9], "c": 3.0, "M": 34, "n": 42, "result": "UNSAT", "secs": 0.1}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 3.0, "M": 34, "n": 42, "result": "UNSAT", "secs": 0.1}
+{"exp": "w_base", "Pi": [3, 4], "c": 3.0, "M": 34, "n": 42, "result": "UNSAT", "secs": 0.1}
+{"exp": "w_base", "Pi": [3, 4], "c": 2.5, "M": 55, "n": 51, "result": "SAT", "secs": 0.2}
+{"exp": "w_base", "Pi": [11, 12], "c": 2.5, "M": 55, "n": 51, "result": "SAT", "secs": 0.3}
+{"exp": "w_base", "Pi": [8, 9], "c": 2.5, "M": 55, "n": 51, "result": "UNSAT", "secs": 0.3}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 2.5, "M": 55, "n": 51, "result": "UNSAT", "secs": 0.4}
+{"exp": "w_base", "Pi": [3, 4], "c": 4.0, "M": 34, "n": 63, "result": "UNSAT", "secs": 0.4}
+{"exp": "w_base", "Pi": [8, 9], "c": 4.0, "M": 34, "n": 63, "result": "UNSAT", "secs": 0.4}
+{"exp": "w_base", "Pi": [11, 12], "c": 4.0, "M": 34, "n": 63, "result": "UNSAT", "secs": 0.4}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 4.0, "M": 34, "n": 63, "result": "UNSAT", "secs": 0.4}
+{"exp": "w_base", "Pi": [8, 9], "c": 3.0, "M": 55, "n": 68, "result": "UNSAT", "secs": 0.5}
+{"exp": "w_base", "Pi": [11, 12], "c": 3.0, "M": 55, "n": 68, "result": "UNSAT", "secs": 0.5}
+{"exp": "w_base", "Pi": [3, 4], "c": 3.0, "M": 55, "n": 68, "result": "UNSAT", "secs": 0.5}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 3.0, "M": 55, "n": 68, "result": "UNSAT", "secs": 0.6}
+{"exp": "w_base", "Pi": [11, 12], "c": 2.5, "M": 89, "n": 82, "result": "UNSAT", "secs": 1.1}
+{"exp": "w_base", "Pi": [3, 4], "c": 2.5, "M": 89, "n": 82, "result": "UNSAT", "secs": 1.3}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 2.5, "M": 89, "n": 82, "result": "UNSAT", "secs": 1.2}
+{"exp": "w_base", "Pi": [8, 9], "c": 2.5, "M": 89, "n": 82, "result": "UNSAT", "secs": 1.3}
+{"exp": "w_base", "Pi": [8, 9], "c": 4.0, "M": 55, "n": 102, "result": "UNSAT", "secs": 1.5}
+{"exp": "w_base", "Pi": [3, 4], "c": 4.0, "M": 55, "n": 102, "result": "UNSAT", "secs": 1.5}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 4.0, "M": 55, "n": 102, "result": "UNSAT", "secs": 1.6}
+{"exp": "w_base", "Pi": [11, 12], "c": 4.0, "M": 55, "n": 102, "result": "UNSAT", "secs": 1.7}
+{"exp": "w_base", "Pi": [11, 12], "c": 3.0, "M": 89, "n": 110, "result": "UNSAT", "secs": 1.9}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 3.0, "M": 89, "n": 110, "result": "UNSAT", "secs": 2.2}
+{"exp": "w_base", "Pi": [8, 9], "c": 3.0, "M": 89, "n": 110, "result": "UNSAT", "secs": 2.3}
+{"exp": "w_base", "Pi": [3, 4], "c": 3.0, "M": 89, "n": 110, "result": "UNSAT", "secs": 2.3}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 2.5, "M": 144, "n": 134, "result": "UNSAT", "secs": 4.3}
+{"exp": "w_base", "Pi": [3, 4], "c": 2.5, "M": 144, "n": 134, "result": "UNSAT", "secs": 4.5}
+{"exp": "w_base", "Pi": [8, 9], "c": 2.5, "M": 144, "n": 134, "result": "UNSAT", "secs": 4.5}
+{"exp": "w_base", "Pi": [11, 12], "c": 2.5, "M": 144, "n": 134, "result": "UNSAT", "secs": 6.9}
+{"exp": "w_base", "Pi": [8, 9], "c": 4.0, "M": 89, "n": 165, "result": "UNSAT", "secs": 6.6}
+{"exp": "w_base", "Pi": [3, 4], "c": 4.0, "M": 89, "n": 165, "result": "UNSAT", "secs": 6.6}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 4.0, "M": 89, "n": 165, "result": "UNSAT", "secs": 6.8}
+{"exp": "w_base", "Pi": [11, 12], "c": 4.0, "M": 89, "n": 165, "result": "UNSAT", "secs": 6.8}
+{"exp": "w_base", "Pi": [8, 9], "c": 3.0, "M": 144, "n": 178, "result": "UNSAT", "secs": 8.3}
+{"exp": "w_base", "Pi": [11, 12], "c": 3.0, "M": 144, "n": 178, "result": "UNSAT", "secs": 8.7}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 3.0, "M": 144, "n": 178, "result": "UNSAT", "secs": 8.4}
+{"exp": "w_base", "Pi": [3, 4], "c": 3.0, "M": 144, "n": 178, "result": "UNSAT", "secs": 9.6}
+{"exp": "w_base", "Pi": [8, 9], "c": 2.5, "M": 233, "n": 216, "result": "UNSAT", "secs": 19.6}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 2.5, "M": 233, "n": 216, "result": "UNSAT", "secs": 22.7}
+{"exp": "w_base", "Pi": [3, 4], "c": 2.5, "M": 233, "n": 216, "result": "UNSAT", "secs": 23.9}
+{"exp": "w_base", "Pi": [11, 12], "c": 2.5, "M": 233, "n": 216, "result": "UNSAT", "secs": 21.6}
+{"exp": "w_base", "Pi": [3, 4], "c": 4.0, "M": 144, "n": 267, "result": "UNSAT", "secs": 26.3}
+{"exp": "w_base", "Pi": [11, 12], "c": 4.0, "M": 144, "n": 267, "result": "UNSAT", "secs": 26.2}
+{"exp": "w_base", "Pi": [8, 9], "c": 4.0, "M": 144, "n": 267, "result": "UNSAT", "secs": 26.6}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 4.0, "M": 144, "n": 267, "result": "UNSAT", "secs": 26.7}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 4.0, "M": 233, "n": 432, "result": "UNSAT", "secs": 5.2}
+{"exp": "w_base", "Pi": [11, 12], "c": 4.0, "M": 233, "n": 432, "result": "UNSAT", "secs": 6.9}
+{"exp": "w_base", "Pi": [11, 12], "c": 3.0, "M": 233, "n": 288, "result": "UNSAT", "secs": 31.5}
+{"exp": "w_base", "Pi": [8, 9], "c": 4.0, "M": 233, "n": 432, "result": "UNSAT", "secs": 7.9}
+{"exp": "w_base", "Pi": [1, 3, 4], "c": 3.0, "M": 233, "n": 288, "result": "UNSAT", "secs": 32.0}
+{"exp": "w_base", "Pi": [8, 9], "c": 3.0, "M": 233, "n": 288, "result": "UNSAT", "secs": 32.3}
+{"exp": "w_base", "Pi": [3, 4], "c": 3.0, "M": 233, "n": 288, "result": "UNSAT", "secs": 31.0}
+{"exp": "w_base", "Pi": [3, 4], "c": 4.0, "M": 233, "n": 432, "result": "UNSAT", "secs": 10.2}
+{"exp": "w_base", "Pi": [3, 4], "c": 3.0, "M": 377, "n": 466, "result": "UNSAT", "secs": 27.9}
+{"exp": "w_base", "Pi": [3, 4], "c": 4.0, "M": 377, "n": 699, "result": "UNSAT", "secs": 41.8}
+{"exp": "w_base", "Pi": [3, 4], "c": 2.5, "M": 377, "n": 349, "result": "UNSAT", "secs": 239.1}
