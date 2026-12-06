@@ -1,0 +1,366 @@
+{
+ "fixed": [
+  {
+   "team": "A",
+   "Pi": [
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 16,
+   "n": 30,
+   "verdict": "SAT",
+   "secs": 0.6,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "A",
+   "Pi": [
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 24,
+   "n": 44,
+   "verdict": "UNSAT",
+   "secs": 0.0
+  },
+  {
+   "team": "A",
+   "Pi": [
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 32,
+   "n": 59,
+   "verdict": "UNSAT",
+   "secs": 0.0
+  },
+  {
+   "team": "A",
+   "Pi": [
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 48,
+   "n": 89,
+   "verdict": "UNSAT",
+   "secs": 0.1
+  },
+  {
+   "team": "A",
+   "Pi": [
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 64,
+   "n": 118,
+   "verdict": "UNSAT",
+   "secs": 0.3
+  },
+  {
+   "team": "A",
+   "Pi": [
+    1,
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 16,
+   "n": 30,
+   "verdict": "UNSAT",
+   "secs": 0.0
+  },
+  {
+   "team": "A",
+   "Pi": [
+    1,
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 32,
+   "n": 59,
+   "verdict": "UNSAT",
+   "secs": 0.0
+  },
+  {
+   "team": "A",
+   "Pi": [
+    1,
+    3,
+    4
+   ],
+   "c": 4,
+   "M": 64,
+   "n": 118,
+   "verdict": "UNSAT",
+   "secs": 0.1
+  },
+  {
+   "team": "B",
+   "Pi": [
+    2,
+    5
+   ],
+   "c": 4,
+   "M": 16,
+   "n": 18,
+   "verdict": "SAT",
+   "secs": 0.0,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "B",
+   "Pi": [
+    2,
+    5
+   ],
+   "c": 4,
+   "M": 32,
+   "n": 37,
+   "verdict": "SAT",
+   "secs": 0.0,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "B",
+   "Pi": [
+    2,
+    5
+   ],
+   "c": 4,
+   "M": 64,
+   "n": 74,
+   "verdict": "SAT",
+   "secs": 0.1,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "B",
+   "Pi": [
+    2,
+    5,
+    7
+   ],
+   "c": 4,
+   "M": 16,
+   "n": 18,
+   "verdict": "UNSAT",
+   "secs": 0.0
+  },
+  {
+   "team": "B",
+   "Pi": [
+    2,
+    5,
+    7
+   ],
+   "c": 4,
+   "M": 32,
+   "n": 37,
+   "verdict": "UNSAT",
+   "secs": 0.0
+  },
+  {
+   "team": "B",
+   "Pi": [
+    2,
+    5,
+    7
+   ],
+   "c": 4,
+   "M": 64,
+   "n": 74,
+   "verdict": "UNSAT",
+   "secs": 0.0
+  },
+  {
+   "team": "A",
+   "Pi": [],
+   "c": 4,
+   "M": 16,
+   "n": 30,
+   "verdict": "SAT",
+   "secs": 0.0,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "A",
+   "Pi": [],
+   "c": 4,
+   "M": 32,
+   "n": 59,
+   "verdict": "SAT",
+   "secs": 0.1,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "A",
+   "Pi": [],
+   "c": 4,
+   "M": 64,
+   "n": 118,
+   "verdict": "SAT",
+   "secs": 0.3,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "B",
+   "Pi": [],
+   "c": 4,
+   "M": 16,
+   "n": 18,
+   "verdict": "SAT",
+   "secs": 0.0,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "B",
+   "Pi": [],
+   "c": 4,
+   "M": 32,
+   "n": 37,
+   "verdict": "SAT",
+   "secs": 0.0,
+   "check_c2": true,
+   "check_brute": true
+  },
+  {
+   "team": "B",
+   "Pi": [],
+   "c": 4,
+   "M": 64,
+   "n": 74,
+   "verdict": "SAT",
+   "secs": 0.1,
+   "check_c2": true,
+   "check_brute": true
+  }
+ ],
+ "team_prefix": {
+  "A": [
+   1,
+   3,
+   4,
+   6,
+   8,
+   9,
+   11,
+   12,
+   14,
+   16,
+   17,
+   19,
+   21,
+   22,
+   24,
+   25,
+   27,
+   29,
+   30
+  ],
+  "B": [
+   2,
+   5,
+   7,
+   10,
+   13,
+   15,
+   18,
+   20,
+   23,
+   26,
+   28
+  ]
+ },
+ "escape": {
+  "K": 12,
+  "c": 3,
+  "M": 24,
+  "verdict": "SAT",
+  "lazy": 6051,
+  "holes_in_1_K": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11
+  ],
+  "holes_in_window": [
+   26,
+   28,
+   31,
+   34,
+   36,
+   38,
+   41,
+   43,
+   46,
+   49,
+   52,
+   54,
+   56,
+   59,
+   61,
+   63,
+   66,
+   70,
+   72
+  ],
+  "n_anchors": 6,
+  "n_window": 29,
+  "fixed_set_redecided": "SAT",
+  "order_brute_check": true,
+  "order": [
+   6,
+   2,
+   4,
+   10,
+   12,
+   8,
+   42,
+   62,
+   58,
+   68,
+   60,
+   40,
+   32,
+   50,
+   64,
+   48,
+   30,
+   44,
+   47,
+   55,
+   51,
+   27,
+   71,
+   35,
+   25,
+   53,
+   67,
+   57,
+   69,
+   39,
+   33,
+   37,
+   65,
+   45,
+   29
+  ],
+  "parity_word": "EEEEEEEEEEEEEEEEEEOOOOOOOOOOOOOOOOO"
+ }
+}
