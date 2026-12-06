@@ -14,3 +14,14 @@
 - 한 일: asymfill로 대각 띠·STALL·q<0.003N 열을 모두 덮었다(계열마다 31칸, 표본 증명서 539/539 OK). exactcover에 DOMAIN=asym, ADD_CELLS를 추가해 정확 검사했다. STALL 실패를 진단해(실패 잉여류는 r_g=1만, x<0.4999 쪽은 증명, 선 위 쌍은 SAT로 사멸) 중단 기준에 따라 기록했다. 선행 확인(Kasel 84/86/88/89, main 문서)을 §3에, 구멍 창 취소를 §4에, 범위 표를 §7에, Q5 답을 §8에 적었다.
 - 바뀐 등급: R11 PROVED-PROVER(정의역 전체, 두 족 제외). R13(남는 집합 확정), R14(FINITE-UNSAT) 신설. R2 성립 영역을 두 극한점 근방 제외로 재기술.
 - 남은 일: 홀수 STALL 선(24 잉여류, g∈{1,9})과 q=0 모서리 전용 차트, 균일 N₀(ssweep 대기), 공개 직전 전수 검증.
+
+## 2026-12-06 14:00 KST — Round 4: eff 반올림 버그 수정, 띠 보수, ODD-KILL 완결 진술 R-FINAL
+- 한 일:
+  - exactcover/fancover가 증명기와 같은 eff 좌표로 판정하게 고쳤다(code/effround.py). 명목 ≠ eff 칸은 경고와 개수를 출력한다. DOMAIN에 D_A를 추가했다.
+  - eff 기준 Round 3 칸만으로는 약 2만 조각이 남았다. code/bandfix.py로 격자 정렬 칸(자유 g 상단 0.0175, 실패 시 0.0125)을 다시 증명해 메웠다. 분할 무한 재귀 버그를 고쳤다.
+  - D, D_A, asym을 두 계열 모두 다시 돌렸다. D, D_A는 0조각이다. asym은 홀수 396, 짝수 348조각이고 전부 예외 족 E₁~E₄로 분류된다(data/residual_r4_summary.txt).
+  - 짝수 STALL 21개 잉여류는 b = 0.5025(scale 200)와 scale 1000 모두 실패해 x = 0.5000 장벽이다. 홀수·짝수 STALL g 표를 다시 셌다(g = 17 포함).
+  - R-FINAL 정리 진술을 작성했다. N₀는 ssweep 미완이라 미계산이다.
+  - 증명서 전수 검증(certfinal.py, 105,794건)을 시작했다.
+- 바뀐 등급: R11 무효 → PROVED-PROVER(수정). R13(b) RETRACTED. R13(a) 수정. R-FINAL 신설(PROVED-PROVER, 전수 검증 진행 중).
+- 남은 일: certfinal 완료, ssweep → N₀와 경계 여유 K.

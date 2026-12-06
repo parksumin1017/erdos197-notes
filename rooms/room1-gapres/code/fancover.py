@@ -18,20 +18,28 @@ EXTRA = [[0.27,0.35,0.01,0.10,False],[0.34,0.43,0.01,0.10,False],
          [0.16,0.25,0.0,0.011,True],[0.16,0.25,0.01,0.06,False],[0.16,0.25,0.09,0.14,False],[0.16,0.25,0.19,0.30,False],
          [0.24,0.33,0.09,0.14,False],[0.16,0.25,0.05,0.10,False],[0.16,0.25,0.13,0.20,False],[0.24,0.33,0.05,0.10,False],
          [0.0,0.09,0.29,0.40,False]]
+from effround import eff_cell, check_report
 if PREFIX == 'fanstate':
   for c in EXTRA:
-    for r in RES_ALL: cells_by_res[r].append(c)
+    ce = eff_cell(c)                       # scale unknown -> conservative
+    if ce:
+      for r in RES_ALL: cells_by_res[r].append(ce)
 for cell, proved, S in done:
-    for r in proved: cells_by_res[tuple(r)].append(cell)
+    ce = eff_cell(cell)                    # scale 200, or {200,1000} intersection when a < 0.05
+    if ce:
+      for r in proved: cells_by_res[tuple(r)].append(ce)
 import os as _os, json as _json
 for _f in [x for x in _os.environ.get('ADD_CELLS', '').split(',') if x]:   # extra cell files: {'cell','proved'} lines
     for _l in open(_f):
         _d = _json.loads(_l)
         if 'cell' in _d:
-            for r in _d['proved']: cells_by_res[tuple(r)].append(_d['cell'])
+            _ce = eff_cell(_d['cell'], scale=200)   # asymfill / stallpatch: scale 200
+            if _ce:
+                for r in _d['proved']: cells_by_res[tuple(r)].append(_ce)
+check_report()
 import os
-STAR = os.environ.get('DOMAIN') in ('star', 'asym')   # x >= 0 inclusive
-XMIN, CAP = {'star': (0.0, 0.54), 'asym': (0.0, 0.505)}.get(os.environ.get('DOMAIN'), (0.001, 0.47))
+STAR = os.environ.get('DOMAIN') in ('star', 'asym', 'D_A')   # x >= 0 inclusive
+XMIN, CAP = {'star': (0.0, 0.54), 'asym': (0.0, 0.505), 'D_A': (0.0, 0.5)}.get(os.environ.get('DOMAIN'), (0.001, 0.47))
 pts = []
 x = XMIN + h / 2
 while x < CAP:

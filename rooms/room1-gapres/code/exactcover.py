@@ -55,4 +55,4 @@ for r in RES:
 print(f'{sys.argv[2]}: residues {len(RES)}, uncovered elementary pieces: {tot_bad}')
 print('where (x,y): residues', bad_where.most_common(40))
 
-import json; json.dump([[list(r),list(a),list(b)] for r,a,b in PIECES], open(f'exact_unc_{sys.argv[2]}.json','w'))
+import json; json.dump([[list(r),list(a),list(b)] for r,a,b in PIECES], open(f'exact_unc_{sys.argv[2]}_{os.environ.get("DOMAIN","D")}.json','w'))

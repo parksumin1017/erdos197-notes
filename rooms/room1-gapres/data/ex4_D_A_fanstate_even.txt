@@ -1,0 +1,4 @@
+[effround self-check] cells 347, nominal!=eff 291 (max shift 0.001100), dropped as empty 0
+[effround self-check] WARNING: nominal and effective bounds differ; coverage uses effective bounds
+fanstate_even: residues 256, uncovered elementary pieces: 0
+where (x,y): residues []

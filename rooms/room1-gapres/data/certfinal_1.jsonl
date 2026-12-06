@@ -1,0 +1,15 @@
+{"job": [[0, 0, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "3/4", "just": 29861, "proof": 40356, "sha": "b66ec7ee10a498ae", "errs": [], "sec": 2.5}
+{"job": [[0, 0, 7], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "1/2", "just": 29887, "proof": 40466, "sha": "8886705b2c52d3a2", "errs": [], "sec": 2.6}
+{"job": [[0, 1, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "7/8", "just": 54295, "proof": 76471, "sha": "a49abb093f83c07b", "errs": [], "sec": 4.4}
+{"job": [[0, 1, 7], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "19/32", "just": 51792, "proof": 72731, "sha": "43e9e376d7288446", "errs": [], "sec": 4.0}
+{"job": [[0, 2, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "7/8", "just": 88040, "proof": 125939, "sha": "e87324a712000672", "errs": [], "sec": 5.4}
+{"job": [[0, 2, 7], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "3/4", "just": 84998, "proof": 121431, "sha": "7431db155d321e46", "errs": [], "sec": 6.7}
+{"job": [[0, 3, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "1", "just": 129210, "proof": 184447, "sha": "0e8ae16d65d968ab", "errs": [], "sec": 8.3}
+{"job": [[0, 3, 7], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "23/32", "just": 126964, "proof": 181196, "sha": "7ca54b2ea1fd24e6", "errs": [], "sec": 9.4}
+{"job": [[0, 4, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "9/8", "just": 183908, "proof": 261790, "sha": "4bf613fa4dc573ef", "errs": [], "sec": 12.1}
+{"job": [[0, 4, 7], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "13/16", "just": 178405, "proof": 254431, "sha": "d820e9678e1f24d5", "errs": [], "sec": 12.4}
+{"job": [[0, 5, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "5/4", "just": 243566, "proof": 345996, "sha": "b5d7d694b705565e", "errs": [], "sec": 16.3}
+{"job": [[0, 5, 7], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "15/16", "just": 242046, "proof": 343986, "sha": "1318b77301632563", "errs": [], "sec": 16.6}
+{"job": [[0, 6, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "11/8", "just": 312644, "proof": 444199, "sha": "a729da2fb0677db8", "errs": [], "sec": 21.3}
+{"job": [[0, 6, 7], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "17/16", "just": 309870, "proof": 440517, "sha": "e1e5300b83e47268", "errs": [], "sec": 21.5}
+{"job": [[0, 7, 3], [0.0, 0.003, 0.18, 0.23], "q", false], "status": "OK", "cfg": "half+smart", "S": "3/2", "just": 394464, "proof": 556852, "sha": "59bfd7dbab33dd3f", "errs": [], "sec": 26.1}
